@@ -566,6 +566,8 @@ function useLang(lang) {
      and the element then renders the page in that language from the cookie,
      so a first visit runs none of this */
   if (lang !== 'en') {
+    /* our own choice wins over anything Google left on the domain */
+    setGoogTrans(LANG.gt[lang]);
     loadGT().catch(() => {
       /* Google is unreachable, so the page really is English */
       store.remove(LANG.key);
