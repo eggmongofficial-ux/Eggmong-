@@ -1,78 +1,84 @@
 /* ============================================================
-   EGGMONG — free homepage prototype (single page, no network)
+   EGGMONG — eggmong.net (single page, no framework)
    ------------------------------------------------------------
-   LINKS      edit the shop / social addresses here
-   ROADMAP    12 themes and their draft one-liners
-   FRIENDS    9 characters and their draft one-liners
-   FREE CLUB  sign-ups are posted to a Google Form and also kept in this mini-app's storage
+   LINKS      shop / social addresses
+   ROADMAP    12 themes, what is available now and what is planned
+   FRIENDS    the nine characters
+   FREE CLUB  adult signup posted to a Google Form; the two PDFs are
+              plain files in files/ and are linked directly
    ============================================================ */
 
 const LINKS = {
-  etsy: 'https://eggmongshop.etsy.com',
+  etsy: 'https://www.etsy.com/shop/EggmongShop',
   amazon: 'https://www.amazon.com/dp/B0GYD49DDT',
   instagram: 'https://www.instagram.com/eggmongtv/',
   linktree: 'https://linktr.ee/eggmongtv',
   email: 'eggmong.official@gmail.com'
 };
 
-/* Sign-up unlock. Set to false to let everyone download the 2-page sample. */
-const GATE_SAMPLE = true;
-
-/* Free club member list. Sign-ups are posted to this Google Form, so every new
-   member lands in eggmong.official@gmail.com (free, no server needed).
-   The form is 'EGGMONG Free Club Sign-Up' in that account's Google Forms —
-   open it there to read responses or add a question. */
+/* Free club signup. Each entry lands in a Google Form owned by
+   eggmong.official@gmail.com — the full member list lives in that Google
+   account, never in this page. Signups are for adults (18+) only; the page
+   never asks for anything about a child. */
 const CLUB_FORM = {
   action: 'https://docs.google.com/forms/d/e/1FAIpQLSfFLwrgyg5H4PAAqBV8shDyk4GaAiDWLLqgdai1_f5_a7lDKg/formResponse',
-  entries: { email: 'entry.749384017', role: 'entry.127415508', age: 'entry.950604698' }
+  entries: { email: 'entry.749384017', role: 'entry.127415508' }
+};
+
+/* Free downloads. Both a real file in files/ (plain web) and the same PDF
+   inside downloads.js as base64 (a mini-app cannot serve PDF files, so it
+   hands over a blob instead). */
+const FILE_INFO = {
+  sample: { href: 'files/eggmong-abc-free-2p.pdf', name: 'EGGMONG-ABC-free-2-pages.pdf' },
+  stickers: { href: 'files/qumong-reward-stickers.pdf', name: 'EGGMONG-Qumong-reward-stickers.pdf' }
 };
 
 const ROADMAP = [
-  { n: '01', title: 'Hello Eggmong + ABC', status: 'now', sub: 'Theme 1 · the whole alphabet',
-    body: '26 letters in uppercase and lowercase, stroke order, 28 flashcards, 8 talk cards, a progress chart and a certificate — with 10 songs.' },
+  { n: '01', title: 'Hello Eggmong + ABC', status: 'now', sub: '26 letters · 10 original songs',
+    body: 'An 80-page workbook: 52 letter pages in uppercase and lowercase with stroke order, 28 flashcards, 8 talk cards, a progress chart and a certificate — with 10 songs.' },
   { n: '02', title: 'ABC Phonics', status: 'next', sub: 'Letter sounds & first words',
-    body: 'The bridge from letter names to reading: sound-by-sound pages and the first CVC words, sung slowly enough to copy.' },
-  { n: '03', title: 'Numbers & Counting', sub: '1–100',
-    body: 'Counting, number tracing and simple sums, with a counting song for every group of ten.' },
+    body: 'Practise letter sounds and simple first words through songs and activities.' },
+  { n: '03', title: 'Numbers & Counting', sub: 'Numbers & counting',
+    body: 'Explore numbers, counting and number tracing through songs and activities.' },
   { n: '04', title: 'Colors & Shapes', sub: 'Colors, shapes, patterns',
-    body: 'Color words and shape hunting — coloring pages built around the friends’ planet.' },
+    body: 'Explore colors, shapes and patterns through playful activities.' },
   { n: '05', title: 'Family & Friends', sub: 'People around me',
-    body: 'Mother, father, sister, brother, teacher, friend — naming the people a child sees every day.' },
+    body: 'Learn words for family members, teachers and friends.' },
   { n: '06', title: 'Animals Around Us', sub: 'Pets, farm, wild',
-    body: 'Animal names, sounds and movement words, with a chant that gets the whole room moving.' },
+    body: 'Discover animal names, sounds and movements through songs and activities.' },
   { n: '07', title: 'Transportation & Travel', sub: 'Tamong’s flying bus',
-    body: 'Buses, trains, bikes and planes — and where the friends go when a new theme begins.' },
+    body: 'Explore buses, trains, bikes and planes with Tamong.' },
   { n: '08', title: 'My Body & Movement', sub: 'Body parts & action verbs',
-    body: 'Head, shoulders, hands and feet, plus the verbs that go with them: clap, jump, wave, dance.' },
+    body: 'Learn body parts and action words such as clap, jump, wave and dance.' },
   { n: '09', title: 'Feelings & Emotions', sub: 'How do I feel?',
-    body: 'Happy, sad, angry, sleepy, excited — the words for big feelings, with cards to point at.' },
+    body: 'Learn to name and express feelings through songs and activities.' },
   { n: '10', title: 'Food & Daily Life', sub: 'Meals & routines',
-    body: 'Fruit, snacks and meals, and the small sentences of a day: I’m hungry. Let’s eat.' },
+    body: 'Explore food words and simple everyday phrases.' },
   { n: '11', title: 'Seasons, Weather & Nature', sub: 'Sky, rain, snow',
-    body: 'Sunny, rainy, windy, snowy — and the flowers, trees and stars that come with each one.' },
+    body: 'Discover weather, seasons and nature through songs and activities.' },
   { n: '12', title: 'Places & Community', sub: 'Around the neighborhood',
-    body: 'School, library, park, market — the last theme, and the friends’ first trip outside.' }
+    body: 'Explore familiar places in the neighborhood, such as schools, libraries and parks.' }
 ];
 
 const FRIENDS = [
   { img: 'char-eggmong.jpg', name: 'Eggmong', role: 'Blue suit, purple bow tie',
-    body: 'The hello-first friend. Eggmong waves from every cover and starts every song — and he never forgets a name.' },
+    body: 'A friendly leader who loves saying hello and welcoming new friends.' },
   { img: 'char-bemong.jpg', name: 'Bemong', role: 'Rainbow scarf',
-    body: 'The soft one. Bemong is who a shy child sits next to, and the voice that says “take your time”.' },
+    body: 'A gentle friend who encourages children to learn at their own pace.' },
   { img: 'char-qumong.jpg', name: 'Qumong', role: 'Pink bow, pearl collar',
-    body: 'The cheerleader. Qumong turns every finished page into a sticker and every sticker into a small parade.' },
+    body: 'A cheerful friend who celebrates small learning achievements.' },
   { img: 'char-jjamong.jpg', name: 'Jjamong', role: 'Propeller cap, overalls',
-    body: 'The builder. Jjamong stacks letters like blocks, takes them apart and laughs when they fall.' },
+    body: 'A curious builder who loves exploring letters, shapes and patterns.' },
   { img: 'char-shumong.jpg', name: 'Shumong', role: 'Flying robot, star wand',
-    body: 'The little robot who flies beside the page and says each sound slowly, one more time, without ever being tired.' },
+    body: 'A flying robot who helps children practise letter sounds.' },
   { img: 'char-raramong.jpg', name: 'Raramong', role: 'Purple fairy, heart wand',
-    body: 'The song fairy. Raramong makes a melody feel like a magic trick: you hum it once and it is yours.' },
+    body: 'A musical fairy who brings learning to life through melodies.' },
   { img: 'char-rocco.jpg', name: 'Rocco', role: 'Smiley robot',
-    body: 'The patient one. Rocco has a screen for a face and endless room for “again!” — the friends’ robot of the future.' },
+    body: 'A patient robot friend who encourages children to try again.' },
   { img: 'char-byeolsarang.jpg', name: 'Byeolsarang', role: 'Star wand, rainbow skirt',
-    body: 'The star girl. Byeolsarang keeps the wish list and pins a star on every page a child finishes.' },
+    body: 'A star-loving friend who celebrates progress and imagination.' },
   { img: 'char-tamong.jpg', name: 'Tamong', role: 'The flying night bus',
-    body: 'The ride. Tamong glows in the dark and carries all nine friends to wherever the next theme begins.' }
+    body: 'A magical flying bus that takes the friends on learning adventures.' }
 ];
 
 /* ------------------------------------------------------------------ */
@@ -85,8 +91,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
-  remove(k) { try { localStorage.removeItem(k); } catch (_) {} },
-  keys() { try { return Object.keys(localStorage); } catch (_) { return []; } }
+  remove(k) { try { localStorage.removeItem(k); } catch (_) {} }
 };
 
 /* ---------- roadmap ---------- */
@@ -100,7 +105,7 @@ if (rmList) {
           <span class="st ${t.status || ''}">${t.status === 'now' ? 'Available now' : t.status === 'next' ? 'Coming next' : 'Planned'}</span>
         </span>
         <span class="rm-t">${t.title}<small>${t.sub}</small></span>
-        <span class="rm-songs">10 songs · workbook · sheets · talk cards</span>
+        <span class="rm-songs">${t.status === 'now' ? '10 songs' : '10 planned songs'} · workbook · sheets · talk cards</span>
         <span class="rm-body">${t.body}</span>
       </button>
     </li>`).join('');
@@ -228,10 +233,28 @@ mpClose.addEventListener('click', () => {
   minibar.hidden = true;
 });
 
-/* ---------- downloads: a PDF the page carries, handed over as a blob ---------- */
+/* ---------- free downloads ---------- */
+/* downloads.js carries the two PDFs as base64 for the mini-app, which cannot
+   serve PDF files. It is loaded only when a download is actually asked for, so
+   a normal browser keeps the page light and, if the script never arrives, the
+   plain files/*.pdf link is used. */
+let filesPromise = null;
+function loadFiles() {
+  if (typeof FILES !== 'undefined' && FILES) return Promise.resolve(true);
+  if (filesPromise) return filesPromise;
+  filesPromise = new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = 'downloads.js';
+    s.onload = () => resolve(typeof FILES !== 'undefined');
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+  return filesPromise;
+}
+
 function saveFile(key, filename) {
-  const data = (typeof FILES !== 'undefined' && FILES[key]) || '';
-  if (!data) { toast('This file is missing.'); return; }
+  const data = (typeof FILES !== 'undefined' && FILES && FILES[key]) || '';
+  if (!data) return false;
   try {
     const bin = atob(data.slice(data.indexOf(',') + 1));
     const bytes = new Uint8Array(bin.length);
@@ -245,8 +268,9 @@ function saveFile(key, filename) {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
     toast('Saving ' + (filename || 'your file') + '…');
+    return true;
   } catch (err) {
-    toast('This device blocked the save. Open the page in a browser instead.');
+    return false;
   }
 }
 
@@ -254,147 +278,106 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[data-pdf]');
   if (!a) return;
   e.preventDefault();
-  saveFile(a.dataset.pdf, a.dataset.name);
+  const key = a.dataset.pdf, name = a.dataset.name, href = a.getAttribute('href');
+  loadFiles().then(ok => {
+    if (!ok || !saveFile(key, name)) location.href = href;
+  });
 });
 
-/* ---------- free club ---------- */
-const form = $('#clubForm'), gift = $('#clubGift'), err = $('#formErr');
-const emailEl = $('#email'), roleEl = $('#role'), ageEl = $('#age');
-const sampleBtn = $('#sampleBtn'), sampleHint = $('#sampleHint');
-const KEY_MEMBER = 'club.member.';
+/* ---------- free club signup ---------- */
+const form = $('#clubForm'), gift = $('#clubGift'), err = $('#formErr'), errNet = $('#formErrNet');
+const emailEl = $('#email'), roleEl = $('#role'), sendBtn = $('#formSend');
+const sampleHint = $('#sampleHint');
+/* only remembers that this browser already unlocked the downloads — no email is kept */
 const KEY_UNLOCKED = 'club.unlocked';
 
-function members() {
-  const out = [];
-  store.keys().forEach(k => {
-    if (!k.startsWith(KEY_MEMBER)) return;
-    try { out.push({ key: k, ...JSON.parse(store.get(k)) }); } catch (_) {}
-  });
-  return out.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-}
-
-function unlockUI(email) {
+function unlockUI(unlocked) {
   const wrap = $('#sampleBtnWrap');
   if (wrap) {
-    wrap.innerHTML = (GATE_SAMPLE && !email)
-      ? '<a class="btn btn-gold" id="sampleBtn" href="#club">Get the 2 free pages</a>'
-      : '<a class="btn btn-gold" id="sampleBtn" href="#" data-pdf="sample" data-name="EGGMONG-ABC-free-2-pages.pdf">Download the 2 free pages</a>';
+    wrap.innerHTML = unlocked
+      ? `<a class="btn btn-gold" id="sampleBtn" href="${FILE_INFO.sample.href}" download="${FILE_INFO.sample.name}" data-pdf="sample" data-name="${FILE_INFO.sample.name}">Download the 2 free pages</a>`
+      : '<a class="btn btn-gold" id="sampleBtn" href="#club">Get the 2 free pages</a>';
   }
   if (sampleHint) {
-    sampleHint.textContent = email
+    sampleHint.textContent = unlocked
       ? 'Unlocked. The Qumong sticker sheet is in your free club gifts too.'
-      : 'Joining the free club unlocks this download and the Qumong sticker sheet.';
+      : 'Signing up unlocks this download and the Qumong sticker sheet.';
   }
-  // club form / gifts
-  if (email) {
+  if (unlocked) {
     form.hidden = true;
     gift.hidden = false;
-    const h = $('.gift-h');
-    if (h) h.textContent = `You’re in, ${email.split('@')[0]}! Both gifts are ready.`;
   } else {
     form.hidden = false;
     gift.hidden = true;
   }
 }
 
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const email = (emailEl.value || '').trim();
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  if (!ok) { err.hidden = false; emailEl.focus(); return; }
-  err.hidden = true;
-  const entry = { email, role: roleEl.value, age: ageEl.value || '', at: new Date().toISOString() };
-  sendToGoogleForm(entry);
-  store.set(KEY_MEMBER + entry.at, JSON.stringify(entry));
-  store.set(KEY_UNLOCKED, email);
-  unlockUI(email);
-  renderMembers();
-  toast('Unlocked — both downloads are ready.');
-  gift.scrollIntoView({ block: 'center', behavior: 'smooth' });
-});
+function validEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
 
-/* Send the sign-up to the Google Form too. no-cors: the response is opaque and
-   Google sends no CORS headers, so nothing waits on it — the gifts unlock anyway. */
+/* Post to the Google Form. no-cors means the response is opaque, so "sent"
+   means the request reached Google; a network failure rejects instead. */
 function sendToGoogleForm(entry) {
-  if (!CLUB_FORM.action) return;
   const body = new FormData();
   body.append(CLUB_FORM.entries.email, entry.email);
   body.append(CLUB_FORM.entries.role, entry.role || '');
-  body.append(CLUB_FORM.entries.age, entry.age === 'class' ? 'Classroom' : (entry.age || ''));
-  try {
-    fetch(CLUB_FORM.action, { method: 'POST', mode: 'no-cors', body, keepalive: true })
-      .catch(() => {});
-  } catch (_) {}
+  return fetch(CLUB_FORM.action, { method: 'POST', mode: 'no-cors', body, keepalive: true });
 }
 
-$('#again').addEventListener('click', e => {
+form.addEventListener('submit', e => {
   e.preventDefault();
-  store.remove(KEY_UNLOCKED);
-  form.hidden = false; gift.hidden = true;
-  emailEl.value = ''; ageEl.value = '';
-  unlockUI(null);
-  emailEl.focus();
-});
-
-/* ---------- owner panel ---------- */
-const owner = $('#owner'), ownerOpen = $('#ownerOpen'), ownerClose = $('#ownerClose'),
-      memberRows = $('#memberRows'), memberCount = $('#memberCount'),
-      ownerEmpty = $('#ownerEmpty'), showEmails = $('#showEmails');
-
-function mask(em) {
-  const [u, d] = em.split('@');
-  if (!d) return em;
-  return u.slice(0, 2) + '***@' + d;
-}
-
-function renderMembers() {
-  const list = members();
-  memberCount.textContent = list.length;
-  ownerEmpty.hidden = list.length > 0;
-  memberRows.innerHTML = list.map((m, i) => `
-    <tr>
-      <td>${i + 1}</td>
-      <td>${showEmails.checked ? m.email : mask(m.email)}</td>
-      <td>${m.role || '—'}</td>
-      <td>${m.age || '—'}</td>
-      <td>${(m.at || '').replace('T', ' ').slice(0, 16)}</td>
-    </tr>`).join('');
-}
-
-ownerOpen.addEventListener('click', () => {
-  owner.hidden = !owner.hidden;
-  ownerOpen.setAttribute('aria-expanded', String(!owner.hidden));
-  if (!owner.hidden) { renderMembers(); owner.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-});
-ownerClose.addEventListener('click', () => { owner.hidden = true; ownerOpen.setAttribute('aria-expanded', 'false'); });
-showEmails.addEventListener('change', renderMembers);
-
-$('#copyEmails').addEventListener('click', () => {
-  const list = members();
-  const box = $('#copyBox'), ta = $('#copyText');
-  if (!list.length) { toast('No sign-ups yet.'); return; }
-  ta.value = list.map(m => `${m.email}\t${m.role}\t${m.age}\t${m.at}`).join('\n');
-  box.hidden = false;
-  ta.focus();
-  ta.setSelectionRange(0, ta.value.length);
-  toast('Press and hold the text to copy.');
-});
-
-let clearArmed = null;
-$('#clearMembers').addEventListener('click', e => {
-  const b = e.currentTarget;
-  if (!clearArmed) {
-    b.textContent = 'Tap again to clear';
-    clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Clear test data'; }, 4000);
+  err.hidden = true;
+  errNet.hidden = true;
+  const email = (emailEl.value || '').trim();
+  if (!validEmail(email)) {
+    err.hidden = false;
+    emailEl.focus();
     return;
   }
-  clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Clear test data';
-  members().forEach(m => store.remove(m.key));
-  store.remove(KEY_UNLOCKED);
-  renderMembers();
-  $('#copyBox').hidden = true;
-  unlockUI(null);
-  toast('Test data cleared.');
+  if (navigator.onLine === false) {
+    errNet.hidden = false;
+    return;
+  }
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending…';
+  sendToGoogleForm({ email, role: roleEl.value || '' })
+    .then(() => {
+      store.set(KEY_UNLOCKED, '1');
+      unlockUI(true);
+      toast('Your free gifts are ready.');
+      gift.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    })
+    .catch(() => {
+      errNet.hidden = false;
+    })
+    .then(() => {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Get the free downloads';
+    });
+});
+
+const again = $('#again');
+if (again) {
+  again.addEventListener('click', e => {
+    e.preventDefault();
+    store.remove(KEY_UNLOCKED);
+    emailEl.value = '';
+    unlockUI(false);
+    err.hidden = true;
+    errNet.hidden = true;
+    emailEl.focus();
+  });
+}
+
+/* ---------- legal links: open the matching footer block ---------- */
+$$('[data-open]').forEach(a => {
+  a.addEventListener('click', () => {
+    const d = document.getElementById(a.dataset.open);
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
 });
 
 /* ---------- toast ---------- */
@@ -412,8 +395,7 @@ function toast(msg) {
 }
 
 /* ---------- restore saved state ---------- */
-unlockUI(store.get(KEY_UNLOCKED) || null);
-renderMembers();
+unlockUI(store.get(KEY_UNLOCKED) === '1');
 
 /* ---------- reveal on scroll ---------- */
 const targets = $$('.sec-head, .theme-grid, .sample-grid, .club-card, .roadmap li, .friends li, .shop-card, .contact-grid, .school-list');

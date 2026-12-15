@@ -351,6 +351,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .club h2{color:var(--club-ink); font-size:clamp(1.55rem,3.4vw,2.4rem)}
 .club-lede{margin-top:.7rem; color:rgba(255,249,236,.78); max-width:44ch}
 .club-lede b{color:var(--gold)}
+.club-adult{font-size:.86rem; max-width:56ch; color:rgba(255,249,236,.66)}
 .perks{display:grid; gap:.45rem; margin:1.2rem 0 1.4rem}
 .perks li{display:flex; align-items:center; gap:.6rem; font-size:.9rem; color:rgba(255,249,236,.9)}
 .perks span{
@@ -489,38 +490,25 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .foot-nav a{font-size:.82rem; font-weight:700; color:var(--ink-soft); text-decoration:none}
 .foot-nav a:hover{color:var(--ink)}
 .copy{font-size:.72rem; color:var(--ink-soft); border-top:1px solid var(--line-soft); padding-top:.9rem}
-.owner-open{
-  background:none; border:0; cursor:pointer; font-size:.72rem; font-weight:700;
-  color:var(--ink-soft); text-decoration:underline; text-underline-offset:2px; padding:0 0 0 .4rem;
+/* ---------- legal (footer) ---------- */
+.legal{display:grid; gap:.55rem; margin-top:.2rem}
+.foot-links{display:flex; flex-wrap:wrap; gap:.3rem 1rem; padding-bottom:.2rem}
+.foot-links a{font-size:.78rem; font-weight:700; color:var(--ink-soft); text-decoration:none; text-underline-offset:2px}
+.foot-links a:hover{color:var(--ink); text-decoration:underline}
+.legal details{
+  background:var(--card); border:1.5px solid var(--line-soft); border-radius:14px;
+  padding:.7rem .95rem; min-width:0;
 }
-
-/* ---------- owner panel ---------- */
-.owner{background:var(--paper-2); border-block:1px solid var(--line-soft); padding-block:clamp(24px,4vw,40px)}
-.owner-head{display:flex; align-items:flex-start; justify-content:space-between; gap:1rem}
-.owner h3{font-size:1.3rem; display:flex; align-items:center; gap:.5rem}
-.count{
-  font-family:var(--body); font-size:.8rem; font-weight:800; background:var(--gold);
-  color:#241A05; border-radius:999px; padding:.1rem .55rem;
+.legal details[open]{border-color:var(--line)}
+.legal summary{
+  cursor:pointer; font-weight:800; font-size:.86rem; list-style-position:outside;
+  padding-block:.1rem;
 }
-.x{background:none;border:0;font-size:1.1rem;cursor:pointer;color:var(--ink-soft);line-height:1}
-.owner-note{font-size:.82rem; color:var(--ink-soft); max-width:78ch; margin-top:.5rem}
-.owner-note b{color:var(--ink)}
-.owner-tools{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0 .8rem}
-.switch{display:inline-flex; align-items:center; gap:.4rem; font-size:.8rem; font-weight:700; color:var(--ink-soft)}
-.switch input{width:16px;height:16px;accent-color:var(--gold)}
-.table-wrap{overflow-x:auto; min-width:0; border:1.5px solid var(--line-soft); border-radius:14px; background:var(--card)}
-.members{width:100%; border-collapse:collapse; font-size:.8rem; min-width:520px}
-.members th,.members td{text-align:left; padding:.5rem .7rem; border-bottom:1px solid var(--line-soft); white-space:nowrap}
-.members th{font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); background:var(--paper-2)}
-.members tr:last-child td{border-bottom:0}
-.owner-empty{font-size:.82rem; color:var(--ink-soft); margin-top:.6rem}
-.copybox{margin-bottom:.9rem}
-.copybox-h{font-size:.78rem; color:var(--ink-soft); margin-bottom:.35rem}
-#copyText{
-  width:100%; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem; line-height:1.5;
-  padding:.6rem .7rem; border-radius:12px; border:1.5px solid var(--line);
-  background:var(--card); color:var(--ink); resize:vertical;
-}
+.legal summary:hover{color:var(--gold-deep)}
+.legal p{font-size:.8rem; line-height:1.6; color:var(--ink-soft); margin-top:.6rem; max-width:78ch}
+.legal p b{color:var(--ink)}
+.legal a{color:var(--gold-deep); text-decoration:underline; text-underline-offset:2px}
+.copy-line{margin-top:1.1rem; max-width:62ch}
 
 /* ---------- mini player ---------- */
 .minibar{
