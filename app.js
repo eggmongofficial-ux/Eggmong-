@@ -103,9 +103,12 @@ const BRAND_NAMES = ['EGGMONG EDUCATION', 'EGGMONG ENGLISH', 'Humpty Band',
   'Byeolsarang', 'Tamong', 'Rocco']
   .sort((a, b) => b.length - a.length)
   .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-const BRAND_RE = new RegExp('(^|[^A-Za-z])(' + BRAND_NAMES.join('|') + ')([\u2019]s)?(?![A-Za-z])', 'g');
+const BRAND_RE = new RegExp('(^|[^A-Za-z])( ?)(' + BRAND_NAMES.join('|') + ')([\u2019]s)?( ?)(?![A-Za-z])', 'g');
+/* the neighbouring space moves inside the wrapper: Google Translate trims the
+   edges of what it translates, and this keeps a gap around the name */
 const nt = s => String(s).replace(BRAND_RE,
-  (m, pre, name, poss) => `${pre}<span class="notranslate">${name}${poss || ''}</span>`);
+  (m, pre, sp1, name, poss, sp2) =>
+    `${pre}<span class="notranslate">${sp1}${name}${poss || ''}${sp2}</span>`);
 
 /* ---------- roadmap ---------- */
 const rmList = $('#roadmapList');
@@ -137,7 +140,7 @@ if (frList) {
   frList.innerHTML = FRIENDS.map(f => `
     <li>
       <button class="fr" type="button" aria-expanded="false">
-        <img src="img/${f.img}" alt="${f.name}" loading="lazy">
+        <img src="img/${f.img}" class="notranslate" alt="${f.name}" loading="lazy">
         <b class="notranslate">${f.name}</b>
         <span>${f.role}</span>
         <p>${f.body}</p>
@@ -498,18 +501,6 @@ function loadGT() {
   return gtLoad;
 }
 
-function waitForCombo(ms) {
-  return new Promise(resolve => {
-    const t0 = Date.now();
-    (function poll() {
-      const combo = document.querySelector('.goog-te-combo');
-      if (combo && combo.options.length > 1) return resolve(combo);
-      if (Date.now() - t0 > ms) return resolve(null);
-      setTimeout(poll, 120);
-    })();
-  });
-}
-
 function paintLang(lang) {
   const code = $('#langCode'), btn = $('#langBtn');
   if (code) code.textContent = LANG.tag[lang] || 'EN';
@@ -517,33 +508,29 @@ function paintLang(lang) {
   $$('.lang-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
 }
 
-async function useLang(lang) {
+/* what the page is showing right now, as far as Google reports it */
+function activeLang() {
+  const l = (document.documentElement.lang || 'en').toLowerCase();
+  return Object.keys(LANG.gt).find(k => LANG.gt[k].toLowerCase() === l) || 'en';
+}
+
+/* Switching reloads the page with the googtrans cookie in place: that is the
+   path Google Translate always honours, and it keeps one code path for the
+   first choice, later changes and the way back to English. */
+function useLang(lang) {
   store.set(LANG.key, lang);
   paintLang(lang);
 
   if (lang === 'en') {
     setGoogTrans('');
-    if (isTranslated()) location.reload();
+    if (!isTranslated()) return;          // the original page is already showing
+    location.reload();
     return;
   }
 
+  if (isTranslated() && activeLang() === lang) return;
   setGoogTrans(LANG.gt[lang]);
-  const btn = $('#langBtn');
-  if (btn) btn.dataset.busy = 'true';
-  try {
-    await loadGT();
-    const combo = await waitForCombo(5000);
-    if (!combo) throw new Error('no language selector');
-    combo.value = LANG.gt[lang];
-    combo.dispatchEvent(new Event('change', { bubbles: true }));
-    await new Promise(r => setTimeout(r, 900));
-    if (!isTranslated()) throw new Error('translation did not start');
-  } catch (e) {
-    /* the cookie is enough on its own: a reload lets the element translate */
-    location.reload();
-  } finally {
-    if (btn) delete btn.dataset.busy;
-  }
+  location.reload();
 }
 
 (function languageSwitcher() {
@@ -574,17 +561,12 @@ async function useLang(lang) {
     useLang(opt.dataset.lang);
   });
 
-  /* a language chosen earlier in this browser: the English page arrives
-     first and then switches, so a first visit runs none of this */
+  /* a language chosen earlier in this browser: the English page arrives first
+     and the element then renders the page in that language from the cookie,
+     so a first visit runs none of this */
   if (lang !== 'en') {
-    loadGT().then(async () => {
-      if (isTranslated()) return;
-      const combo = await waitForCombo(5000);
-      if (!combo) throw new Error('no language selector');
-      combo.value = LANG.gt[lang];
-      combo.dispatchEvent(new Event('change', { bubbles: true }));
-    }).catch(() => {
-      /* the element could not be reached here, so the page really is English */
+    loadGT().catch(() => {
+      /* Google is unreachable, so the page really is English */
       store.remove(LANG.key);
       setGoogTrans('');
       paintLang('en');
