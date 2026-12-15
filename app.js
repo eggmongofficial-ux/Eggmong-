@@ -94,6 +94,19 @@ const store = {
   remove(k) { try { localStorage.removeItem(k); } catch (_) {} }
 };
 
+/* ---------- brand protection ----------
+   EGGMONG, EGGMONG EDUCATION, Humpty Band and the nine friends keep their
+   own spelling in any language, so text this file renders gets the same
+   class="notranslate" wrapper the static HTML carries. */
+const BRAND_NAMES = ['EGGMONG EDUCATION', 'EGGMONG ENGLISH', 'Humpty Band',
+  'Eggmong', 'Bemong', 'Qumong', 'Jjamong', 'Shumong', 'Raramong',
+  'Byeolsarang', 'Tamong', 'Rocco']
+  .sort((a, b) => b.length - a.length)
+  .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const BRAND_RE = new RegExp('(^|[^A-Za-z])(' + BRAND_NAMES.join('|') + ')([\u2019]s)?(?![A-Za-z])', 'g');
+const nt = s => String(s).replace(BRAND_RE,
+  (m, pre, name, poss) => `${pre}<span class="notranslate">${name}${poss || ''}</span>`);
+
 /* ---------- roadmap ---------- */
 const rmList = $('#roadmapList');
 if (rmList) {
@@ -104,9 +117,9 @@ if (rmList) {
           <span class="rm-num">${t.n}</span>
           <span class="st ${t.status || ''}">${t.status === 'now' ? 'Theme 1 ready' : t.status === 'next' ? 'Coming next' : 'Planned'}</span>
         </span>
-        <span class="rm-t">${t.title}<small>${t.sub}</small></span>
+        <span class="rm-t">${nt(t.title)}<small>${nt(t.sub)}</small></span>
         <span class="rm-songs">${t.status === 'now' ? '10 songs' : '10 planned songs'} · workbook · sheets · talk cards</span>
-        <span class="rm-body">${t.body}</span>
+        <span class="rm-body">${nt(t.body)}</span>
       </button>
     </li>`).join('');
   rmList.addEventListener('click', e => {
@@ -125,7 +138,7 @@ if (frList) {
     <li>
       <button class="fr" type="button" aria-expanded="false">
         <img src="img/${f.img}" alt="${f.name}" loading="lazy">
-        <b>${f.name}</b>
+        <b class="notranslate">${f.name}</b>
         <span>${f.role}</span>
         <p>${f.body}</p>
       </button>
@@ -190,7 +203,7 @@ audio.addEventListener('play', () => {
   icon($('.tp', current), true);
   $('.tp', current).setAttribute('aria-label', 'Pause ' + current.dataset.title + ' sample');
   minibar.hidden = false;
-  mpTitle.textContent = current.dataset.title;
+  mpTitle.innerHTML = nt(current.dataset.title);
   mpTrack.textContent = current.dataset.track + ' · FREE SAMPLE';
   icon(mpToggle, true);
   mpToggle.setAttribute('aria-label', 'Pause');
@@ -308,9 +321,9 @@ function unlockUI(unlocked) {
       : '<a class="btn btn-gold" id="sampleBtn" href="#club">Get the 2 free pages</a>';
   }
   if (sampleHint) {
-    sampleHint.textContent = unlocked
+    sampleHint.innerHTML = nt(unlocked
       ? 'Unlocked. The Qumong sticker sheet is in your free club gifts too.'
-      : 'Signing up unlocks this download and the Qumong sticker sheet.';
+      : 'Signing up unlocks this download and the Qumong sticker sheet.');
   }
   if (unlocked) {
     form.hidden = true;
@@ -421,3 +434,160 @@ if ('IntersectionObserver' in window) {
 }
 /* safety net: never leave content hidden if the observer stays quiet */
 setTimeout(() => targets.forEach(el => el.classList.add('in')), 2500);
+
+/* ============================================================
+   LANGUAGE SWITCHER  (🌐 EN ▾ in the header)
+   ------------------------------------------------------------
+   English is the only version this page loads by itself. The Google
+   Translate website element is fetched only after someone picks a
+   language from the menu, so a first visit is 100% English with no
+   third-party script and no auto-translation. The choice is remembered
+   for that browser only (localStorage plus the googtrans cookie Google
+   itself uses), and "English" in the menu always restores the original.
+   ============================================================ */
+
+const LANG = {
+  key: 'eggmong-lang',
+  gt: { en: 'en', ko: 'ko', es: 'es', ja: 'ja', zh: 'zh-CN' },
+  tag: { en: 'EN', ko: 'KO', es: 'ES', ja: 'JA', zh: 'ZH' },
+  label: { en: 'English', ko: 'Korean', es: 'Spanish', ja: 'Japanese', zh: 'Chinese' }
+};
+
+/* Google stores the pair as "/en/ko"; read back just the target */
+function gtCookie() {
+  const m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
+  return m ? decodeURIComponent(m[1]).replace(/^\/+/, '') : '';
+}
+
+function setGoogTrans(to) {                 // '' forgets the choice
+  if (to) {
+    document.cookie = 'googtrans=/en/' + to + ';path=/';
+    return;
+  }
+  document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+  document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + location.hostname;
+}
+
+const isTranslated = () => /(^|\s)translated-(ltr|rtl)/.test(document.documentElement.className);
+
+let gtLoad = null;
+function loadGT() {
+  if (gtLoad) return gtLoad;
+  gtLoad = new Promise((resolve, reject) => {
+    let settled = false;
+    const fail = () => { if (!settled) { settled = true; reject(new Error('translate element did not load')); } };
+    window.googleTranslateElementInit = () => {
+      try {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,ko,es,ja,zh-CN',
+          autoDisplay: false,
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+        settled = true;
+        resolve();
+      } catch (e) { fail(); }
+    };
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    s.onerror = fail;
+    document.head.appendChild(s);
+    setTimeout(fail, 9000);
+  });
+  return gtLoad;
+}
+
+function waitForCombo(ms) {
+  return new Promise(resolve => {
+    const t0 = Date.now();
+    (function poll() {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo && combo.options.length > 1) return resolve(combo);
+      if (Date.now() - t0 > ms) return resolve(null);
+      setTimeout(poll, 120);
+    })();
+  });
+}
+
+function paintLang(lang) {
+  const code = $('#langCode'), btn = $('#langBtn');
+  if (code) code.textContent = LANG.tag[lang] || 'EN';
+  if (btn) btn.setAttribute('aria-label', 'Language — ' + (LANG.label[lang] || 'English'));
+  $$('.lang-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
+}
+
+async function useLang(lang) {
+  store.set(LANG.key, lang);
+  paintLang(lang);
+
+  if (lang === 'en') {
+    setGoogTrans('');
+    if (isTranslated()) location.reload();
+    return;
+  }
+
+  setGoogTrans(LANG.gt[lang]);
+  const btn = $('#langBtn');
+  if (btn) btn.dataset.busy = 'true';
+  try {
+    await loadGT();
+    const combo = await waitForCombo(5000);
+    if (!combo) throw new Error('no language selector');
+    combo.value = LANG.gt[lang];
+    combo.dispatchEvent(new Event('change', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 900));
+    if (!isTranslated()) throw new Error('translation did not start');
+  } catch (e) {
+    /* the cookie is enough on its own: a reload lets the element translate */
+    location.reload();
+  } finally {
+    if (btn) delete btn.dataset.busy;
+  }
+}
+
+(function languageSwitcher() {
+  const wrap = $('#langSwitch'), btn = $('#langBtn'), menu = $('#langMenu');
+  if (!wrap || !btn || !menu) return;
+
+  const remembered = store.get(LANG.key);
+  const fromCookie = Object.keys(LANG.gt).find(k => LANG.gt[k] === gtCookie().split('/')[1]) || '';
+  let lang = remembered || fromCookie || 'en';
+  if (!LANG.gt[lang]) lang = 'en';
+  paintLang(lang);
+
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!menu.hidden) { close(); return; }
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const sel = $('.lang-opt[aria-selected="true"]', menu) || $('.lang-opt', menu);
+    if (sel) sel.focus();
+  });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+  menu.addEventListener('click', e => {
+    const opt = e.target.closest('.lang-opt');
+    if (!opt) return;
+    close();
+    useLang(opt.dataset.lang);
+  });
+
+  /* a language chosen earlier in this browser: the English page arrives
+     first and then switches, so a first visit runs none of this */
+  if (lang !== 'en') {
+    loadGT().then(async () => {
+      if (isTranslated()) return;
+      const combo = await waitForCombo(5000);
+      if (!combo) throw new Error('no language selector');
+      combo.value = LANG.gt[lang];
+      combo.dispatchEvent(new Event('change', { bubbles: true }));
+    }).catch(() => {
+      /* the element could not be reached here, so the page really is English */
+      store.remove(LANG.key);
+      setGoogTrans('');
+      paintLang('en');
+    });
+  }
+})();
