@@ -193,6 +193,7 @@ audio.addEventListener('play', () => {
   mpTitle.textContent = current.dataset.title;
   mpTrack.textContent = current.dataset.track + ' · FREE SAMPLE';
   icon(mpToggle, true);
+  mpToggle.setAttribute('aria-label', 'Pause');
 });
 function resetTracksKeep(keep) {
   $$('.track').forEach(t => {
@@ -206,7 +207,9 @@ audio.addEventListener('pause', () => {
   if (!current) return;
   current.classList.remove('playing');
   icon($('.tp', current), false);
+  $('.tp', current).setAttribute('aria-label', 'Play ' + current.dataset.title + ' sample');
   icon(mpToggle, false);
+  mpToggle.setAttribute('aria-label', 'Play');
 });
 audio.addEventListener('timeupdate', () => {
   if (!current) return;
@@ -288,6 +291,12 @@ document.addEventListener('click', e => {
 const form = $('#clubForm'), gift = $('#clubGift'), err = $('#formErr'), errNet = $('#formErrNet');
 const emailEl = $('#email'), roleEl = $('#role'), sendBtn = $('#formSend');
 const sampleHint = $('#sampleHint');
+
+/* typing clears a previous error so it does not sit under a fixed email */
+[emailEl, roleEl].forEach(el => el && el.addEventListener('input', () => {
+  err.hidden = true;
+  errNet.hidden = true;
+}));
 /* only remembers that this browser already unlocked the downloads — no email is kept */
 const KEY_UNLOCKED = 'club.unlocked';
 
