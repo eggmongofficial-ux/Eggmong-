@@ -102,7 +102,7 @@ if (rmList) {
       <button class="rm${t.status === 'now' ? ' now-card' : ''}" type="button" aria-expanded="false">
         <span class="rm-top">
           <span class="rm-num">${t.n}</span>
-          <span class="st ${t.status || ''}">${t.status === 'now' ? 'Available now' : t.status === 'next' ? 'Coming next' : 'Planned'}</span>
+          <span class="st ${t.status || ''}">${t.status === 'now' ? 'Theme 1 ready' : t.status === 'next' ? 'Coming next' : 'Planned'}</span>
         </span>
         <span class="rm-t">${t.title}<small>${t.sub}</small></span>
         <span class="rm-songs">${t.status === 'now' ? '10 songs' : '10 planned songs'} · workbook · sheets · talk cards</span>
