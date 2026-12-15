@@ -463,12 +463,13 @@ function gtCookie() {
 }
 
 function setGoogTrans(to) {                 // '' forgets the choice
-  if (to) {
-    document.cookie = 'googtrans=/en/' + to + ';path=/';
-    return;
-  }
-  document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
-  document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + location.hostname;
+  const kill = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  /* Google writes its own cookie for this domain, so clear both the plain
+     and the domain-scoped copy before writing, or the old language wins */
+  document.cookie = kill + ';path=/';
+  document.cookie = kill + ';path=/;domain=' + location.hostname;
+  document.cookie = kill + ';path=/;domain=.' + location.hostname;
+  if (to) document.cookie = 'googtrans=/en/' + to + ';path=/';
 }
 
 const isTranslated = () => /(^|\s)translated-(ltr|rtl)/.test(document.documentElement.className);
