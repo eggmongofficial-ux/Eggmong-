@@ -4,7 +4,7 @@
    LINKS      edit the shop / social addresses here
    ROADMAP    12 themes and their draft one-liners
    FRIENDS    9 characters and their draft one-liners
-   FREE CLUB  sign-ups are saved in this mini-app's own storage
+   FREE CLUB  sign-ups are posted to a Google Form and also kept in this mini-app's storage
    ============================================================ */
 
 const LINKS = {
@@ -17,6 +17,15 @@ const LINKS = {
 
 /* Sign-up unlock. Set to false to let everyone download the 2-page sample. */
 const GATE_SAMPLE = true;
+
+/* Free club member list. Sign-ups are posted to this Google Form, so every new
+   member lands in eggmong.official@gmail.com (free, no server needed).
+   The form is 'EGGMONG Free Club Sign-Up' in that account's Google Forms —
+   open it there to read responses or add a question. */
+const CLUB_FORM = {
+  action: 'https://docs.google.com/forms/d/e/1FAIpQLSfFLwrgyg5H4PAAqBV8shDyk4GaAiDWLLqgdai1_f5_a7lDKg/formResponse',
+  entries: { email: 'entry.749384017', role: 'entry.127415508', age: 'entry.950604698' }
+};
 
 const ROADMAP = [
   { n: '01', title: 'Hello Eggmong + ABC', status: 'now', sub: 'Theme 1 · the whole alphabet',
@@ -295,6 +304,7 @@ form.addEventListener('submit', e => {
   if (!ok) { err.hidden = false; emailEl.focus(); return; }
   err.hidden = true;
   const entry = { email, role: roleEl.value, age: ageEl.value || '', at: new Date().toISOString() };
+  sendToGoogleForm(entry);
   store.set(KEY_MEMBER + entry.at, JSON.stringify(entry));
   store.set(KEY_UNLOCKED, email);
   unlockUI(email);
@@ -302,6 +312,20 @@ form.addEventListener('submit', e => {
   toast('Unlocked — both downloads are ready.');
   gift.scrollIntoView({ block: 'center', behavior: 'smooth' });
 });
+
+/* Send the sign-up to the Google Form too. no-cors: the response is opaque and
+   Google sends no CORS headers, so nothing waits on it — the gifts unlock anyway. */
+function sendToGoogleForm(entry) {
+  if (!CLUB_FORM.action) return;
+  const body = new FormData();
+  body.append(CLUB_FORM.entries.email, entry.email);
+  body.append(CLUB_FORM.entries.role, entry.role || '');
+  body.append(CLUB_FORM.entries.age, entry.age === 'class' ? 'Classroom' : (entry.age || ''));
+  try {
+    fetch(CLUB_FORM.action, { method: 'POST', mode: 'no-cors', body, keepalive: true })
+      .catch(() => {});
+  } catch (_) {}
+}
 
 $('#again').addEventListener('click', e => {
   e.preventDefault();
