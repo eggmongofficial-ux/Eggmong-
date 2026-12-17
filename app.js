@@ -36,12 +36,15 @@ const FILE_INFO = {
 const ROADMAP = [
   { n: '01', title: 'Hello Eggmong + ABC', status: 'now', sub: '26 letters · 10 original songs',
     body: 'An 80-page workbook: 52 letter pages in uppercase and lowercase with stroke order, 28 flashcards, 8 talk cards, a progress chart and a certificate — with 10 songs.' },
-  { n: '02', title: 'ABC Phonics', status: 'next', sub: 'Letter sounds & first words',
-    body: 'Practise letter sounds and simple first words through songs and activities.' },
-  { n: '03', title: 'Numbers & Counting', sub: 'Numbers & counting',
-    body: 'Explore numbers, counting and number tracing through songs and activities.' },
-  { n: '04', title: 'Colors & Shapes', sub: 'Colors, shapes, patterns',
-    body: 'Explore colors, shapes and patterns through playful activities.' },
+  { n: '02', title: 'ABC Phonics', status: 'ready', sub: 'Letter sounds & first words',
+    meta: 'Workbook ready · 58 pages · 26 sounds · 19 word families',
+    body: 'A 58-page workbook: one letter sound at a time, then 19 word families blended in order — c + a + t = cat — with a read-and-match review after every unit.' },
+  { n: '03', title: 'Numbers & Counting', status: 'ready', sub: '0 to 100, one number at a time',
+    meta: 'Workbook ready · 80 pages · 10 songs · certificate',
+    body: 'An 80-page workbook: 0 to 10 one number at a time, then 11–20, then the tens up to one hundred, with ten frames, first math, games and an answer key.' },
+  { n: '04', title: 'Colors & Shapes', status: 'ready', sub: 'Colors, mixing, shapes & patterns',
+    meta: 'Workbook ready · 80 pages · 10 songs · color + B&W',
+    body: 'An 80-page workbook: six first colors and mixing, then circles, squares, triangles, stars and more — every page marked COLOR or B&W PRINT.' },
   { n: '05', title: 'Family & Friends', sub: 'People around me',
     body: 'Learn words for family members, teachers and friends.' },
   { n: '06', title: 'Animals Around Us', sub: 'Pets, farm, wild',
@@ -118,10 +121,10 @@ if (rmList) {
       <button class="rm${t.status === 'now' ? ' now-card' : ''}" type="button" aria-expanded="false">
         <span class="rm-top">
           <span class="rm-num">${t.n}</span>
-          <span class="st ${t.status || ''}">${t.status === 'now' ? 'Theme 1 ready' : t.status === 'next' ? 'Coming next' : 'Planned'}</span>
+          <span class="st ${t.status || ''}">${t.status === 'now' ? 'Theme 1 ready' : t.status === 'ready' ? 'Workbook ready' : t.status === 'next' ? 'Coming next' : 'Planned'}</span>
         </span>
         <span class="rm-t">${nt(t.title)}<small>${nt(t.sub)}</small></span>
-        <span class="rm-songs">${t.status === 'now' ? '10 songs' : '10 planned songs'} · workbook · sheets · talk cards</span>
+        <span class="rm-songs">${t.meta ? nt(t.meta) : (t.status === 'now' ? '10 songs' : '10 planned songs') + ' · workbook · sheets · talk cards'}</span>
         <span class="rm-body">${nt(t.body)}</span>
       </button>
     </li>`).join('');
