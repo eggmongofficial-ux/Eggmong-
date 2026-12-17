@@ -104,7 +104,7 @@ button{font-family:inherit}
 }
 .kicker-light{color:var(--gold)}
 .eyebrow{
-  display:inline-flex; align-items:center; gap:.5rem;
+  display:inline-flex; align-items:center; flex-wrap:wrap; max-width:100%; gap:.5rem;
   font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
   color:var(--ink-soft); border:1.5px dashed var(--line);
   border-radius:999px; padding:.35rem .8rem; margin-bottom:1.1rem;
@@ -798,4 +798,12 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
   .bk-thumbs{gap:.3rem}
   .stat b{font-size:1.3rem}
   .set-save{font-size:.62rem}
+}
+
+/* the hero eyebrow's second half is decoration: drop it before it clips */
+@media (max-width:700px){
+  .eyebrow-extra{display:none}
+}
+@media (max-width:430px){
+  .set-art{grid-template-columns:1fr 1fr; max-width:320px}
 }
