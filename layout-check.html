@@ -26,6 +26,13 @@
   <iframe id="f7" title="mobile dialog" src="/?m=7"></iframe>
 </div>
 <script>
+  document.querySelectorAll('iframe').forEach(f => {
+    const u = new URL(f.src);
+    u.searchParams.set('cb', Date.now());
+    f.src = u.toString();
+  });
+</script>
+<script>
   const PLAN = {
     f1: '#books', f2: '.series', f3: '#audio',
     f4: '#sample', f5: '#roadmap', f6: '#about', f7: 'dialog'
