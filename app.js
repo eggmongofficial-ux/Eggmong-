@@ -10,7 +10,7 @@
 
 const LINKS = {
   etsy: 'https://www.etsy.com/shop/EggmongShop',
-  amazon: 'https://www.amazon.com/dp/B0GYD49DDT',
+  amazon: 'https://www.amazon.com/dp/B0HWNDBHZT',
   instagram: 'https://www.instagram.com/eggmongtv/',
   linktree: 'https://linktr.ee/eggmongtv',
   email: 'eggmong.official@gmail.com'
