@@ -922,3 +922,28 @@ body:has(.bdialog[open]){overflow:hidden}
   .nav a{font-size:.78rem; padding:.3rem .42rem}
   main section[id], .anchor{scroll-margin-top:106px}
 }
+
+/* ---------- live on Etsy: badge + compact buy button (2026-12-18) ---------- */
+.bk-live{
+  font-size:.54rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  color:#0C6C64; background:rgba(46,196,182,.16); border:1px solid rgba(46,196,182,.45);
+  border-radius:999px; padding:.08rem .36rem; white-space:nowrap;
+}
+.bk-links{display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .5rem; margin-top:.1rem; pointer-events:none}
+.bk-links .bk-buy{pointer-events:auto}
+.bk-links .bk-open{pointer-events:none; margin-top:0}
+.bk-buy,.pr-buy{
+  display:inline-flex; align-items:center; gap:.3em;
+  font-family:var(--body); font-weight:800; line-height:1.15; text-decoration:none; white-space:nowrap;
+  background:var(--mint); color:#052A26; border:1.5px solid var(--ink); border-radius:999px;
+  box-shadow:0 2px 0 var(--ink); transition:transform .12s, box-shadow .12s;
+}
+.bk-buy{position:relative; z-index:4; font-size:.66rem; padding:.3rem .62rem}
+.pr-buy{font-size:.62rem; padding:.24rem .55rem}
+.bk-buy:hover,.pr-buy:hover{transform:translateY(-1px); box-shadow:0 3px 0 var(--ink)}
+.bk-buy:active,.pr-buy:active{transform:translateY(1px); box-shadow:0 1px 0 var(--ink)}
+.bk-buy:focus-visible,.pr-buy:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.pr-note .bk-live{font-size:.5rem; padding:.05rem .3rem}
+@media (prefers-color-scheme: dark){
+  .bk-live{color:#8FF2E7}
+}

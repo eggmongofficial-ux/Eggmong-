@@ -51,10 +51,12 @@ const ROADMAP = [
   { n: '06', title: 'Animals', status: 'ready', sub: 'Pets, farm, wild & animal sounds',
     meta: 'Workbook ready · 80 pages · 10 songs · certificate',
     body: 'An 80-page workbook: pets and backyard animals, farm animals and their sounds, wild animals, big and small, sea and sky — with 10 animal songs.' },
-  { n: '07', title: 'Transportation & Travel', sub: 'Tamong’s flying bus',
-    body: 'Explore buses, trains, bikes and planes with Tamong.' },
-  { n: '08', title: 'My Body & Movement', sub: 'Body parts & action verbs',
-    body: 'Learn body parts and action words such as clap, jump, wave and dance.' },
+  { n: '07', title: 'Transportation & Travel', status: 'ready', sub: 'On the road, tracks, air & water',
+    meta: 'Workbook ready · 80 pages · 10 songs · certificate',
+    body: 'An 80-page workbook: cars, buses and bicycles on the road, trains on the tracks, planes in the air and boats on the water — with land, air or water sorting, vehicle sounds, 10 songs and a certificate.' },
+  { n: '08', title: 'Body & Movement', status: 'ready', sub: 'Body parts & action words',
+    meta: 'Workbook ready · 80 pages · 10 songs · certificate',
+    body: 'An 80-page workbook: my head and face, my arms and hands, my legs and feet, then move your body — clap, wave, stomp, jump and run — with 10 songs, games and a certificate.' },
   { n: '09', title: 'Feelings & Emotions', sub: 'How do I feel?',
     body: 'Learn to name and express feelings through songs and activities.' },
   { n: '10', title: 'Food & Daily Life', sub: 'Meals & routines',
@@ -264,7 +266,7 @@ if (bookGrid && bookDialog && bdContent) {
   const cards = $$('.bk', bookGrid);
   const chips = $$('.fchip');
   const count = $('#filterCount');
-  const NAMES = { letters: 'Letters & Sounds', numbers: 'Numbers & Colors', world: 'Family & Animals' };
+  const NAMES = { letters: 'Letters & Sounds', numbers: 'Numbers & Colors', world: 'Family & Animals', travel: 'Travel & Body' };
 
   function filterBooks(key) {
     let shown = 0;
@@ -280,8 +282,8 @@ if (bookGrid && bookDialog && bdContent) {
     });
     if (count) {
       count.textContent = key === 'all'
-        ? 'Showing all 6 books'
-        : 'Showing ' + shown + ' of 6 books · ' + NAMES[key];
+        ? 'Showing all 8 books'
+        : 'Showing ' + shown + ' of 8 books · ' + NAMES[key];
     }
   }
   chips.forEach(b => b.addEventListener('click', () => filterBooks(b.dataset.filter)));
