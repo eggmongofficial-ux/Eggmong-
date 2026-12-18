@@ -45,10 +45,12 @@ const ROADMAP = [
   { n: '04', title: 'Colors & Shapes', status: 'ready', sub: 'Colors, mixing, shapes & patterns',
     meta: 'Workbook ready · 80 pages · 10 songs · color + B&W',
     body: 'An 80-page workbook: six first colors and mixing, then circles, squares, triangles, stars and more — every page marked COLOR or B&W PRINT.' },
-  { n: '05', title: 'Family & Friends', sub: 'People around me',
-    body: 'Learn words for family members, teachers and friends.' },
-  { n: '06', title: 'Animals Around Us', sub: 'Pets, farm, wild',
-    body: 'Discover animal names, sounds and movements through songs and activities.' },
+  { n: '05', title: 'Family & Friends', status: 'ready', sub: 'Family words, friends & kind words',
+    meta: 'Workbook ready · 80 pages · 10 songs · certificate',
+    body: 'An 80-page workbook: mom, dad, baby, me — say, trace, find — then grandma, grandpa, brother and sister, a family tree, friends, sharing, home routines and kind words, with 10 songs.' },
+  { n: '06', title: 'Animals', status: 'ready', sub: 'Pets, farm, wild & animal sounds',
+    meta: 'Workbook ready · 80 pages · 10 songs · certificate',
+    body: 'An 80-page workbook: pets and backyard animals, farm animals and their sounds, wild animals, big and small, sea and sky — with 10 animal songs.' },
   { n: '07', title: 'Transportation & Travel', sub: 'Tamong’s flying bus',
     body: 'Explore buses, trains, bikes and planes with Tamong.' },
   { n: '08', title: 'My Body & Movement', sub: 'Body parts & action verbs',
@@ -255,6 +257,65 @@ mpClose.addEventListener('click', () => {
   minibar.hidden = true;
 });
 
+/* ---------- books: stage filter + look-inside dialog ---------- */
+const bookDialog = $('#bookDialog'), bdContent = $('#bdContent');
+const bookGrid = $('#bookgrid');
+if (bookGrid && bookDialog && bdContent) {
+  const cards = $$('.bk', bookGrid);
+  const chips = $$('.fchip');
+  const count = $('#filterCount');
+  const NAMES = { letters: 'Letters & Sounds', numbers: 'Numbers & Colors', world: 'Family & Animals' };
+
+  function filterBooks(key) {
+    let shown = 0;
+    cards.forEach(c => {
+      const on = key === 'all' || c.dataset.stage === key;
+      c.hidden = !on;
+      if (on) shown++;
+    });
+    chips.forEach(b => {
+      const on = b.dataset.filter === key;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (count) {
+      count.textContent = key === 'all'
+        ? 'Showing all 6 books'
+        : 'Showing ' + shown + ' of 6 books · ' + NAMES[key];
+    }
+  }
+  chips.forEach(b => b.addEventListener('click', () => filterBooks(b.dataset.filter)));
+
+  let lastHit = null;
+  bookGrid.addEventListener('click', e => {
+    const hit = e.target.closest('.bk-hit');
+    if (!hit) return;
+    const card = hit.closest('.bk');
+    const tpl = card && $('template', card);
+    if (!tpl) return;
+    lastHit = hit;
+    bdContent.innerHTML = tpl.innerHTML;
+    const title = $('.bd-title', bdContent);
+    if (title) title.id = 'bdTitle';
+    if (typeof bookDialog.showModal === 'function') bookDialog.showModal();
+    else bookDialog.setAttribute('open', '');
+    const closeBtn = $('#bdClose');
+    if (closeBtn) closeBtn.focus();
+  });
+  const bdClose = $('#bdClose');
+  if (bdClose) bdClose.addEventListener('click', () => {
+    if (typeof bookDialog.close === 'function') bookDialog.close();
+    else bookDialog.removeAttribute('open');
+  });
+  bookDialog.addEventListener('click', e => {
+    if (e.target === bookDialog) {
+      if (typeof bookDialog.close === 'function') bookDialog.close();
+      else bookDialog.removeAttribute('open');
+    }
+  });
+  bookDialog.addEventListener('close', () => { if (lastHit) lastHit.focus(); });
+}
+
 /* ---------- free downloads ---------- */
 /* downloads.js carries the two PDFs as base64 for the mini-app, which cannot
    serve PDF files. It is loaded only when a download is actually asked for, so
@@ -426,7 +487,7 @@ function toast(msg) {
 unlockUI(store.get(KEY_UNLOCKED) === '1');
 
 /* ---------- reveal on scroll ---------- */
-const targets = $$('.sec-head, .theme-grid, .sample-grid, .club-card, .roadmap li, .friends li, .shop-card, .contact-grid, .school-list');
+const targets = $$('.sec-head, .livebook, .series, .audio-grid, .sample-grid, .club-card, .roadmap li, .friends li, .shop-card, .contact-grid, .school-list');
 targets.forEach(el => el.classList.add('rv'));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => {
