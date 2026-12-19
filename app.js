@@ -266,6 +266,7 @@ const bookDialog = $('#bookDialog'), bdContent = $('#bdContent');
 const bookGrid = $('#bookgrid');
 if (bookGrid && bookDialog && bdContent) {
   const cards = $$('.bk', bookGrid);
+  const total = cards.length;
   const chips = $$('.fchip');
   const count = $('#filterCount');
   const NAMES = { letters: 'Letters & Sounds', numbers: 'Numbers & Colors', world: 'Family & Animals', travel: 'Travel & Body' };
@@ -284,8 +285,8 @@ if (bookGrid && bookDialog && bdContent) {
     });
     if (count) {
       count.textContent = key === 'all'
-        ? 'Showing all 8 books'
-        : 'Showing ' + shown + ' of 8 books · ' + NAMES[key];
+        ? 'Showing all ' + total + ' books'
+        : 'Showing ' + shown + ' of ' + total + ' books · ' + NAMES[key];
     }
   }
   chips.forEach(b => b.addEventListener('click', () => filterBooks(b.dataset.filter)));

@@ -239,7 +239,7 @@ h1{font-size:clamp(2rem,5.2vw,3.5rem)}
   border:2px solid rgba(30,41,59,.1); box-shadow:0 12px 22px -12px rgba(30,41,59,.5);
 }
 .rule{margin-top:clamp(24px,4vw,42px); border-top:2px dashed var(--line); position:relative; height:0}
-.rule span{
+.rule > span{
   position:absolute; top:-11px; left:0; background:var(--paper);
   padding-right:.8rem; font-size:.68rem; font-weight:800; letter-spacing:.2em; color:var(--ink-soft);
 }
@@ -1028,3 +1028,22 @@ p,.lede,.sub,.bk-sub,.series-lead{text-wrap:pretty}
   font-family:var(--body); font-size:.5rem; font-weight:800; letter-spacing:.1em; line-height:1;
   padding:.2rem .38rem .18rem;
 }
+
+/* ============================================================
+   2026-12-18 — Theme 1 · BEST MAIN BOOK on the bookshelf
+   ============================================================ */
+.bk-best{
+  border-color:var(--gold);
+  background:linear-gradient(180deg, rgba(255,184,0,.20), rgba(255,184,0,0) 62%), var(--card);
+  box-shadow:0 14px 30px -22px rgba(232,162,0,.65);
+}
+.bk-best:hover{border-color:var(--gold-deep)}
+.bk-best .bk-top{background:linear-gradient(180deg, rgba(255,184,0,.22), transparent)}
+.bk-cover.bk-cover-sq{aspect-ratio:1/1}
+.bk-best-tag{
+  display:inline-block; vertical-align:.06em; margin-inline:.08rem;
+  background:var(--gold); color:#22190A; border:1.5px solid var(--ink); border-radius:999px;
+  font-family:var(--body); font-size:.5rem; font-weight:800; letter-spacing:.1em; line-height:1;
+  padding:.2rem .4rem .18rem; white-space:nowrap;
+}
+.bk-buy.bk-buy-amz{background:var(--gold); color:#22190A}
