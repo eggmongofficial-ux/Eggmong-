@@ -954,8 +954,8 @@ body:has(.bdialog[open]){overflow:hidden}
    ============================================================ */
 
 /* --- headings and paragraphs break more evenly --- */
-h1,h2,h3,.lede,.sub{text-wrap:balance}
-p,.bk-sub,.series-lead{text-wrap:pretty}
+h1,h2,h3,.rm-t,.bk-title{text-wrap:balance}
+p,.lede,.sub,.bk-sub,.series-lead{text-wrap:pretty}
 
 /* --- hero: less air between the track rule and the bookshelf --- */
 .sec-books{padding-top:clamp(30px,4vw,56px)}
@@ -982,6 +982,10 @@ p,.bk-sub,.series-lead{text-wrap:pretty}
 .bk-prices b{font-size:.94rem}
 .bk-foot{row-gap:.3rem}
 .bk:hover .bk-open{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.16em}
+
+/* --- bundle: keep the fan of four covers in proportion to the copy --- */
+.set-art{max-width:380px; width:100%; justify-self:center}
+.set{grid-template-columns:.62fr 1.38fr}
 
 /* --- bundle: comparison line instead of a struck-out price --- */
 .set-cmp{font-size:.78rem; font-weight:700; color:var(--ink-soft)}
