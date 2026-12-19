@@ -1020,3 +1020,11 @@ p,.lede,.sub,.bk-sub,.series-lead{text-wrap:pretty}
 @media (max-width:430px){
   .look-strip figure,.livebook .look-strip figure{width:104px}
 }
+
+/* the "New" flag reads as part of the book label instead of covering the art */
+.bk-k .bk-new{
+  position:static; display:inline-block; margin-left:.35rem; vertical-align:.06em;
+  background:var(--coral); color:#fff; border:0; border-radius:999px; box-shadow:none;
+  font-family:var(--body); font-size:.5rem; font-weight:800; letter-spacing:.1em; line-height:1;
+  padding:.2rem .38rem .18rem;
+}
