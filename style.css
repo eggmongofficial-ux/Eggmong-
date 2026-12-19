@@ -1012,11 +1012,11 @@ p,.lede,.sub,.bk-sub,.series-lead{text-wrap:pretty}
     display:flex; gap:.55rem; overflow-x:auto; padding-bottom:.55rem;
     scroll-snap-type:x mandatory; scrollbar-width:thin;
   }
-  .look-strip figure{flex:0 0 auto; width:118px; scroll-snap-align:start}
+  .look-strip figure,.livebook .look-strip figure{flex:0 0 auto; width:118px; scroll-snap-align:start}
   .look-strip figcaption{-webkit-line-clamp:2}
   .hero-art{max-width:340px}
   .bk-sub{min-height:0}
 }
 @media (max-width:430px){
-  .look-strip figure{width:104px}
+  .look-strip figure,.livebook .look-strip figure{width:104px}
 }
