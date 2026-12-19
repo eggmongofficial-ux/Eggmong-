@@ -388,6 +388,18 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .sample-pages img:last-child{transform:rotate(2.5deg) translateY(10px)}
 .lnk{font-size:.85rem; font-weight:700; text-decoration:none; border-bottom:2px solid var(--mint); padding-bottom:1px}
 
+/* ---------- free 12-page sampler ---------- */
+.sampler-feature{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(22px,4vw,54px); align-items:center; background:#fff; border:1px solid var(--line); border-radius:26px; padding:clamp(20px,3vw,40px); box-shadow:0 26px 46px -36px rgba(30,41,59,.6); margin-bottom:clamp(30px,4.5vw,56px)}
+.sampler-copy{min-width:0}
+.sampler-pages{display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem; min-width:0}
+.sampler-pages img{width:100%; height:auto; border-radius:10px; border:1px solid var(--line); background:#fff; box-shadow:0 14px 26px -18px rgba(30,41,59,.65)}
+.sampler-pages img:first-child, .sampler-pages img:last-child{grid-column:1 / -1; width:min(68%,300px); justify-self:center}
+.sample-copy h3{font-size:clamp(1.4rem,2.6vw,2rem)}
+@media (max-width:900px){
+  .sampler-feature{grid-template-columns:1fr}
+  .sampler-pages{order:-1}
+}
+
 /* ---------- free club ---------- */
 .club{padding-block:clamp(30px,5vw,60px)}
 .club-card{
