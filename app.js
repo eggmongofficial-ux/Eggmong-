@@ -63,10 +63,12 @@ const ROADMAP = [
   { n: '10', title: 'Food & Daily Life', status: 'ready', sub: 'Meals & routines',
     meta: 'Workbook ready · 80 pages · 10 songs · on sale next',
     body: 'An 80-page workbook: first food words, a food basket to cut and paste, healthy versus sometimes, meals and daily routines, ten songs and a certificate. Finished — the Etsy and Amazon listings go up next.' },
-  { n: '11', title: 'Seasons, Weather & Nature', sub: 'Sky, rain, snow',
-    body: 'Discover weather, seasons and nature through songs and activities.' },
-  { n: '12', title: 'Places & Community', sub: 'Around the neighborhood',
-    body: 'Explore familiar places in the neighborhood, such as schools, libraries and parks.' }
+  { n: '11', title: 'Seasons, Weather & Nature', status: 'ready', sub: 'Sky, rain, snow',
+    meta: 'Workbook ready · 80 pages · 10 songs · on sale next',
+    body: 'An 80-page workbook: the four seasons, weather words, the sky above us, plants and what we wear — with tracing, matching, counting, a nature trail, ten songs with listening pages and a full answer key. Finished — the Etsy and Amazon listings go up next.' },
+  { n: '12', title: 'Places & Community', status: 'ready', sub: 'Around the neighborhood',
+    meta: 'Workbook ready · 80 pages · 10 songs · on sale next',
+    body: 'An 80-page workbook: places around town — home, school, park, store, hospital, library — the helpers who work there and how we help each other, with ten songs with listening pages, a community trail, games and a full answer key. Finished — the Etsy and Amazon listings go up next.' }
 ];
 
 const FRIENDS = [
@@ -269,7 +271,7 @@ if (bookGrid && bookDialog && bdContent) {
   const total = cards.length;
   const chips = $$('.fchip');
   const count = $('#filterCount');
-  const NAMES = { letters: 'Letters & Sounds', numbers: 'Numbers & Colors', world: 'Family & Animals', travel: 'Travel & Body' };
+  const NAMES = { letters: 'Letters & Sounds', numbers: 'Numbers & Colors', world: 'Family & Animals', travel: 'Travel & Body', feelings: 'Feelings & Food', community: 'Nature & Community' };
 
   function filterBooks(key) {
     let shown = 0;
