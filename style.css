@@ -1059,3 +1059,64 @@ p,.lede,.sub,.bk-sub,.series-lead{text-wrap:pretty}
   padding:.2rem .4rem .18rem; white-space:nowrap;
 }
 .bk-buy.bk-buy-amz{background:var(--gold); color:#22190A}
+
+/* ============================================================
+   2026-12-20 — Math Workbooks (#math): a separate math series
+   ============================================================ */
+.nav a.nav-math{color:#0C6C64}
+.nav a.nav-math:hover{color:#073F3B; background:rgba(46,196,182,.16)}
+.sec-math{
+  background:
+    radial-gradient(1200px 420px at 85% -10%, rgba(46,196,182,.14), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.35), transparent 55%);
+  border-top:1px solid var(--line-soft);
+}
+.sec-math .sec-head{max-width:min(100%,920px)}
+.set-math{grid-template-columns:.78fr 1.22fr}
+.set-math .set-art{max-width:420px}
+.set-art.set-art-6{grid-template-columns:repeat(3,1fr); gap:.45rem}
+.set-art-6 img:nth-child(1){transform:rotate(-1.4deg)}
+.set-art-6 img:nth-child(2){transform:rotate(1deg)}
+.set-art-6 img:nth-child(3){transform:rotate(-1deg)}
+.set-art-6 img:nth-child(4){transform:rotate(1.2deg)}
+.set-art-6 img:nth-child(5){transform:rotate(-1.1deg)}
+.set-art-6 img:nth-child(6){transform:rotate(1.4deg)}
+.set-math .set-body p{max-width:52ch}
+.set-math .set-note{display:flex; align-items:center; flex-wrap:wrap; gap:.35rem .45rem}
+.math-series{margin-top:clamp(40px,5vw,64px)}
+.bk-math .bk-k{color:#0C6C64}
+.bk-math .bk-top{background:linear-gradient(180deg, rgba(46,196,182,.14), transparent)}
+.bk-math .bk-sub{-webkit-line-clamp:3; min-height:0}
+.bk-buy-soon{
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:var(--body); font-weight:800; font-size:.62rem; line-height:1.15;
+  padding:.3rem .58rem; border-radius:999px; white-space:nowrap;
+  color:var(--ink-soft); background:var(--paper-2);
+  border:1.5px dashed var(--line); cursor:default;
+}
+.bd-pages.bd-pages-1{grid-template-columns:1fr; max-width:260px}
+.math-fine{margin-top:1.1rem}
+@media (prefers-color-scheme: dark){
+  .nav a.nav-math{color:#8FF2E7}
+  .nav a.nav-math:hover{color:#FFF9EC; background:rgba(46,196,182,.2)}
+  .bk-math .bk-k{color:#8FF2E7}
+  .sec-math{background:radial-gradient(1200px 420px at 85% -10%, rgba(46,196,182,.16), transparent 70%)}
+}
+@media (max-width:900px){
+  .set-math{grid-template-columns:1fr}
+  .set-math .set-art{max-width:420px}
+}
+@media (max-width:430px){
+  .set-art.set-art-6{grid-template-columns:repeat(3,1fr); max-width:340px}
+}
+/* tablet + phone: the five categories move to their own row so nothing is cut off */
+@media (max-width:900px){
+  .topbar-in{flex-wrap:wrap; row-gap:4px}
+  .topbar .btn-sm{margin-left:auto}
+  .nav{order:3; flex-basis:100%; margin-inline:0; flex-wrap:wrap; overflow-x:visible; row-gap:2px}
+  main section[id], .anchor{scroll-margin-top:108px}
+}
+@media (max-width:640px){
+  .topbar-in{padding-bottom:5px}
+  main section[id], .anchor{scroll-margin-top:120px}
+}

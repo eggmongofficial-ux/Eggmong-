@@ -294,7 +294,7 @@ if (bookGrid && bookDialog && bdContent) {
   chips.forEach(b => b.addEventListener('click', () => filterBooks(b.dataset.filter)));
 
   let lastHit = null;
-  bookGrid.addEventListener('click', e => {
+  function openLookInside(e) {
     const hit = e.target.closest('.bk-hit');
     if (!hit) return;
     const card = hit.closest('.bk');
@@ -308,7 +308,10 @@ if (bookGrid && bookDialog && bdContent) {
     else bookDialog.setAttribute('open', '');
     const closeBtn = $('#bdClose');
     if (closeBtn) closeBtn.focus();
-  });
+  }
+  bookGrid.addEventListener('click', openLookInside);
+  const mathGrid = $('#mathgrid');
+  if (mathGrid) mathGrid.addEventListener('click', openLookInside);
   const bdClose = $('#bdClose');
   if (bdClose) bdClose.addEventListener('click', () => {
     if (typeof bookDialog.close === 'function') bookDialog.close();
