@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Talk with Rocco! · EGGMONG AI Talking Buddy (Test Prototype)</title>
+<meta name="description" content="Internal test prototype: talk with Rocco, EGGMONG's friendly robot, and learn what AI is in simple English.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Test Prototype · For Parent/Teacher Preview</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Talk with Rocco!</h1>
+      <p class="hero-kicker">EGGMONG&rsquo;s AI Talking Buddy</p>
+
+      <p class="say" id="say" role="status" aria-live="polite">Hi! I&rsquo;m Rocco! Tap a mission card below to hear me talk!</p>
+
+      <div class="stage" id="stage">
+        <span class="sparkle s1" aria-hidden="true">&#10022;</span>
+        <span class="sparkle s2" aria-hidden="true">&#10022;</span>
+        <span class="sparkle s3" aria-hidden="true">&#10022;</span>
+        <span class="sparkle s4" aria-hidden="true">&#10022;</span>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="rocco-frame">
+          <img src="../../img/char-rocco.jpg" width="480" height="656" alt="Rocco, EGGMONG's friendly blue and white robot, waving hello" decoding="async">
+        </div>
+        <div class="soundwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section class="grownup" id="grownup" aria-label="Grown-up tip">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">&#128106;</span>
+        <div>
+          <p class="grownup-title">Grown-up Tip</p>
+          <p class="grownup-text">Stay nearby &amp; keep real names private!</p>
+        </div>
+      </div>
+
+      <label class="mic-toggle" for="mic-consent">
+        <input type="checkbox" id="mic-consent">
+        <span class="switch" aria-hidden="true"></span>
+        <span>Voice Try-It (microphone) &mdash; turn on for this visit</span>
+      </label>
+      <p class="mic-note" id="mic-note">Optional. Uses your browser&rsquo;s speech tool for one short phrase. EGGMONG never records or stores audio.</p>
+
+      <details class="grownup-more" id="grownup-details">
+        <summary>How this prototype works</summary>
+        <ul>
+          <li>Rocco&rsquo;s 5 voice clips are pre-recorded. Tapping a mission card sends nothing from your device.</li>
+          <li>Voice Try-It is optional and off until a grown-up switches it on. It asks your browser&rsquo;s built-in speech recognition to catch one short phrase (some browsers may use their own speech service). EGGMONG has no server, no accounts, no ads, and no tracking, and never receives or stores audio or transcripts.</li>
+          <li>Golden Rule: never tell a computer your real name, address, or secret password!</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="missions" aria-labelledby="missions-title">
+      <div class="missions-head">
+        <h2 id="missions-title">Rocco&rsquo;s 4 Missions</h2>
+        <span class="score" id="score">&#11088; 0 / 4</span>
+      </div>
+
+      <div class="cards">
+        <button class="card card-hello" type="button" data-clip="hello">
+          <span class="card-emoji" aria-hidden="true">&#128075;</span>
+          <span class="card-title">Say Hello to Rocco!</span>
+          <span class="card-sub">Hear Rocco&rsquo;s big hello</span>
+          <span class="card-check" aria-hidden="true">&#10003;</span>
+        </button>
+
+        <button class="card card-ai" type="button" data-clip="ai">
+          <span class="card-emoji" aria-hidden="true">&#129302;</span>
+          <span class="card-title">What is AI?</span>
+          <span class="card-sub">Rocco explains AI simply</span>
+          <span class="card-check" aria-hidden="true">&#10003;</span>
+        </button>
+
+        <button class="card card-help" type="button" data-clip="help">
+          <span class="card-emoji" aria-hidden="true">&#10024;</span>
+          <span class="card-title">How does AI help us?</span>
+          <span class="card-sub">Songs, English &amp; new ideas</span>
+          <span class="card-check" aria-hidden="true">&#10003;</span>
+        </button>
+
+        <button class="card card-safe" type="button" data-clip="safe">
+          <span class="card-emoji" aria-hidden="true">&#128737;&#65039;</span>
+          <span class="card-title">What is our Safety Rule?</span>
+          <span class="card-sub">Rocco&rsquo;s Golden Rule</span>
+          <span class="card-check" aria-hidden="true">&#10003;</span>
+        </button>
+      </div>
+
+      <button class="mic-card" id="mic-btn" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">&#127908;</span>
+        <span class="mic-text">
+          <span class="mic-title">Bonus: Talk to Rocco!</span>
+          <span class="mic-sub" id="mic-sub">Tap, then say: Hello · AI · Help · Safety · Color</span>
+        </span>
+      </button>
+      <p class="heard" id="heard" hidden></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Test prototype for parent &amp; teacher preview &mdash; not yet a public EGGMONG feature.</p>
+    <p>&copy; EGGMONG · Made with &#10084;&#65039; for little learners</p>
+  </footer>
+</div>
+
+<div class="celebrate" id="celebrate" hidden aria-live="polite">&#127942; <span>AI Explorer!</span></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
