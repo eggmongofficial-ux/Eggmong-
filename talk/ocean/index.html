@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Ocean World · EGGMONG Ocean Dive Buddy (Test Prototype)</title>
+<meta name="description" content="Internal test prototype: pick an EGGMONG buddy, explore six sea animals in the ocean, and play Find the Sea Animal! in simple English.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E6BA8">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Test Prototype · For Parent/Teacher Preview</span>
+  </header>
+
+  <main>
+
+    <!-- ============ 1 · Pick your Ocean Dive Buddy ============ -->
+    <section class="hero" id="pick" aria-labelledby="page-title">
+      <h1 id="page-title">Ocean World</h1>
+      <p class="hero-kicker">EGGMONG · Dive into the Ocean!</p>
+
+      <p class="say" id="pickSay" role="status" aria-live="polite">Hi friend! Pick a buddy to dive into the ocean with you!</p>
+
+      <div class="section-head">
+        <h2 class="step-title" id="pick-title"><span class="step-num" aria-hidden="true">1</span> Pick Your Ocean Buddy</h2>
+        <span class="picked-pill" id="pickedPill" hidden>Buddy: &mdash;</span>
+      </div>
+
+      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
+        <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
+          <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Eggmong</span>
+          <span class="buddy-role">Friendly leader</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Bemong, rainbow scarf">
+          <span class="buddy-pic"><img src="../../img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Bemong</span>
+          <span class="buddy-role">Rainbow scarf</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Qumong, pink bow">
+          <span class="buddy-pic"><img src="../../img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Qumong</span>
+          <span class="buddy-role">Pink bow</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Raramong, music fairy">
+          <span class="buddy-pic"><img src="../../img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Raramong</span>
+          <span class="buddy-role">Music fairy</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Shumong, flying robot">
+          <span class="buddy-pic"><img src="../../img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Shumong</span>
+          <span class="buddy-role">Flying robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Jjamong, curious builder">
+          <span class="buddy-pic"><img src="../../img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Jjamong</span>
+          <span class="buddy-role">Curious builder</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Byeolsarang, star friend">
+          <span class="buddy-pic"><img src="../../img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Byeolsarang</span>
+          <span class="buddy-role">Star friend</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Tamong, flying bus">
+          <span class="buddy-pic"><img src="../../img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Tamong</span>
+          <span class="buddy-role">Flying bus</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Rocco, smiley robot">
+          <span class="buddy-pic"><img src="../../img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Rocco</span>
+          <span class="buddy-role">Smiley robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+      </div>
+
+      <button class="dive-btn" id="diveBtn" type="button">
+        <span class="dive-emoji" aria-hidden="true">&#127754;</span>
+        <span class="dive-text">
+          <span class="dive-title" id="diveTitle">Dive into the Ocean!</span>
+          <span class="dive-sub" id="diveSub">Pick a buddy first &#9757;&#65039;</span>
+        </span>
+        <span class="dive-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- ============ 2 · Dive into the Ocean! ============ -->
+    <section class="ocean-sec" id="ocean" aria-labelledby="ocean-title">
+      <div class="section-head">
+        <h2 class="step-title" id="ocean-title"><span class="step-num" aria-hidden="true">2</span> Dive into the Ocean!</h2>
+        <span class="score" id="score">&#11088; 0 / 6</span>
+      </div>
+
+      <div class="quiz-hud" id="quizHud" hidden>
+        <span class="quiz-hud-title">&#127919; Find the Sea Animal!</span>
+        <span class="quiz-hud-round" id="quizRound">Round 1 / 3</span>
+        <span class="quiz-hud-stars" id="quizStars" aria-label="Quiz stars">&#9734;&#9734;&#9734;</span>
+      </div>
+
+      <p class="say say-ocean" id="oceanSay" role="status" aria-live="polite">Pick a buddy, then let&rsquo;s dive in! Tap a sea animal to hear its name.</p>
+
+      <div class="ocean" id="oceanStage">
+        <div class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+        <svg class="seafloor" viewBox="0 0 360 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 46 C50 18 92 54 152 36 C214 18 262 52 318 34 C338 28 350 26 360 28 L360 110 L0 110 Z" fill="#FBE3A4"/>
+          <path d="M0 46 C50 18 92 54 152 36 C214 18 262 52 318 34 C338 28 350 26 360 28" fill="none" stroke="#F1C868" stroke-width="4" opacity=".85"/>
+          <g fill="#EBCB85">
+            <circle cx="46" cy="82" r="5"/><circle cx="120" cy="94" r="4"/><circle cx="206" cy="86" r="6"/>
+            <circle cx="286" cy="96" r="4"/><circle cx="332" cy="78" r="5"/>
+          </g>
+        </svg>
+
+        <svg class="coral c1" viewBox="0 0 80 96" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">
+            <path d="M40 96 L40 58"/><path d="M40 62 L18 42"/><path d="M20 46 L12 24"/>
+            <path d="M40 58 L62 38"/><path d="M62 42 L70 22"/>
+          </g>
+        </svg>
+        <svg class="coral c2" viewBox="0 0 80 96" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+            <path d="M40 96 L40 64"/><path d="M40 68 L20 50"/><path d="M40 64 L58 46"/>
+          </g>
+        </svg>
+
+        <svg class="weed w1" viewBox="0 0 60 140" aria-hidden="true" focusable="false">
+          <path d="M30 140 C10 112 48 92 30 66 C14 44 46 26 32 4" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+          <path d="M38 140 C52 116 26 100 40 78" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+        </svg>
+        <svg class="weed w2" viewBox="0 0 60 140" aria-hidden="true" focusable="false">
+          <path d="M30 140 C44 112 12 94 30 68 C44 46 18 28 30 8" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        <svg class="weed w3" viewBox="0 0 60 140" aria-hidden="true" focusable="false">
+          <path d="M30 140 C10 112 48 92 30 66 C14 44 46 26 32 4" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+          <path d="M22 140 C8 116 34 100 20 78" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+        </svg>
+        <svg class="weed w4" viewBox="0 0 60 140" aria-hidden="true" focusable="false">
+          <path d="M30 140 C44 112 12 94 30 68 C44 46 18 28 30 8" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+
+        <!-- chosen buddy floats here -->
+        <div class="buddy-float" id="buddyFloat" aria-hidden="true">
+          <div class="bf-frame">
+            <img id="buddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+          </div>
+          <span class="buddy-tag" id="buddyTag">Buddy</span>
+        </div>
+
+        <!-- 6 tappable sea animals -->
+        <button class="sea sea-whale" type="button" data-animal="whale" aria-label="Whale">
+          <svg viewBox="0 0 260 190" aria-hidden="true" focusable="false">
+            <g stroke="#BDEBFF" stroke-width="7" stroke-linecap="round" fill="none">
+              <path d="M98 52 C92 36 82 28 74 22"/>
+              <path d="M100 52 C100 34 102 24 108 16"/>
+              <path d="M102 52 C110 40 122 34 132 32"/>
+            </g>
+            <circle cx="70" cy="18" r="5" fill="#BDEBFF"/>
+            <circle cx="110" cy="11" r="4.5" fill="#BDEBFF"/>
+            <circle cx="136" cy="29" r="4.5" fill="#BDEBFF"/>
+            <path d="M196 100 C214 92 234 66 250 48 C240 76 238 104 246 128 C226 116 210 106 192 112 Z" fill="#2F6FE0"/>
+            <ellipse cx="118" cy="104" rx="96" ry="56" fill="#4C9BFF"/>
+            <path d="M46 128 C74 152 140 158 196 124 C166 144 118 148 84 142 C64 138 52 134 46 128 Z" fill="#D6ECFF"/>
+            <path d="M120 126 C132 152 154 158 168 140 C152 140 136 132 120 126 Z" fill="#2F6FE0"/>
+            <circle cx="66" cy="94" r="13" fill="#FFFFFF"/>
+            <circle cx="62" cy="96" r="7" fill="#17325C"/>
+            <circle cx="59" cy="93" r="2.6" fill="#FFFFFF"/>
+            <path d="M34 112 C46 126 68 130 86 120" fill="none" stroke="#1B4B91" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="54" cy="114" r="7" fill="#FF9FB5" opacity=".55"/>
+          </svg>
+          <span class="sea-label">whale</span>
+          <span class="sea-star" aria-hidden="true">&#11088;</span>
+        </button>
+
+        <button class="sea sea-fish" type="button" data-animal="fish" aria-label="Fish">
+          <svg viewBox="0 0 220 160" aria-hidden="true" focusable="false">
+            <path d="M160 80 C180 60 198 42 214 34 C204 58 204 102 214 126 C196 116 178 100 160 80 Z" fill="#FB8500"/>
+            <path d="M104 34 C114 14 136 8 150 16 C140 26 132 34 128 44 Z" fill="#FB8500"/>
+            <path d="M104 126 C112 146 132 152 146 144 C136 136 130 128 126 118 Z" fill="#FB8500"/>
+            <ellipse cx="102" cy="80" rx="76" ry="50" fill="#FFB703"/>
+            <path d="M118 34 C108 62 108 98 118 126" fill="none" stroke="#FB8500" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+            <path d="M144 46 C136 68 136 92 144 114" fill="none" stroke="#FB8500" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+            <path d="M48 106 C84 134 140 132 166 100 C140 120 90 122 48 106 Z" fill="#FFE8A3" opacity=".8"/>
+            <circle cx="60" cy="66" r="15" fill="#fff"/>
+            <circle cx="56" cy="68" r="8" fill="#17325C"/>
+            <circle cx="53" cy="64" r="3" fill="#fff"/>
+            <path d="M28 88 Q40 100 56 96" fill="none" stroke="#C2410C" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="70" cy="96" r="7" fill="#FF8FA3" opacity=".55"/>
+          </svg>
+          <span class="sea-label">fish</span>
+          <span class="sea-star" aria-hidden="true">&#11088;</span>
+        </button>
+
+        <button class="sea sea-octopus" type="button" data-animal="octopus" aria-label="Octopus">
+          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="#9B5CFF" stroke-width="15" stroke-linecap="round">
+              <path d="M62 116 C40 140 34 168 46 186"/>
+              <path d="M84 124 C78 156 88 176 76 190"/>
+              <path d="M100 126 C102 160 96 178 106 190"/>
+              <path d="M116 124 C124 156 112 176 124 190"/>
+              <path d="M138 116 C160 140 166 168 154 186"/>
+            </g>
+            <g fill="#D9C2FF">
+              <circle cx="42" cy="150" r="3.2"/><circle cx="38" cy="168" r="3"/>
+              <circle cx="82" cy="158" r="3.2"/><circle cx="84" cy="176" r="3"/>
+              <circle cx="101" cy="162" r="3.2"/>
+              <circle cx="120" cy="158" r="3.2"/><circle cx="118" cy="176" r="3"/>
+              <circle cx="160" cy="150" r="3.2"/><circle cx="164" cy="168" r="3"/>
+            </g>
+            <ellipse cx="100" cy="78" rx="58" ry="54" fill="#A66BFF"/>
+            <ellipse cx="84" cy="48" rx="20" ry="12" fill="#C3A0FF" opacity=".65" transform="rotate(-18 84 48)"/>
+            <circle cx="78" cy="76" r="16" fill="#fff"/>
+            <circle cx="78" cy="78" r="8" fill="#2B1B5A"/>
+            <circle cx="75" cy="74" r="3" fill="#fff"/>
+            <circle cx="122" cy="76" r="16" fill="#fff"/>
+            <circle cx="122" cy="78" r="8" fill="#2B1B5A"/>
+            <circle cx="119" cy="74" r="3" fill="#fff"/>
+            <circle cx="62" cy="98" r="7" fill="#FF9CD6" opacity=".7"/>
+            <circle cx="138" cy="98" r="7" fill="#FF9CD6" opacity=".7"/>
+            <path d="M86 98 Q100 112 114 98" fill="none" stroke="#4B2A8A" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+          <span class="sea-label">octopus</span>
+          <span class="sea-star" aria-hidden="true">&#11088;</span>
+        </button>
+
+        <button class="sea sea-turtle" type="button" data-animal="turtle" aria-label="Sea turtle">
+          <svg viewBox="0 0 220 180" aria-hidden="true" focusable="false">
+            <path d="M176 122 C196 136 202 150 198 160 C186 156 174 146 168 134 Z" fill="#7ED957"/>
+            <path d="M76 58 C56 34 34 22 20 22 C26 40 44 58 66 68 Z" fill="#7ED957"/>
+            <path d="M78 122 C56 148 32 164 18 162 C28 144 46 126 68 114 Z" fill="#7ED957"/>
+            <path d="M186 96 L208 90 L190 108 Z" fill="#7ED957"/>
+            <ellipse cx="112" cy="96" rx="76" ry="54" fill="#57C78A"/>
+            <ellipse cx="112" cy="96" rx="76" ry="54" fill="none" stroke="#2E9A66" stroke-width="6"/>
+            <g fill="#2E9A66">
+              <circle cx="112" cy="96" r="22"/>
+              <circle cx="78" cy="78" r="12"/><circle cx="78" cy="114" r="12"/>
+              <circle cx="146" cy="78" r="12"/><circle cx="146" cy="114" r="12"/>
+              <circle cx="112" cy="60" r="10"/><circle cx="112" cy="132" r="10"/>
+            </g>
+            <circle cx="40" cy="74" r="24" fill="#7ED957"/>
+            <circle cx="34" cy="68" r="7" fill="#fff"/>
+            <circle cx="32" cy="69" r="3.6" fill="#17325C"/>
+            <path d="M22 84 Q32 92 44 86" fill="none" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="42" cy="84" r="4.5" fill="#FF9FB5" opacity=".6"/>
+          </svg>
+          <span class="sea-label">sea turtle</span>
+          <span class="sea-star" aria-hidden="true">&#11088;</span>
+        </button>
+
+        <button class="sea sea-crab" type="button" data-animal="crab" aria-label="Crab">
+          <svg viewBox="0 0 220 190" aria-hidden="true" focusable="false">
+            <g stroke="#E04A3C" stroke-width="11" stroke-linecap="round" fill="none">
+              <path d="M62 122 L26 134"/><path d="M66 140 L34 158"/><path d="M78 154 L56 176"/>
+              <path d="M158 122 L194 134"/><path d="M154 140 L186 158"/><path d="M142 154 L164 176"/>
+            </g>
+            <path d="M46 62 L80.6 71.3 A36 36 0 1 0 61.2 94.6 Z" fill="#FF6F61"/>
+            <path d="M174 62 L158.8 94.6 A36 36 0 1 0 139.2 71.3 Z" fill="#FF6F61"/>
+            <path d="M56 36 C66 32 76 36 80 46" fill="none" stroke="#FFB3AA" stroke-width="7" stroke-linecap="round"/>
+            <path d="M164 36 C154 32 144 36 140 46" fill="none" stroke="#FFB3AA" stroke-width="7" stroke-linecap="round"/>
+            <g stroke="#E04A3C" stroke-width="8" stroke-linecap="round">
+              <path d="M90 78 L86 58"/><path d="M130 78 L134 58"/>
+            </g>
+            <circle cx="86" cy="52" r="15" fill="#fff"/>
+            <circle cx="86" cy="54" r="7.5" fill="#17325C"/>
+            <circle cx="83" cy="50" r="2.8" fill="#fff"/>
+            <circle cx="134" cy="52" r="15" fill="#fff"/>
+            <circle cx="134" cy="54" r="7.5" fill="#17325C"/>
+            <circle cx="131" cy="50" r="2.8" fill="#fff"/>
+            <ellipse cx="110" cy="108" rx="64" ry="46" fill="#FF6F61"/>
+            <circle cx="70" cy="118" r="8" fill="#FFB3AA" opacity=".8"/>
+            <circle cx="150" cy="118" r="8" fill="#FFB3AA" opacity=".8"/>
+            <path d="M86 116 Q110 136 134 116" fill="none" stroke="#8E241A" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <span class="sea-label">crab</span>
+          <span class="sea-star" aria-hidden="true">&#11088;</span>
+        </button>
+
+        <button class="sea sea-starfish" type="button" data-animal="starfish" aria-label="Starfish">
+          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <path d="M100 20 L123 74 L182 80 L137 119 L151 178 L100 147 L49 178 L63 119 L18 80 L77 74 Z"
+                  fill="#FF8A5B" stroke="#FF8A5B" stroke-width="18" stroke-linejoin="round"/>
+            <g fill="#FFD166">
+              <circle cx="100" cy="52" r="6"/><circle cx="152" cy="84" r="6"/><circle cx="135" cy="148" r="6"/>
+              <circle cx="65" cy="148" r="6"/><circle cx="48" cy="84" r="6"/>
+            </g>
+            <circle cx="84" cy="98" r="10" fill="#fff"/>
+            <circle cx="84" cy="100" r="5" fill="#7A2E1D"/>
+            <circle cx="116" cy="98" r="10" fill="#fff"/>
+            <circle cx="116" cy="100" r="5" fill="#7A2E1D"/>
+            <path d="M88 116 Q100 126 112 116" fill="none" stroke="#B23A1C" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="70" cy="112" r="5.5" fill="#FFD166" opacity=".85"/>
+            <circle cx="130" cy="112" r="5.5" fill="#FFD166" opacity=".85"/>
+          </svg>
+          <span class="sea-label">starfish</span>
+          <span class="sea-star" aria-hidden="true">&#11088;</span>
+        </button>
+      </div>
+
+      <div class="wordbar is-hint" id="wordbar" aria-live="polite">
+        <span class="wb-emoji" id="wbEmoji" aria-hidden="true">&#128070;</span>
+        <span class="wb-text">
+          <span class="wb-word" id="wbWord">Tap a sea animal!</span>
+          <span class="wb-sound" id="wbSound">Hear its name in English</span>
+        </span>
+      </div>
+
+      <div class="ocean-actions">
+        <button class="quiz-btn" id="quizBtn" type="button">&#127919; Play Quiz!</button>
+        <button class="change-btn" id="changeBtn" type="button">&#128260; Change buddy</button>
+      </div>
+
+      <button class="mic-card" id="micBtn" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">&#127908;</span>
+        <span class="mic-text">
+          <span class="mic-title">Bonus: Say a sea animal!</span>
+          <span class="mic-sub" id="micSub">Grown-up: switch on Voice Try-It below first</span>
+        </span>
+      </button>
+      <p class="heard" id="heard" hidden></p>
+    </section>
+
+    <!-- ============ Grown-up tip (COPPA-safe) ============ -->
+    <section class="grownup" id="grownup" aria-label="Grown-up tip">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">&#128106;</span>
+        <div>
+          <p class="grownup-title">Grown-up Tip</p>
+          <p class="grownup-text">Stay nearby &amp; keep real names private!</p>
+        </div>
+      </div>
+
+      <label class="mic-toggle" for="micConsent">
+        <input type="checkbox" id="micConsent">
+        <span class="switch" aria-hidden="true"></span>
+        <span>Voice Try-It (microphone) &mdash; turn on for this visit</span>
+      </label>
+      <p class="mic-note" id="micNote">Optional. Uses your browser&rsquo;s speech tool for one short word. EGGMONG never records or stores audio.</p>
+
+      <details class="grownup-more" id="grownupDetails">
+        <summary>How this prototype works</summary>
+        <ul>
+          <li>All voice clips are pre-recorded. Tapping a buddy or a sea animal sends nothing from your device.</li>
+          <li>Voice Try-It is optional and off until a grown-up switches it on. It asks your browser&rsquo;s built-in speech recognition to catch one sea-animal word (some browsers may use their own speech service). EGGMONG has no server, no accounts, no ads, and no tracking, and never receives or stores audio or transcripts.</li>
+          <li>Golden Rule: never tell a computer your real name, address, or secret password!</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Test prototype for parent &amp; teacher preview &mdash; not yet a public EGGMONG feature.</p>
+    <p>&copy; EGGMONG · Made with &#10084;&#65039; for little learners</p>
+  </footer>
+</div>
+
+<!-- milestone toast -->
+<div class="celebrate" id="toast" hidden aria-live="polite"><span id="toastText">&#127881; You found all 6 sea animals!</span></div>
+
+<!-- ============ 4 · Ocean Explorer celebration ============ -->
+<div class="celebration" id="celebration" hidden>
+  <div class="celeb-backdrop" id="celebBackdrop"></div>
+  <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
+    <div class="celeb-trophy" aria-hidden="true">&#127942;</div>
+    <p class="celeb-kicker">Badge Unlocked!</p>
+    <h2 class="celeb-title" id="celebTitle">Ocean Explorer!</h2>
+    <p class="celeb-text" id="celebText">You found 6 of 6 sea animals and earned 3 of 3 quiz stars!</p>
+    <p class="celeb-buddy">
+      <img id="celebBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+      <span><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</span>
+    </p>
+    <div class="celeb-actions">
+      <button class="celeb-btn primary" id="replayBtn" type="button">&#128257; Play Again</button>
+      <a class="celeb-btn secondary" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">&#128424;&#65039; Free Worksheets</a>
+    </div>
+    <button class="celeb-close" id="celebClose" type="button">Keep exploring the ocean</button>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
