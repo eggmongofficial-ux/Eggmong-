@@ -234,6 +234,7 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   background:#fff; border:2px solid var(--ink); border-radius:999px;
   box-shadow:0 3px 0 rgba(30,41,59,.14);
 }
+.score-star{color:#F0A800; font-size:16px; margin-right:1px}
 .score.bump{animation:score-bump .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes score-bump{
   0%{transform:scale(1)}
@@ -359,21 +360,21 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 }
 .sea-star{
   position:absolute; top:-5px; right:-5px;
-  width:25px; height:25px; border-radius:50%;
+  width:26px; height:26px; border-radius:50%;
   display:grid; place-items:center;
-  background:#fff; font-size:13px; line-height:1;
+  background:#fff; color:#F0A800; font-size:17px; line-height:1;
   box-shadow:0 2px 0 rgba(0,0,0,.22);
   opacity:0; transform:scale(.3);
   transition:opacity .2s ease, transform .25s cubic-bezier(.2,1.5,.4,1);
 }
 .sea.is-found .sea-star{opacity:1; transform:scale(1)}
 
-.sea-whale{right:2%; top:4%; width:38%; --bob:3.8s; --bob-delay:-.7s}
-.sea-fish{left:2%; top:29%; width:27%; --bob:2.7s; --bob-delay:-1.1s}
-.sea-octopus{right:4%; top:28%; width:25%; --bob:3.3s; --bob-delay:-.3s}
-.sea-turtle{left:3%; top:50%; width:31%; --bob:3.6s; --bob-delay:-2s}
-.sea-crab{right:3%; top:56%; width:29%; --bob:2.9s; --bob-delay:-.9s}
-.sea-starfish{left:40%; top:66%; width:22%; --bob:3.1s; --bob-delay:-1.6s}
+.sea-whale{right:2%; top:4%; width:36%; --bob:3.8s; --bob-delay:-.7s}
+.sea-fish{left:2%; top:28%; width:27%; --bob:2.7s; --bob-delay:-1.1s}
+.sea-octopus{right:4%; top:31%; width:25%; --bob:3.3s; --bob-delay:-.3s}
+.sea-turtle{left:3%; top:52%; width:31%; --bob:3.6s; --bob-delay:-2s}
+.sea-crab{right:3%; top:59%; width:29%; --bob:2.9s; --bob-delay:-.9s}
+.sea-starfish{left:40%; top:67%; width:22%; --bob:3.1s; --bob-delay:-1.6s}
 
 @keyframes sea-bob{
   from{transform:translateY(0) rotate(-1.6deg)}

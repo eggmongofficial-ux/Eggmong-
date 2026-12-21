@@ -95,7 +95,8 @@
   var TRYAGAIN_CLIP = '../../audio/ocean-tryagain.mp3';
   var BADGE_CLIP = '../../audio/ocean-badge.mp3';
 
-  var HINT = { emoji: '\uD83D\uDC46', word: 'Tap a sea animal!', sound: 'Hear its name in English' };
+  var HINT = { emoji: '\u261D\uFE0F', word: 'Tap a sea animal!', sound: 'Hear its name in English' };
+  var STAR = '<span class="score-star" aria-hidden="true">\u2605</span>';
   var LISTEN_HINT = 'Tap, then say: crab \u00b7 fish \u00b7 whale \u00b7 octopus \u00b7 starfish \u00b7 sea turtle';
 
   /* ---------- DOM ---------- */
@@ -216,7 +217,7 @@
         currentBuddyBtn.classList.remove('is-speaking');
         currentBuddyBtn = null;
       }
-      if (!spoke) setOceanSay('Oops! The sound could not load. Please check the internet and try again. \uD83D\uDE4F');
+      if (!spoke) setOceanSay('Oops! The sound could not load. Please check the internet and try again.\u00A0\uD83D\uDE4F');
       if (opts.onDone) opts.onDone();
     }
 
@@ -265,6 +266,11 @@
   function setPickSay(text) { popBubble(pickSay, text); }
   function setOceanSay(text) { popBubble(oceanSay, text); }
 
+  function hideToast() {
+    toastEl.hidden = true;
+    clearTimeout(celebrateAllFound._t);
+  }
+
   /* ---------- word banner ---------- */
   function setWordbar(emoji, word, sound, kind) {
     wbEmoji.textContent = emoji || HINT.emoji;
@@ -293,7 +299,7 @@
     });
 
     pickedPill.hidden = false;
-    pickedPill.textContent = 'Buddy: ' + b.name + ' \u2713';
+    pickedPill.textContent = '\u2713 ' + b.name;
     buddyImg.src = b.img;
     buddyImg.alt = b.name + ', your Ocean Dive Buddy';
     buddyTag.textContent = b.name;
@@ -315,7 +321,7 @@
 
   diveBtn.addEventListener('click', function () {
     if (!state.buddy) {
-      setPickSay('Pick a buddy first! Tap one of the 9 friends above. \u261D\uFE0F');
+      setPickSay('Pick a buddy first! Tap one of the 9 friends above.\u00A0\u261D\uFE0F');
       buddyGrid.classList.remove('attention');
       void buddyGrid.offsetWidth;
       buddyGrid.classList.add('attention');
@@ -323,7 +329,7 @@
     }
     var b = BUDDIES[state.buddy];
     if (state.mode === 'quiz') stopQuiz();
-    setOceanSay('Let\u2019s dive in, ' + b.name + '! Tap a sea animal to hear its name. \uD83C\uDF0A');
+    setOceanSay('Let\u2019s dive in, ' + b.name + '! Tap a sea animal to hear its name.\u00A0\uD83C\uDF0A');
     try { oceanSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { oceanSec.scrollIntoView(); }
   });
 
@@ -346,7 +352,7 @@
     state.found[key] = true;
     var btn = animalBtns[key];
     if (btn) btn.classList.add('is-found');
-    scoreEl.textContent = '\u2B50 ' + foundCount() + ' / ' + TOTAL_ANIMALS;
+    scoreEl.innerHTML = STAR + ' ' + foundCount() + ' / ' + TOTAL_ANIMALS;
     scoreEl.classList.remove('bump');
     void scoreEl.offsetWidth;
     scoreEl.classList.add('bump');
@@ -371,6 +377,7 @@
     var btn = animalBtns[key];
     if (!a || !btn) return;
     if (listening) stopListening();
+    hideToast();
 
     btn.classList.remove('is-tapped');
     void btn.offsetWidth;
@@ -413,6 +420,7 @@
 
   function startQuiz() {
     if (listening) stopListening();
+    hideToast();
     quizToken += 1;
     state.mode = 'quiz';
     state.quiz = {
@@ -428,7 +436,7 @@
     quizBtn.classList.remove('pulse');
     quizHud.hidden = false;
     oceanStage.classList.add('is-quiz');
-    setOceanSay('Let\u2019s play Find the Sea Animal! Listen to your buddy and tap the right animal. \uD83C\uDFAF');
+    setOceanSay('Let\u2019s play Find the Sea Animal! Listen to your buddy and tap the right animal.\u00A0\uD83C\uDFAF');
     askQuestion();
   }
 
@@ -443,6 +451,7 @@
     oceanStage.classList.remove('is-quiz');
     if (allFound()) quizBtn.classList.add('pulse');
     stopAudio();
+    hideToast();
     setOceanSay('Okay! Keep exploring the ocean. Tap a sea animal to hear its name.');
     resetWordbar();
   }
@@ -482,7 +491,7 @@
       void btn.offsetWidth;
       btn.classList.add('is-correct');
       markFound(key);
-      setOceanSay('Yes! That\u2019s the ' + a.label + '! Great job! \uD83C\uDF89');
+      setOceanSay('Yes! That\u2019s the ' + a.label + '! Great job!\u00A0\uD83C\uDF89');
       setWordbar(a.emoji, a.word, a.sound, 'correct');
       launchConfetti(16);
       var myToken = q.token;
@@ -499,7 +508,7 @@
       void btn.offsetWidth;
       btn.classList.add('is-wrong');
       setTimeout(function () { btn.classList.remove('is-wrong'); }, 520);
-      setOceanSay('Try again! You can do it! \uD83D\uDCAA');
+      setOceanSay('Try again! You can do it!\u00A0\uD83D\uDCAA');
       playClip(TRYAGAIN_CLIP);
     }
   }
@@ -516,7 +525,7 @@
     quizHud.hidden = true;
     oceanStage.classList.remove('is-quiz');
     updateQuizHud();
-    setOceanSay('Hooray! You finished the quiz! \uD83C\uDFC6');
+    setOceanSay('Hooray! You finished the quiz!\u00A0\uD83C\uDFC6');
     setWordbar('\uD83C\uDFC6', 'OCEAN EXPLORER!', 'What an amazing dive!', 'correct');
     showCelebration();
   }
@@ -537,13 +546,10 @@
       celebBuddyImg.src = b.img;
       celebBuddyName.textContent = b.name;
     }
+    hideToast();
     lastFocus = document.activeElement;
     celebration.hidden = false;
     document.body.classList.add('modal-open');
-    toastText.textContent = '\uD83C\uDFC6 Ocean Explorer!';
-    toastEl.hidden = false;
-    clearTimeout(showCelebration._t);
-    showCelebration._t = setTimeout(function () { toastEl.hidden = true; }, 3000);
     launchConfetti(48);
     playClip(BADGE_CLIP);
     setTimeout(function () { try { replayBtn.focus(); } catch (e) {} }, 80);
@@ -553,7 +559,7 @@
     if (celebration.hidden) return;
     celebration.hidden = true;
     document.body.classList.remove('modal-open');
-    toastEl.hidden = true;
+    hideToast();
     if (lastFocus && typeof lastFocus.focus === 'function') {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -570,7 +576,7 @@
       var btn = animalBtns[k];
       if (btn) btn.classList.remove('is-found', 'is-correct', 'is-wrong', 'is-tapped');
     });
-    scoreEl.textContent = '\u2B50 0 / ' + TOTAL_ANIMALS;
+    scoreEl.innerHTML = STAR + ' 0 / ' + TOTAL_ANIMALS;
     quizBtn.textContent = '\uD83C\uDFAF Play Quiz!';
     quizBtn.classList.remove('is-quiz', 'pulse');
     quizHud.hidden = true;
@@ -580,9 +586,9 @@
     resetWordbar();
     heardEl.hidden = true;
     if (goTop) {
-      setPickSay('Let\u2019s play again! Tap a buddy, then dive into the ocean! \uD83C\uDF0A');
+      setPickSay('Let\u2019s play again! Tap a buddy, then dive into the ocean!\u00A0\uD83C\uDF0A');
       setOceanSay(state.buddy
-        ? 'Welcome back, ' + BUDDIES[state.buddy].name + '! Tap a sea animal to hear its name. \uD83C\uDF0A'
+        ? 'Welcome back, ' + BUDDIES[state.buddy].name + '! Tap a sea animal to hear its name.\u00A0\uD83C\uDF0A'
         : 'Pick a buddy, then let\u2019s dive in! Tap a sea animal to hear its name.');
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
     } else {
@@ -700,7 +706,7 @@
       void grownup.offsetWidth;
       grownup.classList.add('attention');
       try { grownup.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { grownup.scrollIntoView(); }
-      setOceanSay('Ask a grown-up to switch on Voice Try-It first! \u261D\uFE0F');
+      setOceanSay('Ask a grown-up to switch on Voice Try-It first!\u00A0\u261D\uFE0F');
       return;
     }
     if (listening) { stopListening(); return; }
@@ -745,7 +751,7 @@
       } else if (err === 'not-allowed' || err === 'service-not-allowed') {
         setOceanSay('The microphone is off. Ask a grown-up to allow it, or tap a sea animal!');
       } else if (err === 'network') {
-        setOceanSay('Voice Try-It needs the internet here. Tap a sea animal instead! \uD83D\uDE0A');
+        setOceanSay('Voice Try-It needs the internet here. Tap a sea animal instead!\u00A0\uD83D\uDE0A');
       } else {
         setOceanSay("Oops! I couldn't hear that. Try again or tap a sea animal!");
       }
