@@ -380,6 +380,10 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   from{transform:translateY(0) rotate(-1.6deg)}
   to{transform:translateY(-5px) rotate(1.6deg)}
 }
+/* hold still under the pointer so mouse clicks land exactly */
+.sea:hover, .sea:focus-visible{animation-play-state:paused}
+.quiz-btn.pulse:hover, .quiz-btn.pulse:focus-visible{animation-play-state:paused}
+.dive-btn.is-ready:hover, .dive-btn.is-ready:focus-visible{animation-play-state:paused}
 .sea.is-tapped svg{animation:sea-pop .55s cubic-bezier(.2,1.3,.4,1)}
 @keyframes sea-pop{
   0%{transform:scale(1)}
