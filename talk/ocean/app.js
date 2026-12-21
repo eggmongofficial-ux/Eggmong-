@@ -782,11 +782,11 @@
   function matchAnimal(transcript) {
     var text = ' ' + String(transcript || '').toLowerCase().replace(/[^a-z']+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
     if (/\bcrabs?\b/.test(text)) return 'crab';
-    if (/\b(fish|fishes|goldfish)\b/.test(text)) return 'fish';
-    if (/\bwhales?\b/.test(text)) return 'whale';
-    if (/\boctopus(es)?\b/.test(text)) return 'octopus';
     if (/\b(starfish|starfishes|star fish|sea star)\b/.test(text)) return 'starfish';
+    if (/\boctopus(es)?\b/.test(text)) return 'octopus';
     if (/\b(turtles?|sea turtles?|tortoises?)\b/.test(text)) return 'turtle';
+    if (/\bwhales?\b/.test(text)) return 'whale';
+    if (/\b(fish|fishes|goldfish)\b/.test(text)) return 'fish';
     return null;
   }
 
