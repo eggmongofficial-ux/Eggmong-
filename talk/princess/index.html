@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Princess Room · EGGMONG Royal Explorer (Free Interactive Preview)</title>
+<meta name="description" content="Free interactive preview: pick 1 of 9 EGGMONG buddies, tap eight princess-room treasures to hear English, and play Find It in the Princess Room — a 4-round quiz in simple English.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#D63384">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Free Interactive Preview</span>
+  </header>
+
+  <main>
+
+    <!-- ============ 1 · Pick your Princess Buddy ============ -->
+    <section class="hero" id="pick" aria-labelledby="page-title">
+      <h1 id="page-title">Princess Room</h1>
+      <p class="hero-kicker">EGGMONG · Explore the Princess Room!</p>
+
+      <p class="say" id="pickSay" role="status" aria-live="polite">Hi friend! Pick a buddy to explore the princess room with you!</p>
+
+      <div class="section-head">
+        <h2 class="step-title" id="pick-title"><span class="step-num" aria-hidden="true">1</span> Pick Your Princess Buddy</h2>
+        <span class="picked-pill" id="pickedPill" hidden>Buddy: &mdash;</span>
+      </div>
+
+      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
+        <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
+          <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Eggmong</span>
+          <span class="buddy-role">Friendly leader</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Bemong, rainbow scarf">
+          <span class="buddy-pic"><img src="../../img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Bemong</span>
+          <span class="buddy-role">Rainbow scarf</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Qumong, pink bow">
+          <span class="buddy-pic"><img src="../../img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Qumong</span>
+          <span class="buddy-role">Pink bow</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Raramong, music fairy">
+          <span class="buddy-pic"><img src="../../img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Raramong</span>
+          <span class="buddy-role">Music fairy</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Shumong, flying robot">
+          <span class="buddy-pic"><img src="../../img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Shumong</span>
+          <span class="buddy-role">Flying robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Jjamong, curious builder">
+          <span class="buddy-pic"><img src="../../img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Jjamong</span>
+          <span class="buddy-role">Curious builder</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Byeolsarang, star friend">
+          <span class="buddy-pic"><img src="../../img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Byeolsarang</span>
+          <span class="buddy-role">Star friend</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Tamong, flying bus">
+          <span class="buddy-pic"><img src="../../img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Tamong</span>
+          <span class="buddy-role">Flying bus</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Rocco, smiley robot">
+          <span class="buddy-pic"><img src="../../img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Rocco</span>
+          <span class="buddy-role">Smiley robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+      </div>
+
+      <button class="dive-btn" id="diveBtn" type="button">
+        <span class="dive-emoji" aria-hidden="true">&#128081;</span>
+        <span class="dive-text">
+          <span class="dive-title" id="diveTitle">Explore the Room!</span>
+          <span class="dive-sub" id="diveSub">Pick a buddy first &#9757;&#65039;</span>
+        </span>
+        <span class="dive-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- ============ 2 · Explore the Princess Room! ============ -->
+    <section class="room-sec" id="room" aria-labelledby="room-title">
+      <div class="section-head">
+        <h2 class="step-title" id="room-title"><span class="step-num" aria-hidden="true">2</span> Explore the Princess Room!</h2>
+        <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 8</span>
+      </div>
+
+      <div class="quiz-hud" id="quizHud" hidden>
+        <span class="quiz-hud-title">&#127919; Find It in the Princess Room!</span>
+        <span class="quiz-hud-round" id="quizRound">Round 1 / 4</span>
+        <span class="quiz-hud-stars" id="quizStars" aria-label="Quiz stars">&#9734;&#9734;&#9734;&#9734;</span>
+      </div>
+
+      <p class="say say-room" id="roomSay" role="status" aria-live="polite">Pick a buddy, then let&rsquo;s explore the princess room! Tap a treasure to hear its name.</p>
+
+      <div class="room" id="roomStage">
+        <div class="room-wall" aria-hidden="true"></div>
+        <div class="room-wainscot" aria-hidden="true"></div>
+        <div class="room-floor" aria-hidden="true"></div>
+        <div class="room-rug" aria-hidden="true"></div>
+
+        <!-- arched royal window (decorative) -->
+        <div class="room-window" aria-hidden="true">
+          <svg viewBox="0 0 220 240" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#CDEBFF"/>
+                <stop offset=".55" stop-color="#FFE3F2"/>
+                <stop offset="1" stop-color="#FFF4DC"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 236 L24 108 A86 86 0 0 1 196 108 L196 236 Z" fill="#FFFFFF"/>
+            <path d="M36 236 L36 110 A74 74 0 0 1 184 110 L184 236 Z" fill="url(#winSky)"/>
+            <circle cx="148" cy="84" r="17" fill="#FFE27A"/>
+            <g fill="#FFFFFF" opacity=".92">
+              <circle cx="82" cy="116" r="13"/><circle cx="100" cy="108" r="15"/><circle cx="118" cy="116" r="12"/>
+              <rect x="70" y="114" width="60" height="16" rx="8"/>
+            </g>
+            <path d="M70 62 L73 71 L82 74 L73 77 L70 86 L67 77 L58 74 L67 71 Z" fill="#FFE27A"/>
+            <path d="M140 144 L142 151 L149 153 L142 155 L140 162 L138 155 L131 153 L138 151 Z" fill="#FFFFFF"/>
+            <circle cx="94" cy="164" r="3.5" fill="#FFFFFF" opacity=".9"/>
+            <rect x="104" y="36" width="12" height="200" fill="#FFFFFF"/>
+            <rect x="30" y="162" width="160" height="10" fill="#FFFFFF"/>
+            <path d="M18 100 C52 112 58 170 44 224 C36 186 22 168 6 160 Z" fill="#FF8EC4" opacity=".95"/>
+            <path d="M202 100 C168 112 162 170 176 224 C184 186 198 168 214 160 Z" fill="#FF8EC4" opacity=".95"/>
+            <rect x="16" y="232" width="188" height="8" rx="4" fill="#FFB3D9"/>
+          </svg>
+        </div>
+
+        <!-- cozy pouf ottoman (decorative) -->
+        <div class="room-pouf" aria-hidden="true">
+          <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+            <ellipse cx="80" cy="100" rx="58" ry="14" fill="#B96E96" opacity=".32"/>
+            <ellipse cx="80" cy="68" rx="64" ry="42" fill="#FFB3D9" stroke="#E24B8D" stroke-width="4"/>
+            <path d="M26 62 Q80 28 134 62" fill="none" stroke="#FFE3F0" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+            <circle cx="80" cy="42" r="9" fill="#FFD24D" stroke="#E09A00" stroke-width="3"/>
+            <circle cx="46" cy="78" r="5" fill="#FFE3F0"/>
+            <circle cx="114" cy="78" r="5" fill="#FFE3F0"/>
+            <circle cx="80" cy="92" r="5" fill="#FFE3F0"/>
+          </svg>
+        </div>
+
+        <!-- twinkling sparkles (decorative) -->
+        <span class="twinkle t1" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t2" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t3" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t4" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t5" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t6" aria-hidden="true">&#10022;</span>
+
+        <!-- chosen buddy visits the room -->
+        <div class="buddy-float" id="buddyFloat" aria-hidden="true">
+          <div class="bf-frame">
+            <img id="buddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+          </div>
+          <span class="buddy-tag" id="buddyTag">Buddy</span>
+        </div>
+
+        <!-- 8 tappable princess treasures -->
+
+        <!-- 1 · Pink Dress -->
+        <button class="item item-dress" type="button" data-item="dress" aria-label="Pink dress">
+          <span class="item-art">
+            <svg viewBox="0 0 200 230" aria-hidden="true" focusable="false">
+              <path d="M100 34 L100 24 C100 12 116 12 116 22" fill="none" stroke="#E09A00" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M24 58 L100 30 L176 58" fill="none" stroke="#FFC93C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="48" cy="78" r="22" fill="#FF9BCB"/>
+              <circle cx="152" cy="78" r="22" fill="#FF9BCB"/>
+              <path d="M60 68 Q100 52 140 68 L134 122 Q100 132 66 122 Z" fill="#FF6FAE"/>
+              <path d="M76 66 Q100 84 124 66" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+              <path d="M66 124 C34 146 22 196 16 222 L184 222 C178 196 166 146 134 124 Z" fill="#FF8EC4"/>
+              <path d="M84 128 C72 160 66 196 64 218" fill="none" stroke="#FFB3D9" stroke-width="4" stroke-linecap="round"/>
+              <path d="M116 128 C128 160 134 196 136 218" fill="none" stroke="#FFB3D9" stroke-width="4" stroke-linecap="round"/>
+              <rect x="17" y="208" width="166" height="13" rx="6" fill="#FFFFFF" opacity=".92"/>
+              <circle cx="44" cy="214.5" r="3" fill="#FF8EC4"/><circle cx="72" cy="214.5" r="3" fill="#FF8EC4"/><circle cx="100" cy="214.5" r="3" fill="#FF8EC4"/><circle cx="128" cy="214.5" r="3" fill="#FF8EC4"/><circle cx="156" cy="214.5" r="3" fill="#FF8EC4"/>
+              <ellipse cx="86" cy="119" rx="13" ry="10" fill="#FFD24D"/>
+              <ellipse cx="114" cy="119" rx="13" ry="10" fill="#FFD24D"/>
+              <circle cx="100" cy="119" r="7" fill="#FFC93C" stroke="#E09A00" stroke-width="2.5"/>
+              <circle cx="86" cy="94" r="9" fill="#fff"/><circle cx="86" cy="95.5" r="4.8" fill="#17325C"/><circle cx="84.4" cy="93.5" r="1.8" fill="#fff"/>
+              <circle cx="114" cy="94" r="9" fill="#fff"/><circle cx="114" cy="95.5" r="4.8" fill="#17325C"/><circle cx="112.4" cy="93.5" r="1.8" fill="#fff"/>
+              <ellipse cx="70" cy="103" rx="6" ry="4" fill="#FFC2DE" opacity=".9"/>
+              <ellipse cx="130" cy="103" rx="6" ry="4" fill="#FFC2DE" opacity=".9"/>
+              <path d="M92 105 Q100 113 108 105" fill="none" stroke="#8E1F47" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M40 162 L43 172 L53 175 L43 178 L40 188 L37 178 L27 175 L37 172 Z" fill="#FFFFFF"/>
+              <circle cx="164" cy="164" r="4" fill="#FFE9F3"/>
+              <circle cx="156" cy="178" r="3" fill="#FFE9F3"/>
+            </svg>
+            <span class="item-label">pink dress</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 2 · Crown -->
+        <button class="item item-crown" type="button" data-item="crown" aria-label="Crown">
+          <span class="item-art">
+            <svg viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+              <path d="M34 96 L24 34 L64 66 L100 18 L136 66 L176 34 L166 96 Z" fill="#FFD24D" stroke="#E09A00" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M46 90 C60 74 80 80 100 74 C120 80 140 74 154 90" fill="none" stroke="#FFF2B3" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+              <circle cx="24" cy="30" r="11" fill="#FF8EC4" stroke="#E24B8D" stroke-width="4"/>
+              <circle cx="100" cy="14" r="13" fill="#FF8EC4" stroke="#E24B8D" stroke-width="4"/>
+              <circle cx="176" cy="30" r="11" fill="#FF8EC4" stroke="#E24B8D" stroke-width="4"/>
+              <circle cx="20" cy="26" r="3" fill="#fff" opacity=".85"/>
+              <circle cx="96" cy="9" r="3.5" fill="#fff" opacity=".85"/>
+              <circle cx="172" cy="26" r="3" fill="#fff" opacity=".85"/>
+              <rect x="26" y="88" width="148" height="40" rx="16" fill="#FFC93C" stroke="#E09A00" stroke-width="5"/>
+              <circle cx="50" cy="106" r="6" fill="#7FD9FF" stroke="#3AA9D9" stroke-width="2.5"/>
+              <circle cx="150" cy="106" r="6" fill="#7FD9FF" stroke="#3AA9D9" stroke-width="2.5"/>
+              <circle cx="79" cy="107" r="10" fill="#fff"/><circle cx="79" cy="108.5" r="5.2" fill="#17325C"/><circle cx="77.4" cy="106.5" r="1.9" fill="#fff"/>
+              <circle cx="121" cy="107" r="10" fill="#fff"/><circle cx="121" cy="108.5" r="5.2" fill="#17325C"/><circle cx="119.4" cy="106.5" r="1.9" fill="#fff"/>
+              <ellipse cx="63" cy="116" rx="7" ry="4" fill="#FF9FC4" opacity=".8"/>
+              <ellipse cx="137" cy="116" rx="7" ry="4" fill="#FF9FC4" opacity=".8"/>
+              <path d="M91 114 Q100 123 109 114" fill="none" stroke="#8A4A00" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="item-label">crown</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 3 · Magic Wand -->
+        <button class="item item-wand" type="button" data-item="wand" aria-label="Magic wand">
+          <span class="item-art">
+            <svg viewBox="0 0 180 220" aria-hidden="true" focusable="false">
+              <path d="M100 96 L122 106 L60 214 L38 203 Z" fill="#FF8EC4" stroke="#E24B8D" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M92 112 L110 121" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+              <path d="M78 138 L96 147" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+              <path d="M64 164 L82 173" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+              <circle cx="49" cy="208" r="10" fill="#FFD24D" stroke="#E09A00" stroke-width="4"/>
+              <path d="M116 16 L129.5 47.4 L163.6 50.6 L137.9 73.1 L145.4 106.5 L116 89 L86.6 106.5 L94.1 73.1 L68.4 50.6 L102.5 47.4 Z" fill="#FFE25C" stroke="#E0A800" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="104" cy="61" r="8.5" fill="#fff"/><circle cx="104" cy="62.5" r="4.5" fill="#17325C"/><circle cx="102.6" cy="60.7" r="1.7" fill="#fff"/>
+              <circle cx="128" cy="61" r="8.5" fill="#fff"/><circle cx="128" cy="62.5" r="4.5" fill="#17325C"/><circle cx="126.6" cy="60.7" r="1.7" fill="#fff"/>
+              <ellipse cx="93" cy="71" rx="5" ry="3.4" fill="#FF9FC4" opacity=".85"/>
+              <ellipse cx="139" cy="71" rx="5" ry="3.4" fill="#FF9FC4" opacity=".85"/>
+              <path d="M107 70 Q116 79 125 70" fill="none" stroke="#8A5A00" stroke-width="4" stroke-linecap="round"/>
+              <path d="M34 44 L38 56 L50 60 L38 64 L34 76 L30 64 L18 60 L30 56 Z" fill="#FFE27A"/>
+              <path d="M150 150 L153 159 L162 162 L153 165 L150 174 L147 165 L138 162 L147 159 Z" fill="#FFFFFF" opacity=".95"/>
+              <circle cx="24" cy="130" r="4" fill="#FFE27A"/>
+              <circle cx="156" cy="30" r="4" fill="#FFB3D9"/>
+            </svg>
+            <span class="item-label">magic wand</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 4 · Mirror -->
+        <button class="item item-mirror" type="button" data-item="mirror" aria-label="Mirror">
+          <span class="item-art">
+            <svg viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+              <path d="M100 22 C76 2 48 6 50 26 C52 42 78 40 100 30 Z" fill="#FF7EB6"/>
+              <path d="M100 22 C124 2 152 6 150 26 C148 42 122 40 100 30 Z" fill="#FF7EB6"/>
+              <ellipse cx="100" cy="102" rx="76" ry="88" fill="#FFB800"/>
+              <ellipse cx="100" cy="102" rx="64" ry="76" fill="#FFE27A"/>
+              <ellipse cx="100" cy="102" rx="52" ry="64" fill="#EAF9FF"/>
+              <path d="M100 166 C64 160 48 132 48 102 C48 70 68 44 100 38 C132 44 152 70 152 102 C152 132 136 160 100 166 Z" fill="#FFE3F4" opacity=".72"/>
+              <path d="M66 76 C72 60 84 48 100 43" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".95"/>
+              <path d="M132 122 C128 140 114 154 98 158" fill="none" stroke="#FFB3D9" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+              <path d="M126 62 L130 74 L142 78 L130 82 L126 94 L122 82 L110 78 L122 74 Z" fill="#FFE27A"/>
+              <circle cx="82" cy="104" r="10" fill="#fff"/><circle cx="82" cy="105.5" r="5.2" fill="#17325C"/><circle cx="80.4" cy="103.5" r="1.9" fill="#fff"/>
+              <circle cx="118" cy="104" r="10" fill="#fff"/><circle cx="118" cy="105.5" r="5.2" fill="#17325C"/><circle cx="116.4" cy="103.5" r="1.9" fill="#fff"/>
+              <ellipse cx="67" cy="114" rx="6.5" ry="4.2" fill="#FF9FC4" opacity=".8"/>
+              <ellipse cx="133" cy="114" rx="6.5" ry="4.2" fill="#FF9FC4" opacity=".8"/>
+              <path d="M91 116 Q100 126 109 116" fill="none" stroke="#8E1F47" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="100" cy="26" r="11" fill="#FF9BCB"/>
+              <rect x="92" y="182" width="16" height="42" rx="8" fill="#FFC93C"/>
+              <ellipse cx="100" cy="228" rx="44" ry="10" fill="#F5A623"/>
+            </svg>
+            <span class="item-label">mirror</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 5 · Shoes -->
+        <button class="item item-shoes" type="button" data-item="shoes" aria-label="Shoes">
+          <span class="item-art">
+            <svg viewBox="0 0 260 150" aria-hidden="true" focusable="false">
+              <g>
+                <path d="M6 114 C6 98 22 88 44 88 C60 88 70 96 80 102 C94 110 114 110 130 102 L134 122 C116 134 86 138 54 136 C26 134 6 128 6 114 Z" fill="#FF8EC4"/>
+                <path d="M126 116 L136 138 L152 134 L144 110 Z" fill="#E24B8D"/>
+                <ellipse cx="52" cy="96" rx="20" ry="9" fill="#FFD3E8" stroke="#E24B8D" stroke-width="3"/>
+                <path d="M28 100 C42 94 56 96 66 102" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+                <circle cx="33" cy="117" r="7" fill="#fff"/><circle cx="33" cy="118.5" r="3.8" fill="#17325C"/><circle cx="31.7" cy="117" r="1.4" fill="#fff"/>
+                <circle cx="55" cy="117" r="7" fill="#fff"/><circle cx="55" cy="118.5" r="3.8" fill="#17325C"/><circle cx="53.7" cy="117" r="1.4" fill="#fff"/>
+                <ellipse cx="20" cy="124" rx="4.5" ry="3" fill="#FFC2DE" opacity=".9"/>
+                <ellipse cx="68" cy="124" rx="4.5" ry="3" fill="#FFC2DE" opacity=".9"/>
+                <path d="M38 125 Q44 131 50 125" fill="none" stroke="#8E1F47" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M104 106 L107 114 L115 117 L107 120 L104 128 L101 120 L93 117 L101 114 Z" fill="#FFFFFF"/>
+              </g>
+              <g transform="translate(100 -26) scale(.98)">
+                <path d="M6 114 C6 98 22 88 44 88 C60 88 70 96 80 102 C94 110 114 110 130 102 L134 122 C116 134 86 138 54 136 C26 134 6 128 6 114 Z" fill="#FFa6d3"/>
+                <path d="M126 116 L136 138 L152 134 L144 110 Z" fill="#E24B8D"/>
+                <ellipse cx="52" cy="96" rx="20" ry="9" fill="#FFD3E8" stroke="#E24B8D" stroke-width="3"/>
+                <path d="M28 100 C42 94 56 96 66 102" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+                <circle cx="33" cy="117" r="7" fill="#fff"/><circle cx="33" cy="118.5" r="3.8" fill="#17325C"/><circle cx="31.7" cy="117" r="1.4" fill="#fff"/>
+                <circle cx="55" cy="117" r="7" fill="#fff"/><circle cx="55" cy="118.5" r="3.8" fill="#17325C"/><circle cx="53.7" cy="117" r="1.4" fill="#fff"/>
+                <ellipse cx="20" cy="124" rx="4.5" ry="3" fill="#FFC2DE" opacity=".9"/>
+                <ellipse cx="68" cy="124" rx="4.5" ry="3" fill="#FFC2DE" opacity=".9"/>
+                <path d="M38 125 Q44 131 50 125" fill="none" stroke="#8E1F47" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M104 106 L107 114 L115 117 L107 120 L104 128 L101 120 L93 117 L101 114 Z" fill="#FFFFFF"/>
+              </g>
+            </svg>
+            <span class="item-label">shoes</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 6 · Bed -->
+        <button class="item item-bed" type="button" data-item="bed" aria-label="Bed">
+          <span class="item-art">
+            <svg viewBox="0 0 280 230" aria-hidden="true" focusable="false">
+              <circle cx="26" cy="18" r="12" fill="#FFD24D" stroke="#E09A00" stroke-width="4"/>
+              <circle cx="254" cy="18" r="12" fill="#FFD24D" stroke="#E09A00" stroke-width="4"/>
+              <path d="M26 22 Q140 -6 254 22" fill="none" stroke="#FFC93C" stroke-width="8" stroke-linecap="round"/>
+              <path d="M36 22 C74 40 76 96 58 138 C52 108 34 84 36 22 Z" fill="#FF8EC4"/>
+              <path d="M244 22 C206 40 204 96 222 138 C228 108 246 84 244 22 Z" fill="#FF8EC4"/>
+              <path d="M52 26 C74 46 72 92 60 124" fill="none" stroke="#FFB3D9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M228 26 C206 46 208 92 220 124" fill="none" stroke="#FFB3D9" stroke-width="5" stroke-linecap="round"/>
+              <rect x="36" y="18" width="208" height="26" rx="13" fill="#FF6FAE"/>
+              <circle cx="70" cy="31" r="3.5" fill="#FFD3E8"/><circle cx="105" cy="31" r="3.5" fill="#FFD3E8"/><circle cx="175" cy="31" r="3.5" fill="#FFD3E8"/><circle cx="210" cy="31" r="3.5" fill="#FFD3E8"/>
+              <path d="M122 18 L118 4 L131 11 L140 2 L149 11 L162 4 L158 18 Z" fill="#FFD24D" stroke="#E09A00" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="30" y="40" width="12" height="160" rx="6" fill="#FFC93C" stroke="#E09A00" stroke-width="3"/>
+              <rect x="238" y="40" width="12" height="160" rx="6" fill="#FFC93C" stroke="#E09A00" stroke-width="3"/>
+              <rect x="46" y="64" width="188" height="86" rx="26" fill="#FFB3D9" stroke="#E24B8D" stroke-width="4"/>
+              <path d="M62 84 Q140 58 218 84" fill="none" stroke="#FFE3F0" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+              <circle cx="114" cy="108" r="11" fill="#fff"/><circle cx="114" cy="109.5" r="5.6" fill="#17325C"/><circle cx="112.2" cy="107.5" r="2" fill="#fff"/>
+              <circle cx="166" cy="108" r="11" fill="#fff"/><circle cx="166" cy="109.5" r="5.6" fill="#17325C"/><circle cx="164.2" cy="107.5" r="2" fill="#fff"/>
+              <ellipse cx="91" cy="119" rx="8" ry="5" fill="#FF7EB6" opacity=".8"/>
+              <ellipse cx="189" cy="119" rx="8" ry="5" fill="#FF7EB6" opacity=".8"/>
+              <path d="M128 119 Q140 131 152 119" fill="none" stroke="#8E1F47" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="60" y="120" width="66" height="34" rx="16" fill="#FFFFFF" stroke="#E9B7CE" stroke-width="3"/>
+              <rect x="154" y="120" width="66" height="34" rx="16" fill="#FFFFFF" stroke="#E9B7CE" stroke-width="3"/>
+              <rect x="36" y="140" width="208" height="56" rx="18" fill="#FFFFFF" stroke="#E9B7CE" stroke-width="3"/>
+              <path d="M40 170 L240 170 L240 182 C240 190 232 196 222 196 L58 196 C48 196 40 190 40 182 Z" fill="#FF7EB6"/>
+              <circle cx="80" cy="183" r="4" fill="#FFD3E8"/><circle cx="120" cy="183" r="4" fill="#FFD3E8"/><circle cx="160" cy="183" r="4" fill="#FFD3E8"/><circle cx="200" cy="183" r="4" fill="#FFD3E8"/>
+              <rect x="34" y="194" width="14" height="22" rx="5" fill="#FFC93C" stroke="#E09A00" stroke-width="3"/>
+              <rect x="232" y="194" width="14" height="22" rx="5" fill="#FFC93C" stroke="#E09A00" stroke-width="3"/>
+            </svg>
+            <span class="item-label">bed</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 7 · Teddy Bear -->
+        <button class="item item-teddy" type="button" data-item="teddy" aria-label="Teddy bear">
+          <span class="item-art">
+            <svg viewBox="0 0 200 205" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="46" r="26" fill="#D9A066"/><circle cx="60" cy="46" r="14" fill="#F7D3A8"/>
+              <circle cx="140" cy="46" r="26" fill="#D9A066"/><circle cx="140" cy="46" r="14" fill="#F7D3A8"/>
+              <ellipse cx="66" cy="188" rx="26" ry="15" fill="#D9A066"/><ellipse cx="134" cy="188" rx="26" ry="15" fill="#D9A066"/>
+              <ellipse cx="66" cy="189" rx="12" ry="7" fill="#F7D3A8"/><ellipse cx="134" cy="189" rx="12" ry="7" fill="#F7D3A8"/>
+              <ellipse cx="100" cy="152" rx="52" ry="44" fill="#D9A066"/>
+              <ellipse cx="100" cy="160" rx="30" ry="26" fill="#F7D3A8"/>
+              <ellipse cx="44" cy="146" rx="20" ry="28" fill="#D9A066" transform="rotate(18 44 146)"/>
+              <ellipse cx="156" cy="146" rx="20" ry="28" fill="#D9A066" transform="rotate(-18 156 146)"/>
+              <circle cx="100" cy="88" r="54" fill="#D9A066"/>
+              <ellipse cx="100" cy="104" rx="30" ry="23" fill="#F7D3A8"/>
+              <path d="M96 130 L70 118 L70 144 Z" fill="#FF7EB6"/><path d="M104 130 L130 118 L130 144 Z" fill="#FF7EB6"/>
+              <circle cx="100" cy="131" r="9" fill="#FF9BCB" stroke="#E24B8D" stroke-width="3"/>
+              <circle cx="80" cy="84" r="10" fill="#fff"/><circle cx="80" cy="85.5" r="5.2" fill="#3B2414"/><circle cx="78.4" cy="83.5" r="1.9" fill="#fff"/>
+              <circle cx="120" cy="84" r="10" fill="#fff"/><circle cx="120" cy="85.5" r="5.2" fill="#3B2414"/><circle cx="118.4" cy="83.5" r="1.9" fill="#fff"/>
+              <ellipse cx="100" cy="100" rx="8" ry="6" fill="#5A3A22"/>
+              <path d="M100 106 Q100 116 88 113" fill="none" stroke="#5A3A22" stroke-width="4" stroke-linecap="round"/>
+              <path d="M100 106 Q100 116 112 113" fill="none" stroke="#5A3A22" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="60" cy="98" rx="8" ry="5" fill="#FF9FC4" opacity=".7"/>
+              <ellipse cx="140" cy="98" rx="8" ry="5" fill="#FF9FC4" opacity=".7"/>
+            </svg>
+            <span class="item-label">teddy bear</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 8 · Ribbon -->
+        <button class="item item-ribbon" type="button" data-item="ribbon" aria-label="Ribbon">
+          <span class="item-art">
+            <svg viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+              <path d="M96 100 L64 156 L90 150 L100 168 L110 104 Z" fill="#E24B8D"/>
+              <path d="M124 100 L156 156 L130 150 L120 168 L110 104 Z" fill="#E24B8D"/>
+              <path d="M108 84 C84 46 40 30 22 48 C6 64 16 100 44 104 C66 107 90 100 108 92 Z" fill="#FF7EB6" stroke="#E24B8D" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M112 84 C136 46 180 30 198 48 C214 64 204 100 176 104 C154 107 130 100 112 92 Z" fill="#FF7EB6" stroke="#E24B8D" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M52 62 C68 56 86 68 98 82" fill="none" stroke="#FFB3D9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M168 62 C152 56 134 68 122 82" fill="none" stroke="#FFB3D9" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="110" cy="86" rx="24" ry="27" fill="#FF9BCB" stroke="#E24B8D" stroke-width="4"/>
+              <circle cx="101" cy="84" r="6.5" fill="#fff"/><circle cx="101" cy="85.2" r="3.4" fill="#17325C"/><circle cx="99.9" cy="83.7" r="1.3" fill="#fff"/>
+              <circle cx="119" cy="84" r="6.5" fill="#fff"/><circle cx="119" cy="85.2" r="3.4" fill="#17325C"/><circle cx="117.9" cy="83.7" r="1.3" fill="#fff"/>
+              <ellipse cx="91" cy="92" rx="4" ry="2.6" fill="#FFE3F0" opacity=".9"/>
+              <ellipse cx="129" cy="92" rx="4" ry="2.6" fill="#FFE3F0" opacity=".9"/>
+              <path d="M105 92 Q110 98 115 92" fill="none" stroke="#8E1F47" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M40 24 L43 33 L52 36 L43 39 L40 48 L37 39 L28 36 L37 33 Z" fill="#FFE27A"/>
+              <path d="M184 22 L186 29 L193 31 L186 33 L184 40 L182 33 L175 31 L182 29 Z" fill="#FFE27A"/>
+              <path d="M110 6 L112 12 L118 14 L112 16 L110 22 L108 16 L102 14 L108 12 Z" fill="#FFFFFF"/>
+            </svg>
+            <span class="item-label">ribbon</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+      </div>
+
+      <div class="wordbar is-hint" id="wordbar" aria-live="polite">
+        <span class="wb-emoji" id="wbEmoji" aria-hidden="true">&#9757;&#65039;</span>
+        <span class="wb-text">
+          <span class="wb-word" id="wbWord">Tap a treasure!</span>
+          <span class="wb-sound" id="wbSound">Hear its name in English</span>
+        </span>
+      </div>
+
+      <div class="room-actions">
+        <button class="quiz-btn" id="quizBtn" type="button">&#127919; Play Quiz!</button>
+        <button class="change-btn" id="changeBtn" type="button">&#128260; Change buddy</button>
+      </div>
+
+      <button class="mic-card" id="micBtn" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">&#127908;</span>
+        <span class="mic-text">
+          <span class="mic-title">Bonus: Say a treasure!</span>
+          <span class="mic-sub" id="micSub">Grown-up: switch on Voice Try-It below first</span>
+        </span>
+      </button>
+      <p class="heard" id="heard" hidden></p>
+    </section>
+
+    <!-- ============ Grown-up tip (COPPA-safe) ============ -->
+    <section class="grownup" id="grownup" aria-label="Grown-up tip">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">&#128106;</span>
+        <div>
+          <p class="grownup-title">Grown-up Tip</p>
+          <p class="grownup-text">Stay nearby &amp; keep real names private!</p>
+        </div>
+      </div>
+
+      <label class="mic-toggle" for="micConsent">
+        <input type="checkbox" id="micConsent">
+        <span class="switch" aria-hidden="true"></span>
+        <span>Voice Try-It (microphone) &mdash; turn on for this visit</span>
+      </label>
+      <p class="mic-note" id="micNote">Optional. Uses your browser&rsquo;s speech tool for one short word. EGGMONG never records or stores audio.</p>
+
+      <details class="grownup-more" id="grownupDetails">
+        <summary>How Princess Room works</summary>
+        <ul>
+          <li>All voice clips are pre-recorded. Tapping a buddy or a treasure sends nothing from your device.</li>
+          <li>Voice Try-It is optional and off until a grown-up switches it on. It asks your browser&rsquo;s built-in speech recognition to catch one princess-room word (some browsers may use their own speech service). EGGMONG has no server, no accounts, no ads, and no tracking, and never receives or stores audio or transcripts.</li>
+          <li>Golden Rule: never tell a computer your real name, address, or secret password!</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Free interactive preview of EGGMONG Princess Room &mdash; a first look at what is coming next.</p>
+    <p>&copy; EGGMONG · Made with &#10084;&#65039; for little learners</p>
+  </footer>
+</div>
+
+<!-- milestone toast -->
+<div class="celebrate" id="toast" hidden aria-live="polite"><span id="toastText">&#127881; You found all 8 treasures!</span></div>
+
+<!-- ============ 4 · Royal Explorer celebration ============ -->
+<div class="celebration" id="celebration" hidden>
+  <div class="celeb-backdrop" id="celebBackdrop"></div>
+  <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
+    <div class="celeb-trophy" aria-hidden="true">&#128081;</div>
+    <p class="celeb-kicker">Badge Unlocked!</p>
+    <h2 class="celeb-title" id="celebTitle">Royal Explorer!</h2>
+    <p class="celeb-text" id="celebText">You found 8 of 8 princess treasures and earned 4 of 4 quiz stars!</p>
+    <p class="celeb-buddy">
+      <img id="celebBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+      <span><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</span>
+    </p>
+    <div class="celeb-actions">
+      <button class="celeb-btn primary" id="replayBtn" type="button">&#128257; Play Again</button>
+      <a class="celeb-btn secondary" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">&#128424;&#65039; Free Worksheets</a>
+    </div>
+    <button class="celeb-close" id="celebClose" type="button">Keep exploring the princess room</button>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

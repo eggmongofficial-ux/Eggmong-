@@ -2,9 +2,9 @@
    EGGMONG World hub — buddy picker for the homepage #sample section
    ------------------------------------------------------------
    Tapping a buddy highlights it and passes ?buddy=<id> to the
-   Ocean World and City & Vehicles links so the chosen buddy is
-   already picked on the next page. Kept in memory and the URL
-   only — nothing is stored on the device.
+   Ocean World, City & Vehicles and Princess Room links so the chosen
+   buddy is already picked on the next page. Kept in memory and the
+   URL only — nothing is stored on the device.
    ============================================================ */
 (function () {
   'use strict';
@@ -16,11 +16,13 @@
   var note = document.getElementById('buddyPickNote');
   var links = {
     ocean: hub.querySelector('[data-world-link="ocean"]'),
-    vehicles: hub.querySelector('[data-world-link="vehicles"]')
+    vehicles: hub.querySelector('[data-world-link="vehicles"]'),
+    princess: hub.querySelector('[data-world-link="princess"]')
   };
   var BASES = {
     ocean: './talk/ocean/',
-    vehicles: './talk/vehicles/'
+    vehicles: './talk/vehicles/',
+    princess: './talk/princess/'
   };
   var names = {};
 
