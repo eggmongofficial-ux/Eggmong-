@@ -388,6 +388,80 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .sample-pages img:last-child{transform:rotate(2.5deg) translateY(10px)}
 .lnk{font-size:.85rem; font-weight:700; text-decoration:none; border-bottom:2px solid var(--mint); padding-bottom:1px}
 
+/* ---------- ocean world · free interactive preview ---------- */
+.ocean-feature{
+  position:relative; overflow:hidden; isolation:isolate;
+  display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(20px,3.4vw,46px); align-items:center;
+  margin-bottom:clamp(24px,3.4vw,42px);
+  padding:clamp(24px,3.6vw,48px) clamp(22px,3.6vw,48px) clamp(46px,5.4vw,66px);
+  border-radius:26px; border:2px solid #0A4F7C;
+  color:#F4FBFF;
+  background:
+    radial-gradient(circle at 84% 10%, rgba(150,236,255,.42), transparent 46%),
+    linear-gradient(155deg, #0B5A8F 0%, #0E7AB8 42%, #17A6D4 76%, #2EC4B6 118%);
+  box-shadow:0 30px 54px -36px rgba(6,58,94,.9);
+}
+.ocean-waves{position:absolute; left:0; right:0; bottom:-1px; width:100%; height:clamp(46px,6vw,74px); z-index:-1; pointer-events:none}
+.ocean-copy{min-width:0; position:relative; z-index:1}
+.ocean-kicker{font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:#FFE08A; margin-bottom:.7rem}
+.ocean-feature h2{font-size:clamp(1.8rem,3.9vw,2.9rem); color:#fff; text-shadow:0 2px 0 rgba(6,58,94,.35); line-height:1.06}
+.ocean-wave{display:inline-block; margin-right:.12em}
+.ocean-pill{
+  display:inline-flex; align-items:center; gap:.4rem; margin-top:.85rem;
+  padding:.32rem .85rem; border-radius:999px;
+  background:#FFD24D; color:#3B2A00; border:2px solid #1E293B;
+  font-family:var(--display); font-size:.95rem; letter-spacing:.01em;
+  box-shadow:0 3px 0 #1E293B; transform:rotate(-1.4deg);
+}
+.ocean-sub{margin-top:.95rem; font-size:clamp(1rem,1.5vw,1.16rem); color:#EAF8FF; max-width:46ch; line-height:1.5}
+.ocean-points{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem}
+.ocean-points li{font-size:.76rem; font-weight:800; color:#053350; background:rgba(255,255,255,.92); border-radius:999px; padding:.3rem .72rem}
+.ocean-feature .cta-row{margin-top:1.25rem}
+.ocean-btn{background:var(--gold); color:#22190A; border-color:#1E293B; font-size:1.06rem; padding:.9em 1.55em; box-shadow:0 4px 0 #123A54}
+.ocean-btn:hover{box-shadow:0 5px 0 #123A54}
+.ocean-btn:active{box-shadow:0 1px 0 #123A54}
+.ocean-fine{margin-top:.9rem; font-size:.8rem; color:rgba(234,248,255,.85); line-height:1.5}
+
+.ocean-art{position:relative; min-width:0; z-index:1; display:grid; gap:16px; justify-items:center}
+.ocean-friends{display:flex; justify-content:center; align-items:flex-end}
+.ocean-friends img{
+  width:clamp(84px,11vw,124px); height:clamp(84px,11vw,124px); object-fit:contain;
+  background:#fff; border-radius:50%; border:4px solid #fff; padding:7px;
+  box-shadow:0 14px 24px -14px rgba(4,40,66,.85);
+}
+.ocean-friends img:nth-child(1){transform:rotate(-5deg) translateY(4px)}
+.ocean-friends img:nth-child(2){width:clamp(98px,13vw,146px); height:clamp(98px,13vw,146px); z-index:2; margin-inline:-14px}
+.ocean-friends img:nth-child(3){transform:rotate(5deg) translateY(4px)}
+.ocean-animals{display:grid; grid-template-columns:repeat(3,auto); gap:10px 12px; justify-content:center}
+.ocean-animals .oa{
+  display:grid; place-items:center;
+  width:clamp(46px,5.4vw,58px); height:clamp(46px,5.4vw,58px);
+  font-size:clamp(1.5rem,2.4vw,1.9rem); line-height:1;
+  background:rgba(255,255,255,.93); border-radius:16px;
+  box-shadow:0 5px 0 rgba(6,58,94,.35);
+  animation:oceanBob 3.4s ease-in-out infinite;
+}
+.ocean-animals .oa:nth-child(2n){animation-delay:-1.2s}
+.ocean-animals .oa:nth-child(3n){animation-delay:-2.1s}
+@keyframes oceanBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.ocean-bubble{
+  position:absolute; border-radius:50%; border:2px solid rgba(255,255,255,.55);
+  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.75), rgba(255,255,255,.08) 62%);
+  pointer-events:none; z-index:0; animation:oceanFloat 7s linear infinite;
+}
+.ob1{width:16px; height:16px; left:4%; bottom:12%; animation-delay:-1s}
+.ob2{width:10px; height:10px; left:14%; bottom:26%; animation-delay:-3.4s}
+.ob3{width:22px; height:22px; right:6%; bottom:18%; animation-delay:-5.2s}
+.ob4{width:12px; height:12px; right:20%; bottom:34%; animation-delay:-2.2s}
+@keyframes oceanFloat{0%{transform:translateY(0); opacity:0}12%{opacity:1}100%{transform:translateY(-120px); opacity:0}}
+@media (max-width:900px){
+  .ocean-feature{grid-template-columns:1fr; padding-bottom:clamp(42px,6vw,58px)}
+  .ocean-friends img{width:72px; height:72px; padding:5px}
+  .ocean-friends img:nth-child(2){width:86px; height:86px; margin-inline:-10px}
+  .ocean-animals{gap:8px 10px}
+  .ocean-animals .oa{width:42px; height:42px; font-size:1.35rem; border-radius:14px}
+}
+
 /* ---------- free 12-page sampler ---------- */
 .sampler-feature{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(22px,4vw,54px); align-items:center; background:#fff; border:1px solid var(--line); border-radius:26px; padding:clamp(20px,3vw,40px); box-shadow:0 26px 46px -36px rgba(30,41,59,.6); margin-bottom:clamp(30px,4.5vw,56px)}
 .sampler-copy{min-width:0}
