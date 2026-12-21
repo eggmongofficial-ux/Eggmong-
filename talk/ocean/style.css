@@ -77,7 +77,7 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 }
 
 /* ---------- hero / step 1 ---------- */
-.hero{text-align:center; padding-top:14px; scroll-margin-top:8px}
+.hero{text-align:center; padding-top:8px; scroll-margin-top:8px}
 .hero h1{
   font-family:var(--display); font-weight:400; margin:0;
   font-size:clamp(30px,9vw,40px); line-height:1.04; letter-spacing:-.005em;
@@ -92,7 +92,7 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 /* buddy speech bubble */
 .say{
   position:relative; z-index:5;
-  margin:14px auto 18px; max-width:440px; min-height:92px;
+  margin:12px auto 12px; max-width:440px; min-height:88px;
   display:flex; align-items:center; justify-content:center;
   padding:13px 18px;
   background:var(--white);
@@ -124,7 +124,7 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 /* section head */
 .section-head{
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
-  gap:6px 10px; margin:0 2px 10px; text-align:left;
+  gap:6px 10px; margin:0 2px 8px; text-align:left;
 }
 .step-title{
   display:flex; align-items:center; gap:7px;
@@ -199,7 +199,7 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 
 /* dive button */
 .dive-btn{
-  width:100%; margin-top:14px;
+  width:100%; margin-top:12px;
   display:flex; align-items:center; gap:12px; text-align:left;
   padding:13px 16px; border:0; border-radius:24px; cursor:pointer;
   color:#fff;
