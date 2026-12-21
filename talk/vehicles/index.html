@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>City &amp; Vehicles · EGGMONG City Explorer (Free Interactive Preview)</title>
+<meta name="description" content="Free interactive preview: pick 1 of 9 EGGMONG buddies, tap six city vehicles to hear English, and play Find the Vehicle! in simple English.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1565C0">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Free Interactive Preview</span>
+  </header>
+
+  <main>
+
+    <!-- ============ 1 · Pick your City Buddy ============ -->
+    <section class="hero" id="pick" aria-labelledby="page-title">
+      <h1 id="page-title">City &amp; Vehicles</h1>
+      <p class="hero-kicker">EGGMONG · Explore the City!</p>
+
+      <p class="say" id="pickSay" role="status" aria-live="polite">Hi friend! Pick a buddy to explore the city with you!</p>
+
+      <div class="section-head">
+        <h2 class="step-title" id="pick-title"><span class="step-num" aria-hidden="true">1</span> Pick Your City Buddy</h2>
+        <span class="picked-pill" id="pickedPill" hidden>Buddy: &mdash;</span>
+      </div>
+
+      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
+        <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
+          <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Eggmong</span>
+          <span class="buddy-role">Friendly leader</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Bemong, rainbow scarf">
+          <span class="buddy-pic"><img src="../../img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Bemong</span>
+          <span class="buddy-role">Rainbow scarf</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Qumong, pink bow">
+          <span class="buddy-pic"><img src="../../img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Qumong</span>
+          <span class="buddy-role">Pink bow</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Raramong, music fairy">
+          <span class="buddy-pic"><img src="../../img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Raramong</span>
+          <span class="buddy-role">Music fairy</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Shumong, flying robot">
+          <span class="buddy-pic"><img src="../../img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Shumong</span>
+          <span class="buddy-role">Flying robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Jjamong, curious builder">
+          <span class="buddy-pic"><img src="../../img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Jjamong</span>
+          <span class="buddy-role">Curious builder</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Byeolsarang, star friend">
+          <span class="buddy-pic"><img src="../../img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Byeolsarang</span>
+          <span class="buddy-role">Star friend</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Tamong, flying bus">
+          <span class="buddy-pic"><img src="../../img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Tamong</span>
+          <span class="buddy-role">Flying bus</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Rocco, smiley robot">
+          <span class="buddy-pic"><img src="../../img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Rocco</span>
+          <span class="buddy-role">Smiley robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+      </div>
+
+      <button class="dive-btn" id="diveBtn" type="button">
+        <span class="dive-emoji" aria-hidden="true">&#128663;</span>
+        <span class="dive-text">
+          <span class="dive-title" id="diveTitle">Explore the City!</span>
+          <span class="dive-sub" id="diveSub">Pick a buddy first &#9757;&#65039;</span>
+        </span>
+        <span class="dive-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- ============ 2 · Explore the City! ============ -->
+    <section class="city-sec" id="city" aria-labelledby="city-title">
+      <div class="section-head">
+        <h2 class="step-title" id="city-title"><span class="step-num" aria-hidden="true">2</span> Explore the City!</h2>
+        <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 6</span>
+      </div>
+
+      <div class="quiz-hud" id="quizHud" hidden>
+        <span class="quiz-hud-title">&#127919; Find the Vehicle!</span>
+        <span class="quiz-hud-round" id="quizRound">Round 1 / 3</span>
+        <span class="quiz-hud-stars" id="quizStars" aria-label="Quiz stars">&#9734;&#9734;&#9734;</span>
+      </div>
+
+      <p class="say say-city" id="citySay" role="status" aria-live="polite">Pick a buddy, then let&rsquo;s explore the city! Tap a vehicle to hear its name.</p>
+
+      <div class="city" id="cityStage">
+        <div class="sun" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false">
+            <circle cx="50" cy="50" r="42" fill="#FFE27A" opacity=".32"/>
+            <g class="sun-rays" stroke="#FFD84D" stroke-width="7" stroke-linecap="round">
+              <path d="M50 4 L50 14"/><path d="M50 86 L50 96"/>
+              <path d="M4 50 L14 50"/><path d="M86 50 L96 50"/>
+              <path d="M17 17 L24 24"/><path d="M76 76 L83 83"/>
+              <path d="M83 17 L76 24"/><path d="M24 76 L17 83"/>
+            </g>
+            <circle cx="50" cy="50" r="27" fill="#FFD84D"/>
+            <circle cx="50" cy="50" r="19" fill="#FFE27A" opacity=".55"/>
+          </svg>
+        </div>
+
+        <div class="cloud c1" aria-hidden="true">
+          <svg viewBox="0 0 120 56" focusable="false"><g fill="#FFFFFF"><circle cx="34" cy="36" r="19"/><circle cx="60" cy="25" r="23"/><circle cx="88" cy="36" r="17"/><rect x="20" y="34" width="82" height="21" rx="10.5"/></g></svg>
+        </div>
+        <div class="cloud c2" aria-hidden="true">
+          <svg viewBox="0 0 120 56" focusable="false"><g fill="#FFFFFF"><circle cx="38" cy="36" r="17"/><circle cx="64" cy="26" r="21"/><circle cx="88" cy="37" r="15"/><rect x="26" y="34" width="76" height="20" rx="10"/></g></svg>
+        </div>
+        <div class="cloud c3" aria-hidden="true">
+          <svg viewBox="0 0 120 56" focusable="false"><g fill="#FFFFFF"><circle cx="40" cy="36" r="16"/><circle cx="64" cy="28" r="20"/><circle cx="86" cy="38" r="14"/><rect x="28" y="34" width="72" height="19" rx="9.5"/></g></svg>
+        </div>
+
+        <!-- city skyline -->
+        <div class="skyline" aria-hidden="true">
+  <svg viewBox="0 0 360 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <!-- back row (soft) -->
+    <rect x="0" y="58" width="34" height="74" fill="#C7E4F7"/>
+    <rect x="38" y="80" width="22" height="52" fill="#D5ECF9"/>
+    <rect x="176" y="50" width="30" height="82" fill="#CBE6F6"/>
+    <rect x="262" y="64" width="36" height="68" fill="#D0E9F8"/>
+    <rect x="336" y="60" width="24" height="72" fill="#C7E4F7"/>
+    <!-- front row -->
+    <rect x="4" y="70" width="36" height="62" fill="#FFD3B6"/>
+    <rect x="2" y="64" width="40" height="8" rx="2" fill="#F4B48E"/>
+    <rect x="10.0" y="79" width="9" height="10" rx="2" fill="#FFF3E8"/>
+    <rect x="25.0" y="79" width="9" height="10" rx="2" fill="#FFF3E8"/>
+    <rect x="10.0" y="94" width="9" height="10" rx="2" fill="#FFF3E8"/>
+    <rect x="25.0" y="94" width="9" height="10" rx="2" fill="#FFF3E8"/>
+    <rect x="10.0" y="109" width="9" height="10" rx="2" fill="#FFF3E8"/>
+    <rect x="25.0" y="109" width="9" height="10" rx="2" fill="#FFF3E8"/>
+    <rect x="44" y="44" width="40" height="88" fill="#B5E3F5"/>
+    <rect x="40" y="38" width="48" height="8" rx="2" fill="#8CCDE8"/>
+    <rect x="66" y="22" width="3" height="16" fill="#8CCDE8"/>
+    <rect x="48.0" y="53" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="60.0" y="53" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="72.0" y="53" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="48.0" y="69" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="60.0" y="69" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="72.0" y="69" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="48.0" y="85" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="60.0" y="85" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="72.0" y="85" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="48.0" y="101" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="60.0" y="101" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="72.0" y="101" width="8" height="10" rx="2" fill="#F2FBFF"/>
+    <rect x="88" y="76" width="30" height="56" fill="#FFE28A"/>
+    <rect x="86" y="70" width="34" height="8" rx="2" fill="#F5C34F"/>
+    <rect x="92.0" y="85" width="8" height="10" rx="2" fill="#FFF9E0"/>
+    <rect x="106.0" y="85" width="8" height="10" rx="2" fill="#FFF9E0"/>
+    <rect x="92.0" y="100" width="8" height="10" rx="2" fill="#FFF9E0"/>
+    <rect x="106.0" y="100" width="8" height="10" rx="2" fill="#FFF9E0"/>
+    <rect x="92.0" y="115" width="8" height="10" rx="2" fill="#FFF9E0"/>
+    <rect x="106.0" y="115" width="8" height="10" rx="2" fill="#FFF9E0"/>
+    <rect x="122" y="34" width="44" height="98" fill="#C9C2FF"/>
+    <polygon points="118,34 144.0,12 170,34" fill="#A79DF0"/>
+    <rect x="125.5" y="43" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="139.5" y="43" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="153.5" y="43" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="125.5" y="59" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="139.5" y="59" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="153.5" y="59" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="125.5" y="75" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="139.5" y="75" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="153.5" y="75" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="125.5" y="91" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="139.5" y="91" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="153.5" y="91" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="125.5" y="107" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="139.5" y="107" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="153.5" y="107" width="9" height="10" rx="2" fill="#F0EDFF"/>
+    <rect x="170" y="62" width="34" height="70" fill="#A8E6CF"/>
+    <rect x="168" y="56" width="38" height="8" rx="2" fill="#7FD3B5"/>
+    <rect x="175.0" y="71" width="9" height="10" rx="2" fill="#E9FFF7"/>
+    <rect x="190.0" y="71" width="9" height="10" rx="2" fill="#E9FFF7"/>
+    <rect x="175.0" y="87" width="9" height="10" rx="2" fill="#E9FFF7"/>
+    <rect x="190.0" y="87" width="9" height="10" rx="2" fill="#E9FFF7"/>
+    <rect x="175.0" y="103" width="9" height="10" rx="2" fill="#E9FFF7"/>
+    <rect x="190.0" y="103" width="9" height="10" rx="2" fill="#E9FFF7"/>
+    <rect x="208" y="26" width="46" height="106" fill="#FFB5C9"/>
+    <polygon points="204,26 231.0,4 258,26" fill="#F58FAE"/>
+    <rect x="212.5" y="35" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="226.5" y="35" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="240.5" y="35" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="212.5" y="51" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="226.5" y="51" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="240.5" y="51" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="212.5" y="67" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="226.5" y="67" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="240.5" y="67" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="212.5" y="83" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="226.5" y="83" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="240.5" y="83" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="212.5" y="99" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="226.5" y="99" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="240.5" y="99" width="9" height="10" rx="2" fill="#FFE9F0"/>
+    <rect x="258" y="58" width="34" height="74" fill="#9FD3FF"/>
+    <rect x="256" y="52" width="38" height="8" rx="2" fill="#78B9F0"/>
+    <rect x="263.0" y="67" width="9" height="10" rx="2" fill="#EAF6FF"/>
+    <rect x="278.0" y="67" width="9" height="10" rx="2" fill="#EAF6FF"/>
+    <rect x="263.0" y="83" width="9" height="10" rx="2" fill="#EAF6FF"/>
+    <rect x="278.0" y="83" width="9" height="10" rx="2" fill="#EAF6FF"/>
+    <rect x="263.0" y="99" width="9" height="10" rx="2" fill="#EAF6FF"/>
+    <rect x="278.0" y="99" width="9" height="10" rx="2" fill="#EAF6FF"/>
+    <rect x="296" y="42" width="38" height="90" fill="#FFCF87"/>
+    <rect x="294" y="36" width="42" height="8" rx="2" fill="#F0AE5A"/>
+    <rect x="299.0" y="51" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="311.0" y="51" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="323.0" y="51" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="299.0" y="67" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="311.0" y="67" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="323.0" y="67" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="299.0" y="83" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="311.0" y="83" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="323.0" y="83" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="299.0" y="99" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="311.0" y="99" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="323.0" y="99" width="8" height="10" rx="2" fill="#FFF4DF"/>
+    <rect x="338" y="74" width="22" height="58" fill="#BDE7C4"/>
+    <rect x="336" y="68" width="26" height="8" rx="2" fill="#8CD3A0"/>
+    <rect x="340.5" y="83" width="7" height="10" rx="2" fill="#F0FFF2"/>
+    <rect x="350.5" y="83" width="7" height="10" rx="2" fill="#F0FFF2"/>
+    <rect x="340.5" y="98" width="7" height="10" rx="2" fill="#F0FFF2"/>
+    <rect x="350.5" y="98" width="7" height="10" rx="2" fill="#F0FFF2"/>
+    <rect x="340.5" y="113" width="7" height="10" rx="2" fill="#F0FFF2"/>
+    <rect x="350.5" y="113" width="7" height="10" rx="2" fill="#F0FFF2"/>
+    <rect x="0" y="128" width="360" height="4" fill="#E8D7BA"/>
+  </svg>
+        </div>
+
+        <div class="road-mark rm-top" aria-hidden="true"></div>
+        <div class="road-mark rm-mid" aria-hidden="true"></div>
+        <div class="road-mark rm-bot" aria-hidden="true"></div>
+
+        <!-- rail track -->
+        <div class="tracks" aria-hidden="true">
+          <svg viewBox="0 0 360 86" preserveAspectRatio="none" focusable="false">
+            <g fill="#6E5338">
+              <rect x="2" y="33" width="11" height="33" rx="2"/>
+              <rect x="26" y="33" width="11" height="33" rx="2"/>
+              <rect x="50" y="33" width="11" height="33" rx="2"/>
+              <rect x="74" y="33" width="11" height="33" rx="2"/>
+              <rect x="98" y="33" width="11" height="33" rx="2"/>
+              <rect x="122" y="33" width="11" height="33" rx="2"/>
+              <rect x="146" y="33" width="11" height="33" rx="2"/>
+              <rect x="170" y="33" width="11" height="33" rx="2"/>
+              <rect x="194" y="33" width="11" height="33" rx="2"/>
+              <rect x="218" y="33" width="11" height="33" rx="2"/>
+              <rect x="242" y="33" width="11" height="33" rx="2"/>
+              <rect x="266" y="33" width="11" height="33" rx="2"/>
+              <rect x="290" y="33" width="11" height="33" rx="2"/>
+              <rect x="314" y="33" width="11" height="33" rx="2"/>
+              <rect x="338" y="33" width="11" height="33" rx="2"/>
+            </g>
+            <rect x="0" y="29" width="360" height="9" rx="2" fill="#DCE4EE"/>
+            <rect x="0" y="30.5" width="360" height="3" fill="#FFFFFF" opacity=".75"/>
+            <rect x="0" y="36" width="360" height="3" fill="#98A4B4"/>
+          </svg>
+        </div>
+
+        <!-- chosen buddy rides here -->
+        <div class="buddy-float" id="buddyFloat" aria-hidden="true">
+          <div class="bf-frame">
+            <img id="buddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+          </div>
+          <span class="buddy-tag" id="buddyTag">Buddy</span>
+        </div>
+
+        <!-- 6 tappable vehicles -->
+        <button class="vehicle vehicle-airplane" type="button" data-vehicle="airplane" aria-label="Airplane">
+          <span class="vehicle-art">
+            <svg viewBox="0 0 280 172" aria-hidden="true" focusable="false">
+              <defs><clipPath id="planeClip"><ellipse cx="136" cy="90" rx="112" ry="40"/></clipPath></defs>
+              <!-- tail fin -->
+              <path d="M50 70 C46 42 54 18 66 6 C96 16 116 40 124 70 Z" fill="#FF5A5F"/>
+              <path d="M68 30 C82 34 94 44 102 58" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+              <!-- tail stabilizer -->
+              <path d="M62 92 C42 84 20 82 4 86 C10 94 22 100 36 100 C46 100 56 97 64 94 Z" fill="#FF5A5F"/>
+              <!-- fuselage -->
+              <ellipse cx="136" cy="90" rx="112" ry="40" fill="#F4F8FF"/>
+              <g clip-path="url(#planeClip)">
+                <rect x="20" y="108" width="236" height="10" fill="#FFC93C"/>
+                <rect x="20" y="118" width="236" height="14" fill="#D8E4F5" opacity=".85"/>
+              </g>
+              <!-- passenger windows -->
+              <circle cx="112" cy="76" r="7.5" fill="#9FD9FF"/>
+              <circle cx="110" cy="74" r="2.2" fill="#FFFFFF" opacity=".85"/>
+              <circle cx="136" cy="76" r="7.5" fill="#9FD9FF"/>
+              <circle cx="134" cy="74" r="2.2" fill="#FFFFFF" opacity=".85"/>
+              <circle cx="160" cy="76" r="7.5" fill="#9FD9FF"/>
+              <circle cx="158" cy="74" r="2.2" fill="#FFFFFF" opacity=".85"/>
+              <!-- cockpit window -->
+              <rect x="190" y="62" width="54" height="34" rx="17" fill="#BFE9FF"/>
+              <circle cx="208" cy="79" r="9.5" fill="#fff"/><circle cx="208" cy="80.5" r="5" fill="#17325C"/><circle cx="206" cy="78.5" r="1.9" fill="#fff"/>
+              <circle cx="232" cy="79" r="9.5" fill="#fff"/><circle cx="232" cy="80.5" r="5" fill="#17325C"/><circle cx="230" cy="78.5" r="1.9" fill="#fff"/>
+              <!-- cheeks + smile -->
+              <circle cx="194" cy="99" r="4.8" fill="#FFB3AA" opacity=".9"/>
+              <circle cx="240" cy="99" r="4.8" fill="#FFB3AA" opacity=".9"/>
+              <path d="M210 99 Q221 109 234 99" fill="none" stroke="#17325C" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- main wing -->
+              <path d="M96 112 C120 110 158 116 186 128 C190 138 178 148 160 148 C132 148 104 134 88 118 Z" fill="#3D8BFF"/>
+              <path d="M106 118 C130 122 156 130 176 138" fill="none" stroke="#7FB4FF" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+              <path d="M170 134 C180 138 182 144 176 147" fill="none" stroke="#FFC93C" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <span class="vehicle-label">airplane</span>
+          </span>
+          <span class="vehicle-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <button class="vehicle vehicle-car" type="button" data-vehicle="car" aria-label="Car">
+          <span class="vehicle-art">
+            <svg viewBox="0 0 240 142" aria-hidden="true" focusable="false">
+              <!-- body -->
+              <rect x="14" y="62" width="212" height="54" rx="26" fill="#FF5A5F"/>
+              <!-- cabin -->
+              <path d="M56 66 C64 40 84 26 112 26 L136 26 C160 26 178 42 188 66 Z" fill="#E43B44"/>
+              <!-- windshield -->
+              <path d="M74 62 C80 46 92 36 108 34 L152 34 C164 38 174 48 180 62 Z" fill="#C9EEFF"/>
+              <!-- eyes -->
+              <circle cx="112" cy="50" r="9.5" fill="#fff"/><circle cx="112" cy="51.5" r="5" fill="#17325C"/><circle cx="110" cy="49.5" r="1.9" fill="#fff"/>
+              <circle cx="142" cy="50" r="9.5" fill="#fff"/><circle cx="142" cy="51.5" r="5" fill="#17325C"/><circle cx="140" cy="49.5" r="1.9" fill="#fff"/>
+              <!-- cheeks + smile -->
+              <circle cx="86" cy="88" r="6" fill="#FFB0AA" opacity=".9"/>
+              <circle cx="168" cy="88" r="6" fill="#FFB0AA" opacity=".9"/>
+              <path d="M101 90 Q127 106 153 90" fill="none" stroke="#8E1F27" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- lights -->
+              <circle cx="214" cy="82" r="8" fill="#FFE27A"/>
+              <circle cx="214" cy="82" r="3.5" fill="#FFF9D6"/>
+              <rect x="15" y="78" width="6" height="12" rx="3" fill="#FFD166"/>
+              <!-- bumpers -->
+              <rect x="198" y="102" width="30" height="12" rx="6" fill="#E8EEF6"/>
+              <rect x="12" y="102" width="26" height="12" rx="6" fill="#E8EEF6"/>
+              <!-- wheels -->
+              <circle cx="66" cy="112" r="25" fill="#2A3142"/><circle cx="66" cy="112" r="11" fill="#D7DEE8"/><circle cx="66" cy="112" r="4.5" fill="#8C97A8"/>
+              <circle cx="176" cy="112" r="25" fill="#2A3142"/><circle cx="176" cy="112" r="11" fill="#D7DEE8"/><circle cx="176" cy="112" r="4.5" fill="#8C97A8"/>
+            </svg>
+            <span class="vehicle-label">car</span>
+          </span>
+          <span class="vehicle-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <button class="vehicle vehicle-bus" type="button" data-vehicle="bus" aria-label="Bus">
+          <span class="vehicle-art">
+            <svg viewBox="0 0 260 142" aria-hidden="true" focusable="false">
+              <!-- body -->
+              <rect x="10" y="28" width="224" height="86" rx="18" fill="#FFC93C"/>
+              <path d="M24 31 L220 31" stroke="#FFE38A" stroke-width="6" stroke-linecap="round"/>
+              <!-- school bus sign -->
+              <rect x="90" y="12" width="64" height="17" rx="5" fill="#2B3142"/>
+              <text x="122" y="25" text-anchor="middle" font-family="JuaWeb, Jua, Arial, sans-serif" font-size="10.5" fill="#FFD84D">SCHOOL BUS</text>
+              <!-- windows -->
+              <rect x="24" y="40" width="36" height="34" rx="7" fill="#C9EEFF"/>
+              <rect x="66" y="40" width="36" height="34" rx="7" fill="#C9EEFF"/>
+              <rect x="108" y="40" width="36" height="34" rx="7" fill="#C9EEFF"/>
+              <path d="M32 68 L44 46 M74 68 L86 46 M116 68 L128 46" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+              <!-- windshield -->
+              <rect x="152" y="40" width="70" height="38" rx="12" fill="#C9EEFF"/>
+              <circle cx="171" cy="58" r="9.5" fill="#fff"/><circle cx="171" cy="59.5" r="5" fill="#17325C"/><circle cx="169" cy="57.5" r="1.9" fill="#fff"/>
+              <circle cx="203" cy="58" r="9.5" fill="#fff"/><circle cx="203" cy="59.5" r="5" fill="#17325C"/><circle cx="201" cy="57.5" r="1.9" fill="#fff"/>
+              <!-- black stripe -->
+              <rect x="10" y="84" width="224" height="9" fill="#2B3142"/>
+              <!-- cheeks + smile -->
+              <circle cx="176" cy="100" r="5" fill="#FF9E9E" opacity=".85"/>
+              <circle cx="228" cy="100" r="4.4" fill="#FF9E9E" opacity=".85"/>
+              <path d="M188 99 Q207 111 224 99" fill="none" stroke="#7A4A00" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- lights + bumpers -->
+              <circle cx="226" cy="78" r="5.5" fill="#FFF3B0"/>
+              <rect x="226" y="105" width="28" height="11" rx="5.5" fill="#2B3142"/>
+              <rect x="2" y="105" width="24" height="11" rx="5.5" fill="#2B3142"/>
+              <!-- wheels -->
+              <circle cx="58" cy="112" r="24" fill="#2A3142"/><circle cx="58" cy="112" r="10.5" fill="#D7DEE8"/><circle cx="58" cy="112" r="4.3" fill="#8C97A8"/>
+              <circle cx="190" cy="112" r="24" fill="#2A3142"/><circle cx="190" cy="112" r="10.5" fill="#D7DEE8"/><circle cx="190" cy="112" r="4.3" fill="#8C97A8"/>
+            </svg>
+            <span class="vehicle-label">bus</span>
+          </span>
+          <span class="vehicle-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <button class="vehicle vehicle-firetruck" type="button" data-vehicle="firetruck" aria-label="Fire truck">
+          <span class="vehicle-art">
+            <svg viewBox="0 0 280 152" aria-hidden="true" focusable="false">
+              <!-- rear box -->
+              <rect x="10" y="42" width="162" height="78" rx="12" fill="#FF4D4D"/>
+              <rect x="60" y="52" width="46" height="56" rx="7" fill="#FF6B6B"/>
+              <rect x="112" y="52" width="46" height="56" rx="7" fill="#FF6B6B"/>
+              <!-- hose coil + handles -->
+              <circle cx="34" cy="68" r="14" fill="#FFE9A8"/><circle cx="34" cy="68" r="8" fill="#FF4D4D"/><circle cx="34" cy="68" r="3.5" fill="#FFE9A8"/>
+              <rect x="74" y="62" width="18" height="5" rx="2.5" fill="#FFE9A8"/>
+              <rect x="126" y="62" width="18" height="5" rx="2.5" fill="#FFE9A8"/>
+              <!-- ladder -->
+              <rect x="16" y="26" width="152" height="5" rx="2.5" fill="#E6EDF5"/>
+              <rect x="16" y="36" width="152" height="5" rx="2.5" fill="#E6EDF5"/>
+              <g fill="#C7D2E0">
+                <rect x="28" y="26" width="4" height="15" rx="1.5"/><rect x="50" y="26" width="4" height="15" rx="1.5"/>
+                <rect x="72" y="26" width="4" height="15" rx="1.5"/><rect x="94" y="26" width="4" height="15" rx="1.5"/>
+                <rect x="116" y="26" width="4" height="15" rx="1.5"/><rect x="138" y="26" width="4" height="15" rx="1.5"/>
+                <rect x="156" y="26" width="4" height="15" rx="1.5"/>
+              </g>
+              <!-- cab -->
+              <rect x="166" y="52" width="102" height="68" rx="16" fill="#FF6B6B"/>
+              <!-- light bar -->
+              <rect x="194" y="38" width="50" height="14" rx="7" fill="#2B3142"/>
+              <circle cx="207" cy="45" r="6.5" fill="#FF3B3B"/><circle cx="231" cy="45" r="6.5" fill="#3B82F6"/>
+              <!-- windshield -->
+              <rect x="184" y="56" width="72" height="34" rx="11" fill="#C9EEFF"/>
+              <circle cx="206" cy="72" r="9" fill="#fff"/><circle cx="206" cy="73.5" r="4.8" fill="#17325C"/><circle cx="204" cy="71.5" r="1.8" fill="#fff"/>
+              <circle cx="236" cy="72" r="9" fill="#fff"/><circle cx="236" cy="73.5" r="4.8" fill="#17325C"/><circle cx="234" cy="71.5" r="1.8" fill="#fff"/>
+              <!-- yellow stripe -->
+              <rect x="10" y="92" width="162" height="9" rx="3" fill="#FFD166"/>
+              <!-- cheeks + smile -->
+              <circle cx="192" cy="100" r="5.5" fill="#FFB3AA" opacity=".9"/>
+              <circle cx="250" cy="100" r="5.5" fill="#FFB3AA" opacity=".9"/>
+              <path d="M206 98 Q221 110 236 98" fill="none" stroke="#8E1F27" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- lights + bumpers -->
+              <circle cx="262" cy="88" r="7" fill="#FFE27A"/>
+              <rect x="250" y="106" width="28" height="12" rx="6" fill="#2B3142"/>
+              <rect x="4" y="106" width="24" height="12" rx="6" fill="#2B3142"/>
+              <!-- wheels -->
+              <circle cx="76" cy="122" r="25" fill="#2A3142"/><circle cx="76" cy="122" r="11" fill="#D7DEE8"/><circle cx="76" cy="122" r="4.5" fill="#8C97A8"/>
+              <circle cx="204" cy="122" r="25" fill="#2A3142"/><circle cx="204" cy="122" r="11" fill="#D7DEE8"/><circle cx="204" cy="122" r="4.5" fill="#8C97A8"/>
+            </svg>
+            <span class="vehicle-label">fire truck</span>
+          </span>
+          <span class="vehicle-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <button class="vehicle vehicle-policecar" type="button" data-vehicle="policecar" aria-label="Police car">
+          <span class="vehicle-art">
+            <svg viewBox="0 0 240 142" aria-hidden="true" focusable="false">
+              <!-- body -->
+              <rect x="14" y="62" width="212" height="54" rx="26" fill="#EEF4FF"/>
+              <!-- cabin -->
+              <path d="M56 66 C64 40 84 26 112 26 L136 26 C160 26 178 42 188 66 Z" fill="#2F6FE0"/>
+              <!-- light bar -->
+              <rect x="94" y="12" width="52" height="14" rx="7" fill="#2B3142"/>
+              <circle cx="107" cy="19" r="6" fill="#FF3B3B"/><circle cx="133" cy="19" r="6" fill="#3B82F6"/>
+              <!-- windshield -->
+              <path d="M74 62 C80 46 92 36 108 34 L152 34 C164 38 174 48 180 62 Z" fill="#C9EEFF"/>
+              <circle cx="112" cy="50" r="9.5" fill="#fff"/><circle cx="112" cy="51.5" r="5" fill="#17325C"/><circle cx="110" cy="49.5" r="1.9" fill="#fff"/>
+              <circle cx="142" cy="50" r="9.5" fill="#fff"/><circle cx="142" cy="51.5" r="5" fill="#17325C"/><circle cx="140" cy="49.5" r="1.9" fill="#fff"/>
+              <!-- cheeks + smile -->
+              <circle cx="84" cy="88" r="6" fill="#FFB0AA" opacity=".9"/>
+              <circle cx="170" cy="88" r="6" fill="#FFB0AA" opacity=".9"/>
+              <path d="M101 88 Q127 104 153 88" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- gold badge -->
+              <path d="M52 73 L54.9 80.1 L62.5 81 L56.6 86 L58.5 93.5 L52 89.5 L45.5 93.5 L47.4 86 L41.5 81 L49.1 80.1 Z" fill="#FFC93C"/>
+              <!-- blue rocker stripe -->
+              <rect x="18" y="104" width="204" height="9" rx="4.5" fill="#2F6FE0"/>
+              <!-- lights -->
+              <circle cx="214" cy="82" r="8" fill="#FFE27A"/>
+              <circle cx="214" cy="82" r="3.5" fill="#FFF9D6"/>
+              <!-- bumpers -->
+              <rect x="198" y="102" width="30" height="12" rx="6" fill="#2B3142"/>
+              <rect x="12" y="102" width="26" height="12" rx="6" fill="#2B3142"/>
+              <!-- wheels -->
+              <circle cx="66" cy="112" r="25" fill="#2A3142"/><circle cx="66" cy="112" r="11" fill="#D7DEE8"/><circle cx="66" cy="112" r="4.5" fill="#8C97A8"/>
+              <circle cx="176" cy="112" r="25" fill="#2A3142"/><circle cx="176" cy="112" r="11" fill="#D7DEE8"/><circle cx="176" cy="112" r="4.5" fill="#8C97A8"/>
+            </svg>
+            <span class="vehicle-label">police car</span>
+          </span>
+          <span class="vehicle-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <button class="vehicle vehicle-train" type="button" data-vehicle="train" aria-label="Train">
+          <span class="vehicle-art">
+            <svg viewBox="0 0 300 124" aria-hidden="true" focusable="false">
+              <defs><clipPath id="trainClip"><rect x="14" y="34" width="266" height="60" rx="30"/></clipPath></defs>
+              <!-- steam puffs -->
+              <g fill="#FFFFFF" opacity=".92">
+                <circle cx="34" cy="24" r="9"/><circle cx="20" cy="16" r="6"/><circle cx="48" cy="14" r="5.5"/>
+              </g>
+              <!-- pantograph -->
+              <path d="M132 30 L146 12 L180 12 L170 30" fill="none" stroke="#2B3142" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <rect x="138" y="8" width="50" height="5" rx="2.5" fill="#2B3142"/>
+              <!-- body -->
+              <rect x="14" y="34" width="266" height="60" rx="30" fill="#3D8BFF"/>
+              <path d="M48 41 C84 37 176 37 214 41" fill="none" stroke="#7FB4FF" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+              <!-- windows -->
+              <rect x="34" y="46" width="32" height="22" rx="8" fill="#C9EEFF"/>
+              <rect x="74" y="46" width="32" height="22" rx="8" fill="#C9EEFF"/>
+              <rect x="114" y="46" width="32" height="22" rx="8" fill="#C9EEFF"/>
+              <rect x="154" y="46" width="32" height="22" rx="8" fill="#C9EEFF"/>
+              <path d="M42 64 L52 49 M82 64 L92 49 M122 64 L132 49 M162 64 L172 49" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+              <!-- windshield -->
+              <rect x="202" y="42" width="66" height="32" rx="14" fill="#C9EEFF"/>
+              <circle cx="222" cy="58" r="9.5" fill="#fff"/><circle cx="222" cy="59.5" r="5" fill="#17325C"/><circle cx="220" cy="57.5" r="1.9" fill="#fff"/>
+              <circle cx="250" cy="58" r="9.5" fill="#fff"/><circle cx="250" cy="59.5" r="5" fill="#17325C"/><circle cx="248" cy="57.5" r="1.9" fill="#fff"/>
+              <!-- skirt stripe -->
+              <g clip-path="url(#trainClip)">
+                <rect x="14" y="82" width="266" height="8" fill="#FFFFFF" opacity=".92"/>
+                <rect x="14" y="90" width="266" height="4" fill="#FF6B6B" opacity=".9"/>
+              </g>
+              <!-- cheeks + smile -->
+              <circle cx="213" cy="78" r="4.5" fill="#FFB0C4" opacity=".85"/>
+              <circle cx="259" cy="78" r="4.5" fill="#FFB0C4" opacity=".85"/>
+              <path d="M224 76 Q236 86 248 76" fill="none" stroke="#17325C" stroke-width="4" stroke-linecap="round"/>
+              <!-- headlight -->
+              <circle cx="271" cy="78" r="5.2" fill="#FFE27A"/>
+              <!-- wheels -->
+              <g fill="#2A3142">
+                <circle cx="58" cy="104" r="15"/><circle cx="88" cy="104" r="15"/>
+                <circle cx="196" cy="104" r="15"/><circle cx="226" cy="104" r="15"/>
+              </g>
+              <g fill="#D7DEE8">
+                <circle cx="58" cy="104" r="6"/><circle cx="88" cy="104" r="6"/>
+                <circle cx="196" cy="104" r="6"/><circle cx="226" cy="104" r="6"/>
+              </g>
+              <g fill="#8C97A8">
+                <circle cx="58" cy="104" r="2.5"/><circle cx="88" cy="104" r="2.5"/>
+                <circle cx="196" cy="104" r="2.5"/><circle cx="226" cy="104" r="2.5"/>
+              </g>
+            </svg>
+            <span class="vehicle-label">train</span>
+          </span>
+          <span class="vehicle-star" aria-hidden="true">&#9733;</span>
+        </button>
+      </div>
+
+      <div class="wordbar is-hint" id="wordbar" aria-live="polite">
+        <span class="wb-emoji" id="wbEmoji" aria-hidden="true">&#9757;&#65039;</span>
+        <span class="wb-text">
+          <span class="wb-word" id="wbWord">Tap a vehicle!</span>
+          <span class="wb-sound" id="wbSound">Hear its name in English</span>
+        </span>
+      </div>
+
+      <div class="city-actions">
+        <button class="quiz-btn" id="quizBtn" type="button">&#127919; Play Quiz!</button>
+        <button class="change-btn" id="changeBtn" type="button">&#128260; Change buddy</button>
+      </div>
+
+      <button class="mic-card" id="micBtn" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">&#127908;</span>
+        <span class="mic-text">
+          <span class="mic-title">Bonus: Say a vehicle!</span>
+          <span class="mic-sub" id="micSub">Grown-up: switch on Voice Try-It below first</span>
+        </span>
+      </button>
+      <p class="heard" id="heard" hidden></p>
+    </section>
+
+    <!-- ============ Grown-up tip (COPPA-safe) ============ -->
+    <section class="grownup" id="grownup" aria-label="Grown-up tip">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">&#128106;</span>
+        <div>
+          <p class="grownup-title">Grown-up Tip</p>
+          <p class="grownup-text">Stay nearby &amp; keep real names private!</p>
+        </div>
+      </div>
+
+      <label class="mic-toggle" for="micConsent">
+        <input type="checkbox" id="micConsent">
+        <span class="switch" aria-hidden="true"></span>
+        <span>Voice Try-It (microphone) &mdash; turn on for this visit</span>
+      </label>
+      <p class="mic-note" id="micNote">Optional. Uses your browser&rsquo;s speech tool for one short word. EGGMONG never records or stores audio.</p>
+
+      <details class="grownup-more" id="grownupDetails">
+        <summary>How City &amp; Vehicles works</summary>
+        <ul>
+          <li>All voice clips are pre-recorded. Tapping a buddy or a vehicle sends nothing from your device.</li>
+          <li>Voice Try-It is optional and off until a grown-up switches it on. It asks your browser&rsquo;s built-in speech recognition to catch one vehicle word (some browsers may use their own speech service). EGGMONG has no server, no accounts, no ads, and no tracking, and never receives or stores audio or transcripts.</li>
+          <li>Golden Rule: never tell a computer your real name, address, or secret password!</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Free interactive preview of EGGMONG City &amp; Vehicles &mdash; a first look at what is coming next.</p>
+    <p>&copy; EGGMONG · Made with &#10084;&#65039; for little learners</p>
+  </footer>
+</div>
+
+<!-- milestone toast -->
+<div class="celebrate" id="toast" hidden aria-live="polite"><span id="toastText">&#127881; You found all 6 vehicles!</span></div>
+
+<!-- ============ 4 · City Explorer celebration ============ -->
+<div class="celebration" id="celebration" hidden>
+  <div class="celeb-backdrop" id="celebBackdrop"></div>
+  <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
+    <div class="celeb-trophy" aria-hidden="true">&#127942;</div>
+    <p class="celeb-kicker">Badge Unlocked!</p>
+    <h2 class="celeb-title" id="celebTitle">City Explorer!</h2>
+    <p class="celeb-text" id="celebText">You found 6 of 6 vehicles and earned 3 of 3 quiz stars!</p>
+    <p class="celeb-buddy">
+      <img id="celebBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+      <span><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</span>
+    </p>
+    <div class="celeb-actions">
+      <button class="celeb-btn primary" id="replayBtn" type="button">&#128257; Play Again</button>
+      <a class="celeb-btn secondary" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">&#128424;&#65039; Free Worksheets</a>
+    </div>
+    <button class="celeb-close" id="celebClose" type="button">Keep exploring the city</button>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
