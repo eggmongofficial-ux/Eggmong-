@@ -343,10 +343,15 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   to{transform:translateY(-9px) rotate(3deg) scale(1.04)}
 }
 
-/* tappable sea animals */
+/* tappable sea animals
+   The button box itself never moves (so taps and clicks land exactly);
+   the gentle bobbing lives on the inner .sea-art. */
 .sea{
   position:absolute; z-index:5; padding:0; margin:0; border:0; background:transparent;
   cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.sea-art{
+  display:block;
   animation:sea-bob var(--bob,3.4s) ease-in-out infinite alternate;
   animation-delay:var(--bob-delay,0s);
 }
@@ -381,8 +386,7 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   to{transform:translateY(-5px) rotate(1.6deg)}
 }
 /* hold still under the pointer so mouse clicks land exactly */
-.sea:hover, .sea:focus-visible{animation-play-state:paused}
-.quiz-btn.pulse:hover, .quiz-btn.pulse:focus-visible{animation-play-state:paused}
+.sea:hover .sea-art, .sea:focus-visible .sea-art{animation-play-state:paused}
 .dive-btn.is-ready:hover, .dive-btn.is-ready:focus-visible{animation-play-state:paused}
 .sea.is-tapped svg{animation:sea-pop .55s cubic-bezier(.2,1.3,.4,1)}
 @keyframes sea-pop{
@@ -398,7 +402,7 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   60%{transform:translateY(0) scale(1.06) rotate(5deg)}
   100%{transform:translateY(0) scale(1)}
 }
-.sea.is-wrong{animation:sea-wrong .5s ease}
+.sea.is-wrong .sea-art{animation:sea-wrong .5s ease}
 @keyframes sea-wrong{
   0%,100%{transform:translateX(0)}
   20%{transform:translateX(-7px) rotate(-3deg)}
@@ -450,8 +454,8 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 .quiz-btn:active{transform:translateY(4px); box-shadow:0 1px 0 #C77A00}
 .quiz-btn.pulse{animation:quiz-pulse 1.15s ease-in-out infinite}
 @keyframes quiz-pulse{
-  0%,100%{transform:scale(1); box-shadow:0 5px 0 #C77A00, 0 0 0 0 rgba(255,201,60,.0)}
-  50%{transform:scale(1.035); box-shadow:0 5px 0 #C77A00, 0 0 0 8px rgba(255,201,60,.45)}
+  0%,100%{box-shadow:0 5px 0 #C77A00, 0 0 0 0 rgba(255,201,60,0)}
+  50%{box-shadow:0 5px 0 #C77A00, 0 0 0 8px rgba(255,201,60,.45)}
 }
 .quiz-btn.is-quiz{
   color:#fff; background:linear-gradient(135deg,#FF8A80 0%,#E05656 100%);
@@ -658,5 +662,5 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   html{scroll-behavior:auto}
   .bubbles{display:none}
   .rays i{opacity:.35}
-  .sea, .weed, .coral, .buddy-float{animation:none !important; transform:none}
+  .sea, .sea-art, .weed, .coral, .buddy-float{animation:none !important; transform:none}
 }
