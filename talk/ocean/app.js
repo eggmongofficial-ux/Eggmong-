@@ -287,15 +287,17 @@
   function resetWordbar() { setWordbar(HINT.emoji, HINT.word, HINT.sound, 'hint'); }
 
   /* ---------- step 1 · buddy selection ---------- */
-  function selectBuddy(key, btn) {
+  function selectBuddy(key, btn, opts) {
     var b = BUDDIES[key];
     if (!b) return;
+    opts = opts || {};
     state.buddy = key;
 
     buddyBtns.forEach(function (el) {
       var on = el.getAttribute('data-buddy') === key;
       el.classList.toggle('is-picked', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) btn = el;
     });
 
     pickedPill.hidden = false;
@@ -310,7 +312,8 @@
     celebBuddyName.textContent = b.name;
 
     setPickSay(b.greet);
-    playClip(b.clip, { buddyBtn: btn });
+    /* silent: pre-select from ?buddy= on page load (no autoplay; a tap still reads the hello) */
+    if (!opts.silent) playClip(b.clip, { buddyBtn: btn });
   }
 
   buddyBtns.forEach(function (btn) {
@@ -807,6 +810,17 @@
   }
 
   /* ---------- init ---------- */
+  function buddyFromUrl() {
+    var id = '';
+    try { id = new URLSearchParams(window.location.search).get('buddy') || ''; } catch (e) { id = ''; }
+    id = id.trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(BUDDIES, id) ? id : null;
+  }
+
   preloadAll();
   updateMicSub();
+
+  /* ?buddy=<id> from the homepage World hub: start with that buddy already picked */
+  var urlBuddy = buddyFromUrl();
+  if (urlBuddy) selectBuddy(urlBuddy, null, { silent: true });
 })();

@@ -6,52 +6,52 @@
 (function () {
   'use strict';
 
-  /* ---------- content: 9 EGGMONG buddies (greeting clips reused from /audio/) ---------- */
+  /* ---------- content: 9 EGGMONG buddies (city greeting clips in audio/greet-*.mp3) ---------- */
   var BUDDIES = {
     eggmong: {
       name: 'Eggmong', img: '../../img/char-eggmong.jpg',
-      clip: '../../audio/greet-eggmong.mp3',
-      greet: "Hi! I'm Eggmong! I love making new friends. Let's dive into the ocean together!"
+      clip: 'audio/greet-eggmong.mp3',
+      greet: "Hi! I'm Eggmong! I love making new friends. Let's explore the city together!"
     },
     bemong: {
       name: 'Bemong', img: '../../img/char-bemong.jpg',
-      clip: '../../audio/greet-bemong.mp3',
-      greet: "Hello! I'm Bemong! Take your time and explore. The ocean is full of surprises!"
+      clip: 'audio/greet-bemong.mp3',
+      greet: "Hello! I'm Bemong! Take your time and look around. The city is full of surprises!"
     },
     qumong: {
       name: 'Qumong', img: '../../img/char-qumong.jpg',
-      clip: '../../audio/greet-qumong.mp3',
-      greet: "Hi there! I'm Qumong! Let's celebrate every sea animal we find. Yay!"
+      clip: 'audio/greet-qumong.mp3',
+      greet: "Hi there! I'm Qumong! Let's celebrate every cool vehicle we find. Yay!"
     },
     raramong: {
       name: 'Raramong', img: '../../img/char-raramong.jpg',
-      clip: '../../audio/greet-raramong.mp3',
-      greet: "Hi! I'm Raramong! Let's sing and dance with the ocean friends!"
+      clip: 'audio/greet-raramong.mp3',
+      greet: "Hi! I'm Raramong! Let's sing and dance along the busy streets!"
     },
     shumong: {
       name: 'Shumong', img: '../../img/char-shumong.jpg',
-      clip: '../../audio/greet-shumong.mp3',
-      greet: "Hello! I'm Shumong! I'm flying under the sea today. Let's learn together!"
+      clip: 'audio/greet-shumong.mp3',
+      greet: "Hello! I'm Shumong! I'm flying over the city today. Let's learn together!"
     },
     jjamong: {
       name: 'Jjamong', img: '../../img/char-jjamong.jpg',
-      clip: '../../audio/greet-jjamong.mp3',
-      greet: "Hey! I'm Jjamong! I love exploring and finding new things. Let's dive in!"
+      clip: 'audio/greet-jjamong.mp3',
+      greet: "Hey! I'm Jjamong! I love exploring and finding new things. Let's go!"
     },
     byeolsarang: {
       name: 'Byeolsarang', img: '../../img/char-byeolsarang.jpg',
-      clip: '../../audio/greet-byeolsarang.mp3',
-      greet: "Hello! I'm Byeolsarang! Let's make a wish and find sea animals together!"
+      clip: 'audio/greet-byeolsarang.mp3',
+      greet: "Hello! I'm Byeolsarang! Let's make a wish and find the city vehicles together!"
     },
     tamong: {
       name: 'Tamong', img: '../../img/char-tamong.jpg',
-      clip: '../../audio/greet-tamong.mp3',
-      greet: "Beep beep! I'm Tamong, the flying bus! Hop on, and let's dive into the ocean!"
+      clip: 'audio/greet-tamong.mp3',
+      greet: "Beep beep! I'm Tamong, the flying bus! Hop on, and let's explore the city!"
     },
     rocco: {
       name: 'Rocco', img: '../../img/char-rocco.jpg',
-      clip: '../../audio/rocco-hello.mp3',
-      greet: 'Hi friend! I am Rocco, your smiley robot! Want to learn about AI together?'
+      clip: 'audio/greet-rocco.mp3',
+      greet: "Hi friend! I am Rocco, your smiley robot! Let's explore the city together!"
     }
   };
 
@@ -286,15 +286,17 @@
   function resetWordbar() { setWordbar(HINT.emoji, HINT.word, HINT.sound, 'hint'); }
 
   /* ---------- step 1 · buddy selection ---------- */
-  function selectBuddy(key, btn) {
+  function selectBuddy(key, btn, opts) {
     var b = BUDDIES[key];
     if (!b) return;
+    opts = opts || {};
     state.buddy = key;
 
     buddyBtns.forEach(function (el) {
       var on = el.getAttribute('data-buddy') === key;
       el.classList.toggle('is-picked', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) btn = el;
     });
 
     pickedPill.hidden = false;
@@ -309,7 +311,8 @@
     celebBuddyName.textContent = b.name;
 
     setPickSay(b.greet);
-    playClip(b.clip, { buddyBtn: btn });
+    /* silent: pre-select from ?buddy= on page load (no autoplay; a tap still reads the hello) */
+    if (!opts.silent) playClip(b.clip, { buddyBtn: btn });
   }
 
   buddyBtns.forEach(function (btn) {
@@ -793,6 +796,17 @@
   }
 
   /* ---------- init ---------- */
+  function buddyFromUrl() {
+    var id = '';
+    try { id = new URLSearchParams(window.location.search).get('buddy') || ''; } catch (e) { id = ''; }
+    id = id.trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(BUDDIES, id) ? id : null;
+  }
+
   preloadAll();
   updateMicSub();
+
+  /* ?buddy=<id> from the homepage World hub: start with that buddy already picked */
+  var urlBuddy = buddyFromUrl();
+  if (urlBuddy) selectBuddy(urlBuddy, null, { silent: true });
 })();

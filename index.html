@@ -28,7 +28,7 @@
 
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=b62386c844">
+<link rel="stylesheet" href="style.css?v=51e6eeae07">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"EGGMONG","alternateName":"EGGMONG EDUCATION","url":"https://eggmong.net","logo":"https://eggmong.net/img/logo.jpg","email":"eggmong.official@gmail.com","description":"EGGMONG creates 13 Musical English Workbooks and 110 original songs for children ages 3–7, available on Amazon KDP and Etsy.","address":{"@type":"PostalAddress","addressLocality":"Washington","addressRegion":"DC","addressCountry":"US"},"sameAs":["https://www.amazon.com/dp/B0HWNDBHZT","https://www.etsy.com/shop/EggmongShop","https://www.pinterest.com/eggmongofficial/","https://www.youtube.com/@Eggmongmusic","https://www.instagram.com/eggmongtv"]}
 </script>
@@ -1438,48 +1438,76 @@
 <!-- ============ FREE SAMPLE ============ -->
 <section class="sec sec-tint" id="sample">
   <div class="wrap">
-    <!-- Ocean World · free interactive preview -->
-    <div class="ocean-feature">
-      <svg class="ocean-waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 62c100-34 200-34 300 0s200 34 300 0 200-34 300 0 200 34 300 0v58H0z" fill="rgba(255,255,255,.12)"/>
-        <path d="M0 84c100-26 200-26 300 0s200 26 300 0 200-26 300 0 200 26 300 0v36H0z" fill="rgba(255,255,255,.16)"/>
-      </svg>
-
-      <div class="ocean-copy">
-        <p class="ocean-kicker">NEW · FREE · INTERACTIVE PREVIEW</p>
-        <h2><span class="ocean-wave" aria-hidden="true">🌊</span> Try <span class="notranslate"> EGGMONG </span> Ocean World!</h2>
-        <p class="ocean-pill">Free Interactive Preview</p>
-        <p class="ocean-sub">Pick 1 of 9 buddies, tap sea animals to hear English, and play a mini quiz!</p>
-        <ul class="ocean-points">
-          <li>9 buddies to pick</li>
-          <li>6 sea animals that say their names</li>
-          <li>3-round find-it quiz</li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn ocean-btn" href="./talk/ocean/">Dive into Ocean World <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <p class="ocean-fine">No sign-up · plays free right in your browser · turn the sound on for the English voice.</p>
+    <!-- EGGMONG World · free interactive previews hub (Ocean World + City & Vehicles) -->
+    <div class="worlds" id="worlds">
+      <div class="worlds-head">
+        <p class="worlds-kicker">NEW · FREE · INTERACTIVE PREVIEW</p>
+        <h2><span class="worlds-globe" aria-hidden="true">🌍</span> <span class="notranslate">EGGMONG</span> World</h2>
+        <p class="worlds-pill">Free Interactive Preview</p>
+        <p class="worlds-sub">Pick 1 of 9 buddies, then choose a world. Tap the sea animals or the city vehicles to hear English, and play a mini quiz!</p>
       </div>
 
-      <div class="ocean-art" aria-hidden="true">
-        <span class="ocean-bubble ob1"></span>
-        <span class="ocean-bubble ob2"></span>
-        <span class="ocean-bubble ob3"></span>
-        <span class="ocean-bubble ob4"></span>
-        <div class="ocean-friends">
-          <img src="img/char-eggmong.jpg" alt="" width="480" height="526" loading="lazy">
-          <img src="img/char-qumong.jpg" alt="" width="480" height="644" loading="lazy">
-          <img src="img/char-tamong.jpg" alt="" width="480" height="482" loading="lazy">
-        </div>
-        <div class="ocean-animals">
-          <span class="oa">🐳</span>
-          <span class="oa">🐙</span>
-          <span class="oa">🦀</span>
-          <span class="oa">🐢</span>
-          <span class="oa">🐟</span>
-          <span class="oa">⭐</span>
-        </div>
+      <div class="buddy-strip" id="buddyStrip" role="group" aria-label="Pick a buddy to bring into the world">
+        <button class="buddy-chip" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Pick Eggmong">
+          <span class="buddy-chip-pic"><img src="img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Eggmong</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Pick Bemong">
+          <span class="buddy-chip-pic"><img src="img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Bemong</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Pick Qumong">
+          <span class="buddy-chip-pic"><img src="img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Qumong</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Pick Raramong">
+          <span class="buddy-chip-pic"><img src="img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Raramong</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Pick Shumong">
+          <span class="buddy-chip-pic"><img src="img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Shumong</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Pick Jjamong">
+          <span class="buddy-chip-pic"><img src="img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Jjamong</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Pick Byeolsarang">
+          <span class="buddy-chip-pic"><img src="img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Byeolsarang</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Pick Tamong">
+          <span class="buddy-chip-pic"><img src="img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Tamong</span>
+        </button>
+        <button class="buddy-chip" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Pick Rocco">
+          <span class="buddy-chip-pic"><img src="img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"><span class="buddy-chip-check" aria-hidden="true">✓</span></span>
+          <span class="buddy-chip-name notranslate">Rocco</span>
+        </button>
       </div>
+      <p class="buddy-pick-note" id="buddyPickNote" aria-live="polite">Tap a buddy to bring them along — or jump straight into a world!</p>
+
+      <div class="world-cards">
+        <a class="world-card world-card--ocean" href="./talk/ocean/" data-world-link="ocean" aria-label="World 1: Ocean World — Free Interactive Preview">
+          <span class="world-card-top">
+            <span class="world-card-num" aria-hidden="true">1</span>
+            <span class="world-card-emoji" aria-hidden="true">🌊</span>
+          </span>
+          <span class="world-card-title">Ocean World</span>
+          <span class="world-card-desc">Tap 6 sea animals to hear English, then play a mini quiz.</span>
+          <span class="world-card-go">Play Ocean World <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="world-card world-card--city" href="./talk/vehicles/" data-world-link="vehicles" aria-label="World 2: City &amp; Vehicles — Free Interactive Preview">
+          <span class="world-card-top">
+            <span class="world-card-num" aria-hidden="true">2</span>
+            <span class="world-card-emoji" aria-hidden="true">🚗</span>
+          </span>
+          <span class="world-card-title">City &amp; Vehicles</span>
+          <span class="world-card-desc">Tap 6 city vehicles to hear English, then play a mini quiz.</span>
+          <span class="world-card-go">Play City &amp; Vehicles <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <p class="worlds-fine">No sign-up · plays free right in your browser · turn the sound on for the English voice.</p>
     </div>
 
     <div class="sampler-feature">
@@ -1736,6 +1764,7 @@
      English until someone picks another language from the header menu. -->
 <div id="google_translate_element" aria-hidden="true"></div>
 
+<script src="world-hub.js?v=f10eae348e"></script>
 <script src="app.js?v=29e51479c1"></script>
 </body>
 </html>
