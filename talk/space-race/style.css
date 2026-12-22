@@ -53,7 +53,6 @@ body{
     radial-gradient(900px 460px at 50% -150px, #34499F 0%, rgba(52,73,159,0) 70%),
     radial-gradient(circle at 1px 1px, rgba(255,255,255,.22) 1px, transparent 0) 0 0 / 26px 26px,
     linear-gradient(180deg, #0F1844 0%, #16235A 45%, #1D2C6E 100%);
-  background-attachment:fixed;
   padding:
     max(10px, env(safe-area-inset-top))
     max(14px, env(safe-area-inset-right))
