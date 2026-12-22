@@ -87,12 +87,124 @@
   function pagePaths(page) {
     if (!page.__paths) {
       page.__paths = {
-        regions: page.regions.map(function (r) { return shapeToPath(r.shape); }),
+        regions: (page.regions || []).map(function (r) { return shapeToPath(r.shape); }),
         fixed: (page.fixed || []).map(function (f) { return shapeToPath(f.shape); }),
         lines: (page.lines || []).map(function (l) { return shapeToPath(l.shape); })
       };
     }
     return page.__paths;
+  }
+
+  /* ============================================================
+     RASTER COLORING ENGINE (v2 official-character line art)
+     - the line-art PNG is the barrier: ink pixels can never be filled
+     - fills are stored as tiny {x,y,label,color} actions and replayed
+       (flood fill) on an 800×800 paint buffer — compact undo history
+     - the line-art layer is multiplied on top, so lines never fade
+     ============================================================ */
+  var RASTER = DATA.rasterSize || 800;
+  var RASTER_PX = RASTER * RASTER;
+  var RASTER_MIN_AREA = RASTER_PX * 0.005; // big, easy-to-tap regions count toward progress
+  var RASTER_INK_LIMIT = 150;              // luminance below this = ink barrier
+
+  var RasterCache = {}; // pageId -> { page, line, barrier, labels, area, edge, countable, total }
+
+  function loadImage(src) {
+    return new Promise(function (res, rej) {
+      var img = new Image();
+      img.onload = function () { res(img); };
+      img.onerror = function () { rej(new Error('image failed: ' + src)); };
+      img.src = src;
+    });
+  }
+
+  function hexToU32(hex) {
+    var h = String(hex || '#FFFFFF').replace('#', '');
+    var r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    return ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+  }
+
+  function buildRaster(page) {
+    if (RasterCache[page.id]) return RasterCache[page.id];
+    var entry = { page: page, ready: null };
+    entry.ready = loadImage(page.image).then(function (img) {
+      var c = document.createElement('canvas'); c.width = RASTER; c.height = RASTER;
+      var cx = c.getContext('2d', { willReadFrequently: true });
+      cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, RASTER, RASTER);
+      cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+      cx.drawImage(img, 0, 0, RASTER, RASTER);
+      var data = cx.getImageData(0, 0, RASTER, RASTER).data;
+      var barrier = new Uint8Array(RASTER_PX);
+      for (var i = 0, j = 0; i < RASTER_PX; i++, j += 4) {
+        var lum = 0.299 * data[j] + 0.587 * data[j + 1] + 0.114 * data[j + 2];
+        barrier[i] = lum < RASTER_INK_LIMIT ? 1 : 0;
+      }
+      // connected components of open (non-ink) pixels → fillable regions
+      var labels = new Int32Array(RASTER_PX);
+      var area = [0], edge = [false];
+      var stack = new Int32Array(RASTER_PX);
+      var cur = 0;
+      for (var p = 0; p < RASTER_PX; p++) {
+        if (barrier[p] || labels[p]) continue;
+        cur++;
+        var sp = 0; stack[sp++] = p; labels[p] = cur;
+        var cnt = 0, ed = false;
+        while (sp > 0) {
+          var q = stack[--sp]; cnt++;
+          var qx = q % RASTER, qy = (q - qx) / RASTER;
+          if (qy === 0 || qy === RASTER - 1 || qx === 0 || qx === RASTER - 1) ed = true;
+          if (qx > 0) { var n1 = q - 1; if (!barrier[n1] && !labels[n1]) { labels[n1] = cur; stack[sp++] = n1; } }
+          if (qx < RASTER - 1) { var n2 = q + 1; if (!barrier[n2] && !labels[n2]) { labels[n2] = cur; stack[sp++] = n2; } }
+          if (qy > 0) { var n3 = q - RASTER; if (!barrier[n3] && !labels[n3]) { labels[n3] = cur; stack[sp++] = n3; } }
+          if (qy < RASTER - 1) { var n4 = q + RASTER; if (!barrier[n4] && !labels[n4]) { labels[n4] = cur; stack[sp++] = n4; } }
+        }
+        area.push(cnt); edge.push(ed);
+      }
+      var countable = {}, total = 0;
+      for (var k = 1; k <= cur; k++) {
+        if (!edge[k] && area[k] >= RASTER_MIN_AREA) { countable[k] = true; total++; }
+      }
+      entry.line = c; entry.barrier = barrier; entry.labels = labels; entry.area = area; entry.edge = edge;
+      entry.countable = countable; entry.total = total; entry.regions = cur;
+      return entry;
+    });
+    RasterCache[page.id] = entry;
+    return entry;
+  }
+
+  /* 800×800 paint buffer shared by all raster pages */
+  var paintCanvas = document.createElement('canvas'); paintCanvas.width = RASTER; paintCanvas.height = RASTER;
+  var paintCtx = paintCanvas.getContext('2d');
+  var paintImage = paintCtx.createImageData(RASTER, RASTER);
+  var paintBuf = new Uint32Array(paintImage.data.buffer);
+  var fillStack = new Int32Array(RASTER_PX);
+
+  function floodFill(buf, barrier, sx, sy, newColor) {
+    if (sx < 0 || sy < 0 || sx >= RASTER || sy >= RASTER) return 0;
+    var start = sy * RASTER + sx;
+    if (barrier[start]) return 0;
+    var target = buf[start];
+    if (target === newColor) return 0;
+    var sp = 0, filled = 0;
+    buf[start] = newColor; fillStack[sp++] = start; filled++;
+    while (sp > 0) {
+      var idx = fillStack[--sp];
+      var x = idx % RASTER, y = (idx - x) / RASTER;
+      if (x > 0) { var a = idx - 1; if (buf[a] === target && !barrier[a]) { buf[a] = newColor; fillStack[sp++] = a; filled++; } }
+      if (x < RASTER - 1) { var b = idx + 1; if (buf[b] === target && !barrier[b]) { buf[b] = newColor; fillStack[sp++] = b; filled++; } }
+      if (y > 0) { var c = idx - RASTER; if (buf[c] === target && !barrier[c]) { buf[c] = newColor; fillStack[sp++] = c; filled++; } }
+      if (y < RASTER - 1) { var d = idx + RASTER; if (buf[d] === target && !barrier[d]) { buf[d] = newColor; fillStack[sp++] = d; filled++; } }
+    }
+    return filled;
+  }
+
+  function renderRasterPaint(entry, fills) {
+    paintBuf.fill(0xFFFFFFFF);
+    for (var i = 0; i < fills.length; i++) {
+      var f = fills[i];
+      floodFill(paintBuf, entry.barrier, f.x, f.y, hexToU32(f.color));
+    }
+    paintCtx.putImageData(paintImage, 0, 0);
   }
 
   /* ============================================================
@@ -558,6 +670,27 @@
     outCtx.save();
     outCtx.setTransform(1, 0, 0, 1, 0, 0);
     outCtx.clearRect(0, 0, W, W);
+    var isRaster = (ed.mode === 'coloring' && ed.page && ed.page.type === 'raster');
+    if (isRaster) {
+      var entry = RasterCache[ed.page.id];
+      if (!entry || !entry.labels) { outCtx.fillStyle = PAPER; outCtx.fillRect(0, 0, W, W); outCtx.restore(); return; }
+      renderRasterPaint(entry, ed.state.fills);
+      outCtx.fillStyle = WHITE; outCtx.fillRect(0, 0, W, W);
+      outCtx.imageSmoothingEnabled = true; outCtx.imageSmoothingQuality = 'high';
+      outCtx.drawImage(paintCanvas, 0, 0, W, W);
+      // freehand strokes layer (erasers apply only to this layer)
+      var rStrokes = ed.state.strokes.slice();
+      if (ed.drawing) rStrokes.push(ed.drawing);
+      renderStrokeLayer(strokeCtx, rStrokes);
+      outCtx.drawImage(strokeCanvas, 0, 0);
+      // line art stays on TOP (multiply) — bucket fill, brush, crayon, eraser never remove it
+      outCtx.globalCompositeOperation = 'multiply';
+      outCtx.drawImage(entry.line, 0, 0, W, W);
+      outCtx.globalCompositeOperation = 'source-over';
+      for (var s = 0; s < ed.state.stickers.length; s++) drawSticker(outCtx, ed.state.stickers[s]);
+      outCtx.restore();
+      return;
+    }
     if (ed.mode === 'coloring') {
       renderColoringBase(outCtx, ed.page, ed.state.fills);
     } else if (ed.mode === 'freedraw') {
@@ -578,7 +711,8 @@
   /* ============================================================
      EDITOR — state, history, tools
      ============================================================ */
-  function initialEditorState(mode) {
+  function initialEditorState(mode, page) {
+    if (mode === 'coloring' && page && page.type === 'raster') return { bg: null, fills: [], strokes: [], stickers: [] };
     if (mode === 'freedraw') return { bg: WHITE, fills: {}, strokes: [], stickers: [] };
     if (mode === 'trace') return { bg: null, fills: {}, strokes: [], stickers: [] };
     return { bg: null, fills: {}, strokes: [], stickers: [] };
@@ -596,8 +730,9 @@
     ed.hIndex = clamp(idx, 0, ed.history.length - 1);
     ed.state = JSON.parse(ed.history[ed.hIndex]);
     ed.drawing = null;
-    if (ed.mode === 'trace') { ed.traceInfo = computeTraceCoverage(ed); updateProgressUI(); }
+    if (ed.mode === 'trace') { ed.traceInfo = computeTraceCoverage(ed); }
     renderEditor();
+    updateProgressUI();
     updateUndoUI();
   }
   function undo() { var ed = state.editor; if (!ed || ed.hIndex <= 0) return; SFX.play('undo'); restoreSnapshot(ed, ed.hIndex - 1); }
@@ -713,6 +848,36 @@
 
   function doBucket(ed, pt, e) {
     var color = currentColor();
+    if (ed.mode === 'coloring' && ed.page.type === 'raster') {
+      var entry = RasterCache[ed.page.id];
+      if (!entry || !entry.labels) return;
+      var rx = clamp(Math.floor(pt.x / W * RASTER), 0, RASTER - 1);
+      var ry = clamp(Math.floor(pt.y / W * RASTER), 0, RASTER - 1);
+      var idx = ry * RASTER + rx;
+      if (entry.barrier[idx]) {
+        setBubble($('editorBubble'), 'Tap inside a picture part to fill it!');
+        SFX.play('click');
+        return;
+      }
+      var label = entry.labels[idx];
+      var fills = ed.state.fills;
+      var curHex = '#FFFFFF';
+      for (var i = fills.length - 1; i >= 0; i--) { if (fills[i].l === label) { curHex = fills[i].color; break; } }
+      if (curHex === color.hex) {
+        setBubble($('editorBubble'), 'It is already ' + color.name.toLowerCase() + '! Try another color!');
+        SFX.play('click');
+        return;
+      }
+      fills.push({ x: rx, y: ry, l: label, color: color.hex });
+      commitHistory(ed);
+      SFX.play('fill');
+      sparkleAt(e.clientX, e.clientY, color.hex);
+      buddySay(color.cheer);
+      updateProgressUI();
+      checkColoringMilestones(ed, e);
+      renderEditor();
+      return;
+    }
     if (ed.mode === 'coloring') {
       var region = hitRegion(ed.page, pt.x, pt.y);
       if (!region) {
@@ -751,8 +916,25 @@
   /* ============================================================
      PROGRESS + CELEBRATIONS
      ============================================================ */
+  function coloringTotal(ed) {
+    if (ed.page && ed.page.type === 'raster') {
+      var entry = RasterCache[ed.page.id];
+      return entry && entry.total ? entry.total : 0;
+    }
+    return ed.page.regions ? ed.page.regions.length : 0;
+  }
   function coloredCount(ed) {
     var n = 0, fills = ed.state.fills;
+    if (ed.page && ed.page.type === 'raster') {
+      var entry = RasterCache[ed.page.id];
+      if (!entry || !entry.labels) return 0;
+      var seen = {};
+      for (var i = 0; i < fills.length; i++) seen[fills[i].l] = fills[i].color;
+      for (var k in seen) {
+        if (Object.prototype.hasOwnProperty.call(seen, k) && entry.countable[k] && seen[k] !== '#FFFFFF') n++;
+      }
+      return n;
+    }
     for (var id in fills) { if (Object.prototype.hasOwnProperty.call(fills, id)) n++; }
     return n;
   }
@@ -761,9 +943,9 @@
     var wrap = $('progressWrap'), txt = $('progressText'), fill = $('progressFill');
     if (ed.mode === 'coloring') {
       wrap.hidden = false;
-      var total = ed.page.regions.length, done = coloredCount(ed);
+      var total = coloringTotal(ed), done = coloredCount(ed);
       txt.textContent = 'Colored ' + done + ' / ' + total;
-      fill.style.width = Math.round(done / total * 100) + '%';
+      fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
     } else if (ed.mode === 'trace') {
       wrap.hidden = false;
       var ratio = ed.traceInfo ? ed.traceInfo.ratio : 0;
@@ -774,7 +956,8 @@
     }
   }
   function checkColoringMilestones(ed, e) {
-    var total = ed.page.regions.length, done = coloredCount(ed);
+    var total = coloringTotal(ed), done = coloredCount(ed);
+    if (!total) return;
     var ratio = done / total;
     var marks = [
       { r: 0.25, m: 25, s: 'Nice start! Keep going!' },
@@ -1318,6 +1501,7 @@
      ============================================================ */
   var thumbCache = {};
   function pageThumb(page, mode) {
+    if (mode === 'coloring' && page.type === 'raster') return page.image;
     var key = mode + ':' + page.id;
     if (thumbCache[key]) return thumbCache[key];
     var c = document.createElement('canvas'); c.width = W; c.height = W;
@@ -1381,11 +1565,21 @@
       for (var i = 0; i < arr.length; i++) if (arr[i].id === pageId) page = arr[i];
       if (!page) { showToast('That page was not found.'); return; }
     }
+    if (page && page.type === 'raster') {
+      var pre = buildRaster(page);
+      if (!pre.labels) {
+        pre.ready.then(function () { openEditor(mode, pageId, savedState, savedRec); })
+          .catch(function () { showToast('Could not load this picture. Please try again.'); });
+        return;
+      }
+    }
     var prevColor = state.lastColorId;
+    var startState = savedState ? clone(savedState) : initialEditorState(mode, page);
+    if (page && page.type === 'raster' && (!startState || !Array.isArray(startState.fills))) startState = initialEditorState(mode, page);
     var ed = {
       mode: mode, page: page,
       pageTitle: mode === 'freedraw' ? 'Free Draw' : page.title,
-      state: savedState ? clone(savedState) : initialEditorState(mode),
+      state: startState,
       history: [], hIndex: -1,
       tool: mode === 'coloring' ? 'bucket' : 'brush',
       colorId: prevColor, sizeKey: 'M', stickerKind: 'star',
@@ -1519,7 +1713,7 @@
     $('redoBtn').addEventListener('click', redo);
     $('clearBtn').addEventListener('click', function () {
       var ed = state.editor; if (!ed) return;
-      ed.state = initialEditorState(ed.mode);
+      ed.state = initialEditorState(ed.mode, ed.page);
       ed.milestones = []; ed.complete = false; ed.rewardGiven = false;
       if (ed.mode === 'trace') { ed.traceInfo = computeTraceCoverage(ed); updateProgressUI(); }
       commitHistory(ed);
@@ -1624,7 +1818,47 @@
     getState: function () { return state; },
     Gallery: Gallery,
     saveArtwork: saveArtwork,
-    refreshGallery: refreshGallery
+    refreshGallery: refreshGallery,
+    getRasterInfo: function (pageId) {
+      var e = RasterCache[pageId];
+      if (!e || !e.labels) return null;
+      return { total: e.total, regions: e.regions, ready: true };
+    },
+    getRasterLabels: function (pageId) {
+      var e = RasterCache[pageId];
+      if (!e || !e.labels) return null;
+      // interior tap point (800-space) for each countable region, for automated fill tests
+      var sums = {}, cnts = {}, best = {};
+      for (var i = 0; i < RASTER_PX; i++) {
+        var l = e.labels[i];
+        if (!l || !e.countable[l]) continue;
+        var x = i % RASTER, y = (i - x) / RASTER;
+        if (!sums[l]) { sums[l] = [0, 0]; cnts[l] = 0; }
+        sums[l][0] += x; sums[l][1] += y; cnts[l]++;
+      }
+      var out = [];
+      for (var k in sums) {
+        var cx = sums[k][0] / cnts[k], cy = sums[k][1] / cnts[k];
+        out.push({ label: +k, x: cx, y: cy, area: cnts[k] });
+      }
+      // snap each centroid to the nearest interior pixel (3×3 neighborhood inside the same region)
+      var want = {};
+      for (var m = 0; m < out.length; m++) want[out[m].label] = [out[m].x, out[m].y, Infinity, out[m].x, out[m].y];
+      for (var i2 = 0; i2 < RASTER_PX; i2++) {
+        var l2 = e.labels[i2];
+        if (!l2 || !e.countable[l2]) continue;
+        var w = want[l2]; if (!w) continue;
+        var x2 = i2 % RASTER, y2 = (i2 - x2) / RASTER;
+        if (x2 < 1 || y2 < 1 || x2 >= RASTER - 1 || y2 >= RASTER - 1) continue;
+        var inner = e.labels[i2 - 1] === l2 && e.labels[i2 + 1] === l2 && e.labels[i2 - RASTER] === l2 && e.labels[i2 + RASTER] === l2 &&
+          e.labels[i2 - RASTER - 1] === l2 && e.labels[i2 - RASTER + 1] === l2 && e.labels[i2 + RASTER - 1] === l2 && e.labels[i2 + RASTER + 1] === l2;
+        if (!inner) continue;
+        var d = (x2 - w[0]) * (x2 - w[0]) + (y2 - w[1]) * (y2 - w[1]);
+        if (d < w[2]) { w[2] = d; w[3] = x2; w[4] = y2; }
+      }
+      for (var n = 0; n < out.length; n++) { out[n].x = want[out[n].label][3]; out[n].y = want[out[n].label][4]; }
+      return out;
+    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
