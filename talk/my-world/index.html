@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>My World · EGGMONG Learning Home</title>
+<meta name="description" content="EGGMONG My World: a cozy daily learning home with Today's Mission (5 English + 5 Math + 1 Creative Activity), stars, 9 buddy badges, a printable certificate, smart review with spaced repetition, and a calm parent dashboard. Stored on this device only.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFB800">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- inline icon sprite (no external image assets) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="ic-star" viewBox="0 0 48 48">
+    <path d="M24 5.5 L30 18 L43.5 19.6 L33.5 28.8 L36.4 42 L24 35.2 L11.6 42 L14.5 28.8 L4.5 19.6 L18 18 Z" fill="#FFC93C" stroke="#C98A00" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M18.5 20.5 Q24 16.5 29.5 20.5" fill="none" stroke="#FFF3BF" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24">
+    <rect x="5" y="10.5" width="14" height="10" rx="3" fill="#8B93A7" stroke="#1E293B" stroke-width="2"/>
+    <path d="M8.2 10.5 V8.2 a3.8 3.8 0 0 1 7.6 0 V10.5" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="12" cy="15.5" r="1.7" fill="#FFF9EC" stroke="#1E293B" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24">
+    <path d="M12.5 2.5 C14 6 18.5 8.2 18.5 13.5 C18.5 17.5 15.6 21 12 21 C8.4 21 5.5 17.8 5.5 14 C5.5 10.8 7.6 9.4 8.4 6.2 C10 7.4 10.7 9 10.8 10.4 C11.9 8.2 12.6 5.4 12.5 2.5 Z" fill="#FF8A3D" stroke="#C4510A" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M12 13 C13.2 14.4 14.6 15.5 14.6 17.3 C14.6 19 13.4 20.2 12 20.2 C10.6 20.2 9.4 19 9.4 17.5 C9.4 16.2 10.4 15.4 10.8 13.9 C11.3 14.4 11.6 14.9 11.7 15.4 C11.8 14.5 11.9 13.8 12 13 Z" fill="#FFE27A" stroke="#C4510A" stroke-width="1.4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-speaker" viewBox="0 0 24 24">
+    <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16 9 Q18 12 16 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M18.5 6.5 Q22.5 12 18.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24">
+    <path d="M12 2.8 L19 5.6 V11.3 C19 16 16 19.6 12 21.2 C8 19.6 5 16 5 11.3 V5.6 Z" fill="#37C9A8" stroke="#14715F" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M8.8 12 L11.2 14.4 L15.6 9.4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24">
+    <path d="M12 4 V15 M7 10.5 L12 15.5 L17 10.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 19.5 H19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-print" viewBox="0 0 24 24">
+    <path d="M7 8 V3.5 H17 V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="3.5" y="8" width="17" height="9" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect x="7" y="13.5" width="10" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24">
+    <path d="M19.5 12 A7.5 7.5 0 1 1 17 6.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M17.4 2.8 V7 H13.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- Print-only area (filled with the certificate SVG when Print is tapped) -->
+<div id="printArea" class="print-area" aria-hidden="true"></div>
+
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="EGGMONG home">
+      <img src="../../img/favicon-64.png" width="34" height="34" alt="">
+      <span>EGGMONG</span>
+    </a>
+    <span class="proto-pill">My World · Free Preview</span>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="hero-kicker">A little home for big learning</p>
+      <h1 id="page-title">My World</h1>
+      <p class="hero-sub">Your daily mission, stars, buddy badges, smart review, and a calm grown-up dashboard — all in one cozy place.</p>
+    </div>
+    <div class="hero-buddy">
+      <img id="heroBuddyImg" class="hero-buddy-img" src="../../img/char-eggmong.jpg" alt="Your buddy Eggmong" width="120" height="120" decoding="async">
+      <div class="hero-buddy-meta">
+        <span class="hero-hi" id="heroHi">Hi, friend!</span>
+        <span class="star-pill" aria-label="Stars earned">
+          <svg class="ico ico-star" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-star"/></svg>
+          <b id="starCountTop">0</b> stars
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tabs (in flow, never sticky) ===== -->
+  <nav class="tabs" role="tablist" aria-label="My World sections">
+    <button class="tab" type="button" role="tab" id="tab-mission" data-tab="mission" aria-controls="panel-mission" aria-selected="true" tabindex="0">
+      <span class="tab-ico" aria-hidden="true">🌟</span><span class="tab-label">Today's Mission</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-rewards" data-tab="rewards" aria-controls="panel-rewards" aria-selected="false" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">🏆</span><span class="tab-label">My Rewards</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-smart" data-tab="smart" aria-controls="panel-smart" aria-selected="false" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">🧠</span><span class="tab-label">Smart Learning</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-parent" data-tab="parent" aria-controls="panel-parent" aria-selected="false" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">👨‍👩‍👧</span><span class="tab-label">Parent Dashboard</span>
+    </button>
+  </nav>
+
+  <div id="flash" class="flash" role="status" aria-live="polite" hidden></div>
+
+  <main id="main">
+
+    <!-- ===== Quiz takeover (shared by Mission + Smart Practice) ===== -->
+    <section id="quizWrap" class="quiz-wrap" aria-label="Questions" hidden>
+      <div class="card quiz-card" id="quizStage">
+        <div id="quizQuestionView">
+          <div class="quiz-top">
+            <span class="chip chip-en" id="quizSubject">English</span>
+            <span class="quiz-count" id="quizCount">Question 1 of 5</span>
+            <button class="btn-ghost small" id="quizClose" type="button">✕ Close</button>
+          </div>
+          <div class="quiz-dots" id="quizDots" aria-hidden="true"></div>
+          <p class="quiz-kicker" id="quizKicker"></p>
+          <h2 class="quiz-prompt" id="quizPrompt"></h2>
+          <div class="quiz-visual" id="quizVisual" hidden></div>
+          <div class="quiz-choices" id="quizChoices" role="group" aria-label="Answer choices"></div>
+          <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden>
+            <p class="quiz-feedback-text" id="quizFeedbackText"></p>
+            <p class="quiz-hint" id="quizHint"></p>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn-ghost" id="quizHear" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker"/></svg> Hear it</button>
+            <button class="btn-primary big" id="quizNext" type="button" hidden>Next →</button>
+          </div>
+        </div>
+        <div class="quiz-done" id="quizDone" hidden>
+          <div class="quiz-done-emoji" id="quizDoneEmoji" aria-hidden="true">🎉</div>
+          <h3 id="quizDoneTitle">All done!</h3>
+          <p id="quizDoneText"></p>
+          <button class="btn-primary big" id="quizDoneBtn" type="button">Back to Today's Mission</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="panels">
+
+      <!-- ===== 1 · TODAY'S MISSION ===== -->
+      <section id="panel-mission" class="panel" role="tabpanel" aria-labelledby="tab-mission" tabindex="0">
+
+        <!-- Profile: buddy + nickname + age band -->
+        <div class="card profile-card">
+          <div class="profile-row">
+            <div class="profile-id">
+              <img id="buddyPhoto" class="buddy-photo" src="../../img/char-eggmong.jpg" alt="Your buddy: Eggmong" width="96" height="96" decoding="async">
+              <div class="profile-id-text">
+                <p class="kicker">Your buddy</p>
+                <h2 id="buddyName">Eggmong</h2>
+                <p class="muted">Pick any of the 9 EGGMONG friends to come along.</p>
+              </div>
+            </div>
+            <label class="nick-wrap" for="nickInput">
+              <span class="kicker">Nickname <em>· optional</em></span>
+              <input id="nickInput" type="text" maxlength="16" placeholder="e.g. Mia" autocomplete="off" autocapitalize="words" spellcheck="false">
+              <span class="muted small">Only a fun nickname — never a real name.</span>
+            </label>
+          </div>
+
+          <div class="buddy-grid" id="buddyGrid" role="group" aria-label="Pick your buddy"></div>
+
+          <div class="band-wrap">
+            <p class="kicker" id="bandLabel">Age band</p>
+            <div class="band-grid" id="bandGrid" role="group" aria-labelledby="bandLabel"></div>
+          </div>
+        </div>
+
+        <!-- Load error (only if question banks cannot load) -->
+        <div class="card load-error" id="loadError" hidden>
+          <h2>Hmm, the questions took a wrong turn.</h2>
+          <p class="muted">We could not load the question banks just now. Tap below to try again.</p>
+          <button class="btn-primary big" id="retryLoad" type="button">Try again</button>
+        </div>
+
+        <!-- Daily mission header -->
+        <div class="card mission-head">
+          <div class="mission-head-top">
+            <div>
+              <p class="kicker" id="todayLabel">Today</p>
+              <h2>Today's Mission</h2>
+            </div>
+            <div class="streak-chip" id="streakChip" title="Days in a row with a finished mission">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-flame"/></svg>
+              <span><b id="streakCount">0</b>-day streak</span>
+            </div>
+          </div>
+          <p class="muted">5 English + 5 Math + 1 Creative Activity, picked fresh each day for your age band. Same questions all day — take breaks whenever you like!</p>
+          <div class="progress-row">
+            <div class="progress-track" id="missionBar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0">
+              <span class="progress-fill" id="missionFill"></span>
+            </div>
+            <span class="progress-text" id="missionProgressText">0 / 11 done</span>
+          </div>
+          <p class="muted small" id="missionLoading">Loading today's questions…</p>
+        </div>
+
+        <!-- Celebration banner -->
+        <div class="complete-banner" id="missionComplete" role="status" hidden>
+          <div class="confetti" aria-hidden="true"></div>
+          <img class="complete-buddy" id="completeBuddyImg" src="../../img/char-eggmong.jpg" alt="" width="84" height="84">
+          <div class="complete-text">
+            <h3>🎉 Mission Complete!</h3>
+            <p id="missionCompleteText"></p>
+          </div>
+        </div>
+
+        <!-- Mission checklist cards -->
+        <div class="mission-grid" id="missionGrid">
+          <article class="mission-card" id="cardEn">
+            <div class="mc-top">
+              <span class="mc-ico" aria-hidden="true">🔤</span>
+              <div class="mc-title">
+                <h3>English</h3>
+                <p class="muted small" id="enMeta">0 / 5 done</p>
+              </div>
+              <span class="mc-status" id="enStatus">To do</span>
+            </div>
+            <div class="mc-dots" id="enDots" aria-hidden="true"></div>
+            <button class="btn-primary big" id="startEn" type="button">Start English</button>
+          </article>
+
+          <article class="mission-card" id="cardMath">
+            <div class="mc-top">
+              <span class="mc-ico" aria-hidden="true">🔢</span>
+              <div class="mc-title">
+                <h3>Math</h3>
+                <p class="muted small" id="mathMeta">0 / 5 done</p>
+              </div>
+              <span class="mc-status" id="mathStatus">To do</span>
+            </div>
+            <div class="mc-dots" id="mathDots" aria-hidden="true"></div>
+            <button class="btn-primary big" id="startMath" type="button">Start Math</button>
+          </article>
+
+          <article class="mission-card" id="cardCreative">
+            <div class="mc-top">
+              <span class="mc-ico" aria-hidden="true">🎨</span>
+              <div class="mc-title">
+                <h3>Creative Activity</h3>
+                <p class="muted small" id="creativeMeta">1 fun idea</p>
+              </div>
+              <span class="mc-status" id="creativeStatus">To do</span>
+            </div>
+            <p class="creative-preview" id="creativePreview">Today's creative idea will appear here.</p>
+            <button class="btn-primary big" id="startCreative" type="button">Open Creative Activity</button>
+          </article>
+        </div>
+
+        <!-- Creative studio -->
+        <div class="card creative-card" id="creativeCard" hidden>
+          <div class="mc-top">
+            <span class="mc-ico" aria-hidden="true">🎨</span>
+            <div class="mc-title">
+              <h3>Creative Activity</h3>
+              <p class="muted small">Draw today's idea right here — or open Art Studio for more.</p>
+            </div>
+            <button class="btn-ghost small" id="creativeClose" type="button">Hide</button>
+          </div>
+          <p class="creative-prompt" id="creativePrompt"></p>
+          <div class="creative-tools">
+            <div class="swatches" id="swatches" role="group" aria-label="Brush color"></div>
+            <button class="btn-ghost small" id="creativeClear" type="button">🧽 Clear</button>
+          </div>
+          <canvas id="drawCanvas" width="640" height="380" aria-label="Drawing pad — draw today's creative idea"></canvas>
+          <div class="creative-actions">
+            <button class="btn-primary big" id="creativeDone" type="button">✓ I did it!</button>
+            <a class="btn-link" href="../art-studio/">Open Art Studio →</a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===== 2 · MY REWARDS ===== -->
+      <section id="panel-rewards" class="panel" role="tabpanel" aria-labelledby="tab-rewards" tabindex="0" hidden>
+
+        <div class="card rewards-top">
+          <div class="stars-big">
+            <svg class="ico ico-star ico-huge" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-star"/></svg>
+            <div>
+              <p class="kicker">My Rewards</p>
+              <h2><span id="starCountBig">0</span> stars</h2>
+              <p class="muted">Stars are free and just for fun! Earn them by answering and finishing missions.</p>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <div><b id="missionsCount">0</b><span>missions done</span></div>
+            <div><b id="badgeCount">0</b><span>of 9 badges</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>9 Buddy Badges</h2>
+          <p class="muted">Each EGGMONG friend has a badge waiting for you. Unlock them all!</p>
+          <div class="badge-grid" id="badgeGrid"></div>
+        </div>
+
+        <div class="card cert-card" id="certCard">
+          <h2>Completion Certificate</h2>
+          <p class="muted">Made with your buddy and your nickname (or no name at all — no real name needed). Download it as an SVG or print it.</p>
+          <div class="cert-preview" id="certPreview"></div>
+          <div class="cert-actions">
+            <button class="btn-primary big" id="downloadCert" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-download"/></svg> Download SVG</button>
+            <button class="btn-ghost big" id="printCert" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-print"/></svg> Print / Save PDF</button>
+          </div>
+          <p class="muted small" id="certNote"></p>
+        </div>
+
+      </section>
+
+      <!-- ===== 3 · SMART LEARNING ===== -->
+      <section id="panel-smart" class="panel" role="tabpanel" aria-labelledby="tab-smart" tabindex="0" hidden>
+
+        <div class="card">
+          <div class="smart-head">
+            <span class="mc-ico" aria-hidden="true">🧠</span>
+            <div>
+              <h2>Smart Learning</h2>
+              <p class="muted">Questions you miss come back at just the right time: 1 day → 3 days → 7 days. Every correct review makes them stronger!</p>
+            </div>
+          </div>
+          <div class="smart-summary">
+            <span class="pill" id="reviewSummary">0 in review queue</span>
+            <span class="pill pill-soft" id="reviewDueSummary">0 due today</span>
+            <span class="pill pill-soft" id="reviewClearedSummary">0 graduated</span>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+          <button class="btn-primary big" id="practiceBtn" type="button" disabled>🎯 Practice Missed Questions (0)</button>
+          <p class="muted small" id="practiceHint">When a question is tricky, it lands here — tap the button for a cozy do-over.</p>
+        </div>
+
+        <div class="card" id="suggestionCard">
+          <h2>Just-Right Level</h2>
+          <p class="muted">We peek at your last 10 answers to see whether your age band still feels just right. You can always stay where you are.</p>
+          <div id="adaptiveBox"></div>
+        </div>
+
+      </section>
+
+      <!-- ===== 4 · PARENT DASHBOARD ===== -->
+      <section id="panel-parent" class="panel" role="tabpanel" aria-labelledby="tab-parent" tabindex="0" hidden>
+
+        <div class="privacy-badge" id="privacyBadge">
+          <svg class="ico ico-shield" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-shield"/></svg>
+          <span><b>Stored on this device only</b> · No data sent to any server</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="card stat">
+            <p class="kicker">Questions completed</p>
+            <p class="stat-num" id="statTotal">0</p>
+            <p class="muted small" id="statBreakdown">English 0 · Math 0</p>
+          </div>
+          <div class="card stat">
+            <p class="kicker">Accuracy</p>
+            <p class="stat-line"><span>English</span><b id="statEn">—</b></p>
+            <p class="stat-line"><span>Math</span><b id="statMath">—</b></p>
+          </div>
+          <div class="card stat">
+            <p class="kicker">Estimated play time</p>
+            <p class="stat-num" id="statTime">0 sec</p>
+            <p class="muted small" id="statPlayNote">Counted only while this page is open.</p>
+          </div>
+          <div class="card stat">
+            <p class="kicker">Daily streak</p>
+            <p class="stat-num" id="statStreak">0 days</p>
+            <p class="muted small" id="statStreakNote">Best: 0 days</p>
+          </div>
+          <div class="card stat">
+            <p class="kicker">Missions complete</p>
+            <p class="stat-num" id="statMissions">0</p>
+            <p class="muted small" id="statBadges">Badges 0 of 9</p>
+          </div>
+          <div class="card stat">
+            <p class="kicker">Review queue</p>
+            <p class="stat-num" id="statReview">0</p>
+            <p class="muted small" id="statReviewNote">Spaced 1 → 3 → 7 days</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Strengths &amp; Practice Next</h2>
+          <div class="two-col">
+            <div>
+              <h3 class="mini-title">💪 Strengths</h3>
+              <ul class="bullets" id="strengthsList"></ul>
+            </div>
+            <div>
+              <h3 class="mini-title">🌱 Practice next</h3>
+              <ul class="bullets" id="practiceList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>This Week</h2>
+          <p class="muted">Questions answered each day (last 7 days)</p>
+          <div class="chart" id="weeklyChart" role="img" aria-label="Weekly activity chart"></div>
+          <p class="muted small chart-note" id="chartNote"></p>
+        </div>
+
+        <div class="card reset-card">
+          <h2>Reset Progress</h2>
+          <p class="muted">Start fresh on this device. This clears stars, badges, streak, review queue, and history. It cannot be undone.</p>
+          <button class="btn-danger big" id="resetBtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-refresh"/></svg> Reset Progress</button>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p><b>EGGMONG · My World</b> — Phase 1 private preview. 100% free, no accounts, no ads. Everything stays in this browser on this device.</p>
+  </footer>
+
+</div>
+
+<!-- Reset confirm dialog -->
+<div class="modal-backdrop" id="resetDialog" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetDesc">
+    <h3 id="resetTitle">Reset all progress?</h3>
+    <p id="resetDesc">This clears your stars, badges, streak, review queue, and history on this device. It cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost big" id="cancelReset" type="button">Cancel</button>
+      <button class="btn-danger big" id="confirmReset" type="button">Yes, reset everything</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
