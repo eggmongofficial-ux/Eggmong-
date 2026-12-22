@@ -1,0 +1,1302 @@
+{
+  "schemaVersion": "1.0",
+  "title": "ABC Race",
+  "description": "Reusable EGGMONG ABC Race question pack — 96 clean English letter, phonics and word questions across 4 age bands (BABY 2–4, KIDS 4–6, JUNIOR 6–8, EXPLORER 8–12). Each race plays 5, 10 or 15 questions (raceLengths, defaultRaceLength) and rotates through the band pool so every question gets a turn.",
+  "raceLengths": [
+    5,
+    10,
+    15
+  ],
+  "defaultRaceLength": 10,
+  "defaultLevel": "kids_4_6",
+  "levels": [
+    {
+      "id": "baby_2_4",
+      "label": "BABY 2–4",
+      "blurb": "Big letters & first sounds",
+      "icon": "Aa",
+      "questions": [
+        {
+          "id": "baby-01",
+          "prompt": "Which letter starts 🍎 Apple?",
+          "speech": "Which letter starts apple?",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": "A",
+          "hint": "Apple starts with A! A says ah, like apple!",
+          "sayWord": "Apple"
+        },
+        {
+          "id": "baby-02",
+          "prompt": "Which letter starts 🐝 Bee?",
+          "speech": "Which letter starts bee?",
+          "choices": [
+            "P",
+            "B",
+            "D"
+          ],
+          "answer": "B",
+          "hint": "Bee starts with B! B says buh, like bee!",
+          "sayWord": "Bee"
+        },
+        {
+          "id": "baby-03",
+          "prompt": "Which letter starts 🐱 Cat?",
+          "speech": "Which letter starts cat?",
+          "choices": [
+            "A",
+            "T",
+            "C"
+          ],
+          "answer": "C",
+          "hint": "Cat starts with C! C says kuh, like cat!",
+          "sayWord": "Cat"
+        },
+        {
+          "id": "baby-04",
+          "prompt": "Which letter starts 🐶 Dog?",
+          "speech": "Which letter starts dog?",
+          "choices": [
+            "D",
+            "B",
+            "O"
+          ],
+          "answer": "D",
+          "hint": "Dog starts with D! D says duh, like dog!",
+          "sayWord": "Dog"
+        },
+        {
+          "id": "baby-05",
+          "prompt": "Which letter starts 🥚 Egg?",
+          "speech": "Which letter starts egg?",
+          "choices": [
+            "I",
+            "E",
+            "A"
+          ],
+          "answer": "E",
+          "hint": "Egg starts with E! E says eh, like egg!",
+          "sayWord": "Egg"
+        },
+        {
+          "id": "baby-06",
+          "prompt": "Which letter starts 🐟 Fish?",
+          "speech": "Which letter starts fish?",
+          "choices": [
+            "S",
+            "H",
+            "F"
+          ],
+          "answer": "F",
+          "hint": "Fish starts with F! F says fff, like fish!",
+          "sayWord": "Fish"
+        },
+        {
+          "id": "baby-07",
+          "prompt": "Which letter starts 🐐 Goat?",
+          "speech": "Which letter starts goat?",
+          "choices": [
+            "G",
+            "C",
+            "O"
+          ],
+          "answer": "G",
+          "hint": "Goat starts with G! G says guh, like goat!",
+          "sayWord": "Goat"
+        },
+        {
+          "id": "baby-08",
+          "prompt": "Which letter starts 🎩 Hat?",
+          "speech": "Which letter starts hat?",
+          "choices": [
+            "T",
+            "H",
+            "A"
+          ],
+          "answer": "H",
+          "hint": "Hat starts with H! H says huh, like hat!",
+          "sayWord": "Hat"
+        },
+        {
+          "id": "baby-09",
+          "prompt": "Which letter starts 🍦 Ice cream?",
+          "speech": "Which letter starts ice cream?",
+          "choices": [
+            "E",
+            "A",
+            "I"
+          ],
+          "answer": "I",
+          "hint": "Ice cream starts with I! I says eye, like ice!",
+          "sayWord": "Ice cream"
+        },
+        {
+          "id": "baby-10",
+          "prompt": "Which letter starts 🪁 Kite?",
+          "speech": "Which letter starts kite?",
+          "choices": [
+            "K",
+            "C",
+            "T"
+          ],
+          "answer": "K",
+          "hint": "Kite starts with K! K says kuh, like kite!",
+          "sayWord": "Kite"
+        },
+        {
+          "id": "baby-11",
+          "prompt": "Which letter starts 🦁 Lion?",
+          "speech": "Which letter starts lion?",
+          "choices": [
+            "N",
+            "L",
+            "I"
+          ],
+          "answer": "L",
+          "hint": "Lion starts with L! L says lll, like lion!",
+          "sayWord": "Lion"
+        },
+        {
+          "id": "baby-12",
+          "prompt": "Which letter starts 🌙 Moon?",
+          "speech": "Which letter starts moon?",
+          "choices": [
+            "N",
+            "W",
+            "M"
+          ],
+          "answer": "M",
+          "hint": "Moon starts with M! M says mmm, like moon!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "baby-13",
+          "prompt": "Which letter starts 🦉 Owl?",
+          "speech": "Which letter starts owl?",
+          "choices": [
+            "O",
+            "A",
+            "U"
+          ],
+          "answer": "O",
+          "hint": "Owl starts with O! O says ah, like owl!",
+          "sayWord": "Owl"
+        },
+        {
+          "id": "baby-14",
+          "prompt": "Which letter starts 🐷 Pig?",
+          "speech": "Which letter starts pig?",
+          "choices": [
+            "G",
+            "P",
+            "B"
+          ],
+          "answer": "P",
+          "hint": "Pig starts with P! P says puh, like pig!",
+          "sayWord": "Pig"
+        },
+        {
+          "id": "baby-15",
+          "prompt": "Which letter starts 🌈 Rainbow?",
+          "speech": "Which letter starts rainbow?",
+          "choices": [
+            "A",
+            "N",
+            "R"
+          ],
+          "answer": "R",
+          "hint": "Rainbow starts with R! R says rrr, like rainbow!",
+          "sayWord": "Rainbow"
+        },
+        {
+          "id": "baby-16",
+          "prompt": "Which letter starts ☀️ Sun?",
+          "speech": "Which letter starts sun?",
+          "choices": [
+            "S",
+            "C",
+            "Z"
+          ],
+          "answer": "S",
+          "hint": "Sun starts with S! S says sss, like sun!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "baby-17",
+          "prompt": "Which letter starts 🌳 Tree?",
+          "speech": "Which letter starts tree?",
+          "choices": [
+            "D",
+            "T",
+            "R"
+          ],
+          "answer": "T",
+          "hint": "Tree starts with T! T says tuh, like tree!",
+          "sayWord": "Tree"
+        },
+        {
+          "id": "baby-18",
+          "prompt": "Which letter starts ☔ Umbrella?",
+          "speech": "Which letter starts umbrella?",
+          "choices": [
+            "A",
+            "O",
+            "U"
+          ],
+          "answer": "U",
+          "hint": "Umbrella starts with U! U says uh, like umbrella!",
+          "sayWord": "Umbrella"
+        },
+        {
+          "id": "baby-19",
+          "prompt": "Which letter starts 💧 Water?",
+          "speech": "Which letter starts water?",
+          "choices": [
+            "W",
+            "M",
+            "V"
+          ],
+          "answer": "W",
+          "hint": "Water starts with W! W says wuh, like water!",
+          "sayWord": "Water"
+        },
+        {
+          "id": "baby-20",
+          "prompt": "Which letter starts 🦓 Zebra?",
+          "speech": "Which letter starts zebra?",
+          "choices": [
+            "X",
+            "Z",
+            "S"
+          ],
+          "answer": "Z",
+          "hint": "Zebra starts with Z! Z says zuh, like zebra!",
+          "sayWord": "Zebra"
+        },
+        {
+          "id": "baby-21",
+          "prompt": "Find the same letter!",
+          "speech": "Find the same letter as A. Tap it!",
+          "choices": [
+            "B",
+            "D",
+            "A"
+          ],
+          "answer": "A",
+          "hint": "Look at the big letter A. Find the same shape!",
+          "sayWord": "A",
+          "visual": {
+            "type": "letter",
+            "value": "A"
+          }
+        },
+        {
+          "id": "baby-22",
+          "prompt": "Find the same letter!",
+          "speech": "Find the same letter as M. Tap it!",
+          "choices": [
+            "M",
+            "W",
+            "N"
+          ],
+          "answer": "M",
+          "hint": "Look for the letter with two pointy peaks: M!",
+          "sayWord": "M",
+          "visual": {
+            "type": "letter",
+            "value": "M"
+          }
+        },
+        {
+          "id": "baby-23",
+          "prompt": "Which letter comes after A?",
+          "speech": "Which letter comes after A?",
+          "choices": [
+            "C",
+            "B",
+            "D"
+          ],
+          "answer": "B",
+          "hint": "Say the alphabet: A, B! The letter after A is B.",
+          "sayWord": "B"
+        },
+        {
+          "id": "baby-24",
+          "prompt": "Which letter comes after B?",
+          "speech": "Which letter comes after B?",
+          "choices": [
+            "E",
+            "D",
+            "C"
+          ],
+          "answer": "C",
+          "hint": "Say the alphabet: A, B, C! The letter after B is C.",
+          "sayWord": "C"
+        }
+      ]
+    },
+    {
+      "id": "kids_4_6",
+      "label": "KIDS 4–6",
+      "blurb": "Beginning sounds & 3-letter words",
+      "icon": "Bb",
+      "questions": [
+        {
+          "id": "kids-01",
+          "prompt": "Which word starts with the 'B' sound?",
+          "speech": "Which word starts with the B sound?",
+          "choices": [
+            "Bat",
+            "Sun",
+            "Cat"
+          ],
+          "answer": "Bat",
+          "hint": "Bat starts with B. Listen: /b/ bat!",
+          "sayWord": "Bat"
+        },
+        {
+          "id": "kids-02",
+          "prompt": "Which word starts with the 'C' sound?",
+          "speech": "Which word starts with the C sound?",
+          "choices": [
+            "Hat",
+            "Cat",
+            "Dog"
+          ],
+          "answer": "Cat",
+          "hint": "Cat starts with C. Listen: /k/ cat!",
+          "sayWord": "Cat"
+        },
+        {
+          "id": "kids-03",
+          "prompt": "Which word starts with the 'S' sound?",
+          "speech": "Which word starts with the S sound?",
+          "choices": [
+            "Fun",
+            "Bug",
+            "Sun"
+          ],
+          "answer": "Sun",
+          "hint": "Sun starts with S. Listen: /s/ sun!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "kids-04",
+          "prompt": "Which word starts with the 'D' sound?",
+          "speech": "Which word starts with the D sound?",
+          "choices": [
+            "Dog",
+            "Fox",
+            "Map"
+          ],
+          "answer": "Dog",
+          "hint": "Dog starts with D. Listen: /d/ dog!",
+          "sayWord": "Dog"
+        },
+        {
+          "id": "kids-05",
+          "prompt": "Which word starts with the 'M' sound?",
+          "speech": "Which word starts with the M sound?",
+          "choices": [
+            "Net",
+            "Map",
+            "Cup"
+          ],
+          "answer": "Map",
+          "hint": "Map starts with M. Listen: /m/ map!",
+          "sayWord": "Map"
+        },
+        {
+          "id": "kids-06",
+          "prompt": "Which word starts with the 'T' sound?",
+          "speech": "Which word starts with the T sound?",
+          "choices": [
+            "Hop",
+            "Pin",
+            "Top"
+          ],
+          "answer": "Top",
+          "hint": "Top starts with T. Listen: /t/ top!",
+          "sayWord": "Top"
+        },
+        {
+          "id": "kids-07",
+          "prompt": "Which word starts with the 'P' sound?",
+          "speech": "Which word starts with the P sound?",
+          "choices": [
+            "Pig",
+            "Big",
+            "Dig"
+          ],
+          "answer": "Pig",
+          "hint": "Pig starts with P. Listen: /p/ pig!",
+          "sayWord": "Pig"
+        },
+        {
+          "id": "kids-08",
+          "prompt": "Which word starts with the 'F' sound?",
+          "speech": "Which word starts with the F sound?",
+          "choices": [
+            "Man",
+            "Fan",
+            "Van"
+          ],
+          "answer": "Fan",
+          "hint": "Fan starts with F. Listen: /f/ fan!",
+          "sayWord": "Fan"
+        },
+        {
+          "id": "kids-09",
+          "prompt": "Which word starts with the 'H' sound?",
+          "speech": "Which word starts with the H sound?",
+          "choices": [
+            "Bat",
+            "Mat",
+            "Hat"
+          ],
+          "answer": "Hat",
+          "hint": "Hat starts with H. Listen: /h/ hat!",
+          "sayWord": "Hat"
+        },
+        {
+          "id": "kids-10",
+          "prompt": "Which letter does 'Bat' start with?",
+          "speech": "Which letter does bat start with?",
+          "choices": [
+            "B",
+            "T",
+            "A"
+          ],
+          "answer": "B",
+          "hint": "Say bat slowly: b-a-t. It starts with B!",
+          "sayWord": "Bat"
+        },
+        {
+          "id": "kids-11",
+          "prompt": "Which letter does 'Sun' start with?",
+          "speech": "Which letter does sun start with?",
+          "choices": [
+            "U",
+            "S",
+            "N"
+          ],
+          "answer": "S",
+          "hint": "Say sun slowly: s-u-n. It starts with S!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "kids-12",
+          "prompt": "Which word ends with the 'T' sound?",
+          "speech": "Which word ends with the T sound?",
+          "choices": [
+            "Car",
+            "Can",
+            "Cat"
+          ],
+          "answer": "Cat",
+          "hint": "Cat ends with /t/. Listen: ca-t!",
+          "sayWord": "Cat"
+        },
+        {
+          "id": "kids-13",
+          "prompt": "Which word ends with the 'N' sound?",
+          "speech": "Which word ends with the N sound?",
+          "choices": [
+            "Sun",
+            "Sum",
+            "Sub"
+          ],
+          "answer": "Sun",
+          "hint": "Sun ends with /n/. Listen: su-n!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "kids-14",
+          "prompt": "Which word has the short 'a' sound?",
+          "speech": "Which word has the short A sound?",
+          "choices": [
+            "Pig",
+            "Cat",
+            "Hen"
+          ],
+          "answer": "Cat",
+          "hint": "Stretch it out: ca-a-at. The short a sound is in cat!",
+          "sayWord": "Cat"
+        },
+        {
+          "id": "kids-15",
+          "prompt": "Which word has the short 'o' sound?",
+          "speech": "Which word has the short O sound?",
+          "choices": [
+            "Bug",
+            "Bag",
+            "Dog"
+          ],
+          "answer": "Dog",
+          "hint": "Stretch it out: do-o-og. The short o sound is in dog!",
+          "sayWord": "Dog"
+        },
+        {
+          "id": "kids-16",
+          "prompt": "Which word has the short 'i' sound?",
+          "speech": "Which word has the short I sound?",
+          "choices": [
+            "Pig",
+            "Peg",
+            "Pug"
+          ],
+          "answer": "Pig",
+          "hint": "Stretch it out: pi-i-ig. The short i sound is in pig!",
+          "sayWord": "Pig"
+        },
+        {
+          "id": "kids-17",
+          "prompt": "Which word has the short 'e' sound?",
+          "speech": "Which word has the short E sound?",
+          "choices": [
+            "Hot",
+            "Hen",
+            "Hat"
+          ],
+          "answer": "Hen",
+          "hint": "Stretch it out: he-e-en. The short e sound is in hen!",
+          "sayWord": "Hen"
+        },
+        {
+          "id": "kids-18",
+          "prompt": "Which word matches 🐈?",
+          "speech": "Which word matches the picture?",
+          "choices": [
+            "Car",
+            "Cot",
+            "Cat"
+          ],
+          "answer": "Cat",
+          "hint": "It says meow! This picture is a cat. Cat!",
+          "sayWord": "Cat"
+        },
+        {
+          "id": "kids-19",
+          "prompt": "Which word matches 🦇?",
+          "speech": "Which word matches the picture?",
+          "choices": [
+            "Bat",
+            "Bed",
+            "Bit"
+          ],
+          "answer": "Bat",
+          "hint": "It flies at night! This picture is a bat. Bat!",
+          "sayWord": "Bat"
+        },
+        {
+          "id": "kids-20",
+          "prompt": "Which word matches 🐜?",
+          "speech": "Which word matches the picture?",
+          "choices": [
+            "And",
+            "Ant",
+            "Art"
+          ],
+          "answer": "Ant",
+          "hint": "It is tiny and crawls! This picture is an ant. Ant!",
+          "sayWord": "Ant"
+        },
+        {
+          "id": "kids-21",
+          "prompt": "Which word matches 🐕?",
+          "speech": "Which word matches the picture?",
+          "choices": [
+            "Dot",
+            "Dig",
+            "Dog"
+          ],
+          "answer": "Dog",
+          "hint": "It says woof! This picture is a dog. Dog!",
+          "sayWord": "Dog"
+        },
+        {
+          "id": "kids-22",
+          "prompt": "Which word starts with the 'W' sound?",
+          "speech": "Which word starts with the W sound?",
+          "choices": [
+            "Web",
+            "Bed",
+            "Red"
+          ],
+          "answer": "Web",
+          "hint": "Web starts with W. Listen: /w/ web!",
+          "sayWord": "Web"
+        }
+      ]
+    },
+    {
+      "id": "junior_6_8",
+      "label": "JUNIOR 6–8",
+      "blurb": "Missing letters, rhymes & sight words",
+      "icon": "Cc",
+      "questions": [
+        {
+          "id": "junior-01",
+          "prompt": "Fill in the blank: C _ K E",
+          "speech": "Fill in the blank: C, blank, K, E. What is the missing letter?",
+          "choices": [
+            "I",
+            "A",
+            "E"
+          ],
+          "answer": "A",
+          "hint": "C-A-K-E spells cake!",
+          "sayWord": "Cake"
+        },
+        {
+          "id": "junior-02",
+          "prompt": "Fill in the blank: F _ S H",
+          "speech": "Fill in the blank: F, blank, S, H. What is the missing letter?",
+          "choices": [
+            "A",
+            "O",
+            "I"
+          ],
+          "answer": "I",
+          "hint": "F-I-S-H spells fish!",
+          "sayWord": "Fish"
+        },
+        {
+          "id": "junior-03",
+          "prompt": "Fill in the blank: S T _ R",
+          "speech": "Fill in the blank: S, T, blank, R. What is the missing letter?",
+          "choices": [
+            "A",
+            "O",
+            "E"
+          ],
+          "answer": "A",
+          "hint": "S-T-A-R spells star!",
+          "sayWord": "Star"
+        },
+        {
+          "id": "junior-04",
+          "prompt": "Fill in the blank: M _ L K",
+          "speech": "Fill in the blank: M, blank, L, K. What is the missing letter?",
+          "choices": [
+            "O",
+            "I",
+            "A"
+          ],
+          "answer": "I",
+          "hint": "M-I-L-K spells milk!",
+          "sayWord": "Milk"
+        },
+        {
+          "id": "junior-05",
+          "prompt": "Fill in the blank: H _ N D",
+          "speech": "Fill in the blank: H, blank, N, D. What is the missing letter?",
+          "choices": [
+            "O",
+            "E",
+            "A"
+          ],
+          "answer": "A",
+          "hint": "H-A-N-D spells hand!",
+          "sayWord": "Hand"
+        },
+        {
+          "id": "junior-06",
+          "prompt": "Fill in the blank: J _ M P",
+          "speech": "Fill in the blank: J, blank, M, P. What is the missing letter?",
+          "choices": [
+            "U",
+            "A",
+            "E"
+          ],
+          "answer": "U",
+          "hint": "J-U-M-P spells jump!",
+          "sayWord": "Jump"
+        },
+        {
+          "id": "junior-07",
+          "prompt": "Fill in the blank: K _ T E",
+          "speech": "Fill in the blank: K, blank, T, E. What is the missing letter?",
+          "choices": [
+            "U",
+            "I",
+            "E"
+          ],
+          "answer": "I",
+          "hint": "K-I-T-E spells kite!",
+          "sayWord": "Kite"
+        },
+        {
+          "id": "junior-08",
+          "prompt": "Fill in the blank: C _ R N",
+          "speech": "Fill in the blank: C, blank, R, N. What is the missing letter?",
+          "choices": [
+            "U",
+            "A",
+            "O"
+          ],
+          "answer": "O",
+          "hint": "C-O-R-N spells corn!",
+          "sayWord": "Corn"
+        },
+        {
+          "id": "junior-09",
+          "prompt": "Fill in the blank: T _ G E R",
+          "speech": "Fill in the blank: T, blank, G, E, R. What is the missing letter?",
+          "choices": [
+            "I",
+            "A",
+            "O"
+          ],
+          "answer": "I",
+          "hint": "T-I-G-E-R spells tiger!",
+          "sayWord": "Tiger"
+        },
+        {
+          "id": "junior-10",
+          "prompt": "Fill in the blank: P _ N C I L",
+          "speech": "Fill in the blank: P, blank, N, C, I, L. What is the missing letter?",
+          "choices": [
+            "I",
+            "E",
+            "A"
+          ],
+          "answer": "E",
+          "hint": "P-E-N-C-I-L spells pencil!",
+          "sayWord": "Pencil"
+        },
+        {
+          "id": "junior-11",
+          "prompt": "Which word rhymes with Cat?",
+          "speech": "Which word rhymes with cat?",
+          "choices": [
+            "Dog",
+            "Sun",
+            "Hat"
+          ],
+          "answer": "Hat",
+          "hint": "Cat and hat both end with -at!",
+          "sayWord": "Hat"
+        },
+        {
+          "id": "junior-12",
+          "prompt": "Which word rhymes with Dog?",
+          "speech": "Which word rhymes with dog?",
+          "choices": [
+            "Log",
+            "Cat",
+            "Pen"
+          ],
+          "answer": "Log",
+          "hint": "Dog and log both end with -og!",
+          "sayWord": "Log"
+        },
+        {
+          "id": "junior-13",
+          "prompt": "Which word rhymes with Sun?",
+          "speech": "Which word rhymes with sun?",
+          "choices": [
+            "Pig",
+            "Fun",
+            "Hat"
+          ],
+          "answer": "Fun",
+          "hint": "Sun and fun both end with -un!",
+          "sayWord": "Fun"
+        },
+        {
+          "id": "junior-14",
+          "prompt": "Which word rhymes with Bed?",
+          "speech": "Which word rhymes with bed?",
+          "choices": [
+            "Cup",
+            "Top",
+            "Red"
+          ],
+          "answer": "Red",
+          "hint": "Bed and red both end with -ed!",
+          "sayWord": "Red"
+        },
+        {
+          "id": "junior-15",
+          "prompt": "Which word rhymes with Cake?",
+          "speech": "Which word rhymes with cake?",
+          "choices": [
+            "Lake",
+            "Book",
+            "Tree"
+          ],
+          "answer": "Lake",
+          "hint": "Cake and lake both end with -ake!",
+          "sayWord": "Lake"
+        },
+        {
+          "id": "junior-16",
+          "prompt": "Which word rhymes with Star?",
+          "speech": "Which word rhymes with star?",
+          "choices": [
+            "Bed",
+            "Car",
+            "Sun"
+          ],
+          "answer": "Car",
+          "hint": "Star and car both end with -ar!",
+          "sayWord": "Car"
+        },
+        {
+          "id": "junior-17",
+          "prompt": "Which word rhymes with Tree?",
+          "speech": "Which word rhymes with tree?",
+          "choices": [
+            "Cat",
+            "Log",
+            "Bee"
+          ],
+          "answer": "Bee",
+          "hint": "Tree and bee both end with the -ee sound!",
+          "sayWord": "Bee"
+        },
+        {
+          "id": "junior-18",
+          "prompt": "Which word rhymes with Night?",
+          "speech": "Which word rhymes with night?",
+          "choices": [
+            "Light",
+            "Day",
+            "Moon"
+          ],
+          "answer": "Light",
+          "hint": "Night and light both end with -ight!",
+          "sayWord": "Light"
+        },
+        {
+          "id": "junior-19",
+          "prompt": "Fill in the blank: I ___ happy.",
+          "speech": "Fill in the blank: I, blank, happy.",
+          "choices": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": "am",
+          "hint": "Say it: I am happy! 'Am' goes with 'I'.",
+          "sayWord": "am"
+        },
+        {
+          "id": "junior-20",
+          "prompt": "Fill in the blank: She ___ my friend.",
+          "speech": "Fill in the blank: She, blank, my friend.",
+          "choices": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": "is",
+          "hint": "Say it: She is my friend! 'Is' goes with 'she'.",
+          "sayWord": "is"
+        },
+        {
+          "id": "junior-21",
+          "prompt": "Fill in the blank: They ___ playing.",
+          "speech": "Fill in the blank: They, blank, playing.",
+          "choices": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": "are",
+          "hint": "Say it: They are playing! 'Are' goes with 'they'.",
+          "sayWord": "are"
+        },
+        {
+          "id": "junior-22",
+          "prompt": "Fill in the blank: ___ is your name?",
+          "speech": "Fill in the blank: blank is your name? Which question word fits?",
+          "choices": [
+            "How",
+            "What",
+            "Who"
+          ],
+          "answer": "What",
+          "hint": "Say it: What is your name? 'What' asks for a thing or a name.",
+          "sayWord": "What"
+        },
+        {
+          "id": "junior-23",
+          "prompt": "Fill in the blank: I can ___ fast.",
+          "speech": "Fill in the blank: I can, blank, fast.",
+          "choices": [
+            "runs",
+            "running",
+            "run"
+          ],
+          "answer": "run",
+          "hint": "Say it: I can run fast! After 'can', we say 'run'.",
+          "sayWord": "run"
+        },
+        {
+          "id": "junior-24",
+          "prompt": "Fill in the blank: He ___ a red hat.",
+          "speech": "Fill in the blank: He, blank, a red hat.",
+          "choices": [
+            "has",
+            "have",
+            "having"
+          ],
+          "answer": "has",
+          "hint": "Say it: He has a red hat! 'Has' goes with 'he'.",
+          "sayWord": "has"
+        }
+      ]
+    },
+    {
+      "id": "explorer_8_12",
+      "label": "EXPLORER 8–12",
+      "blurb": "Spelling, vowel teams & word fun",
+      "icon": "Dd",
+      "questions": [
+        {
+          "id": "explorer-01",
+          "prompt": "Which spelling is correct?",
+          "speech": "Which spelling is correct? Tap the word that is spelled right.",
+          "choices": [
+            "frend",
+            "friend",
+            "freind"
+          ],
+          "answer": "friend",
+          "hint": "F-R-I-E-N-D: i before e, then n and d!",
+          "sayWord": "friend"
+        },
+        {
+          "id": "explorer-02",
+          "prompt": "Which spelling is correct?",
+          "speech": "Which spelling is correct? Tap the word that is spelled right.",
+          "choices": [
+            "becuase",
+            "becaus",
+            "because"
+          ],
+          "answer": "because",
+          "hint": "B-E-C-A-U-S-E — it ends with -use!",
+          "sayWord": "because"
+        },
+        {
+          "id": "explorer-03",
+          "prompt": "Which spelling is correct?",
+          "speech": "Which spelling is correct? Tap the word that is spelled right.",
+          "choices": [
+            "school",
+            "skool",
+            "scool"
+          ],
+          "answer": "school",
+          "hint": "School starts with 'sch' and ends with 'ool'.",
+          "sayWord": "school"
+        },
+        {
+          "id": "explorer-04",
+          "prompt": "Which spelling is correct?",
+          "speech": "Which spelling is correct? Tap the word that is spelled right.",
+          "choices": [
+            "beutifull",
+            "beautiful",
+            "beutiful"
+          ],
+          "answer": "beautiful",
+          "hint": "beau-ti-ful: b-e-a-u first, then t-i-f-u-l!",
+          "sayWord": "beautiful"
+        },
+        {
+          "id": "explorer-05",
+          "prompt": "Which spelling is correct?",
+          "speech": "Which spelling is correct? Tap the word that is spelled right.",
+          "choices": [
+            "elefant",
+            "elephent",
+            "elephant"
+          ],
+          "answer": "elephant",
+          "hint": "E-L-E-P-H-A-N-T — don't forget the 'ph'!",
+          "sayWord": "elephant"
+        },
+        {
+          "id": "explorer-06",
+          "prompt": "Which spelling is correct?",
+          "speech": "Which spelling is correct? Tap the word that is spelled right.",
+          "choices": [
+            "night",
+            "nigt",
+            "niight"
+          ],
+          "answer": "night",
+          "hint": "N-I-G-H-T — the 'gh' is silent in night!",
+          "sayWord": "night"
+        },
+        {
+          "id": "explorer-07",
+          "prompt": "Which vowel team is in 'boat'?",
+          "speech": "Which vowel team is in boat?",
+          "choices": [
+            "ee",
+            "oa",
+            "ai"
+          ],
+          "answer": "oa",
+          "hint": "b-oa-t: the 'oa' team makes the long o sound!",
+          "sayWord": "Boat"
+        },
+        {
+          "id": "explorer-08",
+          "prompt": "Which vowel team is in 'rain'?",
+          "speech": "Which vowel team is in rain?",
+          "choices": [
+            "oa",
+            "ee",
+            "ai"
+          ],
+          "answer": "ai",
+          "hint": "r-ai-n: the 'ai' team makes the long a sound!",
+          "sayWord": "Rain"
+        },
+        {
+          "id": "explorer-09",
+          "prompt": "Which vowel team is in 'tree'?",
+          "speech": "Which vowel team is in tree?",
+          "choices": [
+            "ee",
+            "ea",
+            "oo"
+          ],
+          "answer": "ee",
+          "hint": "tr-ee: the 'ee' team makes the long e sound!",
+          "sayWord": "Tree"
+        },
+        {
+          "id": "explorer-10",
+          "prompt": "Which vowel team is in 'blue'?",
+          "speech": "Which vowel team is in blue?",
+          "choices": [
+            "ai",
+            "ue",
+            "oe"
+          ],
+          "answer": "ue",
+          "hint": "bl-ue: the 'ue' team makes the long u sound!",
+          "sayWord": "Blue"
+        },
+        {
+          "id": "explorer-11",
+          "prompt": "Which vowel team is in 'leaf'?",
+          "speech": "Which vowel team is in leaf?",
+          "choices": [
+            "ee",
+            "oa",
+            "ea"
+          ],
+          "answer": "ea",
+          "hint": "l-ea-f: the 'ea' team makes the long e sound!",
+          "sayWord": "Leaf"
+        },
+        {
+          "id": "explorer-12",
+          "prompt": "Which word has the long 'o' sound?",
+          "speech": "Which word has the long O sound?",
+          "choices": [
+            "Boat",
+            "Bat",
+            "Bit"
+          ],
+          "answer": "Boat",
+          "hint": "B-oa-t: 'oa' makes the long o sound — boat!",
+          "sayWord": "Boat"
+        },
+        {
+          "id": "explorer-13",
+          "prompt": "What is the opposite of 'happy'?",
+          "speech": "What is the opposite of happy?",
+          "choices": [
+            "fast",
+            "sad",
+            "glad"
+          ],
+          "answer": "sad",
+          "hint": "'Happy' means feeling good. The opposite is feeling sad!",
+          "sayWord": "sad"
+        },
+        {
+          "id": "explorer-14",
+          "prompt": "What is the opposite of 'begin'?",
+          "speech": "What is the opposite of begin?",
+          "choices": [
+            "start",
+            "open",
+            "end"
+          ],
+          "answer": "end",
+          "hint": "To begin is to start. To finish is to come to an end!",
+          "sayWord": "end"
+        },
+        {
+          "id": "explorer-15",
+          "prompt": "What is the opposite of 'brave'?",
+          "speech": "What is the opposite of brave?",
+          "choices": [
+            "afraid",
+            "bold",
+            "strong"
+          ],
+          "answer": "afraid",
+          "hint": "Brave means not scared. The opposite is afraid!",
+          "sayWord": "afraid"
+        },
+        {
+          "id": "explorer-16",
+          "prompt": "What is the opposite of 'early'?",
+          "speech": "What is the opposite of early?",
+          "choices": [
+            "quick",
+            "late",
+            "soon"
+          ],
+          "answer": "late",
+          "hint": "Early is the first part of the day. The opposite is late!",
+          "sayWord": "late"
+        },
+        {
+          "id": "explorer-17",
+          "prompt": "What is the opposite of 'empty'?",
+          "speech": "What is the opposite of empty?",
+          "choices": [
+            "open",
+            "heavy",
+            "full"
+          ],
+          "answer": "full",
+          "hint": "Empty means nothing inside. The opposite is full!",
+          "sayWord": "full"
+        },
+        {
+          "id": "explorer-18",
+          "prompt": "Which word means the same as 'happy'?",
+          "speech": "Which word means the same as happy?",
+          "choices": [
+            "glad",
+            "sad",
+            "tired"
+          ],
+          "answer": "glad",
+          "hint": "'Glad' means happy — they mean the same thing!",
+          "sayWord": "glad"
+        },
+        {
+          "id": "explorer-19",
+          "prompt": "Which word means the same as 'big'?",
+          "speech": "Which word means the same as big?",
+          "choices": [
+            "slow",
+            "large",
+            "tiny"
+          ],
+          "answer": "large",
+          "hint": "'Large' means big — they mean the same thing!",
+          "sayWord": "large"
+        },
+        {
+          "id": "explorer-20",
+          "prompt": "Which word means the same as 'quick'?",
+          "speech": "Which word means the same as quick?",
+          "choices": [
+            "slow",
+            "quiet",
+            "fast"
+          ],
+          "answer": "fast",
+          "hint": "'Fast' means quick — they mean the same thing!",
+          "sayWord": "fast"
+        },
+        {
+          "id": "explorer-21",
+          "prompt": "Which word means the same as 'begin'?",
+          "speech": "Which word means the same as begin?",
+          "choices": [
+            "start",
+            "end",
+            "stop"
+          ],
+          "answer": "start",
+          "hint": "'Start' means begin — they mean the same thing!",
+          "sayWord": "start"
+        },
+        {
+          "id": "explorer-22",
+          "prompt": "What does 're-' mean in 'redo'?",
+          "speech": "What does re mean in redo?",
+          "choices": [
+            "not",
+            "again",
+            "before"
+          ],
+          "answer": "again",
+          "hint": "If you redo something, you do it again!",
+          "sayWord": "again"
+        },
+        {
+          "id": "explorer-23",
+          "prompt": "What does 'un-' mean in 'unhappy'?",
+          "speech": "What does un mean in unhappy?",
+          "choices": [
+            "again",
+            "very",
+            "not"
+          ],
+          "answer": "not",
+          "hint": "If you are unhappy, you are not happy!",
+          "sayWord": "not"
+        },
+        {
+          "id": "explorer-24",
+          "prompt": "What does 'pre-' mean in 'preview'?",
+          "speech": "What does pre mean in preview?",
+          "choices": [
+            "before",
+            "after",
+            "under"
+          ],
+          "answer": "before",
+          "hint": "A preview lets you see something before everyone else!",
+          "sayWord": "before"
+        },
+        {
+          "id": "explorer-25",
+          "prompt": "What does the prefix 'dis-' mean in 'disagree'?",
+          "speech": "What does the prefix dis mean in disagree?",
+          "choices": [
+            "before",
+            "not",
+            "again"
+          ],
+          "answer": "not",
+          "hint": "If you disagree, you do not agree!",
+          "sayWord": "not"
+        },
+        {
+          "id": "explorer-26",
+          "prompt": "What does '-ful' mean in 'careful'?",
+          "speech": "What does ful mean in careful?",
+          "choices": [
+            "without",
+            "again",
+            "full of"
+          ],
+          "answer": "full of",
+          "hint": "Careful means full of care!",
+          "sayWord": "full of"
+        }
+      ]
+    }
+  ]
+}
