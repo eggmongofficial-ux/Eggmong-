@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Talk with Rocco! · EGGMONG AI Voice Buddy (Preview)</title>
+<meta name="description" content="Preview demo: talk with Rocco, EGGMONG's friendly robot buddy. Live server AI turns on after a grown-up connects the API key.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app" data-state="idle">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="mode-badge" id="mode-badge"><span class="dot" aria-hidden="true"></span>Preview Mode · Demo Chat</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-head">
+        <h1 id="page-title">Talk with Rocco!</h1>
+        <p class="hero-kicker">EGGMONG&rsquo;s AI Voice Buddy</p>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="rocco-stage" id="rocco-stage">
+          <span class="sparkle s1" aria-hidden="true">&#10022;</span>
+          <span class="sparkle s2" aria-hidden="true">&#10022;</span>
+          <span class="sparkle s3" aria-hidden="true">&#10022;</span>
+          <span class="sparkle s4" aria-hidden="true">&#10022;</span>
+          <div class="halo" aria-hidden="true"></div>
+          <div class="rocco-frame">
+            <img id="rocco-img" src="../../img/char-rocco.jpg" width="480" height="656" alt="Rocco, EGGMONG's friendly blue and white robot, waving hello" decoding="async">
+          </div>
+          <div class="soundwave" id="soundwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="chat-area">
+          <p class="you-said" id="you-said" hidden></p>
+          <div class="bubble" id="rocco-bubble">
+            <p class="say" id="rocco-say" role="status" aria-live="polite">Hi! I&rsquo;m Rocco! Tap the big mic and say hello, or pick a starter below!</p>
+          </div>
+
+          <p class="status" id="mic-status" data-state="idle" role="status" aria-live="polite">Tap to Talk!</p>
+
+          <div class="mic-wrap">
+            <button class="mic-btn" id="mic-btn" type="button" aria-label="Tap to talk to Rocco" aria-pressed="false">
+              <span class="mic-ring" aria-hidden="true"></span>
+              <span class="mic-icon" aria-hidden="true">&#127908;</span>
+            </button>
+          </div>
+          <p class="sound-tip" id="sound-tip" role="status" aria-live="polite" hidden>&#128266; Turn your volume on to hear Rocco!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="starters" aria-labelledby="starters-title">
+      <h2 id="starters-title">Try a starter!</h2>
+      <div class="chips" id="chips">
+        <button class="chip" type="button" data-say="Hi Rocco!"><span aria-hidden="true">&#128075;</span> Hi Rocco!</button>
+        <button class="chip" type="button" data-say="I like ice cream!"><span aria-hidden="true">&#127846;</span> I like ice cream!</button>
+        <button class="chip" type="button" data-say="Let's count!"><span aria-hidden="true">&#128290;</span> Let's count!</button>
+        <button class="chip" type="button" data-say="Tell me a joke!"><span aria-hidden="true">&#128516;</span> Tell me a joke!</button>
+      </div>
+    </section>
+
+    <section class="type-box" aria-label="Type to Rocco">
+      <form id="type-form" autocomplete="off" novalidate>
+        <label class="sr-only" for="type-input">Type a message for Rocco</label>
+        <input id="type-input" name="text" type="text" maxlength="300" placeholder="Type to Rocco..." enterkeyhint="send" autocomplete="off" autocapitalize="sentences" spellcheck="false">
+        <button class="send-btn" id="send-btn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="grownup" id="grownup" aria-label="Grown-up tip">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">&#128106;</span>
+        <div>
+          <p class="grownup-title">Grown-up Tip</p>
+          <p class="grownup-text">Have fun learning together! Turn the sound on to hear Rocco.</p>
+        </div>
+      </div>
+      <ul class="grownup-list">
+        <li>Optional. We don’t save or collect any voice recordings.</li>
+        <li>No ads · Child-safe preview.</li>
+        <li>Preview Mode · Demo Chat &mdash; live server AI turns on after a grown-up connects the API key.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; EGGMONG &middot; Made with &#10084;&#65039; for little learners</p>
+  </footer>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
