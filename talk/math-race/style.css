@@ -640,6 +640,34 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 .celeb-btn.outline{background:#E3FBF4; color:#0E6B57; border:2.5px solid var(--mint); box-shadow:0 4px 0 rgba(27,150,128,.35)}
 .celeb-btn.outline:active{box-shadow:0 1px 0 rgba(27,150,128,.35)}
 
+/* recommended workbook card (age-matched) */
+.celeb-workbook{
+  display:flex; flex-direction:column; gap:2px; margin-top:14px;
+  padding:10px 12px 11px; text-align:left; text-decoration:none;
+  background:linear-gradient(180deg,#FFF4D9,#FFE6BF);
+  border:2.5px solid #E0A12F; border-radius:20px;
+  box-shadow:0 4px 0 rgba(201,138,0,.28);
+  color:var(--ink);
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.celeb-workbook:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(201,138,0,.28)}
+.wb-head{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.wb-kicker{font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#8A5A00}
+.wb-level{
+  font-family:var(--display); font-size:11.5px; line-height:1; color:#5A3B00;
+  background:#FFF9EA; border:1.5px solid #E6B85C; border-radius:999px;
+  padding:3px 8px 4px; white-space:nowrap;
+}
+.wb-title{font-family:var(--display); font-size:17px; line-height:1.18; color:#4A2E00}
+.wb-sub{font-size:11.5px; font-weight:700; color:#7A5A1A; line-height:1.35}
+.wb-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:4px}
+.wb-status{
+  font-size:10.5px; font-weight:800; color:#8A4A00; background:#FFF7E0;
+  border:1.5px solid #F0C14B; border-radius:999px; padding:2px 8px 3px;
+}
+.wb-go{font-family:var(--display); font-size:14px; color:#0E6B57; white-space:nowrap}
+
 /* ---------- small phones ---------- */
 @media (max-width:349px){
   .buddy-grid{gap:7px}
@@ -647,6 +675,8 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   .level-blurb{font-size:9.5px}
   .race-actions{flex-direction:column}
   .sound-btn, .change-btn{padding:11px 14px}
+  .celeb-workbook{padding:9px 10px 10px}
+  .wb-title{font-size:15.5px}
 }
 
 /* ---------- reduced motion ---------- */

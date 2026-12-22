@@ -34,6 +34,34 @@
     rocco:       { name: 'Rocco',       img: '../../img/char-rocco.jpg' }
   };
 
+  /* ---------- age-matched recommended workbook (finish modal) ---------- */
+  var WORKBOOKS = {
+    baby_2_4: {
+      title: 'My First Numbers & Shapes',
+      sub: 'Counting, shapes & early logic',
+      href: 'https://eggmong.net/#math',
+      status: 'Coming soon on Etsy'
+    },
+    kids_4_6: {
+      title: 'My First Math Adventure — Book 01 & 02',
+      sub: 'Counting, number tracing & early math',
+      href: 'https://eggmong.net/#math',
+      status: 'Coming soon on Etsy'
+    },
+    junior_6_8: {
+      title: 'My First Math Adventure — Addition, Subtraction & Practice',
+      sub: 'Ten-frames, number lines & word problems',
+      href: 'https://eggmong.net/#math',
+      status: 'Coming soon on Etsy'
+    },
+    explorer_8_12: {
+      title: 'EGGMONG Math Bundle & Printable Practice Packs',
+      sub: 'All 6 workbooks · 468 print-ready pages',
+      href: 'https://eggmong.net/#math',
+      status: 'Coming soon on Etsy'
+    }
+  };
+
   /* ---------- encouraging lines ---------- */
   var PRAISE = [
     'Zoom! Great job!',
@@ -664,6 +692,7 @@
     nextBtn.setAttribute('data-next-level', next.level.id);
     nextBtn.textContent = 'Try Next Level';
     nextBtn.setAttribute('aria-label', 'Try next level: ' + next.level.label);
+    updateWorkbookCard(level);
     burstConfetti();
     lastFocus = document.activeElement;
     $('celebration').hidden = false;
@@ -671,6 +700,18 @@
     playFx('fanfare');
     readAloud('You did it! You are a Math Racer!', null);
     setTimeout(function () { try { $('raceAgainBtn').focus(); } catch (e) {} }, 60);
+  }
+  function updateWorkbookCard(level) {
+    var card = $('workbookCard');
+    if (!card || !level) return;
+    var wb = WORKBOOKS[level.id] || WORKBOOKS.kids_4_6;
+    card.setAttribute('href', wb.href);
+    card.setAttribute('data-level', level.id);
+    card.setAttribute('aria-label', 'Recommended workbook for ' + level.label + ': ' + wb.title + '. ' + wb.status + '. Explore math books.');
+    if ($('workbookLevel')) $('workbookLevel').textContent = level.label;
+    if ($('workbookTitle')) $('workbookTitle').textContent = wb.title;
+    if ($('workbookSub')) $('workbookSub').textContent = wb.sub;
+    if ($('workbookStatus')) $('workbookStatus').textContent = wb.status;
   }
   function closeCelebration() {
     $('celebration').hidden = true;
@@ -799,6 +840,10 @@
     },
     getLevels: function () {
       return state.levels.map(function (lv) { return { id: lv.id, label: lv.label, count: lv.questions.length }; });
+    },
+    getWorkbook: function (levelId) {
+      var wb = WORKBOOKS[levelId];
+      return wb ? { title: wb.title, sub: wb.sub, href: wb.href, status: wb.status } : null;
     }
   };
 
