@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Ice Cream Shop · EGGMONG Free Interactive Preview</title>
+<meta name="description" content="Free interactive preview: pick a buddy, choose an age band from BABY 2–4 to EXPLORER 8–12, listen to each customer's order, and build the ice cream — no timers, no ads, play at your own pace.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F0508C">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- inline icon sprite (no external image assets) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="rainbowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8FB8"/>
+      <stop offset="0.2" stop-color="#FF8FB8"/>
+      <stop offset="0.2" stop-color="#FFE45C"/>
+      <stop offset="0.4" stop-color="#FFE45C"/>
+      <stop offset="0.4" stop-color="#7ED9B5"/>
+      <stop offset="0.6" stop-color="#7ED9B5"/>
+      <stop offset="0.6" stop-color="#7FB2FF"/>
+      <stop offset="0.8" stop-color="#7FB2FF"/>
+      <stop offset="0.8" stop-color="#C7A6FF"/>
+      <stop offset="1" stop-color="#C7A6FF"/>
+    </linearGradient>
+  </defs>
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-speaker-on" viewBox="0 0 24 24">
+    <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16 9 Q18 12 16 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M18.5 6.5 Q22.5 12 18.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-speaker-off" viewBox="0 0 24 24">
+    <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16.5 9.5 L21.5 14.5 M21.5 9.5 L16.5 14.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24">
+    <path d="M12 3 C8.5 3 6 5.6 6 8.8 C6 11 7.2 12.6 8.6 13.9 C9.2 14.5 9.5 15.2 9.5 16 H14.5 C14.5 15.2 14.8 14.5 15.4 13.9 C16.8 12.6 18 11 18 8.8 C18 5.6 15.5 3 12 3 Z" fill="#FFE27A" stroke="#8A6500" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M9.5 18.2 H14.5 M10.3 20.6 H13.7" stroke="#8A6500" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-star" viewBox="0 0 48 48">
+    <path d="M24 5.5 L30 18 L43.5 19.6 L33.5 28.8 L36.4 42 L24 35.2 L11.6 42 L14.5 28.8 L4.5 19.6 L18 18 Z" fill="#FFC93C" stroke="#C98A00" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M18.5 20.5 Q24 16.5 29.5 20.5" fill="none" stroke="#FFF3BF" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+  </symbol>
+  <symbol id="ic-icecream" viewBox="0 0 64 64">
+    <path d="M21 37 L43 37 L32 60 Z" fill="#F2C57C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M25 42 L36 50 M38 42 L28 52 M23 47 H39" stroke="#C98A00" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M14 30 C14 17 22 9 32 9 C42 9 50 17 50 30 C50 36 43 41 32 41 C21 41 14 36 14 30 Z" fill="#FF8FB8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M18 32 Q23 38 28 33 Q33 39 38 33 Q43 38 46 32" fill="none" stroke="#D95E8C" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="25" cy="19" rx="6" ry="3.4" fill="#fff" opacity=".55"/>
+    <circle cx="42" cy="17" r="2.2" fill="#fff" opacity=".65"/>
+  </symbol>
+  <symbol id="ic-change" viewBox="0 0 64 64">
+    <path d="M14 30 C14 17 22 9 32 9 C42 9 50 17 50 30" fill="none" stroke="#F0508C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50 34 C50 47 42 55 32 55 C22 55 14 47 14 34" fill="none" stroke="#37C9A8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M43 26 L51 31 L45 39" fill="none" stroke="#F0508C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 38 L13 33 L19 25" fill="none" stroke="#37C9A8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Free Interactive Preview</span>
+  </header>
+
+  <main>
+
+    <!-- ============ Step 1 · Pick Buddy & Level ============ -->
+    <section class="hero" id="pick" aria-labelledby="page-title">
+      <p class="hero-kicker">EGGMONG &middot; Take the Order, Make It Right!</p>
+      <h1 id="page-title">Ice Cream Shop</h1>
+
+      <p class="say" id="pickSay" role="status" aria-live="polite">Hi friend! Pick a buddy and a level, then tap Open Shop!</p>
+
+      <div class="section-head">
+        <h2 class="step-title" id="pick-title"><span class="step-num" aria-hidden="true">1</span> Pick Buddy &amp; Level</h2>
+        <span class="picked-pill" id="pickedPill" hidden>Buddy: &mdash;</span>
+      </div>
+
+      <h3 class="pick-label">Choose a buddy</h3>
+      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
+        <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
+          <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Eggmong</span>
+          <span class="buddy-role">Friendly leader</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Bemong, rainbow scarf">
+          <span class="buddy-pic"><img src="../../img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Bemong</span>
+          <span class="buddy-role">Rainbow scarf</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Qumong, pink bow">
+          <span class="buddy-pic"><img src="../../img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Qumong</span>
+          <span class="buddy-role">Pink bow</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Raramong, music fairy">
+          <span class="buddy-pic"><img src="../../img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Raramong</span>
+          <span class="buddy-role">Music fairy</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Shumong, flying robot">
+          <span class="buddy-pic"><img src="../../img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Shumong</span>
+          <span class="buddy-role">Flying robot</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Jjamong, curious builder">
+          <span class="buddy-pic"><img src="../../img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Jjamong</span>
+          <span class="buddy-role">Curious builder</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Byeolsarang, star friend">
+          <span class="buddy-pic"><img src="../../img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Byeolsarang</span>
+          <span class="buddy-role">Star friend</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Tamong, flying bus">
+          <span class="buddy-pic"><img src="../../img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Tamong</span>
+          <span class="buddy-role">Flying bus</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Rocco, smiley robot">
+          <span class="buddy-pic"><img src="../../img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Rocco</span>
+          <span class="buddy-role">Smiley robot</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+      </div>
+
+      <h3 class="pick-label pick-label-level">Choose your level</h3>
+      <div class="level-grid" id="levelGrid" role="group" aria-label="Age band">
+        <button class="level-card level-baby" type="button" data-level="baby_2_4" aria-pressed="false" aria-label="BABY 2–4: One scoop color match">
+          <span class="level-icon" aria-hidden="true"></span>
+          <span class="level-text">
+            <span class="level-label">BABY 2&ndash;4</span>
+            <span class="level-blurb">One scoop color match</span>
+          </span>
+          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="level-card level-kids" type="button" data-level="kids_4_6" aria-pressed="false" aria-label="KIDS 4–6: Two scoops, a cone or cup and a topping">
+          <span class="level-icon" aria-hidden="true"></span>
+          <span class="level-text">
+            <span class="level-label">KIDS 4&ndash;6</span>
+            <span class="level-blurb">Two scoops, a cone or cup &amp; a topping</span>
+          </span>
+          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="level-card level-junior" type="button" data-level="junior_6_8" aria-pressed="false" aria-label="JUNIOR 6–8: Two or three scoops in exact order, plus a topping">
+          <span class="level-icon" aria-hidden="true"></span>
+          <span class="level-text">
+            <span class="level-label">JUNIOR 6&ndash;8</span>
+            <span class="level-blurb">Two or three scoops in exact order, plus a topping</span>
+          </span>
+          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="level-card level-explorer" type="button" data-level="explorer_8_12" aria-pressed="false" aria-label="EXPLORER 8–12: Three scoops, a container, a topping and polite listening">
+          <span class="level-icon" aria-hidden="true"></span>
+          <span class="level-text">
+            <span class="level-label">EXPLORER 8&ndash;12</span>
+            <span class="level-blurb">Three scoops, a container, a topping &amp; polite listening</span>
+          </span>
+          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+      </div>
+
+      <h3 class="pick-label pick-label-length" id="lengthLabel">How many customers?</h3>
+      <div class="length-seg two" id="lengthSeg" role="group" aria-labelledby="lengthLabel">
+        <button class="length-btn is-picked" type="button" data-length="3" aria-pressed="true" aria-label="3 customers">
+          <span class="len-num">3</span><span class="len-word">Customers</span>
+        </button>
+        <button class="length-btn" type="button" data-length="5" aria-pressed="false" aria-label="5 customers">
+          <span class="len-num">5</span><span class="len-word">Customers</span>
+        </button>
+      </div>
+
+      <button class="start-btn" id="startBtn" type="button">
+        <span class="start-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><use href="#ic-icecream"/></svg>
+        </span>
+        <span class="start-text">
+          <span class="start-title" id="startTitle">Open Shop!</span>
+          <span class="start-sub" id="startSub">Pick a buddy and a level first</span>
+        </span>
+        <span class="start-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- ============ Step 2 · Play the Ice Cream Shop! ============ -->
+    <section class="shop-sec" id="shop" hidden aria-labelledby="shop-title">
+      <div class="section-head">
+        <h2 class="step-title" id="shop-title"><span class="step-num" aria-hidden="true">2</span> Play the Ice Cream Shop!</h2>
+        <div class="shop-hud">
+          <span class="level-pill" id="levelPill">KIDS 4&ndash;6</span>
+          <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 3 happy</span>
+        </div>
+      </div>
+      <p class="shop-sub" id="shopSub">Customer 1 of 3 &middot; No timers &middot; Take your time!</p>
+
+      <div class="order-bar" id="orderBar" hidden aria-hidden="true">
+        <span class="ob-label">Order <span id="obNum">1</span></span>
+        <p class="ob-text" id="obText"></p>
+        <div class="ob-ticket" id="obTicket"></div>
+      </div>
+
+      <div class="shop-scene" id="shopScene">
+        <div class="awning" aria-hidden="true"></div>
+        <div class="customer-row">
+          <div class="customer-fig">
+            <span class="customer-pic"><img id="customerImg" src="../../img/char-bemong.jpg" width="480" height="491" alt="" decoding="async"></span>
+            <span class="customer-name notranslate" id="customerName">Bemong</span>
+          </div>
+          <div class="order-bubble">
+            <p class="order-label">Order <span id="orderNum">1</span></p>
+            <p class="order-line" id="orderText">&ldquo;One pink scoop, please!&rdquo;</p>
+            <div class="order-ticket" id="orderTicket" role="img" aria-label="Order picture"></div>
+            <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear the order again">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+              <span>Hear Order</span>
+            </button>
+          </div>
+        </div>
+        <p class="cheer" id="cheerLine" role="status" aria-live="polite" hidden>Yummy! Thank you so much!</p>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge-title">Happy customers</span>
+        <div class="badge-tray" id="badgeTray" aria-label="Happy customer badges"></div>
+      </div>
+
+      <section class="builder-card" aria-labelledby="builder-title">
+        <div class="builder-head">
+          <h3 class="builder-title" id="builder-title">Make the Ice Cream</h3>
+          <span class="helper-chip">
+            <img id="helperImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="" decoding="async">
+            <span class="helper-name notranslate" id="helperName">Eggmong</span>
+          </span>
+        </div>
+
+        <div class="builder-top">
+          <div class="showcase-wrap">
+            <div class="showcase" id="showcase" data-scoops="0" data-container="" aria-hidden="true">
+              <div class="stack-topping" id="stackTopping"></div>
+              <div class="stack-scoops" id="stackScoops"></div>
+              <div class="stack-base" id="stackBase"></div>
+            </div>
+            <p class="stack-count" id="stackCount">Tap a scoop to start!</p>
+          </div>
+          <div class="builder-side">
+            <h4 class="pick-label-sm"><span class="step-dot">1</span> Container</h4>
+            <div class="container-row" id="containerRow" role="group" aria-label="Choose a cone or cup"></div>
+            <p class="builder-tip" id="builderTip">Scoops stack from bottom to top.</p>
+          </div>
+        </div>
+
+        <h4 class="pick-label-sm"><span class="step-dot">2</span> Scoops <span class="label-note">Tap to stack!</span></h4>
+        <div class="flavor-grid" id="flavorGrid" role="group" aria-label="Scoop flavors"></div>
+
+        <h4 class="pick-label-sm"><span class="step-dot">3</span> Topping</h4>
+        <div class="topping-row" id="toppingRow" role="group" aria-label="Choose a topping"></div>
+
+        <div class="hint-box" id="hintBox" role="status" aria-live="polite" hidden>
+          <span class="hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-bulb"/></svg></span>
+          <span class="hint-text" id="hintText"></span>
+        </div>
+
+        <p class="mic-note" id="micNote" role="status" aria-live="polite" hidden></p>
+
+        <div class="serve-row">
+          <button class="act-btn clear-btn" id="clearBtn" type="button" aria-label="Clear the ice cream">
+            <span class="act-sym" aria-hidden="true">&#8634;</span>
+            <span>Clear</span>
+          </button>
+          <button class="act-btn serve-btn" id="serveBtn" type="button">
+            <span class="serve-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ic-icecream"/></svg></span>
+            <span>Serve!</span>
+          </button>
+          <button class="act-btn mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Say it! Optional microphone">
+            <span aria-hidden="true">🎤</span>
+            <span id="micLabel">Say it!</span>
+          </button>
+        </div>
+
+        <div class="shop-actions">
+          <button class="sound-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound on. Tap to mute.">
+            <svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+            <svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-off"/></svg>
+            <span id="muteLabel">Sound On</span>
+          </button>
+          <button class="change-btn" id="changeLevelBtn" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-change"/></svg>
+            <span>Change Level</span>
+          </button>
+        </div>
+      </section>
+      <p class="sr-only" id="srStatus" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ Grown-up Tip ============ -->
+    <section class="grownup" id="grownup" aria-label="Grown-up tip">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">&#128106;</span>
+        <div>
+          <p class="grownup-title">Grown-up Tip</p>
+          <p class="grownup-text">Have fun learning together! Turn the sound on to hear each order.</p>
+        </div>
+      </div>
+      <p class="grownup-more">No timers &middot; No ads &middot; Play at your own pace.</p>
+      <p class="grownup-more">Optional microphone — we don't save or collect any voice recordings.</p>
+      <p class="grownup-more">All sounds play right in your browser. No sign-up required.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Free interactive preview of EGGMONG Ice Cream Shop &mdash; a first look at what is coming next.</p>
+    <p>&copy; EGGMONG &middot; Made with &#10084;&#65039; for little learners</p>
+  </footer>
+</div>
+
+<!-- ============ Step 3 · Ice Cream Chef! Celebration Modal ============ -->
+<div class="celebration" id="celebration" hidden>
+  <div class="celeb-backdrop"></div>
+  <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
+    <div class="celeb-top">
+      <span class="celeb-flag" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ic-icecream"/></svg></span>
+      <span class="celeb-buddy-pic"><img id="celebBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt=""></span>
+    </div>
+    <p class="celeb-kicker">All Orders Served!</p>
+    <h2 class="celeb-title" id="celebTitle">Ice Cream Chef!</h2>
+    <div class="celeb-stars" id="celebStars" aria-hidden="true"></div>
+    <p class="celeb-stars-text" id="celebStarsText">3 / 3 happy customers!</p>
+    <p class="celeb-text" id="celebText">You made every order just right!</p>
+    <p class="celeb-buddy-line"><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</p>
+    <div class="celeb-actions">
+      <button class="celeb-btn primary" id="playAgainBtn" type="button">Play Again</button>
+      <button class="celeb-btn secondary" id="nextLevelBtn" type="button">Try Next Level</button>
+      <a class="celeb-btn outline" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">Free Worksheets</a>
+    </div>
+    <a class="celeb-workbook" id="workbookCard" href="https://eggmong.net/#books" target="_blank" rel="noopener" data-level="kids_4_6">
+      <span class="wb-head">
+        <span class="wb-kicker">Recommended Workbook</span>
+        <span class="wb-level" id="workbookLevel">KIDS 4&ndash;6</span>
+      </span>
+      <span class="wb-title" id="workbookTitle">EGGMONG Theme 4 — Colors &amp; Shapes</span>
+      <span class="wb-sub" id="workbookSub">Colors, sorting &amp; patterns · 80 pages + 10 songs</span>
+      <span class="wb-foot">
+        <span class="wb-status" id="workbookStatus">Live on Etsy</span>
+        <span class="wb-go" id="workbookGo">Explore English Books &rarr;</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<noscript><p class="noscript">Please turn on JavaScript to play Ice Cream Shop!</p></noscript>
+
+<script src="engine.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1513 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-22",
+  "game": "ice-cream-shop",
+  "customerCounts": [
+    3,
+    5
+  ],
+  "defaultCustomerCount": 3,
+  "defaultLevel": "kids_4_6",
+  "welcome": "Hi! I'm your Ice Cream Shop customer. Listen and build my order!",
+  "flavors": [
+    {
+      "id": "pink",
+      "name": "Strawberry Pink",
+      "short": "pink",
+      "color": "#FF8FB8",
+      "shade": "#D95E8C"
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla Cream",
+      "short": "vanilla",
+      "color": "#FFEFC2",
+      "shade": "#D9A852"
+    },
+    {
+      "id": "chocolate",
+      "name": "Chocolate Brown",
+      "short": "chocolate",
+      "color": "#9B6A4A",
+      "shade": "#6B432A"
+    },
+    {
+      "id": "blueberry",
+      "name": "Blueberry Blue",
+      "short": "blueberry",
+      "color": "#7FB2FF",
+      "shade": "#3D70D6"
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon Yellow",
+      "short": "lemon",
+      "color": "#FFE45C",
+      "shade": "#C9A200"
+    },
+    {
+      "id": "mint",
+      "name": "Mint Green",
+      "short": "mint",
+      "color": "#7ED9B5",
+      "shade": "#2E9E7A"
+    },
+    {
+      "id": "rainbow",
+      "name": "Rainbow Swirl",
+      "short": "rainbow",
+      "color": "#C7A6FF",
+      "shade": "#8B6CF6"
+    }
+  ],
+  "containers": [
+    {
+      "id": "cone",
+      "name": "Cone"
+    },
+    {
+      "id": "cup",
+      "name": "Cup"
+    }
+  ],
+  "toppings": [
+    {
+      "id": "cherry",
+      "name": "Cherry"
+    },
+    {
+      "id": "sprinkles",
+      "name": "Sprinkles"
+    },
+    {
+      "id": "star",
+      "name": "Star"
+    },
+    {
+      "id": "none",
+      "name": "None"
+    }
+  ],
+  "levels": [
+    {
+      "id": "baby_2_4",
+      "label": "BABY 2–4",
+      "blurb": "One scoop color match",
+      "iconScoops": [
+        "pink"
+      ],
+      "iconTopping": null,
+      "rules": {
+        "scoops": [
+          1,
+          1
+        ],
+        "container": false,
+        "topping": false,
+        "orderMatters": false
+      },
+      "orders": [
+        {
+          "id": "baby-01",
+          "say": "One pink scoop, please!",
+          "container": null,
+          "scoops": [
+            "pink"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-02",
+          "say": "Hi! One vanilla scoop, please!",
+          "container": null,
+          "scoops": [
+            "vanilla"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-03",
+          "say": "Hello! One chocolate scoop, please!",
+          "container": null,
+          "scoops": [
+            "chocolate"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-04",
+          "say": "May I have one blueberry scoop?",
+          "container": null,
+          "scoops": [
+            "blueberry"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-05",
+          "say": "Can I have one lemon scoop, please?",
+          "container": null,
+          "scoops": [
+            "lemon"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-06",
+          "say": "I would like one mint scoop, please!",
+          "container": null,
+          "scoops": [
+            "mint"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-07",
+          "say": "One rainbow ice cream, please!",
+          "container": null,
+          "scoops": [
+            "rainbow"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-08",
+          "say": "A pink scoop, please!",
+          "container": null,
+          "scoops": [
+            "pink"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-09",
+          "say": "Hi there! One vanilla scoop, please!",
+          "container": null,
+          "scoops": [
+            "vanilla"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-10",
+          "say": "May I have one chocolate scoop?",
+          "container": null,
+          "scoops": [
+            "chocolate"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-11",
+          "say": "Can I have one blueberry scoop, please?",
+          "container": null,
+          "scoops": [
+            "blueberry"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-12",
+          "say": "One lemon scoop, please!",
+          "container": null,
+          "scoops": [
+            "lemon"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-13",
+          "say": "Hi! One mint scoop, please!",
+          "container": null,
+          "scoops": [
+            "mint"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-14",
+          "say": "Hello! One rainbow scoop, please!",
+          "container": null,
+          "scoops": [
+            "rainbow"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-15",
+          "say": "Can I have one pink scoop, please?",
+          "container": null,
+          "scoops": [
+            "pink"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-16",
+          "say": "One vanilla ice cream, please!",
+          "container": null,
+          "scoops": [
+            "vanilla"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-17",
+          "say": "One chocolate scoop, please!",
+          "container": null,
+          "scoops": [
+            "chocolate"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-18",
+          "say": "Hi! One blueberry scoop, please!",
+          "container": null,
+          "scoops": [
+            "blueberry"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-19",
+          "say": "Hello! One lemon scoop, please!",
+          "container": null,
+          "scoops": [
+            "lemon"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-20",
+          "say": "May I have one mint scoop?",
+          "container": null,
+          "scoops": [
+            "mint"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-21",
+          "say": "I would like one rainbow scoop, please!",
+          "container": null,
+          "scoops": [
+            "rainbow"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-22",
+          "say": "Hi! One pink scoop, please!",
+          "container": null,
+          "scoops": [
+            "pink"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-23",
+          "say": "Hello! One vanilla scoop, please!",
+          "container": null,
+          "scoops": [
+            "vanilla"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-24",
+          "say": "Can I have one chocolate scoop, please?",
+          "container": null,
+          "scoops": [
+            "chocolate"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-25",
+          "say": "I would like one blueberry scoop, please!",
+          "container": null,
+          "scoops": [
+            "blueberry"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-26",
+          "say": "One lemon ice cream, please!",
+          "container": null,
+          "scoops": [
+            "lemon"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-27",
+          "say": "A mint scoop, please!",
+          "container": null,
+          "scoops": [
+            "mint"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-28",
+          "say": "One rainbow scoop, please!",
+          "container": null,
+          "scoops": [
+            "rainbow"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-29",
+          "say": "Hi there! One pink scoop, please!",
+          "container": null,
+          "scoops": [
+            "pink"
+          ],
+          "topping": null,
+          "orderMatters": false
+        },
+        {
+          "id": "baby-30",
+          "say": "May I have one vanilla scoop?",
+          "container": null,
+          "scoops": [
+            "vanilla"
+          ],
+          "topping": null,
+          "orderMatters": false
+        }
+      ]
+    },
+    {
+      "id": "kids_4_6",
+      "label": "KIDS 4–6",
+      "blurb": "Two scoops, a cone or cup & a topping",
+      "iconScoops": [
+        "vanilla",
+        "chocolate"
+      ],
+      "iconTopping": "cherry",
+      "rules": {
+        "scoops": [
+          2,
+          2
+        ],
+        "container": true,
+        "topping": true,
+        "orderMatters": false
+      },
+      "orders": [
+        {
+          "id": "kids-01",
+          "say": "Pink and vanilla in a cone with a cherry, please!",
+          "container": "cone",
+          "scoops": [
+            "pink",
+            "vanilla"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-02",
+          "say": "Hi! May I have pink and chocolate in a cup, with sprinkles?",
+          "container": "cup",
+          "scoops": [
+            "pink",
+            "chocolate"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-03",
+          "say": "Hello! I would like pink and blueberry in a cone with a star.",
+          "container": "cone",
+          "scoops": [
+            "pink",
+            "blueberry"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-04",
+          "say": "Can I have pink and lemon in a cup with a cherry, please?",
+          "container": "cup",
+          "scoops": [
+            "pink",
+            "lemon"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-05",
+          "say": "Two scoops, please: pink and mint, in a cone with sprinkles!",
+          "container": "cone",
+          "scoops": [
+            "pink",
+            "mint"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-06",
+          "say": "Excuse me! Pink and rainbow in a cup, with a star, please!",
+          "container": "cup",
+          "scoops": [
+            "pink",
+            "rainbow"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-07",
+          "say": "Hi there! I would like vanilla and chocolate in a cone with a cherry, please.",
+          "container": "cone",
+          "scoops": [
+            "vanilla",
+            "chocolate"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-08",
+          "say": "Two scoops for me, please: vanilla and blueberry in a cup, with sprinkles!",
+          "container": "cup",
+          "scoops": [
+            "vanilla",
+            "blueberry"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-09",
+          "say": "Vanilla and lemon in a cone with a star, please!",
+          "container": "cone",
+          "scoops": [
+            "vanilla",
+            "lemon"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-10",
+          "say": "Hi! May I have vanilla and mint in a cup, with a cherry?",
+          "container": "cup",
+          "scoops": [
+            "vanilla",
+            "mint"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-11",
+          "say": "Hello! I would like vanilla and rainbow in a cone with sprinkles.",
+          "container": "cone",
+          "scoops": [
+            "vanilla",
+            "rainbow"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-12",
+          "say": "Can I have chocolate and blueberry in a cup with a star, please?",
+          "container": "cup",
+          "scoops": [
+            "chocolate",
+            "blueberry"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-13",
+          "say": "Two scoops, please: chocolate and lemon, in a cone with a cherry!",
+          "container": "cone",
+          "scoops": [
+            "chocolate",
+            "lemon"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-14",
+          "say": "Excuse me! Chocolate and mint in a cup, with sprinkles, please!",
+          "container": "cup",
+          "scoops": [
+            "chocolate",
+            "mint"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-15",
+          "say": "Hi there! I would like chocolate and rainbow in a cone with a star, please.",
+          "container": "cone",
+          "scoops": [
+            "chocolate",
+            "rainbow"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-16",
+          "say": "Two scoops for me, please: blueberry and lemon in a cup, with a cherry!",
+          "container": "cup",
+          "scoops": [
+            "blueberry",
+            "lemon"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-17",
+          "say": "Blueberry and mint in a cone with sprinkles, please!",
+          "container": "cone",
+          "scoops": [
+            "blueberry",
+            "mint"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-18",
+          "say": "Hi! May I have blueberry and rainbow in a cup, with a star?",
+          "container": "cup",
+          "scoops": [
+            "blueberry",
+            "rainbow"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-19",
+          "say": "Hello! I would like lemon and mint in a cone with a cherry.",
+          "container": "cone",
+          "scoops": [
+            "lemon",
+            "mint"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-20",
+          "say": "Can I have lemon and rainbow in a cup with sprinkles, please?",
+          "container": "cup",
+          "scoops": [
+            "lemon",
+            "rainbow"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-21",
+          "say": "Two scoops, please: mint and rainbow, in a cone with a star!",
+          "container": "cone",
+          "scoops": [
+            "mint",
+            "rainbow"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-22",
+          "say": "Excuse me! Vanilla and pink in a cup, with a cherry, please!",
+          "container": "cup",
+          "scoops": [
+            "vanilla",
+            "pink"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-23",
+          "say": "Hi there! I would like blueberry and chocolate in a cone with sprinkles, please.",
+          "container": "cone",
+          "scoops": [
+            "blueberry",
+            "chocolate"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-24",
+          "say": "Two scoops for me, please: mint and lemon in a cup, with a star!",
+          "container": "cup",
+          "scoops": [
+            "mint",
+            "lemon"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-25",
+          "say": "Rainbow and vanilla in a cone with a cherry, please!",
+          "container": "cone",
+          "scoops": [
+            "rainbow",
+            "vanilla"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-26",
+          "say": "Hi! May I have blueberry and pink in a cup, with sprinkles?",
+          "container": "cup",
+          "scoops": [
+            "blueberry",
+            "pink"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-27",
+          "say": "Hello! I would like mint and chocolate in a cone with a star.",
+          "container": "cone",
+          "scoops": [
+            "mint",
+            "chocolate"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-28",
+          "say": "Can I have rainbow and lemon in a cup with a cherry, please?",
+          "container": "cup",
+          "scoops": [
+            "rainbow",
+            "lemon"
+          ],
+          "topping": "cherry",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-29",
+          "say": "Two scoops, please: lemon and vanilla, in a cone with sprinkles!",
+          "container": "cone",
+          "scoops": [
+            "lemon",
+            "vanilla"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": false
+        },
+        {
+          "id": "kids-30",
+          "say": "Excuse me! Rainbow and blueberry in a cup, with a star, please!",
+          "container": "cup",
+          "scoops": [
+            "rainbow",
+            "blueberry"
+          ],
+          "topping": "star",
+          "orderMatters": false
+        }
+      ]
+    },
+    {
+      "id": "junior_6_8",
+      "label": "JUNIOR 6–8",
+      "blurb": "Two or three scoops in exact order, plus a topping",
+      "iconScoops": [
+        "mint",
+        "blueberry",
+        "pink"
+      ],
+      "iconTopping": "sprinkles",
+      "rules": {
+        "scoops": [
+          2,
+          3
+        ],
+        "container": false,
+        "topping": true,
+        "orderMatters": true
+      },
+      "orders": [
+        {
+          "id": "junior-01",
+          "say": "First pink, then vanilla, with a cherry, please!",
+          "container": null,
+          "scoops": [
+            "pink",
+            "vanilla"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-02",
+          "say": "Hi! First vanilla, then chocolate, with sprinkles.",
+          "container": null,
+          "scoops": [
+            "vanilla",
+            "chocolate"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-03",
+          "say": "Hello! First chocolate, then blueberry, with a star, please!",
+          "container": null,
+          "scoops": [
+            "chocolate",
+            "blueberry"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-04",
+          "say": "Could I have first blueberry, then lemon, with no topping, please?",
+          "container": null,
+          "scoops": [
+            "blueberry",
+            "lemon"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-05",
+          "say": "Two scoops, please: first lemon, then mint, with a cherry!",
+          "container": null,
+          "scoops": [
+            "lemon",
+            "mint"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-06",
+          "say": "First mint, then rainbow, with sprinkles, please!",
+          "container": null,
+          "scoops": [
+            "mint",
+            "rainbow"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-07",
+          "say": "Hi! First rainbow, then pink, with a star.",
+          "container": null,
+          "scoops": [
+            "rainbow",
+            "pink"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-08",
+          "say": "Hello! First pink, then chocolate, with no topping, please!",
+          "container": null,
+          "scoops": [
+            "pink",
+            "chocolate"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-09",
+          "say": "Could I have first vanilla, then blueberry, with a cherry, please?",
+          "container": null,
+          "scoops": [
+            "vanilla",
+            "blueberry"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-10",
+          "say": "Two scoops, please: first chocolate, then lemon, with sprinkles!",
+          "container": null,
+          "scoops": [
+            "chocolate",
+            "lemon"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-11",
+          "say": "First blueberry, then mint, with a star, please!",
+          "container": null,
+          "scoops": [
+            "blueberry",
+            "mint"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-12",
+          "say": "Hi! First lemon, then rainbow, with no topping.",
+          "container": null,
+          "scoops": [
+            "lemon",
+            "rainbow"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-13",
+          "say": "Hello! First mint, then pink, with a cherry, please!",
+          "container": null,
+          "scoops": [
+            "mint",
+            "pink"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-14",
+          "say": "Could I have first rainbow, then vanilla, with sprinkles, please?",
+          "container": null,
+          "scoops": [
+            "rainbow",
+            "vanilla"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-15",
+          "say": "Two scoops, please: first pink, then blueberry, with a star!",
+          "container": null,
+          "scoops": [
+            "pink",
+            "blueberry"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-16",
+          "say": "First pink, then vanilla, and last chocolate, with a star, please!",
+          "container": null,
+          "scoops": [
+            "pink",
+            "vanilla",
+            "chocolate"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-17",
+          "say": "Hi! First vanilla, then chocolate, and last blueberry, with no topping.",
+          "container": null,
+          "scoops": [
+            "vanilla",
+            "chocolate",
+            "blueberry"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-18",
+          "say": "Hello! First chocolate, then blueberry, and last lemon, with a cherry, please!",
+          "container": null,
+          "scoops": [
+            "chocolate",
+            "blueberry",
+            "lemon"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-19",
+          "say": "Three scoops, please: first blueberry, then lemon, and last mint, with sprinkles!",
+          "container": null,
+          "scoops": [
+            "blueberry",
+            "lemon",
+            "mint"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-20",
+          "say": "First lemon, then mint, and finally rainbow, with a star, please!",
+          "container": null,
+          "scoops": [
+            "lemon",
+            "mint",
+            "rainbow"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-21",
+          "say": "Could I have first mint, then rainbow, and last pink, with no topping?",
+          "container": null,
+          "scoops": [
+            "mint",
+            "rainbow",
+            "pink"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-22",
+          "say": "First rainbow, then pink, and last vanilla, with a cherry, please!",
+          "container": null,
+          "scoops": [
+            "rainbow",
+            "pink",
+            "vanilla"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-23",
+          "say": "Hi! First pink, then chocolate, and last lemon, with sprinkles.",
+          "container": null,
+          "scoops": [
+            "pink",
+            "chocolate",
+            "lemon"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-24",
+          "say": "Hello! First vanilla, then blueberry, and last mint, with a star, please!",
+          "container": null,
+          "scoops": [
+            "vanilla",
+            "blueberry",
+            "mint"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-25",
+          "say": "Three scoops, please: first chocolate, then lemon, and last rainbow, with no topping!",
+          "container": null,
+          "scoops": [
+            "chocolate",
+            "lemon",
+            "rainbow"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-26",
+          "say": "First blueberry, then mint, and finally pink, with a cherry, please!",
+          "container": null,
+          "scoops": [
+            "blueberry",
+            "mint",
+            "pink"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-27",
+          "say": "Could I have first lemon, then rainbow, and last vanilla, with sprinkles?",
+          "container": null,
+          "scoops": [
+            "lemon",
+            "rainbow",
+            "vanilla"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-28",
+          "say": "First mint, then pink, and last chocolate, with a star, please!",
+          "container": null,
+          "scoops": [
+            "mint",
+            "pink",
+            "chocolate"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-29",
+          "say": "Hi! First rainbow, then vanilla, and last blueberry, with no topping.",
+          "container": null,
+          "scoops": [
+            "rainbow",
+            "vanilla",
+            "blueberry"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "junior-30",
+          "say": "Hello! First pink, then blueberry, and last mint, with a cherry, please!",
+          "container": null,
+          "scoops": [
+            "pink",
+            "blueberry",
+            "mint"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        }
+      ]
+    },
+    {
+      "id": "explorer_8_12",
+      "label": "EXPLORER 8–12",
+      "blurb": "Three scoops, a container, a topping & polite listening",
+      "iconScoops": [
+        "blueberry",
+        "lemon",
+        "rainbow"
+      ],
+      "iconTopping": "star",
+      "rules": {
+        "scoops": [
+          3,
+          3
+        ],
+        "container": true,
+        "topping": true,
+        "orderMatters": true
+      },
+      "orders": [
+        {
+          "id": "explorer-01",
+          "say": "Good afternoon! Could I please have three scoops: first vanilla, then lemon, and last chocolate, in a cone, with a cherry on top? Thank you!",
+          "container": "cone",
+          "scoops": [
+            "vanilla",
+            "lemon",
+            "chocolate"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-02",
+          "say": "Excuse me! May I please have three scoops: first chocolate, then pink, then mint, in a cup, with sprinkles on top? Thanks so much!",
+          "container": "cup",
+          "scoops": [
+            "chocolate",
+            "pink",
+            "mint"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-03",
+          "say": "Hello! I would love three scoops, please: first chocolate, then mint, and finally lemon, in a cone, with a star on top. Thank you!",
+          "container": "cone",
+          "scoops": [
+            "chocolate",
+            "mint",
+            "lemon"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-04",
+          "say": "Pardon me! Could you please make three scoops: first blueberry, then vanilla, and last rainbow, in a cup, with no topping?",
+          "container": "cup",
+          "scoops": [
+            "blueberry",
+            "vanilla",
+            "rainbow"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-05",
+          "say": "Good morning! I would like three scoops, if you please: first blueberry, then rainbow, and finally vanilla, in a cone, with a cherry on top. Thank you kindly!",
+          "container": "cone",
+          "scoops": [
+            "blueberry",
+            "rainbow",
+            "vanilla"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-06",
+          "say": "Hi there! Could I please order three scoops: first mint, then chocolate, and last lemon, in a cup, with sprinkles on top? Thank you!",
+          "container": "cup",
+          "scoops": [
+            "mint",
+            "chocolate",
+            "lemon"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-07",
+          "say": "Excuse me, please! I would really like three scoops: first chocolate, then pink, and last lemon, in a cone, with a star on top.",
+          "container": "cone",
+          "scoops": [
+            "chocolate",
+            "pink",
+            "lemon"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-08",
+          "say": "Good day! Would you please make three scoops for me: first blueberry, then vanilla, and finally chocolate, in a cup, with no topping? Many thanks!",
+          "container": "cup",
+          "scoops": [
+            "blueberry",
+            "vanilla",
+            "chocolate"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-09",
+          "say": "Good afternoon! Could I please have three scoops: first chocolate, then vanilla, and last lemon, in a cone, with a cherry on top? Thank you!",
+          "container": "cone",
+          "scoops": [
+            "chocolate",
+            "vanilla",
+            "lemon"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-10",
+          "say": "Excuse me! May I please have three scoops: first lemon, then mint, then pink, in a cup, with sprinkles on top? Thanks so much!",
+          "container": "cup",
+          "scoops": [
+            "lemon",
+            "mint",
+            "pink"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-11",
+          "say": "Hello! I would love three scoops, please: first chocolate, then lemon, and finally pink, in a cone, with a star on top. Thank you!",
+          "container": "cone",
+          "scoops": [
+            "chocolate",
+            "lemon",
+            "pink"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-12",
+          "say": "Pardon me! Could you please make three scoops: first rainbow, then lemon, and last vanilla, in a cup, with no topping?",
+          "container": "cup",
+          "scoops": [
+            "rainbow",
+            "lemon",
+            "vanilla"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-13",
+          "say": "Good morning! I would like three scoops, if you please: first blueberry, then pink, and finally mint, in a cone, with a cherry on top. Thank you kindly!",
+          "container": "cone",
+          "scoops": [
+            "blueberry",
+            "pink",
+            "mint"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-14",
+          "say": "Hi there! Could I please order three scoops: first blueberry, then mint, and last vanilla, in a cup, with sprinkles on top? Thank you!",
+          "container": "cup",
+          "scoops": [
+            "blueberry",
+            "mint",
+            "vanilla"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-15",
+          "say": "Excuse me, please! I would really like three scoops: first pink, then blueberry, and last rainbow, in a cone, with a star on top.",
+          "container": "cone",
+          "scoops": [
+            "pink",
+            "blueberry",
+            "rainbow"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-16",
+          "say": "Good day! Would you please make three scoops for me: first blueberry, then pink, and finally lemon, in a cup, with no topping? Many thanks!",
+          "container": "cup",
+          "scoops": [
+            "blueberry",
+            "pink",
+            "lemon"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-17",
+          "say": "Good afternoon! Could I please have three scoops: first lemon, then blueberry, and last chocolate, in a cone, with a cherry on top? Thank you!",
+          "container": "cone",
+          "scoops": [
+            "lemon",
+            "blueberry",
+            "chocolate"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-18",
+          "say": "Excuse me! May I please have three scoops: first pink, then rainbow, then blueberry, in a cup, with sprinkles on top? Thanks so much!",
+          "container": "cup",
+          "scoops": [
+            "pink",
+            "rainbow",
+            "blueberry"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-19",
+          "say": "Hello! I would love three scoops, please: first lemon, then pink, and finally mint, in a cone, with a star on top. Thank you!",
+          "container": "cone",
+          "scoops": [
+            "lemon",
+            "pink",
+            "mint"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-20",
+          "say": "Pardon me! Could you please make three scoops: first rainbow, then vanilla, and last pink, in a cup, with no topping?",
+          "container": "cup",
+          "scoops": [
+            "rainbow",
+            "vanilla",
+            "pink"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-21",
+          "say": "Good morning! I would like three scoops, if you please: first chocolate, then blueberry, and finally pink, in a cone, with a cherry on top. Thank you kindly!",
+          "container": "cone",
+          "scoops": [
+            "chocolate",
+            "blueberry",
+            "pink"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-22",
+          "say": "Hi there! Could I please order three scoops: first mint, then rainbow, and last lemon, in a cup, with sprinkles on top? Thank you!",
+          "container": "cup",
+          "scoops": [
+            "mint",
+            "rainbow",
+            "lemon"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-23",
+          "say": "Excuse me, please! I would really like three scoops: first mint, then lemon, and last blueberry, in a cone, with a star on top.",
+          "container": "cone",
+          "scoops": [
+            "mint",
+            "lemon",
+            "blueberry"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-24",
+          "say": "Good day! Would you please make three scoops for me: first rainbow, then chocolate, and finally mint, in a cup, with no topping? Many thanks!",
+          "container": "cup",
+          "scoops": [
+            "rainbow",
+            "chocolate",
+            "mint"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-25",
+          "say": "Good afternoon! Could I please have three scoops: first rainbow, then mint, and last vanilla, in a cone, with a cherry on top? Thank you!",
+          "container": "cone",
+          "scoops": [
+            "rainbow",
+            "mint",
+            "vanilla"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-26",
+          "say": "Excuse me! May I please have three scoops: first pink, then chocolate, then blueberry, in a cup, with sprinkles on top? Thanks so much!",
+          "container": "cup",
+          "scoops": [
+            "pink",
+            "chocolate",
+            "blueberry"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-27",
+          "say": "Hello! I would love three scoops, please: first vanilla, then chocolate, and finally rainbow, in a cone, with a star on top. Thank you!",
+          "container": "cone",
+          "scoops": [
+            "vanilla",
+            "chocolate",
+            "rainbow"
+          ],
+          "topping": "star",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-28",
+          "say": "Pardon me! Could you please make three scoops: first lemon, then vanilla, and last pink, in a cup, with no topping?",
+          "container": "cup",
+          "scoops": [
+            "lemon",
+            "vanilla",
+            "pink"
+          ],
+          "topping": "none",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-29",
+          "say": "Good morning! I would like three scoops, if you please: first lemon, then rainbow, and finally chocolate, in a cone, with a cherry on top. Thank you kindly!",
+          "container": "cone",
+          "scoops": [
+            "lemon",
+            "rainbow",
+            "chocolate"
+          ],
+          "topping": "cherry",
+          "orderMatters": true
+        },
+        {
+          "id": "explorer-30",
+          "say": "Hi there! Could I please order three scoops: first vanilla, then mint, and last lemon, in a cup, with sprinkles on top? Thank you!",
+          "container": "cup",
+          "scoops": [
+            "vanilla",
+            "mint",
+            "lemon"
+          ],
+          "topping": "sprinkles",
+          "orderMatters": true
+        }
+      ]
+    }
+  ]
+}
