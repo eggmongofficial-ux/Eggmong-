@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eggmong.net/talk/space-race/questions.schema.json",
+  "title": "EGGMONG Space Race question pack",
+  "description": "Reusable JSON schema for the EGGMONG Space Race engine (sibling of Math Race and ABC Race). Swap questions.json to plug in a new space, astronomy or mission-math pack. Choices and answers are strings. The engine plays 5, 10 or 15 questions per launch (raceLengths, defaultRaceLength) and rotates through the level's pool so every question gets a turn.",
+  "type": "object",
+  "required": ["schemaVersion", "levels"],
+  "properties": {
+    "schemaVersion": { "type": "string", "examples": ["1.0"] },
+    "game": { "type": "string", "examples": ["space-race"] },
+    "title": { "type": "string", "examples": ["Space Race"] },
+    "description": { "type": "string" },
+    "raceLengths": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1, "maximum": 15 },
+      "default": [5, 10, 15],
+      "description": "Selectable launch lengths offered in the Step 1 picker. The engine renders numbered badges for 5, compact dots for 10 and slim ticks for 15, and caps each length at the level's question count."
+    },
+    "defaultRaceLength": {
+      "type": "integer",
+      "enum": [5, 10, 15],
+      "default": 10,
+      "description": "Launch length pre-selected on page load (must be one of raceLengths)."
+    },
+    "defaultLevel": {
+      "type": "string",
+      "description": "Level id selected when the page opens (must match one of levels[].id)."
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "questions"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "examples": ["baby_2_4", "kids_4_6", "junior_6_8", "explorer_8_12"] },
+          "label": { "type": "string", "examples": ["KIDS 4–6"] },
+          "blurb": { "type": "string", "examples": ["Space words, counting & simple facts"] },
+          "icon": { "type": "string", "examples": ["2–4", "4–6", "6–8", "8–12"], "description": "Short age tile shown on the age-band card." },
+          "questions": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["id", "prompt", "speech", "choices", "answer", "hint", "sayWord"],
+              "properties": {
+                "id": { "type": "string", "description": "Unique id inside the pack (e.g. kids-01)." },
+                "prompt": { "type": "string", "description": "Big on-screen prompt, e.g. \"Which one shines at night?\"." },
+                "speech": { "type": "string", "description": "Plain-ASCII words spoken aloud by the browser (TTS). No digits, emoji or underscores — spell numbers as words." },
+                "choices": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 4,
+                  "items": { "type": "string", "minLength": 1 },
+                  "description": "Answer choices (3 distinct strings recommended). The answer must appear exactly once. Choices longer than 16 characters switch the choice grid to a single column."
+                },
+                "answer": { "type": "string", "description": "The correct choice string; must match one item in choices exactly." },
+                "hint": { "type": "string", "description": "Gentle retry hint shown (and read aloud) on a wrong tap. No timers, no game over." },
+                "sayWord": { "type": "string", "description": "The word (or phrase) the optional mic button (\"Say it!\") listens for. Multi-word phrases (\"Milky Way\", \"Shooting star\", \"Space suit\", \"Black hole\") are matched before single words. Nothing is recorded or stored; gameplay never depends on the mic." },
+                "visual": {
+                  "type": "object",
+                  "description": "Optional picture drawn with inline SVG/emoji: a row of stars to count or a big emoji picture.",
+                  "oneOf": [
+                    {
+                      "required": ["type", "count"],
+                      "properties": {
+                        "type": { "const": "stars" },
+                        "count": { "type": "integer", "minimum": 1, "maximum": 12 }
+                      }
+                    },
+                    {
+                      "required": ["type", "value"],
+                      "properties": {
+                        "type": { "const": "emoji" },
+                        "value": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  ]
+                },
+                "audio": {
+                  "type": ["string", "null"],
+                  "description": "Optional path to a pre-recorded voice clip (e.g. \"audio/q-kids-01.mp3\", relative to this page). When null the engine uses window.speechSynthesis. If a clip fails to load, speech synthesis is used automatically."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

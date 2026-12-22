@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": "1.0",
+  "game": "space-race",
+  "title": "Space Race",
+  "description": "Reusable EGGMONG Space Race question pack — 96 clean English space, astronomy and mission-math questions across 4 age bands (BABY 2–4, KIDS 4–6, JUNIOR 6–8, EXPLORER 8–12). Each launch plays 5, 10 or 15 questions (raceLengths, defaultRaceLength) and rotates through the band pool so every question gets a turn.",
+  "raceLengths": [
+    5,
+    10,
+    15
+  ],
+  "defaultRaceLength": 10,
+  "defaultLevel": "kids_4_6",
+  "levels": [
+    {
+      "id": "baby_2_4",
+      "label": "BABY 2–4",
+      "blurb": "Bright pictures & first space words",
+      "icon": "2–4",
+      "questions": [
+        {
+          "id": "baby-01",
+          "prompt": "Which one shines at night?",
+          "speech": "Which one shines at night?",
+          "choices": [
+            "🌙 Moon",
+            "🍎 Apple",
+            "🚗 Car"
+          ],
+          "answer": "🌙 Moon",
+          "hint": "Look up at the night sky. The moon shines bright!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "baby-02",
+          "prompt": "Which one is a rocket?",
+          "speech": "Which one is a rocket?",
+          "choices": [
+            "🐟 Fish",
+            "🚀 Rocket",
+            "🌳 Tree"
+          ],
+          "answer": "🚀 Rocket",
+          "hint": "A rocket has fire under it and blasts up into space!",
+          "sayWord": "Rocket"
+        },
+        {
+          "id": "baby-03",
+          "prompt": "What do we wear in space?",
+          "speech": "What do we wear in space?",
+          "choices": [
+            "Swimsuit",
+            "Rain boots",
+            "Space suit"
+          ],
+          "answer": "Space suit",
+          "hint": "Astronauts wear a space suit to stay safe in space!",
+          "sayWord": "Space suit"
+        },
+        {
+          "id": "baby-04",
+          "prompt": "Which one is a star?",
+          "speech": "Which one is a star?",
+          "choices": [
+            "⭐ Star",
+            "🍌 Banana",
+            "⚽ Ball"
+          ],
+          "answer": "⭐ Star",
+          "hint": "A star twinkles in the night sky!",
+          "sayWord": "Star"
+        },
+        {
+          "id": "baby-05",
+          "prompt": "Which one is the Sun?",
+          "speech": "Which one is the Sun?",
+          "choices": [
+            "🌧️ Rain",
+            "☀️ Sun",
+            "❄️ Snow"
+          ],
+          "answer": "☀️ Sun",
+          "hint": "The sun is the big bright light in the day sky!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "baby-06",
+          "prompt": "Which one is a planet?",
+          "speech": "Which one is a planet?",
+          "choices": [
+            "🐶 Dog",
+            "🍕 Pizza",
+            "🌍 Earth"
+          ],
+          "answer": "🌍 Earth",
+          "hint": "Earth is a planet — our home in space!",
+          "sayWord": "Earth"
+        },
+        {
+          "id": "baby-07",
+          "prompt": "Where do we live?",
+          "speech": "Where do we live?",
+          "choices": [
+            "🌍 Earth",
+            "🌙 Moon",
+            "⭐ Star"
+          ],
+          "answer": "🌍 Earth",
+          "hint": "We live on planet Earth!",
+          "sayWord": "Earth"
+        },
+        {
+          "id": "baby-08",
+          "prompt": "Which planet has big rings?",
+          "speech": "Which planet has big rings?",
+          "choices": [
+            "🚗 Car",
+            "🪐 Saturn",
+            "🥁 Drum"
+          ],
+          "answer": "🪐 Saturn",
+          "hint": "Saturn is the planet with big pretty rings!",
+          "sayWord": "Saturn"
+        },
+        {
+          "id": "baby-09",
+          "prompt": "Who goes to space?",
+          "speech": "Who goes to space?",
+          "choices": [
+            "Police officer",
+            "Chef",
+            "Astronaut"
+          ],
+          "answer": "Astronaut",
+          "hint": "An astronaut floats and works in space!",
+          "sayWord": "Astronaut"
+        },
+        {
+          "id": "baby-10",
+          "prompt": "Which one floats in space?",
+          "speech": "Which one floats in space?",
+          "choices": [
+            "🪐 Planet",
+            "🐶 Puppy",
+            "🚲 Bicycle"
+          ],
+          "answer": "🪐 Planet",
+          "hint": "Planets float far away in space!",
+          "sayWord": "Planet"
+        },
+        {
+          "id": "baby-11",
+          "prompt": "Which one is a comet?",
+          "speech": "Which one is a comet?",
+          "choices": [
+            "🐱 Cat",
+            "☄️ Comet",
+            "🍦 Ice cream"
+          ],
+          "answer": "☄️ Comet",
+          "hint": "A comet is a ball of ice and dust that flies through space!",
+          "sayWord": "Comet"
+        },
+        {
+          "id": "baby-12",
+          "prompt": "How many moons do you see?",
+          "speech": "How many moons do you see?",
+          "choices": [
+            "1",
+            "3",
+            "2"
+          ],
+          "answer": "2",
+          "hint": "Count them: one, two moons!",
+          "sayWord": "Two",
+          "visual": {
+            "type": "emoji",
+            "value": "🌙🌙"
+          }
+        },
+        {
+          "id": "baby-13",
+          "prompt": "How many stars do you see?",
+          "speech": "How many stars do you see?",
+          "choices": [
+            "3",
+            "2",
+            "4"
+          ],
+          "answer": "3",
+          "hint": "Count them: one, two, three stars!",
+          "sayWord": "Three",
+          "visual": {
+            "type": "stars",
+            "count": 3
+          }
+        },
+        {
+          "id": "baby-14",
+          "prompt": "How many stars can you count?",
+          "speech": "How many stars can you count?",
+          "choices": [
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": "5",
+          "hint": "Count them: one, two, three, four, five stars!",
+          "sayWord": "Five",
+          "visual": {
+            "type": "stars",
+            "count": 5
+          }
+        },
+        {
+          "id": "baby-15",
+          "prompt": "What goes around the Earth?",
+          "speech": "What goes around the Earth?",
+          "choices": [
+            "🐟 Fish",
+            "🚗 Car",
+            "🌙 Moon"
+          ],
+          "answer": "🌙 Moon",
+          "hint": "The moon goes around and around the Earth!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "baby-16",
+          "prompt": "Which one is hot?",
+          "speech": "Which one is hot?",
+          "choices": [
+            "☀️ Sun",
+            "🧊 Ice cube",
+            "⛄ Snowman"
+          ],
+          "answer": "☀️ Sun",
+          "hint": "The sun is super hot!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "baby-17",
+          "prompt": "What do we see in the sky at night?",
+          "speech": "What do we see in the sky at night?",
+          "choices": [
+            "Sand",
+            "⭐ Stars",
+            "Grass"
+          ],
+          "answer": "⭐ Stars",
+          "hint": "Look up at night — the stars twinkle!",
+          "sayWord": "Star"
+        },
+        {
+          "id": "baby-18",
+          "prompt": "What is a big star that keeps Earth warm?",
+          "speech": "What is a big star that keeps Earth warm?",
+          "choices": [
+            "🚀 Rocket",
+            "🌙 Moon",
+            "☀️ Sun"
+          ],
+          "answer": "☀️ Sun",
+          "hint": "The sun is a giant star that keeps Earth warm!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "baby-19",
+          "prompt": "Where does a rocket blast off from?",
+          "speech": "Where does a rocket blast off from?",
+          "choices": [
+            "Launch pad",
+            "Bathtub",
+            "Bed"
+          ],
+          "answer": "Launch pad",
+          "hint": "A rocket blasts off from a launch pad!",
+          "sayWord": "Launch pad"
+        },
+        {
+          "id": "baby-20",
+          "prompt": "What color is the Sun?",
+          "speech": "What color is the Sun?",
+          "choices": [
+            "Blue",
+            "Yellow",
+            "Purple"
+          ],
+          "answer": "Yellow",
+          "hint": "The sun looks bright yellow!",
+          "sayWord": "Yellow"
+        },
+        {
+          "id": "baby-21",
+          "prompt": "How many rockets do you see?",
+          "speech": "How many rockets do you see?",
+          "choices": [
+            "3",
+            "5",
+            "4"
+          ],
+          "answer": "4",
+          "hint": "Count them: one, two, three, four rockets!",
+          "sayWord": "Four",
+          "visual": {
+            "type": "emoji",
+            "value": "🚀🚀🚀🚀"
+          }
+        },
+        {
+          "id": "baby-22",
+          "prompt": "What do astronauts ride into space?",
+          "speech": "What do astronauts ride into space?",
+          "choices": [
+            "🚀 Rocket",
+            "🚲 Bicycle",
+            "⛵ Boat"
+          ],
+          "answer": "🚀 Rocket",
+          "hint": "Astronauts blast off in a rocket!",
+          "sayWord": "Rocket"
+        },
+        {
+          "id": "baby-23",
+          "prompt": "Which one is a space helmet?",
+          "speech": "Which one is a space helmet?",
+          "choices": [
+            "Winter hat",
+            "Space helmet",
+            "Swimming cap"
+          ],
+          "answer": "Space helmet",
+          "hint": "A space helmet keeps an astronaut safe and lets them breathe!",
+          "sayWord": "Space helmet"
+        },
+        {
+          "id": "baby-24",
+          "prompt": "Which one is in the sky at night?",
+          "speech": "Which one is in the sky at night?",
+          "choices": [
+            "Houses",
+            "Trees",
+            "⭐ Stars"
+          ],
+          "answer": "⭐ Stars",
+          "hint": "At night, the stars shine high in the sky!",
+          "sayWord": "Star"
+        }
+      ]
+    },
+    {
+      "id": "kids_4_6",
+      "label": "KIDS 4–6",
+      "blurb": "Space words, counting & simple facts",
+      "icon": "4–6",
+      "questions": [
+        {
+          "id": "kids-01",
+          "prompt": "What is the giant star that keeps Earth warm?",
+          "speech": "What is the giant star that keeps Earth warm?",
+          "choices": [
+            "Sun",
+            "Moon",
+            "Earth"
+          ],
+          "answer": "Sun",
+          "hint": "The sun is a giant star that keeps Earth warm!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "kids-02",
+          "prompt": "How many moons does Earth have?",
+          "speech": "How many moons does Earth have?",
+          "choices": [
+            "2",
+            "1",
+            "3"
+          ],
+          "answer": "1",
+          "hint": "Earth has just one moon! Count it: one.",
+          "sayWord": "One"
+        },
+        {
+          "id": "kids-03",
+          "prompt": "Which planet is red?",
+          "speech": "Which planet is red?",
+          "choices": [
+            "Saturn",
+            "Earth",
+            "Mars"
+          ],
+          "answer": "Mars",
+          "hint": "Mars is called the red planet!",
+          "sayWord": "Mars"
+        },
+        {
+          "id": "kids-04",
+          "prompt": "Which planet is our home?",
+          "speech": "Which planet is our home?",
+          "choices": [
+            "Earth",
+            "Mars",
+            "Jupiter"
+          ],
+          "answer": "Earth",
+          "hint": "Earth is our home planet — the one with blue oceans!",
+          "sayWord": "Earth"
+        },
+        {
+          "id": "kids-05",
+          "prompt": "Which planet has big bright rings?",
+          "speech": "Which planet has big bright rings?",
+          "choices": [
+            "Mars",
+            "Saturn",
+            "Earth"
+          ],
+          "answer": "Saturn",
+          "hint": "Saturn has big, bright rings made of ice and rock!",
+          "sayWord": "Saturn"
+        },
+        {
+          "id": "kids-06",
+          "prompt": "What do astronauts wear in space?",
+          "speech": "What do astronauts wear in space?",
+          "choices": [
+            "Raincoat",
+            "Pajamas",
+            "Space suit"
+          ],
+          "answer": "Space suit",
+          "hint": "A space suit helps astronauts breathe and stay safe!",
+          "sayWord": "Space suit"
+        },
+        {
+          "id": "kids-07",
+          "prompt": "Who travels to space?",
+          "speech": "Who travels to space?",
+          "choices": [
+            "Astronaut",
+            "Teacher",
+            "Farmer"
+          ],
+          "answer": "Astronaut",
+          "hint": "An astronaut is a space traveler!",
+          "sayWord": "Astronaut"
+        },
+        {
+          "id": "kids-08",
+          "prompt": "What do we use to see stars up close?",
+          "speech": "What do we use to see stars up close?",
+          "choices": [
+            "Shoes",
+            "Telescope",
+            "Sandwich"
+          ],
+          "answer": "Telescope",
+          "hint": "A telescope lets us see the stars up close!",
+          "sayWord": "Telescope"
+        },
+        {
+          "id": "kids-09",
+          "prompt": "What goes around Earth and shines at night?",
+          "speech": "What goes around Earth and shines at night?",
+          "choices": [
+            "Mars",
+            "Sun",
+            "Moon"
+          ],
+          "answer": "Moon",
+          "hint": "The moon goes around Earth and shines at night!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "kids-10",
+          "prompt": "What do we call a ball of ice and dust with a tail?",
+          "speech": "What do we call a ball of ice and dust with a tail?",
+          "choices": [
+            "Comet",
+            "Planet",
+            "Cloud"
+          ],
+          "answer": "Comet",
+          "hint": "A comet is a ball of ice and dust that grows a bright tail!",
+          "sayWord": "Comet"
+        },
+        {
+          "id": "kids-11",
+          "prompt": "How many planets are in our solar system?",
+          "speech": "How many planets are in our solar system?",
+          "choices": [
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": "8",
+          "hint": "Count them: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune — eight planets!",
+          "sayWord": "Eight"
+        },
+        {
+          "id": "kids-12",
+          "prompt": "How many stars do you see?",
+          "speech": "How many stars do you see?",
+          "choices": [
+            "5",
+            "7",
+            "6"
+          ],
+          "answer": "6",
+          "hint": "Touch each star as you count: one, two, three, four, five, six.",
+          "sayWord": "Six",
+          "visual": {
+            "type": "stars",
+            "count": 6
+          }
+        },
+        {
+          "id": "kids-13",
+          "prompt": "How many stars can you count?",
+          "speech": "How many stars can you count?",
+          "choices": [
+            "7",
+            "6",
+            "8"
+          ],
+          "answer": "7",
+          "hint": "Count them slowly: one, two, three, four, five, six, seven.",
+          "sayWord": "Seven",
+          "visual": {
+            "type": "stars",
+            "count": 7
+          }
+        },
+        {
+          "id": "kids-14",
+          "prompt": "How many rockets do you see?",
+          "speech": "How many rockets do you see?",
+          "choices": [
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": "5",
+          "hint": "Count them: one, two, three, four, five rockets!",
+          "sayWord": "Five",
+          "visual": {
+            "type": "emoji",
+            "value": "🚀🚀🚀🚀🚀"
+          }
+        },
+        {
+          "id": "kids-15",
+          "prompt": "How many moons do you see?",
+          "speech": "How many moons do you see?",
+          "choices": [
+            "2",
+            "4",
+            "3"
+          ],
+          "answer": "3",
+          "hint": "Count them: one, two, three moons!",
+          "sayWord": "Three",
+          "visual": {
+            "type": "emoji",
+            "value": "🌙🌙🌙"
+          }
+        },
+        {
+          "id": "kids-16",
+          "prompt": "What is the Sun?",
+          "speech": "What is the Sun?",
+          "choices": [
+            "A star",
+            "A planet",
+            "A moon"
+          ],
+          "answer": "A star",
+          "hint": "The sun is a giant star — it makes its own light!",
+          "sayWord": "Star"
+        },
+        {
+          "id": "kids-17",
+          "prompt": "Which vehicle blasts off into space?",
+          "speech": "Which vehicle blasts off into space?",
+          "choices": [
+            "Bus",
+            "Rocket",
+            "Boat"
+          ],
+          "answer": "Rocket",
+          "hint": "A rocket blasts off into space!",
+          "sayWord": "Rocket"
+        },
+        {
+          "id": "kids-18",
+          "prompt": "Where does a rocket blast off from?",
+          "speech": "Where does a rocket blast off from?",
+          "choices": [
+            "Beach",
+            "Kitchen",
+            "Launch pad"
+          ],
+          "answer": "Launch pad",
+          "hint": "A rocket blasts off from a launch pad!",
+          "sayWord": "Launch pad"
+        },
+        {
+          "id": "kids-19",
+          "prompt": "Where do astronauts float and fly?",
+          "speech": "Where do astronauts float and fly?",
+          "choices": [
+            "In space",
+            "In a pool",
+            "In a bathtub"
+          ],
+          "answer": "In space",
+          "hint": "In space, astronauts float and fly!",
+          "sayWord": "Space"
+        },
+        {
+          "id": "kids-20",
+          "prompt": "Which one has big round craters?",
+          "speech": "Which one has big round craters?",
+          "choices": [
+            "Sun",
+            "Moon",
+            "Cloud"
+          ],
+          "answer": "Moon",
+          "hint": "The moon has lots of big round holes called craters!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "kids-21",
+          "prompt": "How many planets do you see?",
+          "speech": "How many planets do you see?",
+          "choices": [
+            "3",
+            "5",
+            "4"
+          ],
+          "answer": "4",
+          "hint": "Count them: one, two, three, four planets!",
+          "sayWord": "Four",
+          "visual": {
+            "type": "emoji",
+            "value": "🪐🪐🪐🪐"
+          }
+        },
+        {
+          "id": "kids-22",
+          "prompt": "How many suns does our solar system have?",
+          "speech": "How many suns does our solar system have?",
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "hint": "Our solar system has just one sun!",
+          "sayWord": "One"
+        },
+        {
+          "id": "kids-23",
+          "prompt": "What color is Mars?",
+          "speech": "What color is Mars?",
+          "choices": [
+            "Blue",
+            "Red",
+            "Green"
+          ],
+          "answer": "Red",
+          "hint": "Mars looks red because its soil has rusty iron!",
+          "sayWord": "Red"
+        },
+        {
+          "id": "kids-24",
+          "prompt": "Which one makes its own light?",
+          "speech": "Which one makes its own light?",
+          "choices": [
+            "Earth",
+            "Moon",
+            "Star"
+          ],
+          "answer": "Star",
+          "hint": "Stars make their own light — like our Sun!",
+          "sayWord": "Star"
+        }
+      ]
+    },
+    {
+      "id": "junior_6_8",
+      "label": "JUNIOR 6–8",
+      "blurb": "Solar system facts & space math",
+      "icon": "6–8",
+      "questions": [
+        {
+          "id": "junior-01",
+          "prompt": "Which planet has big rings?",
+          "speech": "Which planet has big rings?",
+          "choices": [
+            "Saturn",
+            "Mars",
+            "Venus"
+          ],
+          "answer": "Saturn",
+          "hint": "Saturn is famous for its big, bright rings of ice and rock!",
+          "sayWord": "Saturn"
+        },
+        {
+          "id": "junior-02",
+          "prompt": "Which planet is closest to the Sun?",
+          "speech": "Which planet is closest to the Sun?",
+          "choices": [
+            "Earth",
+            "Mercury",
+            "Neptune"
+          ],
+          "answer": "Mercury",
+          "hint": "Mercury is first in line from the Sun!",
+          "sayWord": "Mercury"
+        },
+        {
+          "id": "junior-03",
+          "prompt": "What is a shooting star?",
+          "speech": "What is a shooting star?",
+          "choices": [
+            "Cloud",
+            "Planet",
+            "Meteor"
+          ],
+          "answer": "Meteor",
+          "hint": "A shooting star is a meteor — a tiny space rock burning up in the sky!",
+          "sayWord": "Shooting star"
+        },
+        {
+          "id": "junior-04",
+          "prompt": "Which planet is the hottest?",
+          "speech": "Which planet is the hottest?",
+          "choices": [
+            "Venus",
+            "Mars",
+            "Saturn"
+          ],
+          "answer": "Venus",
+          "hint": "Venus is the hottest planet — its thick clouds trap the Sun's heat!",
+          "sayWord": "Venus"
+        },
+        {
+          "id": "junior-05",
+          "prompt": "Which planet is called the Red Planet?",
+          "speech": "Which planet is called the Red Planet?",
+          "choices": [
+            "Jupiter",
+            "Mars",
+            "Uranus"
+          ],
+          "answer": "Mars",
+          "hint": "Mars looks red because its soil has rusty iron!",
+          "sayWord": "Mars"
+        },
+        {
+          "id": "junior-06",
+          "prompt": "How long does Earth take to go around the Sun?",
+          "speech": "How long does Earth take to go around the Sun?",
+          "choices": [
+            "1 hour",
+            "1 day",
+            "1 year"
+          ],
+          "answer": "1 year",
+          "hint": "Earth takes one year to travel all the way around the Sun!",
+          "sayWord": "One year"
+        },
+        {
+          "id": "junior-07",
+          "prompt": "What is at the center of our solar system?",
+          "speech": "What is at the center of our solar system?",
+          "choices": [
+            "The Sun",
+            "The Earth",
+            "The Moon"
+          ],
+          "answer": "The Sun",
+          "hint": "The Sun sits at the center of our solar system!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "junior-08",
+          "prompt": "Which planet has the Great Red Spot?",
+          "speech": "Which planet has the Great Red Spot?",
+          "choices": [
+            "Earth",
+            "Jupiter",
+            "Venus"
+          ],
+          "answer": "Jupiter",
+          "hint": "Jupiter has a giant storm called the Great Red Spot!",
+          "sayWord": "Jupiter"
+        },
+        {
+          "id": "junior-09",
+          "prompt": "How long does Earth take to spin around once?",
+          "speech": "How long does Earth take to spin around once?",
+          "choices": [
+            "1 year",
+            "1 month",
+            "1 day"
+          ],
+          "answer": "1 day",
+          "hint": "Earth spins around once every day — that gives us day and night!",
+          "sayWord": "One day"
+        },
+        {
+          "id": "junior-10",
+          "prompt": "What causes day and night on Earth?",
+          "speech": "What causes day and night on Earth?",
+          "choices": [
+            "Earth spinning",
+            "The Moon",
+            "Clouds"
+          ],
+          "answer": "Earth spinning",
+          "hint": "Earth spins like a top — the side facing the Sun has day!",
+          "sayWord": "Earth spinning"
+        },
+        {
+          "id": "junior-11",
+          "prompt": "Which planet is farthest from the Sun?",
+          "speech": "Which planet is farthest from the Sun?",
+          "choices": [
+            "Saturn",
+            "Neptune",
+            "Earth"
+          ],
+          "answer": "Neptune",
+          "hint": "Neptune is the last of the eight planets — farthest from the Sun!",
+          "sayWord": "Neptune"
+        },
+        {
+          "id": "junior-12",
+          "prompt": "What is a moon also called?",
+          "speech": "What is a moon also called?",
+          "choices": [
+            "A comet",
+            "A star",
+            "A natural satellite"
+          ],
+          "answer": "A natural satellite",
+          "hint": "A moon is a natural satellite — it orbits a planet!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "junior-13",
+          "prompt": "If 2 rockets launch each day, how many launch in 3 days?",
+          "speech": "If two rockets launch each day, how many launch in three days?",
+          "choices": [
+            "6",
+            "5",
+            "7"
+          ],
+          "answer": "6",
+          "hint": "2 + 2 + 2 = 6, or 2 × 3 = 6!",
+          "sayWord": "Six"
+        },
+        {
+          "id": "junior-14",
+          "prompt": "An astronaut sees 4 stars on the left and 3 stars on the right. How many stars in all?",
+          "speech": "An astronaut sees four stars on the left and three stars on the right. How many stars in all?",
+          "choices": [
+            "6",
+            "7",
+            "8"
+          ],
+          "answer": "7",
+          "hint": "4 + 3 = 7 stars!",
+          "sayWord": "Seven",
+          "visual": {
+            "type": "emoji",
+            "value": "⭐⭐⭐⭐ ⭐⭐⭐"
+          }
+        },
+        {
+          "id": "junior-15",
+          "prompt": "There are 3 rockets on the pad. 2 blast off. How many are left?",
+          "speech": "There are three rockets on the pad. Two blast off. How many are left?",
+          "choices": [
+            "3",
+            "2",
+            "1"
+          ],
+          "answer": "1",
+          "hint": "3 − 2 = 1 rocket is left!",
+          "sayWord": "One"
+        },
+        {
+          "id": "junior-16",
+          "prompt": "A moon orbits a planet 2 times a day. How many orbits in 4 days?",
+          "speech": "A moon orbits a planet two times a day. How many orbits in four days?",
+          "choices": [
+            "8",
+            "6",
+            "10"
+          ],
+          "answer": "8",
+          "hint": "2 × 4 = 8 orbits!",
+          "sayWord": "Eight"
+        },
+        {
+          "id": "junior-17",
+          "prompt": "Which is bigger, the Sun or the Earth?",
+          "speech": "Which is bigger, the Sun or the Earth?",
+          "choices": [
+            "The Earth",
+            "The Sun",
+            "They are the same"
+          ],
+          "answer": "The Sun",
+          "hint": "The Sun is much bigger than Earth — about a million Earths could fit inside!",
+          "sayWord": "The Sun"
+        },
+        {
+          "id": "junior-18",
+          "prompt": "Is the Moon a planet or a moon?",
+          "speech": "Is the Moon a planet or a moon?",
+          "choices": [
+            "A star",
+            "A planet",
+            "A moon"
+          ],
+          "answer": "A moon",
+          "hint": "The Moon is Earth's moon — it travels around Earth!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "junior-19",
+          "prompt": "Which planet is second from the Sun?",
+          "speech": "Which planet is second from the Sun?",
+          "choices": [
+            "Venus",
+            "Earth",
+            "Mars"
+          ],
+          "answer": "Venus",
+          "hint": "Mercury is first, then Venus is second!",
+          "sayWord": "Venus"
+        },
+        {
+          "id": "junior-20",
+          "prompt": "What do we call a ball of ice and dust that grows a tail near the Sun?",
+          "speech": "What do we call a ball of ice and dust that grows a tail near the Sun?",
+          "choices": [
+            "Planet",
+            "Comet",
+            "Moon"
+          ],
+          "answer": "Comet",
+          "hint": "A comet grows a glowing tail when it gets close to the Sun!",
+          "sayWord": "Comet"
+        },
+        {
+          "id": "junior-21",
+          "prompt": "Which planet is closest to Earth?",
+          "speech": "Which planet is closest to Earth?",
+          "choices": [
+            "Saturn",
+            "Jupiter",
+            "Venus"
+          ],
+          "answer": "Venus",
+          "hint": "On average, Venus is the closest planet to Earth!",
+          "sayWord": "Venus"
+        },
+        {
+          "id": "junior-22",
+          "prompt": "Which planet comes right after Saturn, going away from the Sun?",
+          "speech": "Which planet comes right after Saturn, going away from the Sun?",
+          "choices": [
+            "Uranus",
+            "Earth",
+            "Venus"
+          ],
+          "answer": "Uranus",
+          "hint": "In order from the Sun: Jupiter, Saturn, then Uranus!",
+          "sayWord": "Uranus"
+        },
+        {
+          "id": "junior-23",
+          "prompt": "What is the Sun made of?",
+          "speech": "What is the Sun made of?",
+          "choices": [
+            "Rocks",
+            "Hot gas",
+            "Ice"
+          ],
+          "answer": "Hot gas",
+          "hint": "The Sun is a huge ball of hot gas!",
+          "sayWord": "Hot gas"
+        },
+        {
+          "id": "junior-24",
+          "prompt": "Why does the Moon look bright at night?",
+          "speech": "Why does the Moon look bright at night?",
+          "choices": [
+            "It is on fire",
+            "It makes its own light",
+            "It reflects sunlight"
+          ],
+          "answer": "It reflects sunlight",
+          "hint": "The Moon does not make its own light — it reflects light from the Sun!",
+          "sayWord": "Reflects sunlight"
+        }
+      ]
+    },
+    {
+      "id": "explorer_8_12",
+      "label": "EXPLORER 8–12",
+      "blurb": "Astronomy quiz & mission math",
+      "icon": "8–12",
+      "questions": [
+        {
+          "id": "explorer-01",
+          "prompt": "Which is the largest planet?",
+          "speech": "Which is the largest planet?",
+          "choices": [
+            "Jupiter",
+            "Saturn",
+            "Earth"
+          ],
+          "answer": "Jupiter",
+          "hint": "Jupiter is the largest planet — about 11 Earths wide!",
+          "sayWord": "Jupiter"
+        },
+        {
+          "id": "explorer-02",
+          "prompt": "Which galaxy is Earth in?",
+          "speech": "Which galaxy is Earth in?",
+          "choices": [
+            "Andromeda",
+            "Milky Way",
+            "Sombrero"
+          ],
+          "answer": "Milky Way",
+          "hint": "Our solar system lives in the Milky Way galaxy!",
+          "sayWord": "Milky Way"
+        },
+        {
+          "id": "explorer-03",
+          "prompt": "What pulls objects down on Earth?",
+          "speech": "What pulls objects down on Earth?",
+          "choices": [
+            "Magnets",
+            "Wind",
+            "Gravity"
+          ],
+          "answer": "Gravity",
+          "hint": "Gravity is the invisible pull that keeps our feet on the ground!",
+          "sayWord": "Gravity"
+        },
+        {
+          "id": "explorer-04",
+          "prompt": "Which planet has the most moons?",
+          "speech": "Which planet has the most moons?",
+          "choices": [
+            "Saturn",
+            "Mars",
+            "Earth"
+          ],
+          "answer": "Saturn",
+          "hint": "Saturn has the most moons — more than 100!",
+          "sayWord": "Saturn"
+        },
+        {
+          "id": "explorer-05",
+          "prompt": "What is a black hole?",
+          "speech": "What is a black hole?",
+          "choices": [
+            "A hole in the sky",
+            "A place where gravity pulls everything in, even light",
+            "A dark planet"
+          ],
+          "answer": "A place where gravity pulls everything in, even light",
+          "hint": "A black hole pulls so hard that even light cannot escape!",
+          "sayWord": "Black hole"
+        },
+        {
+          "id": "explorer-06",
+          "prompt": "What do we call the star at the center of our solar system?",
+          "speech": "What do we call the star at the center of our solar system?",
+          "choices": [
+            "Sirius",
+            "Polaris",
+            "The Sun"
+          ],
+          "answer": "The Sun",
+          "hint": "The Sun is the star at the center of our solar system!",
+          "sayWord": "Sun"
+        },
+        {
+          "id": "explorer-07",
+          "prompt": "A light-year is a measure of what?",
+          "speech": "A light year is a measure of what?",
+          "choices": [
+            "Distance",
+            "Time",
+            "Weight"
+          ],
+          "answer": "Distance",
+          "hint": "A light-year is the distance that light travels in one year!",
+          "sayWord": "Light year"
+        },
+        {
+          "id": "explorer-08",
+          "prompt": "Which planet rotates on its side?",
+          "speech": "Which planet rotates on its side?",
+          "choices": [
+            "Earth",
+            "Uranus",
+            "Mars"
+          ],
+          "answer": "Uranus",
+          "hint": "Uranus spins tilted on its side like a rolling ball!",
+          "sayWord": "Uranus"
+        },
+        {
+          "id": "explorer-09",
+          "prompt": "Which spacecraft first landed humans on the Moon?",
+          "speech": "Which spacecraft first landed humans on the Moon?",
+          "choices": [
+            "Voyager 2",
+            "Sputnik 1",
+            "Apollo 11"
+          ],
+          "answer": "Apollo 11",
+          "hint": "Apollo 11 landed the first humans on the Moon in 1969!",
+          "sayWord": "Apollo 11"
+        },
+        {
+          "id": "explorer-10",
+          "prompt": "Who was the first person to walk on the Moon?",
+          "speech": "Who was the first person to walk on the Moon?",
+          "choices": [
+            "Neil Armstrong",
+            "Yuri Gagarin",
+            "Sally Ride"
+          ],
+          "answer": "Neil Armstrong",
+          "hint": "Neil Armstrong took the first steps on the Moon in 1969!",
+          "sayWord": "Neil Armstrong"
+        },
+        {
+          "id": "explorer-11",
+          "prompt": "What is the study of stars, planets and space called?",
+          "speech": "What is the study of stars, planets and space called?",
+          "choices": [
+            "Biology",
+            "Astronomy",
+            "Geology"
+          ],
+          "answer": "Astronomy",
+          "hint": "Astronomy is the science of stars, planets and space!",
+          "sayWord": "Astronomy"
+        },
+        {
+          "id": "explorer-12",
+          "prompt": "Which is the closest star to Earth?",
+          "speech": "Which is the closest star to Earth?",
+          "choices": [
+            "Sirius",
+            "Proxima Centauri",
+            "The Sun"
+          ],
+          "answer": "The Sun",
+          "hint": "The Sun is our closest star — Proxima Centauri is the next nearest after it!",
+          "sayWord": "The Sun"
+        },
+        {
+          "id": "explorer-13",
+          "prompt": "About how long does sunlight take to reach Earth?",
+          "speech": "About how long does sunlight take to reach Earth?",
+          "choices": [
+            "About 8 minutes",
+            "About 1 hour",
+            "About 1 second"
+          ],
+          "answer": "About 8 minutes",
+          "hint": "Sunlight travels about 150 million km to Earth in about 8 minutes!",
+          "sayWord": "Eight minutes"
+        },
+        {
+          "id": "explorer-14",
+          "prompt": "Which planet has the shortest year?",
+          "speech": "Which planet has the shortest year?",
+          "choices": [
+            "Earth",
+            "Mercury",
+            "Jupiter"
+          ],
+          "answer": "Mercury",
+          "hint": "Mercury orbits the Sun fastest — a year there lasts only 88 Earth days!",
+          "sayWord": "Mercury"
+        },
+        {
+          "id": "explorer-15",
+          "prompt": "What is an orbit?",
+          "speech": "What is an orbit?",
+          "choices": [
+            "A star that explodes",
+            "A special kind of rocket",
+            "The path an object takes around another object in space"
+          ],
+          "answer": "The path an object takes around another object in space",
+          "hint": "An orbit is the path a moon, planet or satellite takes around another object!",
+          "sayWord": "Orbit"
+        },
+        {
+          "id": "explorer-16",
+          "prompt": "A satellite orbits Earth 4 times a day. How many orbits in 3 weeks?",
+          "speech": "A satellite orbits Earth four times a day. How many orbits in three weeks?",
+          "choices": [
+            "84",
+            "63",
+            "96"
+          ],
+          "answer": "84",
+          "hint": "3 weeks = 21 days. Multiply 4 by 21 to get 84!",
+          "sayWord": "Eighty four"
+        },
+        {
+          "id": "explorer-17",
+          "prompt": "A rocket carries 3 astronauts. How many astronauts are in 12 rockets?",
+          "speech": "A rocket carries three astronauts. How many astronauts are in twelve rockets?",
+          "choices": [
+            "24",
+            "36",
+            "48"
+          ],
+          "answer": "36",
+          "hint": "12 × 3 = 36 astronauts!",
+          "sayWord": "Thirty six"
+        },
+        {
+          "id": "explorer-18",
+          "prompt": "About how many Earth days are in one year?",
+          "speech": "About how many Earth days are in one year?",
+          "choices": [
+            "About 30",
+            "About 100",
+            "About 365"
+          ],
+          "answer": "About 365",
+          "hint": "Earth takes about 365 days — one year — to go around the Sun!",
+          "sayWord": "365 days"
+        },
+        {
+          "id": "explorer-19",
+          "prompt": "A spaceship travels 100 km each minute. How far does it travel in 15 minutes?",
+          "speech": "A spaceship travels one hundred kilometers each minute. How far does it travel in fifteen minutes?",
+          "choices": [
+            "1,500 km",
+            "1,000 km",
+            "500 km"
+          ],
+          "answer": "1,500 km",
+          "hint": "100 × 15 = 1,500 km!",
+          "sayWord": "1,500 km"
+        },
+        {
+          "id": "explorer-20",
+          "prompt": "Which of these is NOT a planet?",
+          "speech": "Which of these is NOT a planet?",
+          "choices": [
+            "Earth",
+            "Moon",
+            "Mars"
+          ],
+          "answer": "Moon",
+          "hint": "The Moon is a moon, not a planet — it orbits Earth!",
+          "sayWord": "Moon"
+        },
+        {
+          "id": "explorer-21",
+          "prompt": "Which planet takes the longest to orbit the Sun?",
+          "speech": "Which planet takes the longest to orbit the Sun?",
+          "choices": [
+            "Mars",
+            "Earth",
+            "Neptune"
+          ],
+          "answer": "Neptune",
+          "hint": "Neptune is farthest from the Sun, so its year is the longest — about 165 Earth years!",
+          "sayWord": "Neptune"
+        },
+        {
+          "id": "explorer-22",
+          "prompt": "What do we call a group of stars that forms a picture in the sky?",
+          "speech": "What do we call a group of stars that forms a picture in the sky?",
+          "choices": [
+            "Constellation",
+            "Galaxy",
+            "Meteor"
+          ],
+          "answer": "Constellation",
+          "hint": "A constellation is a group of stars that forms a picture, like Orion!",
+          "sayWord": "Constellation"
+        },
+        {
+          "id": "explorer-23",
+          "prompt": "What sits at the center of the Milky Way galaxy?",
+          "speech": "What sits at the center of the Milky Way galaxy?",
+          "choices": [
+            "A giant sun",
+            "A supermassive black hole",
+            "A planet"
+          ],
+          "answer": "A supermassive black hole",
+          "hint": "A huge black hole, called Sagittarius A*, sits at the center of our galaxy!",
+          "sayWord": "Black hole"
+        },
+        {
+          "id": "explorer-24",
+          "prompt": "Which space agency sent Apollo 11 to the Moon?",
+          "speech": "Which space agency sent Apollo eleven to the Moon?",
+          "choices": [
+            "JAXA",
+            "ESA",
+            "NASA"
+          ],
+          "answer": "NASA",
+          "hint": "NASA is the United States space agency that landed people on the Moon!",
+          "sayWord": "NASA"
+        }
+      ]
+    }
+  ]
+}
