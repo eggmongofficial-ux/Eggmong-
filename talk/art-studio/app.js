@@ -40,6 +40,7 @@
     stars: 0,
     lastColorId: 'red',
     editor: null,
+    coloringFilter: 'all',
     pendingDeleteId: null,
     lastRewardSaved: false
   };
@@ -164,7 +165,11 @@
       for (var k = 1; k <= cur; k++) {
         if (!edge[k] && area[k] >= RASTER_MIN_AREA) { countable[k] = true; total++; }
       }
+      // magic-background mask: white paper pixels connected to the page border (labels with edge=true)
+      var bgMask = new Uint8Array(RASTER_PX);
+      for (var bm = 0; bm < RASTER_PX; bm++) { var bl = labels[bm]; if (bl && edge[bl]) bgMask[bm] = 1; }
       entry.line = c; entry.barrier = barrier; entry.labels = labels; entry.area = area; entry.edge = edge;
+      entry.bgMask = bgMask;
       entry.countable = countable; entry.total = total; entry.regions = cur;
       return entry;
     });
@@ -198,11 +203,18 @@
     return filled;
   }
 
-  function renderRasterPaint(entry, fills) {
+  function renderRasterPaint(entry, fills, useTheme) {
     paintBuf.fill(0xFFFFFFFF);
     for (var i = 0; i < fills.length; i++) {
       var f = fills[i];
       floodFill(paintBuf, entry.barrier, f.x, f.y, hexToU32(f.color));
+    }
+    if (useTheme && entry.bgMask) {
+      // let the themed backdrop show through the untouched white paper around the drawing
+      var d = paintImage.data;
+      for (var m = 0; m < RASTER_PX; m++) {
+        if (entry.bgMask[m] && paintBuf[m] === 0xFFFFFFFF) d[(m << 2) + 3] = 0;
+      }
     }
     paintCtx.putImageData(paintImage, 0, 0);
   }
@@ -692,6 +704,227 @@
     ctx.restore();
   }
 
+  /* ============================================================
+     MAGIC BACKGROUND (v4.1) — cheerful themed backdrop shown around a
+     finished coloring page (100% / ART STAR!) or with ✨ Background.
+     Drawn procedurally on a canvas: no images, no network calls, and it
+     sits UNDER the bucket-fill layer so coloring/save logic is untouched.
+     Themes: default · space · dino · city · garden · ocean · castle · party
+     ============================================================ */
+  var THEME_BG = {};
+  function tbgLinear(cx, stops) {
+    var g = cx.createLinearGradient(0, 0, 0, W);
+    for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+    return g;
+  }
+  function tbgCircle(cx, x, y, r, fill, stroke, lw) {
+    cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2);
+    if (fill) { cx.fillStyle = fill; cx.fill(); }
+    if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = lw || 3; cx.stroke(); }
+  }
+  function tbgSparkle(cx, x, y, r, color) {
+    cx.save(); cx.translate(x, y); cx.fillStyle = color; cx.beginPath();
+    cx.moveTo(0, -r);
+    cx.quadraticCurveTo(r * 0.22, -r * 0.22, r, 0);
+    cx.quadraticCurveTo(r * 0.22, r * 0.22, 0, r);
+    cx.quadraticCurveTo(-r * 0.22, r * 0.22, -r, 0);
+    cx.quadraticCurveTo(-r * 0.22, -r * 0.22, 0, -r);
+    cx.fill(); cx.restore();
+  }
+  function tbgCloud(cx, x, y, s, color) {
+    cx.save(); cx.fillStyle = color || 'rgba(255,255,255,.92)';
+    cx.beginPath();
+    cx.arc(x - s * 0.56, y, s * 0.42, 0, Math.PI * 2);
+    cx.arc(x, y - s * 0.2, s * 0.58, 0, Math.PI * 2);
+    cx.arc(x + s * 0.62, y, s * 0.44, 0, Math.PI * 2);
+    cx.arc(x + s * 0.24, y + s * 0.16, s * 0.4, 0, Math.PI * 2);
+    cx.arc(x - s * 0.24, y + s * 0.16, s * 0.4, 0, Math.PI * 2);
+    cx.fill(); cx.restore();
+  }
+  function tbgFlower(cx, x, y, r, petal, center) {
+    cx.save();
+    for (var i = 0; i < 6; i++) {
+      var a = i * Math.PI / 3;
+      tbgCircle(cx, x + Math.cos(a) * r * 0.72, y + Math.sin(a) * r * 0.72, r * 0.5, petal);
+    }
+    tbgCircle(cx, x, y, r * 0.46, center || '#FFE27A');
+    cx.restore();
+  }
+  function tbgHill(cx, y, amp, color, phase) {
+    cx.save(); cx.fillStyle = color; cx.beginPath(); cx.moveTo(0, W);
+    for (var x = 0; x <= W; x += 20) cx.lineTo(x, y + Math.sin((x / W) * Math.PI * 2 + (phase || 0)) * amp);
+    cx.lineTo(W, W); cx.closePath(); cx.fill(); cx.restore();
+  }
+  function tbgButterfly(cx, x, y, r, color) {
+    cx.save(); cx.translate(x, y);
+    tbgCircle(cx, -r * 0.62, -r * 0.22, r * 0.6, color);
+    tbgCircle(cx, r * 0.62, -r * 0.22, r * 0.6, color);
+    tbgCircle(cx, -r * 0.46, r * 0.5, r * 0.42, color);
+    tbgCircle(cx, r * 0.46, r * 0.5, r * 0.42, color);
+    cx.fillStyle = '#FFE27A'; cx.beginPath(); cx.ellipse(0, 0, r * 0.14, r * 0.62, 0, 0, Math.PI * 2); cx.fill();
+    cx.restore();
+  }
+  function tbgFish(cx, x, y, s, color, flip) {
+    cx.save(); cx.translate(x, y); cx.scale(flip ? -1 : 1, 1);
+    cx.fillStyle = color;
+    cx.beginPath(); cx.ellipse(0, 0, s, s * 0.55, 0, 0, Math.PI * 2); cx.fill();
+    cx.beginPath(); cx.moveTo(-s * 0.85, 0); cx.lineTo(-s * 1.5, -s * 0.55); cx.lineTo(-s * 1.5, s * 0.55); cx.closePath(); cx.fill();
+    tbgCircle(cx, s * 0.42, -s * 0.1, s * 0.14, '#FFFFFF');
+    tbgCircle(cx, s * 0.42, -s * 0.1, s * 0.07, '#1E293B');
+    cx.restore();
+  }
+
+  function drawThemeBg(cx, theme) {
+    var rnd = mulberry32(97 + String(theme).length * 131);
+    var i, x, y, r;
+    if (theme === 'space') {
+      cx.fillStyle = tbgLinear(cx, [[0, '#141A4E'], [0.55, '#32276E'], [1, '#6A3FA6']]);
+      cx.fillRect(0, 0, W, W);
+      var ng = cx.createRadialGradient(780, 230, 10, 780, 230, 460);
+      ng.addColorStop(0, 'rgba(255,170,220,.42)'); ng.addColorStop(1, 'rgba(255,170,220,0)');
+      cx.fillStyle = ng; cx.fillRect(0, 0, W, W);
+      for (i = 0; i < 120; i++) tbgCircle(cx, rnd() * W, rnd() * W, 1.6 + rnd() * 3.6, rnd() < 0.35 ? '#FFE27A' : '#FFFFFF');
+      for (i = 0; i < 18; i++) tbgSparkle(cx, 30 + rnd() * 940, 30 + rnd() * 940, 8 + rnd() * 15, rnd() < 0.5 ? '#FFE27A' : '#BFE6FF');
+      tbgCircle(cx, 830, 200, 84, '#FFB86B');
+      cx.save(); cx.translate(830, 200); cx.rotate(-0.35);
+      cx.beginPath(); cx.ellipse(0, 0, 150, 34, 0, 0, Math.PI * 2); cx.strokeStyle = '#FFE27A'; cx.lineWidth = 10; cx.stroke(); cx.restore();
+      tbgCircle(cx, 160, 170, 64, '#FFF3B0');
+      tbgCircle(cx, 196, 146, 55, '#29225F');
+      return;
+    }
+    if (theme === 'dino') {
+      cx.fillStyle = tbgLinear(cx, [[0, '#D6F4FF'], [0.6, '#E9FBDD'], [1, '#D9F6C4']]);
+      cx.fillRect(0, 0, W, W);
+      tbgCircle(cx, 170, 170, 78, '#FFE27A');
+      tbgCircle(cx, 170, 170, 108, 'rgba(255,226,122,.35)');
+      tbgCloud(cx, 760, 170, 72); tbgCloud(cx, 420, 110, 52);
+      tbgHill(cx, 810, 30, '#A8E6A3', 0.4);
+      tbgHill(cx, 880, 24, '#6FD68B', 2.0);
+      // palm leaves in the corners
+      var leaf = function (px, py, ang, len, col) {
+        cx.save(); cx.translate(px, py); cx.rotate(ang);
+        cx.fillStyle = col; cx.beginPath(); cx.ellipse(len * 0.5, 0, len * 0.5, len * 0.17, 0, 0, Math.PI * 2); cx.fill();
+        cx.restore();
+      };
+      leaf(20, 940, -0.95, 250, '#43BE74'); leaf(20, 940, -0.45, 220, '#63D388'); leaf(30, 860, -1.45, 180, '#43BE74');
+      leaf(980, 930, Math.PI + 0.95, 250, '#43BE74'); leaf(980, 930, Math.PI + 0.45, 220, '#63D388'); leaf(970, 850, Math.PI + 1.45, 180, '#43BE74');
+      for (i = 0; i < 9; i++) tbgCircle(cx, 80 + rnd() * 840, 900 + rnd() * 60, 8 + rnd() * 14, 'rgba(255,255,255,.55)');
+      return;
+    }
+    if (theme === 'city') {
+      cx.fillStyle = tbgLinear(cx, [[0, '#BDE8FF'], [0.6, '#E4F5FF'], [1, '#FFF7DC']]);
+      cx.fillRect(0, 0, W, W);
+      tbgCircle(cx, 160, 150, 66, '#FFE27A');
+      tbgCircle(cx, 160, 150, 92, 'rgba(255,226,122,.32)');
+      tbgCloud(cx, 720, 140, 74); tbgCloud(cx, 470, 90, 48);
+      var cols = ['#FFB3AA', '#FFE27A', '#8EE8DE', '#C7B3FF', '#A8E6A3', '#FFC2E0'];
+      var xs = 10;
+      for (i = 0; i < 9; i++) {
+        var bw = 84 + ((i * 37) % 46);
+        var bh = 210 + ((i * 89) % 210);
+        y = 860 - bh;
+        cx.fillStyle = cols[i % cols.length]; cx.fillRect(xs, y, bw, bh + 60);
+        cx.fillStyle = 'rgba(255,255,255,.75)';
+        for (var wy = y + 22; wy < 840; wy += 46) {
+          for (var wx = xs + 14; wx < xs + bw - 22; wx += 34) cx.fillRect(wx, wy, 18, 22);
+        }
+        xs += bw + 8;
+        if (xs > 920) break;
+      }
+      tbgHill(cx, 900, 16, '#9FE3A1', 1.0);
+      return;
+    }
+    if (theme === 'garden') {
+      cx.fillStyle = tbgLinear(cx, [[0, '#DDF3FF'], [0.45, '#FFF0F8'], [1, '#E9FBF0']]);
+      cx.fillRect(0, 0, W, W);
+      tbgCircle(cx, 830, 150, 70, '#FFE27A');
+      tbgCircle(cx, 830, 150, 104, 'rgba(255,226,122,.32)');
+      tbgCloud(cx, 250, 150, 66);
+      tbgHill(cx, 840, 26, '#B7E8A6', 0.7);
+      tbgHill(cx, 900, 20, '#8FD98C', 2.4);
+      var petals = ['#FF9CCB', '#FFD86B', '#C7B3FF', '#FFB3AA', '#8EE8DE', '#FFC9E2'];
+      for (i = 0; i < 12; i++) tbgFlower(cx, 50 + i * 84 + rnd() * 30, 880 + rnd() * 70, 30 + rnd() * 16, petals[i % petals.length]);
+      tbgButterfly(cx, 190, 330, 26, '#FF9CCB'); tbgButterfly(cx, 830, 400, 22, '#C7B3FF');
+      tbgCircle(cx, 700, 250, 10, '#FFC2DD'); tbgCircle(cx, 420, 280, 8, '#8EE8DE');
+      return;
+    }
+    if (theme === 'ocean') {
+      cx.fillStyle = tbgLinear(cx, [[0, '#CFF4FF'], [0.55, '#9EE2F6'], [1, '#59C3E8']]);
+      cx.fillRect(0, 0, W, W);
+      cx.save(); cx.fillStyle = 'rgba(255,255,255,.22)';
+      for (i = 0; i < 4; i++) { cx.beginPath(); cx.moveTo(120 + i * 230, 0); cx.lineTo(240 + i * 230, 0); cx.lineTo(40 + i * 230, 620); cx.lineTo(-80 + i * 230, 620); cx.closePath(); cx.fill(); }
+      cx.restore();
+      for (i = 0; i < 26; i++) tbgCircle(cx, rnd() * W, rnd() * 700, 5 + rnd() * 16, null, 'rgba(255,255,255,.7)', 4);
+      tbgFish(cx, 140, 250, 42, '#FFB3AA', false); tbgFish(cx, 860, 320, 36, '#FFE27A', true);
+      tbgFish(cx, 760, 160, 26, '#FFC2E0', true);
+      tbgHill(cx, 760, 26, '#7ED6F2', 0.2); tbgHill(cx, 830, 28, '#4FC3EA', 1.6); tbgHill(cx, 900, 22, '#2FA8D8', 3.2);
+      return;
+    }
+    if (theme === 'castle') {
+      cx.fillStyle = tbgLinear(cx, [[0, '#5B4AA8'], [0.5, '#9C7FE0'], [1, '#FFD1EA']]);
+      cx.fillRect(0, 0, W, W);
+      for (i = 0; i < 70; i++) tbgCircle(cx, rnd() * W, rnd() * 700, 1.5 + rnd() * 3.2, rnd() < 0.5 ? '#FFFFFF' : '#FFE9A8');
+      for (i = 0; i < 16; i++) tbgSparkle(cx, 30 + rnd() * 940, 30 + rnd() * 620, 9 + rnd() * 15, rnd() < 0.6 ? '#FFE27A' : '#FFFFFF');
+      tbgCircle(cx, 820, 170, 74, '#FFF3B0');
+      tbgCircle(cx, 854, 150, 62, '#6E5ABB');
+      // storybook castle silhouette at the bottom
+      var cc = '#E8DBFF', cr = '#C9B6F5';
+      var tower = function (tx, ty, tw, th, col) {
+        cx.fillStyle = col || cc; cx.fillRect(tx, ty, tw, th);
+        cx.beginPath(); cx.moveTo(tx - 12, ty); cx.lineTo(tx + tw / 2, ty - tw * 0.72); cx.lineTo(tx + tw + 12, ty); cx.closePath(); cx.fill();
+        cx.fillStyle = '#FFE27A'; cx.beginPath(); cx.arc(tx + tw / 2, ty + th * 0.32, tw * 0.16, 0, Math.PI * 2); cx.fill();
+      };
+      cx.fillStyle = cr; cx.fillRect(340, 760, 320, 240);
+      tower(280, 640, 96, 360); tower(620, 640, 96, 360); tower(440, 560, 120, 440, '#F1E8FF'); tower(180, 730, 80, 270); tower(740, 730, 80, 270);
+      tbgHill(cx, 960, 12, '#B9A2F0', 0.6);
+      return;
+    }
+    if (theme === 'party') {
+      cx.fillStyle = tbgLinear(cx, [[0, '#FFF4D6'], [0.5, '#FFE9F3'], [1, '#E8F7FF']]);
+      cx.fillRect(0, 0, W, W);
+      // bunting flags
+      cx.save(); cx.strokeStyle = '#1E293B'; cx.lineWidth = 4;
+      cx.beginPath(); cx.moveTo(-10, 70); cx.quadraticCurveTo(500, 190, 1010, 70); cx.stroke();
+      var fcols = ['#FF9C93', '#FFD93D', '#8EE8DE', '#C7B3FF', '#FF9CCB', '#A8E6A3'];
+      for (i = 0; i < 12; i++) {
+        var t0 = i / 12, t1 = (i + 0.78) / 12;
+        var bx0 = t0 * 1000, bx1 = t1 * 1000;
+        var by0 = 70 + Math.sin(t0 * Math.PI) * 63, by1 = 70 + Math.sin(t1 * Math.PI) * 63;
+        cx.fillStyle = fcols[i % fcols.length]; cx.beginPath();
+        cx.moveTo(bx0, by0); cx.lineTo(bx1, by1); cx.lineTo((bx0 + bx1) / 2, (by0 + by1) / 2 + 66); cx.closePath(); cx.fill();
+      }
+      cx.restore();
+      var conf = ['#FF6FB5', '#FFD93D', '#45B8F5', '#8B5CF6', '#39C75C', '#FF9A1F'];
+      for (i = 0; i < 68; i++) {
+        var px = rnd() * 1000, py = 190 + rnd() * 780, kind = Math.floor(rnd() * 3), col = conf[Math.floor(rnd() * conf.length)];
+        cx.save(); cx.translate(px, py); cx.rotate(rnd() * Math.PI); cx.fillStyle = col;
+        if (kind === 0) cx.fillRect(-9, -4, 18, 8);
+        else if (kind === 1) { cx.beginPath(); cx.arc(0, 0, 6, 0, Math.PI * 2); cx.fill(); }
+        else { cx.beginPath(); cx.moveTo(0, -8); cx.lineTo(8, 6); cx.lineTo(-8, 6); cx.closePath(); cx.fill(); }
+        cx.restore();
+      }
+      tbgCircle(cx, 120, 760, 54, 'rgba(255,156,203,.35)'); tbgCircle(cx, 880, 830, 64, 'rgba(142,232,222,.35)');
+      return;
+    }
+    /* default — EGGMONG pastel sky with clouds and stars */
+    cx.fillStyle = tbgLinear(cx, [[0, '#DDF3FF'], [0.55, '#F1F7FF'], [1, '#FFF3DA']]);
+    cx.fillRect(0, 0, W, W);
+    tbgCircle(cx, 820, 150, 70, '#FFE27A');
+    tbgCircle(cx, 820, 150, 102, 'rgba(255,226,122,.32)');
+    tbgCloud(cx, 200, 170, 78); tbgCloud(cx, 640, 300, 56); tbgCloud(cx, 760, 790, 62); tbgCloud(cx, 160, 820, 64);
+    for (i = 0; i < 16; i++) tbgSparkle(cx, 60 + rnd() * 880, 60 + rnd() * 880, 8 + rnd() * 12, ['#FFD86B', '#FF9CCB', '#8EE8DE', '#C7B3FF'][i % 4]);
+    for (i = 0; i < 26; i++) tbgCircle(cx, rnd() * W, rnd() * W, 3 + rnd() * 6, ['#FFC2DD', '#BFE6FF', '#FFF0B8'][i % 3]);
+  }
+
+  function themeBg(themeId) {
+    var key = themeId || 'default';
+    if (THEME_BG[key]) return THEME_BG[key];
+    var c = document.createElement('canvas'); c.width = W; c.height = W;
+    drawThemeBg(c.getContext('2d'), key);
+    THEME_BG[key] = c;
+    return c;
+  }
+
   function renderEditor() {
     var ed = state.editor; if (!ed) return;
     outCtx.save();
@@ -701,8 +934,10 @@
     if (isRaster) {
       var entry = RasterCache[ed.page.id];
       if (!entry || !entry.labels) { outCtx.fillStyle = PAPER; outCtx.fillRect(0, 0, W, W); outCtx.restore(); return; }
-      renderRasterPaint(entry, ed.state.fills);
-      outCtx.fillStyle = WHITE; outCtx.fillRect(0, 0, W, W);
+      var useBg = !!ed.bgOn && !!entry.bgMask;
+      renderRasterPaint(entry, ed.state.fills, useBg);
+      if (useBg) outCtx.drawImage(themeBg(ed.page.theme || 'default'), 0, 0, W, W);
+      else { outCtx.fillStyle = WHITE; outCtx.fillRect(0, 0, W, W); }
       outCtx.imageSmoothingEnabled = true; outCtx.imageSmoothingQuality = 'high';
       outCtx.drawImage(paintCanvas, 0, 0, W, W);
       // freehand strokes layer (erasers apply only to this layer)
@@ -1062,13 +1297,18 @@
     SFX.play('cheer');
     launchConfetti(85);
     if (!ed.rewardGiven) { ed.rewardGiven = true; addStars(2); }
+    // Magic Background appears as the page is completed
+    if (ed.mode === 'coloring' && ed.page && ed.page.type === 'raster' && !ed.bgOn) {
+      ed.bgOn = true; updateBgUI(); renderEditor();
+    }
     openReward({
       ribbon: 'ART STAR!',
       title: "You're an artist!",
       msg: 'You colored every part of "' + ed.page.title + '"! ' + currentBuddy().name + ' is so happy! You earned +2 stars!',
       stars: '+2 ⭐',
       saved: !!ed.savedRecordId,
-      saveLabel: '⭐ Save to My Gallery (+3 ⭐)'
+      saveLabel: '⭐ Save to My Gallery (+3 ⭐)',
+      listenSay: true
     });
   }
   function celebrateTrace() {
@@ -1082,7 +1322,8 @@
       msg: 'You followed the dots of "' + ed.page.title + '"! ' + currentBuddy().name + ' says: ' + praiseFor(state.buddyId),
       stars: '+2 ⭐',
       saved: !!ed.savedRecordId,
-      saveLabel: '⭐ Save to My Gallery (+3 ⭐)'
+      saveLabel: '⭐ Save to My Gallery (+3 ⭐)',
+      listenSay: true
     });
   }
 
@@ -1106,12 +1347,126 @@
     var img = $('rewardBuddyImg');
     img.classList.remove('bounce'); void img.offsetWidth; img.classList.add('bounce');
     setTimeout(function () { try { saveBtn.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    setupListenSay(opts.listenSay ? state.editor : null);
     if (Voice.isSupported() && state.soundOn) Voice.speak(opts.title || "You're an artist!");
   }
   function closeModal(id) {
     var m = $(id); if (!m) return;
+    if (id === 'rewardModal') clearLsTimers();
     m.hidden = true;
     if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('modal-open');
+  }
+
+  /* ============================================================
+     LISTEN & SAY! (v4.1) — a 3-turn English talk inside the ART STAR!
+     reward modal: "I drew a rocket!" → "It's red!" → a theme cheer.
+     Every line is pre-written and played with the browser's
+     speechSynthesis (respects Sound Off). Kids practice speaking
+     out loud — NO microphone, NO recording, NO voice upload.
+     ============================================================ */
+  var lsState = null;
+  var lsTimers = [];
+  function clearLsTimers() { for (var i = 0; i < lsTimers.length; i++) clearTimeout(lsTimers[i]); lsTimers = []; }
+
+  function dominantColorName(ed) {
+    if (!ed) return 'colorful';
+    var fills = ed.state && ed.state.fills;
+    var counts = {}, order = [];
+    if (fills && !Array.isArray(fills) && typeof fills === 'object') {
+      // vector pages: region id -> hex
+      for (var rid in fills) {
+        var h = fills[rid]; if (!h || String(h).toUpperCase() === '#FFFFFF') continue;
+        counts[h] = (counts[h] || 0) + 1; order.push(h);
+      }
+    } else if (Array.isArray(fills)) {
+      // raster pages: last fill per region counts (insertion order = fill order)
+      var lastByLabel = {}, keys = [];
+      for (var i = 0; i < fills.length; i++) {
+        var f = fills[i]; if (!f || !f.l) continue;
+        if (!(f.l in lastByLabel)) keys.push(f.l);
+        lastByLabel[f.l] = f.color;
+      }
+      for (var k = 0; k < keys.length; k++) {
+        var hx = lastByLabel[keys[k]]; if (!hx || String(hx).toUpperCase() === '#FFFFFF') continue;
+        counts[hx] = (counts[hx] || 0) + 1; order.push(hx);
+      }
+    }
+    var bestHex = null, bestCount = 0;
+    for (var o = order.length - 1; o >= 0; o--) {  // newest wins ties
+      var h2 = order[o];
+      if (counts[h2] > bestCount) { bestCount = counts[h2]; bestHex = h2; }
+    }
+    var cols = DATA.colors, pick = null;
+    if (bestHex) {
+      for (var c = 0; c < cols.length; c++) if (String(cols[c].hex).toUpperCase() === String(bestHex).toUpperCase()) { pick = cols[c]; break; }
+    }
+    if (!pick) pick = colorById(state.lastColorId);
+    if (!pick || !pick.name || String(pick.name).toLowerCase() === 'white') return 'colorful';
+    return pick.name;
+  }
+
+  function setupListenSay(ed) {
+    var box = $('listenSay'); if (!box) return;
+    clearLsTimers();
+    if (!ed || !ed.page) { box.hidden = true; lsState = null; return; }
+    var p = ed.page;
+    var sayObj = p.sayObj || 'a picture';
+    var sayName = p.sayName || 'picture';
+    var cheer = p.cheer || 'Yay! You are an artist!';
+    var colorWord = dominantColorName(ed).toLowerCase();
+    var hasArticle = /^(a|an)\s/i.test(sayObj);
+    lsState = {
+      step: 1,
+      line1: 'Wow! What did you draw?',
+      say1: 'I drew ' + sayObj + '!',
+      line2: 'What color is ' + (hasArticle ? 'your ' + sayName : sayName) + '?',
+      say2: "It's " + colorWord + '!',
+      line3: cheer
+    };
+    $('lsLine1').textContent = lsState.line1;
+    $('lsBtn1').innerHTML = esc(lsState.say1) + ' <span class="ls-spk" aria-hidden="true">🔊</span>';
+    $('lsLine2').textContent = lsState.line2;
+    $('lsBtn2').innerHTML = esc(lsState.say2) + ' <span class="ls-spk" aria-hidden="true">🔊</span>';
+    $('lsLine3').textContent = lsState.line3;
+    $('lsAvatar').src = charImg(state.buddyId);
+    $('lsAvatar').alt = currentBuddy().name;
+    $('lsStep1').hidden = false; $('lsStep2').hidden = true; $('lsStep3').hidden = true;
+    $('lsBtn1').classList.remove('is-done'); $('lsBtn2').classList.remove('is-done');
+    var hint = $('lsHint');
+    hint.textContent = 'Tap the button and say it out loud!';
+    hint.classList.remove('say-it');
+    box.hidden = false;
+    var ls = lsState;
+    lsTimers.push(setTimeout(function () { if (lsState === ls && state.soundOn) Voice.speak(lsState.line1); }, 1700));
+  }
+
+  function onListenSay(which) {
+    if (!lsState) return;
+    var btn = $(which === 1 ? 'lsBtn1' : 'lsBtn2');
+    var sentence = which === 1 ? lsState.say1 : lsState.say2;
+    SFX.play('star'); sparkleBurstCenter();
+    if (btn.classList.contains('is-done')) { if (state.soundOn) Voice.speak(sentence); return; }
+    btn.classList.add('is-done');
+    var hint = $('lsHint');
+    hint.textContent = 'Say it out loud! 🎉 ' + sentence;
+    hint.classList.add('say-it');
+    if (state.soundOn) Voice.speak(sentence);
+    var ls = lsState;
+    if (which === 1) {
+      lsState.step = 2;
+      lsTimers.push(setTimeout(function () {
+        if (lsState !== ls) return;
+        $('lsStep2').hidden = false;
+        if (state.soundOn) Voice.speak(lsState.line2);
+      }, 1100));
+    } else {
+      lsState.step = 3;
+      lsTimers.push(setTimeout(function () {
+        if (lsState !== ls) return;
+        $('lsStep3').hidden = false;
+        if (state.soundOn) Voice.speak(lsState.line3);
+      }, 1100));
+    }
   }
   function anyModalOpen() { return !!document.querySelector('.modal:not([hidden])'); }
 
@@ -1569,12 +1924,66 @@
     thumbCache[key] = url;
     return url;
   }
+  function coloringGroupCounts() {
+    var counts = { all: DATA.coloring.length };
+    DATA.coloring.forEach(function (p) { if (p.group) counts[p.group] = (counts[p.group] || 0) + 1; });
+    return counts;
+  }
+
+  /* Coloring Book filter chips: counts come from DATA.coloring, so a new
+     page only needs its `group` id in pages.js. */
+  function applyColoringFilter(groupId) {
+    state.coloringFilter = groupId || 'all';
+    var cards = document.querySelectorAll('#coloringGrid .page-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].hidden = !(state.coloringFilter === 'all' || cards[i].dataset.group === state.coloringFilter);
+    }
+    var chips = document.querySelectorAll('#coloringFilters .filter-chip');
+    for (var j = 0; j < chips.length; j++) {
+      var on = chips[j].dataset.filter === state.coloringFilter;
+      chips[j].classList.toggle('is-on', on);
+      chips[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function buildColoringFilters() {
+    var wrap = $('coloringFilters');
+    if (!wrap) return;
+    var groups = DATA.coloringGroups || [{ id: 'all', label: 'All' }];
+    var counts = coloringGroupCounts();
+    wrap.innerHTML = '';
+    groups.forEach(function (g) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'filter-chip'; b.dataset.filter = g.id;
+      b.innerHTML = esc(g.label) + ' <span class="filter-count">(' + (counts[g.id] || 0) + ')</span>';
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        if (state.coloringFilter === g.id) return;
+        SFX.play('click');
+        applyColoringFilter(g.id);
+      });
+      wrap.appendChild(b);
+    });
+    applyColoringFilter(state.coloringFilter);
+  }
+
+  /* Home card + Coloring subtitle counts are computed from the page data. */
+  function updateColoringCopy() {
+    var total = DATA.coloring.length;
+    var friends = DATA.coloring.filter(function (p) { return p.group === 'character'; }).length;
+    var kids = total - friends;
+    var ko = document.querySelector('#modeColoring .mode-ko');
+    if (ko) ko.textContent = '색칠 놀이 · ' + total + ' pages';
+    var subKo = document.querySelector('#screen-coloring .screen-sub .sub-ko');
+    if (subKo) subKo.textContent = total + ' fun pages — all ' + friends + ' EGGMONG friends + ' + kids + ' kid favorites!';
+  }
+
   function buildPickers() {
     var cg = $('coloringGrid');
     cg.innerHTML = '';
     DATA.coloring.forEach(function (p) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'page-card'; b.dataset.page = p.id;
+      b.type = 'button'; b.className = 'page-card'; b.dataset.page = p.id; b.dataset.group = p.group || '';
       b.innerHTML = '<span class="page-thumb"><img src="' + pageThumb(p, 'coloring') + '" alt="' + esc(p.title) + ' line art preview"></span>' +
         '<span class="page-badge">' + p.badge + '</span>' +
         '<span class="page-title">' + p.title + '</span>' +
@@ -1583,6 +1992,8 @@
       b.addEventListener('click', function () { SFX.play('click'); openEditor('coloring', p.id); });
       cg.appendChild(b);
     });
+    buildColoringFilters();
+    updateColoringCopy();
     var tg = $('traceGrid');
     tg.innerHTML = '';
     DATA.trace.forEach(function (p) {
@@ -1642,9 +2053,15 @@
       colorId: prevColor, sizeKey: 'M', stickerKind: 'star',
       drawing: null, milestones: [], complete: false, traceInfo: null,
       savedRecordId: savedRec ? savedRec.id : null, savedRecord: savedRec || null,
-      rewardGiven: !!savedRec
+      rewardGiven: !!savedRec,
+      bgOn: false
     };
     state.editor = ed;
+    // Magic Background: already complete art (reopened from gallery) shows its theme right away
+    if (mode === 'coloring' && page && page.type === 'raster') {
+      var total0 = coloringTotal(ed), done0 = coloredCount(ed);
+      ed.bgOn = total0 > 0 && done0 >= total0;
+    }
 
     // chrome
     var pill = $('editorModePill');
@@ -1669,8 +2086,33 @@
     applyColorUI(state.lastColorId, false);
     updateToolUI(); updateSizeUI(); updateStickerUI(); updateUndoUI();
     updateProgressUI();
+    updateBgUI();
     renderEditor();
     showScreen('editor');
+  }
+
+  /* ---------- ✨ Magic Background toggle ---------- */
+  function updateBgUI() {
+    var ed = state.editor; if (!ed) return;
+    var btn = $('bgToggleBtn'), wrap = $('stageWrap');
+    if (!btn || !wrap) return;
+    var isRaster = (ed.mode === 'coloring' && ed.page && ed.page.type === 'raster');
+    btn.hidden = !isRaster;
+    var on = isRaster && !!ed.bgOn;
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '✨ Background On' : '✨ Background Off';
+    if (on) { wrap.classList.add('has-theme'); wrap.dataset.theme = ed.page.theme || 'default'; }
+    else { wrap.classList.remove('has-theme'); wrap.dataset.theme = ''; }
+  }
+  function toggleBg() {
+    var ed = state.editor; if (!ed) return;
+    if (!(ed.mode === 'coloring' && ed.page && ed.page.type === 'raster')) return;
+    ed.bgOn = !ed.bgOn;
+    SFX.play(ed.bgOn ? 'star' : 'click');
+    if (ed.bgOn) { sparkleBurstCenter(); buddySay('Magic background on!'); }
+    updateBgUI();
+    renderEditor();
   }
 
   /* ============================================================
@@ -1746,7 +2188,7 @@
     // navigation
     var goHomeBtns = document.querySelectorAll('[data-go="home"]');
     for (var i = 0; i < goHomeBtns.length; i++) goHomeBtns[i].addEventListener('click', function () { SFX.play('click'); showScreen('home'); });
-    $('modeColoring').addEventListener('click', function () { initAudio(); SFX.play('pop'); showScreen('coloring'); });
+    $('modeColoring').addEventListener('click', function () { initAudio(); SFX.play('pop'); applyColoringFilter('all'); showScreen('coloring'); });
     $('modeFree').addEventListener('click', function () { initAudio(); SFX.play('pop'); openEditor('freedraw', null); });
     $('modeTrace').addEventListener('click', function () { initAudio(); SFX.play('pop'); showScreen('trace'); });
     $('modeGallery').addEventListener('click', function () { SFX.play('click'); showScreen('gallery'); });
@@ -1780,6 +2222,9 @@
       showToast('Canvas cleared — press Undo to bring it back!');
     });
     $('saveBtn').addEventListener('click', onSaveClick);
+    $('bgToggleBtn').addEventListener('click', toggleBg);
+    $('lsBtn1').addEventListener('click', function () { onListenSay(1); });
+    $('lsBtn2').addEventListener('click', function () { onListenSay(2); });
 
     // reward modal
     $('rewardSaveBtn').addEventListener('click', function () {
@@ -1876,6 +2321,13 @@
     Gallery: Gallery,
     saveArtwork: saveArtwork,
     refreshGallery: refreshGallery,
+    getColoringFilter: function () { return state.coloringFilter; },
+    getListenSay: function () {
+      if (!lsState) return null;
+      return { step: lsState.step, line1: lsState.line1, say1: lsState.say1, line2: lsState.line2, say2: lsState.say2, line3: lsState.line3 };
+    },
+    dominantColorName: function () { return dominantColorName(state.editor); },
+    setColoringFilter: function (groupId) { applyColoringFilter(groupId); },
     getRasterInfo: function (pageId) {
       var e = RasterCache[pageId];
       if (!e || !e.labels) return null;

@@ -1,9 +1,9 @@
 /* ============================================================
-   EGGMONG ART STUDIO — content pack (v3)
+   EGGMONG ART STUDIO — content pack (v4)
    - 16 kid-friendly colors with English speech data
    - 9 official EGGMONG buddies
-   - 11 coloring pages: official-character line art built from the
-     real EGGMONG character images (raster bucket-fill pages)
+   - 31 coloring pages: 9 official character line art + 22 kid
+     favorites (raster bucket-fill pages) in 7 filter groups
    - 10 trace pages (dotted guide strokes + colored picture previews)
    Everything is plain data so Kim (김실장) can port pages to the
    JSON schema in README.md.
@@ -76,35 +76,106 @@
   ];
 
   /* ============================================================
-     COLORING PAGES (11) — raster bucket-fill pages.
-     type: 'raster' — image is a 800×800 white-paper line-art PNG made
-     from the official EGGMONG character originals (assets/pages/*.png).
+     COLORING PAGE GROUPS — filter chips on the Coloring Book picker.
+     Counts (All / Character / ...) are computed live from COLORING
+     by app.js, so adding a page only needs its `group` id below.
+     ============================================================ */
+  var COLORING_GROUPS = [
+    { id: 'all',       label: 'All' },
+    { id: 'character', label: 'Character' },
+    { id: 'vehicle',   label: 'Vehicle' },
+    { id: 'animal',    label: 'Animal' },
+    { id: 'ocean',     label: 'Ocean & Dino' },
+    { id: 'food',      label: 'Food' },
+    { id: 'fantasy',   label: 'Fantasy' },
+    { id: 'nature',    label: 'Nature' }
+  ];
+
+  /* ============================================================
+     COLORING PAGES (31) — raster bucket-fill pages.
+     type: 'raster' — image is a 800×800 white-paper line-art PNG
+     (assets/pages/*.png): 9 official EGGMONG friends + 22 kid
+     favorites (vehicles, animals, ocean & dino, food, fantasy, nature).
      The app turns the ink lines into the fill barrier, keeps them on top
      with multiply, and counts the big enclosed regions for progress.
+     `group` links each page to a COLORING_GROUPS filter chip.
      ============================================================ */
   var COLORING = [
-    { id: 'c01-eggmong',    type: 'raster', image: 'assets/pages/c01-eggmong.png',
-      title: 'Eggmong Says Hi!', subtitle: 'My official EGGMONG buddy', category: 'EGGMONG Friends', badge: 'Character', buddy: 'eggmong' },
-    { id: 'c02-bemong',     type: 'raster', image: 'assets/pages/c02-bemong.png',
-      title: "Bemong's Rainbow Scarf", subtitle: 'Color the big rainbow scarf!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'bemong' },
-    { id: 'c03-qumong',     type: 'raster', image: 'assets/pages/c03-qumong.png',
-      title: "Qumong's Pink Bow", subtitle: 'A big bow and a polka-dot collar!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'qumong' },
-    { id: 'c04-raramong',   type: 'raster', image: 'assets/pages/c04-raramong.png',
-      title: "Raramong's Heart Wand", subtitle: 'A magic heart wand and wings!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'raramong' },
-    { id: 'c05-shumong',    type: 'raster', image: 'assets/pages/c05-shumong.png',
-      title: "Shumong's Sky Flight", subtitle: 'A flying robot with a star wand!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'shumong' },
-    { id: 'c06-jjamong',    type: 'raster', image: 'assets/pages/c06-jjamong.png',
-      title: "Jjamong's Builder Day", subtitle: 'A polka-dot cap and big green gloves!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'jjamong' },
-    { id: 'c07-byeolsarang',type: 'raster', image: 'assets/pages/c07-byeolsarang.png',
-      title: "Byeolsarang's Star Night", subtitle: 'A star wand and a twirly skirt!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'byeolsarang' },
-    { id: 'c08-tamong',     type: 'raster', image: 'assets/pages/c08-tamong.png',
-      title: 'Tamong the Flying Bus', subtitle: 'Beep beep! Color the happy flying bus!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'tamong' },
-    { id: 'c09-rocco',      type: 'raster', image: 'assets/pages/c09-rocco.png',
-      title: "Rocco's Smiley Day", subtitle: 'Say hello to smiley robot Rocco!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'rocco' },
-    { id: 'c10-police',     type: 'raster', image: 'assets/pages/c10-police.png',
-      title: 'Zoom-Zoom Police Car', subtitle: 'Wee-woo! Color the happy police car!', category: 'Vehicles', badge: 'Vehicle', buddy: 'tamong' },
-    { id: 'c11-dino',       type: 'raster', image: 'assets/pages/c11-dino.png',
-      title: 'Dino Roars Hello!', subtitle: 'A friendly baby dino and a spotted egg!', category: 'Dinosaurs', badge: 'Dino', buddy: 'jjamong' }
+    /* ---------- Character (9) — official EGGMONG friends ---------- */
+    { id: 'c01-eggmong',    type: 'raster', group: 'character', image: 'assets/pages/c01-eggmong.png',
+      title: 'Eggmong Says Hi!', subtitle: 'My official EGGMONG buddy', category: 'EGGMONG Friends', badge: 'Character', buddy: 'eggmong', theme: 'default', sayObj: 'Eggmong', sayName: 'Eggmong', cheer: 'Yay! Eggmong loves your art!' },
+    { id: 'c02-bemong',     type: 'raster', group: 'character', image: 'assets/pages/c02-bemong.png',
+      title: "Bemong's Rainbow Scarf", subtitle: 'Color the big rainbow scarf!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'bemong', theme: 'default', sayObj: 'Bemong', sayName: 'Bemong', cheer: 'Wonderful! Bemong loves rainbow colors!' },
+    { id: 'c03-qumong',     type: 'raster', group: 'character', image: 'assets/pages/c03-qumong.png',
+      title: "Qumong's Pink Bow", subtitle: 'A big bow and a polka-dot collar!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'qumong', theme: 'default', sayObj: 'Qumong', sayName: 'Qumong', cheer: 'So cute! Qumong is so happy!' },
+    { id: 'c04-raramong',   type: 'raster', group: 'character', image: 'assets/pages/c04-raramong.png',
+      title: "Raramong's Heart Wand", subtitle: 'A magic heart wand and wings!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'raramong', theme: 'castle', sayObj: 'Raramong', sayName: 'Raramong', cheer: 'La la la! What a magical picture!' },
+    { id: 'c05-shumong',    type: 'raster', group: 'character', image: 'assets/pages/c05-shumong.png',
+      title: "Shumong's Sky Flight", subtitle: 'A flying robot with a star wand!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'shumong', theme: 'city', sayObj: 'Shumong', sayName: 'Shumong', cheer: 'Beep boop! Shumong flies high with you!' },
+    { id: 'c06-jjamong',    type: 'raster', group: 'character', image: 'assets/pages/c06-jjamong.png',
+      title: "Jjamong's Builder Day", subtitle: 'A polka-dot cap and big green gloves!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'jjamong', theme: 'default', sayObj: 'Jjamong', sayName: 'Jjamong', cheer: 'Great job! Jjamong says high five!' },
+    { id: 'c07-byeolsarang',type: 'raster', group: 'character', image: 'assets/pages/c07-byeolsarang.png',
+      title: "Byeolsarang's Star Night", subtitle: 'A star wand and a twirly skirt!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'byeolsarang', theme: 'castle', sayObj: 'Byeolsarang', sayName: 'Byeolsarang', cheer: 'Twinkle twinkle! You are a star!' },
+    { id: 'c08-tamong',     type: 'raster', group: 'character', image: 'assets/pages/c08-tamong.png',
+      title: 'Tamong the Flying Bus', subtitle: 'Beep beep! Color the happy flying bus!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'tamong', theme: 'city', sayObj: 'Tamong', sayName: 'Tamong', cheer: 'Vroom vroom! Tamong is ready to fly!' },
+    { id: 'c09-rocco',      type: 'raster', group: 'character', image: 'assets/pages/c09-rocco.png',
+      title: "Rocco's Smiley Day", subtitle: 'Say hello to smiley robot Rocco!', category: 'EGGMONG Friends', badge: 'Character', buddy: 'rocco', theme: 'city', sayObj: 'Rocco', sayName: 'Rocco', cheer: 'Beep! Rocco thinks you are amazing!' },
+
+    /* ---------- Vehicle (5) ---------- */
+    { id: 'c10-police',     type: 'raster', group: 'vehicle', image: 'assets/pages/c10-police.png',
+      title: 'Zoom-Zoom Police Car', subtitle: 'Wee-woo! Color the happy police car!', category: 'Vehicle', badge: 'Vehicle', buddy: 'tamong', theme: 'city', sayObj: 'a police car', sayName: 'police car', cheer: "Wee-woo! Let's zoom to the rescue!" },
+    { id: 'c12-firetruck',  type: 'raster', group: 'vehicle', image: 'assets/pages/c12-firetruck.png',
+      title: 'Happy Fire Truck', subtitle: 'Wee-oo! Color the smiling fire truck!', category: 'Vehicle', badge: 'Vehicle', buddy: 'tamong', theme: 'city', sayObj: 'a fire truck', sayName: 'fire truck', cheer: 'Wee-oo! What a brave fire truck!' },
+    { id: 'c13-airplane',   type: 'raster', group: 'vehicle', image: 'assets/pages/c13-airplane.png',
+      title: 'Smiling Airplane', subtitle: 'Fly high in the fluffy clouds!', category: 'Vehicle', badge: 'Vehicle', buddy: 'shumong', theme: 'city', sayObj: 'an airplane', sayName: 'airplane', cheer: "Woohoo! Let's fly up in the sky!" },
+    { id: 'c14-train',      type: 'raster', group: 'vehicle', image: 'assets/pages/c14-train.png',
+      title: 'Choo-Choo Train', subtitle: 'Chugga-chugga! Color the happy train!', category: 'Vehicle', badge: 'Vehicle', buddy: 'tamong', theme: 'city', sayObj: 'a train', sayName: 'train', cheer: 'Choo-choo! All aboard the color train!' },
+    { id: 'c15-sailboat',   type: 'raster', group: 'vehicle', image: 'assets/pages/c15-sailboat.png',
+      title: 'Sunny Sailboat', subtitle: 'Sail the big blue waves!', category: 'Vehicle', badge: 'Vehicle', buddy: 'eggmong', theme: 'ocean', sayObj: 'a sailboat', sayName: 'sailboat', cheer: "Aye aye! Let's sail across the sea!" },
+
+    /* ---------- Animal (5) ---------- */
+    { id: 'c16-puppy',      type: 'raster', group: 'animal', image: 'assets/pages/c16-puppy.png',
+      title: 'Happy Puppy', subtitle: 'A waggy tail and a big smile!', category: 'Animal', badge: 'Animal', buddy: 'eggmong', theme: 'garden', sayObj: 'a puppy', sayName: 'puppy', cheer: 'Woof woof! What a happy puppy!' },
+    { id: 'c17-bunny',      type: 'raster', group: 'animal', image: 'assets/pages/c17-bunny.png',
+      title: 'Fluffy Bunny', subtitle: 'A fluffy bunny with a yummy carrot!', category: 'Animal', badge: 'Animal', buddy: 'qumong', theme: 'garden', sayObj: 'a bunny', sayName: 'bunny', cheer: 'Hop hop! What a fluffy bunny!' },
+    { id: 'c18-elephant',   type: 'raster', group: 'animal', image: 'assets/pages/c18-elephant.png',
+      title: 'Baby Elephant', subtitle: 'Splash! A happy little elephant!', category: 'Animal', badge: 'Animal', buddy: 'shumong', theme: 'default', sayObj: 'an elephant', sayName: 'elephant', cheer: 'Splash! What a sweet baby elephant!' },
+    { id: 'c19-lion',       type: 'raster', group: 'animal', image: 'assets/pages/c19-lion.png',
+      title: 'Friendly Lion', subtitle: 'Meet the smiling lion cub!', category: 'Animal', badge: 'Animal', buddy: 'jjamong', theme: 'default', sayObj: 'a lion', sayName: 'lion', cheer: 'Roar! What a friendly lion!' },
+    { id: 'c20-unicorn',    type: 'raster', group: 'animal', image: 'assets/pages/c20-unicorn.png',
+      title: 'Magical Unicorn', subtitle: 'A rainbow mane and a magic horn!', category: 'Animal', badge: 'Animal', buddy: 'byeolsarang', theme: 'garden', sayObj: 'a unicorn', sayName: 'unicorn', cheer: "Magical! Let's ride the rainbow!" },
+
+    /* ---------- Ocean & Dino (4) ---------- */
+    { id: 'c11-dino',       type: 'raster', group: 'ocean', image: 'assets/pages/c11-dino.png',
+      title: 'Dino Roars Hello!', subtitle: 'A friendly baby dino and a spotted egg!', category: 'Dinosaurs', badge: 'Dino', buddy: 'jjamong', theme: 'dino', sayObj: 'a dino', sayName: 'dino', cheer: 'ROAR! What a cool dinosaur!' },
+    { id: 'c21-whale',      type: 'raster', group: 'ocean', image: 'assets/pages/c21-whale.png',
+      title: 'Smiling Whale', subtitle: 'A big blue whale spouts a fountain!', category: 'Ocean & Dino', badge: 'Ocean', buddy: 'bemong', theme: 'ocean', sayObj: 'a whale', sayName: 'whale', cheer: 'Wow! What a big splashy whale!' },
+    { id: 'c22-turtle',     type: 'raster', group: 'ocean', image: 'assets/pages/c22-turtle.png',
+      title: 'Sea Turtle Friend', subtitle: 'Swim along with a shell-pattern turtle!', category: 'Ocean & Dino', badge: 'Ocean', buddy: 'eggmong', theme: 'ocean', sayObj: 'a turtle', sayName: 'turtle', cheer: 'Splash! What a speedy sea turtle!' },
+    { id: 'c23-trex',       type: 'raster', group: 'ocean', image: 'assets/pages/c23-trex.png',
+      title: 'Friendly T-Rex', subtitle: 'A smiling dino with little arms!', category: 'Ocean & Dino', badge: 'Dino', buddy: 'jjamong', theme: 'dino', sayObj: 'a T-Rex', sayName: 'T-Rex', cheer: 'ROAR! What a cool dinosaur!' },
+
+    /* ---------- Food (3) ---------- */
+    { id: 'c24-icecream',   type: 'raster', group: 'food', image: 'assets/pages/c24-icecream.png',
+      title: 'Double Ice Cream', subtitle: 'Two happy scoops on a cone!', category: 'Food', badge: 'Food', buddy: 'qumong', theme: 'party', sayObj: 'an ice cream', sayName: 'ice cream', cheer: "Yummy! Let's have a sweet party!" },
+    { id: 'c25-cupcake',    type: 'raster', group: 'food', image: 'assets/pages/c25-cupcake.png',
+      title: 'Sweet Cupcake', subtitle: 'Swirly frosting and a cherry on top!', category: 'Food', badge: 'Food', buddy: 'raramong', theme: 'party', sayObj: 'a cupcake', sayName: 'cupcake', cheer: 'Yummy! That cupcake looks delicious!' },
+    { id: 'c26-fruits',     type: 'raster', group: 'food', image: 'assets/pages/c26-fruits.png',
+      title: 'Yummy Fruit Basket', subtitle: 'Fill the basket with fruity colors!', category: 'Food', badge: 'Food', buddy: 'bemong', theme: 'party', sayObj: 'a fruit basket', sayName: 'fruit basket', cheer: 'Yum yum! So many fruity colors!' },
+
+    /* ---------- Fantasy (3) ---------- */
+    { id: 'c27-castle',     type: 'raster', group: 'fantasy', image: 'assets/pages/c27-castle.png',
+      title: 'Princess Castle', subtitle: 'Towers, flags and a rainbow sky!', category: 'Fantasy', badge: 'Fantasy', buddy: 'byeolsarang', theme: 'castle', sayObj: 'a castle', sayName: 'castle', cheer: 'Wow! Welcome to the magic castle!' },
+    { id: 'c28-rocket',     type: 'raster', group: 'fantasy', image: 'assets/pages/c28-rocket.png',
+      title: 'Space Rocket', subtitle: 'Blast off to the moon and stars!', category: 'Fantasy', badge: 'Fantasy', buddy: 'shumong', theme: 'space', sayObj: 'a rocket', sayName: 'rocket', cheer: "Amazing! Let's fly to the moon!" },
+    { id: 'c29-robot',      type: 'raster', group: 'fantasy', image: 'assets/pages/c29-robot.png',
+      title: 'Cute Robot Buddy', subtitle: 'Beep boop! Meet your robot friend!', category: 'Fantasy', badge: 'Fantasy', buddy: 'rocco', theme: 'city', sayObj: 'a robot', sayName: 'robot', cheer: 'Beep boop! What a cool robot friend!' },
+
+    /* ---------- Nature (2) ---------- */
+    { id: 'c30-rainbow',    type: 'raster', group: 'nature', image: 'assets/pages/c30-rainbow.png',
+      title: 'Rainbow & Happy Sun', subtitle: 'Color a big rainbow and smiling sun!', category: 'Nature', badge: 'Nature', buddy: 'bemong', theme: 'garden', sayObj: 'a rainbow', sayName: 'rainbow', cheer: "Beautiful! Let's find the rainbow's gold!" },
+    { id: 'c31-butterfly',  type: 'raster', group: 'nature', image: 'assets/pages/c31-butterfly.png',
+      title: 'Butterfly & Flowers', subtitle: 'A pretty butterfly above the flowers!', category: 'Nature', badge: 'Nature', buddy: 'raramong', theme: 'garden', sayObj: 'a butterfly', sayName: 'butterfly', cheer: 'So pretty! Fly in the garden!' }
   ];
 
   /* ============================================================
@@ -273,6 +344,7 @@
     id: 't01-car',
     title: 'Trace a Little Car',
     subtitle: 'Follow the dots to draw a vroom-vroom car!',
+    sayObj: 'a little car', sayName: 'car', cheer: "Vroom vroom! Let's zoom away!",
     badge: 'Trace',
     buddy: 'tamong',
     preview: {
@@ -340,6 +412,7 @@
     id: 't02-rocket',
     title: 'Trace a Rocket Ship',
     subtitle: 'Follow the dots to zoom a rocket to the stars!',
+    sayObj: 'a rocket', sayName: 'rocket', cheer: "Amazing! Let's fly to the moon!",
     badge: 'Trace',
     buddy: 'shumong',
     preview: {
@@ -393,6 +466,7 @@
     id: 't03-cat',
     title: 'Trace a Cute Cat',
     subtitle: 'Follow the dots to draw a purr-fect kitty!',
+    sayObj: 'a cute cat', sayName: 'cat', cheer: 'Meow! What a sweet little cat!',
     badge: 'Trace',
     buddy: 'qumong',
     preview: {
@@ -452,6 +526,7 @@
     id: 't04-butterfly',
     title: 'Trace a Happy Butterfly',
     subtitle: 'Follow the dots to flutter a pretty butterfly!',
+    sayObj: 'a butterfly', sayName: 'butterfly', cheer: 'So pretty! Fly in the garden!',
     badge: 'Trace',
     buddy: 'raramong',
     preview: {
@@ -507,6 +582,7 @@
     id: 't05-icecream',
     title: 'Trace a Yummy Ice Cream',
     subtitle: 'Follow the dots to draw a sweet ice cream cone!',
+    sayObj: 'an ice cream', sayName: 'ice cream', cheer: 'Yummy! That ice cream looks sweet!',
     badge: 'Trace',
     buddy: 'qumong',
     preview: {
@@ -592,6 +668,7 @@
     id: 't06-rainbow',
     title: 'Trace a Rainbow & Cloud',
     subtitle: 'Follow the dots to draw a rainbow and fluffy clouds!',
+    sayObj: 'a rainbow', sayName: 'rainbow', cheer: 'Beautiful! What a bright rainbow!',
     badge: 'Trace',
     buddy: 'bemong',
     preview: { fills: rainbowFills() },
@@ -662,6 +739,7 @@
     id: 't07-flower',
     title: 'Trace a Smiling Flower',
     subtitle: 'Follow the dots to grow a happy smiley flower!',
+    sayObj: 'a flower', sayName: 'flower', cheer: 'Lovely! What a pretty flower!',
     badge: 'Trace',
     buddy: 'byeolsarang',
     preview: { fills: flowerFills() },
@@ -697,6 +775,7 @@
     id: 't08-heart',
     title: 'Trace a Big Heart',
     subtitle: 'Follow the dots to draw a great big love heart!',
+    sayObj: 'a big heart', sayName: 'heart', cheer: 'Aww! What a big happy heart!',
     badge: 'Trace',
     buddy: 'raramong',
     preview: {
@@ -740,6 +819,7 @@
     id: 't09-star',
     title: 'Trace a Twinkle Star',
     subtitle: 'Follow the dots to draw a twinkling star!',
+    sayObj: 'a twinkle star', sayName: 'star', cheer: 'Twinkle twinkle! You are a star!',
     badge: 'Trace',
     buddy: 'byeolsarang',
     preview: {
@@ -806,6 +886,7 @@
     id: 't10-dino',
     title: 'Trace a Baby Dino',
     subtitle: 'Follow the dots to draw a friendly baby dino!',
+    sayObj: 'a baby dino', sayName: 'baby dino', cheer: 'ROAR! What a cool dinosaur!',
     badge: 'Trace',
     buddy: 'jjamong',
     preview: {
@@ -842,12 +923,13 @@
   };
 
   window.EGGMONG_ART_PAGES = {
-    version: '3.0.0',
+    version: '4.1.0',
     canvasSize: 1000,
     rasterSize: 800,
     colors: COLORS,
     buddies: BUDDIES,
     coloring: COLORING,
+    coloringGroups: COLORING_GROUPS,
     trace: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10],
     /* helper re-exported for app.js (Path2D builders) */
     _helpers: { eggD: eggD, capsuleD: capsuleD }

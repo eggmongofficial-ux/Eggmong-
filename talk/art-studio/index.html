@@ -56,7 +56,7 @@
         <button class="mode-card mode-coloring" id="modeColoring" type="button">
           <span class="mode-art" aria-hidden="true">🖍️</span>
           <span class="mode-title">Coloring Book</span>
-          <span class="mode-ko">색칠 놀이 · 11 pages</span>
+          <span class="mode-ko">색칠 놀이 · 31 pages</span>
           <span class="mode-go">Let's Color →</span>
         </button>
         <button class="mode-card mode-free" id="modeFree" type="button">
@@ -91,9 +91,10 @@
         <button class="back-btn" type="button" data-go="home">← Home</button>
         <div class="pick-head-text">
           <h2 id="coloring-title" class="screen-title">Coloring Book <span class="ko">색칠 놀이</span></h2>
-          <p class="screen-sub">Pick a picture and tap to fill it with color! <span class="sub-ko">11 fun pages — all 9 EGGMONG friends + 2 bonus!</span></p>
+          <p class="screen-sub">Pick a picture and tap to fill it with color! <span class="sub-ko">31 fun pages — all 9 EGGMONG friends + 22 kid favorites!</span></p>
         </div>
       </header>
+      <div id="coloringFilters" class="filter-chips" role="group" aria-label="Coloring page categories"></div>
       <div id="coloringGrid" class="page-grid"></div>
     </section>
 
@@ -137,6 +138,7 @@
             <button class="btn btn-mint btn-sm" id="undoBtn" type="button">↶ Undo</button>
             <button class="btn btn-mint btn-sm" id="redoBtn" type="button">↷ Redo</button>
             <button class="btn btn-white btn-sm" id="clearBtn" type="button">🧽 Clear</button>
+            <button class="btn btn-white btn-sm" id="bgToggleBtn" type="button" aria-pressed="false" hidden>✨ Background Off</button>
             <button class="btn btn-gold" id="saveBtn" type="button">⭐ Save My Art</button>
           </div>
         </div>
@@ -210,6 +212,33 @@
         <button class="btn btn-white" id="rewardKeepBtn" type="button">🖌️ Keep Drawing</button>
         <button class="btn btn-ghost" id="rewardGalleryBtn" type="button">🖼️ My Gallery</button>
       </div>
+    </div>
+
+    <!-- Listen & Say! (3-turn English talk inside the ART STAR! reward) -->
+    <div id="listenSay" class="listen-say" hidden>
+      <div class="ls-head">🗣️ Listen &amp; Say! <span class="ls-ko">영어로 말해 봐요</span></div>
+      <div class="ls-step" id="lsStep1">
+        <div class="ls-buddy-row">
+          <img id="lsAvatar" class="ls-avatar" src="assets/chars/char-eggmong.jpg" alt="">
+          <p class="ls-line" id="lsLine1">Wow! What did you draw?</p>
+        </div>
+        <button class="ls-btn" id="lsBtn1" type="button">I drew a rocket! <span class="ls-spk" aria-hidden="true">🔊</span></button>
+      </div>
+      <div class="ls-step" id="lsStep2" hidden>
+        <div class="ls-buddy-row">
+          <img class="ls-avatar ls-avatar2" src="assets/chars/char-eggmong.jpg" alt="">
+          <p class="ls-line" id="lsLine2">What color is your rocket?</p>
+        </div>
+        <button class="ls-btn" id="lsBtn2" type="button">It's red! <span class="ls-spk" aria-hidden="true">🔊</span></button>
+      </div>
+      <div class="ls-step" id="lsStep3" hidden>
+        <div class="ls-buddy-row">
+          <img class="ls-avatar ls-avatar3" src="assets/chars/char-eggmong.jpg" alt="">
+          <p class="ls-line ls-cheer" id="lsLine3">Amazing! Let's fly to the moon!</p>
+        </div>
+      </div>
+      <p class="ls-hint" id="lsHint">Tap the button and say it out loud!</p>
+      <p class="ls-note">🎤 Mic speaking practice coming soon with parent approval.</p>
     </div>
 
     <div class="free-card">
