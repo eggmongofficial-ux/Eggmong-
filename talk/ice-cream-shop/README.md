@@ -1,128 +1,87 @@
-# EGGMONG · Ice Cream Shop — JSON-driven order-building preview
+# EGGMONG · Ice Cream Shop — v3 (Theme 10 Food & Daily Life mission pack)
 
 `https://eggmong.net/talk/ice-cream-shop/` · private preview (`noindex, nofollow`, `Free Interactive Preview` badge)
 
-A customer-order ice cream shop mini-game for EGGMONG WORLD. The whole game lives in **`orders.json`**: the page (`index.html`), styles (`style.css`) and engine (`engine.js`) stay the same — edit the JSON to add or change orders.
+An order-building ice cream shop mini-game driven by **`theme10_icecream_missions.json`** — the Hana team mission pack for Theme 10 (4 age bands × 16 = **64 missions**: `order`, `sentence`, `tap_picture`).
 
-- 100% English UI, warm, gentle kid-first wording (no threatening phrases). A single tiny caption sits at the very bottom: `No timers · Turn sound on to play together!`
-- 9 EGGMONG buddies, 4 age bands, 3 or 5 customers per round, **120 orders** (30 per band).
-- No timers, no game over, no harsh buzzer, no ads, no sign-up, no backend, no storage.
-- No external images or APIs: custom inline SVG (scoops, cone, cup, toppings) + the existing local buddy images (`../../img/char-*.jpg`) + the local `JuaWeb` font (`../../fonts/jua-latin.woff`).
-- Sounds are generated live with the Web Audio API; customer orders and hints are read aloud by the browser (`window.speechSynthesis`).
+- 100% English UI, warm, gentle kid-first wording (no scary `Grown-up Tip` box). A single tiny caption sits at the very bottom: `No timers · Turn sound on to play together!`
+- No timers, no game over, no harsh buzzer, no ads, no sign-up, no backend, no child data.
+- No external images or APIs: inline SVG (scoops, cone, cup, toppings) + the existing local buddy images (`../../img/char-*.jpg`) + the local `JuaWeb` font (`../../fonts/jua-latin.woff`).
+- Sounds are generated live with the Web Audio API; orders, hints and the buddy demo line are read aloud with `window.speechSynthesis`.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page shell, 9 buddy picker, 4 age-band cards, 3 / 5 customer picker, big centered ice cream showcase + compact order pill + `Hear Order` / `Say it!`, compact builder grids, `Ice Cream Chef!` finish modal |
+| `index.html` | Page shell: simple entry (`▶ Play Now (KIDS · 5)` + `Change`), change panel, play screen (showcase, mission pill, clue card, actions, 4-step mic check chip, builder / picture / sentence cards, hint box), celebration modal |
 | `style.css` | Warm EGGMONG palette, mobile-first 540px layout, one clean centered column with **zero sticky / floating overlay layers**, animations |
-| `orders.json` | **Order pack** — flavors, containers, toppings, 4 age bands, 120 orders (edit this) |
-| `engine.js` | Loads `orders.json`, runs the 3-step game, live scoop stacking on the centered showcase, gentle exact hints, TTS + Web Audio chimes, "Say it!" voice building |
+| `theme10_icecream_missions.json` | **Mission pack (verbatim Hana-team file)** — 4 bands × 16 missions, `common` contract, demos, touch paths |
+| `orders.json` | Flavor / container / topping art metadata (also the legacy v2 120-order pack; v3 reads only the palette from it, with an engine-side fallback) |
+| `engine.js` | v3 mission engine: entry + prefs, mission rotation, order builder, picture/sentence cards, character demo, 4-step mic diagnostics, gentle hints, celebration |
 
 ## How to play
 
-### Step 1 · Pick Buddy & Age Band
+### Entry — `▶ Play Now (KIDS · 5)` + compact `Change`
 
-- **Choose a buddy** — 9 EGGMONG friends (`?buddy=` deep link). Your buddy stands beside the builder as your shop helper; each customer is another EGGMONG friend.
-- **Choose your level (age band)** — 4 age bands (see the table below).
-- **How many customers?** — **3 Customers** (default) or **5 Customers** (`?len=3|5`).
-- Tap **`Open Shop!`** — the start button sublabel updates live (e.g. `Raramong · KIDS 4–6 · 3 customers`).
+- The very first screen shows one big primary button **`▶ Play Now (KIDS · 5)`** (the label always reflects the saved band + length, e.g. `▶ Play Now (JUNIOR · 10)`) and a small **`Change`** button.
+- **`Change`** opens an in-flow panel (not an overlay) where **age band** (BABY 2–4 / KIDS 4–6 / JUNIOR 6–8 / EXPLORER 8–12) and **length** (5 / 10 / 15 orders — Short / Medium / Long) are chosen **independently**. Age is just a guide (no birthday entry).
+- The two UI prefs (`level`, `length`) are stored **on this device only** in `localStorage` (`eggmong.icecream.v3.prefs`). No account, no child info, no transcript/audio is ever stored.
+- Deep links: `?level=kids_4_6`, `?len=5|10|15` (legacy `len=3` maps to 5), `?buddy=raramong`.
 
-### Step 2 · Play the Ice Cream Shop!
+### Play — one clean centered column, no sticky overlays
 
-- **One clean centered column — no sticky or floating layers.** Everything scrolls together in normal flow; nothing ever covers a button.
-- At the top sits the **big centered live ice cream showcase** (full-width, taller canvas) where scoops and toppings stack in real time.
-- Right below it is a **compact centered order pill** with the customer avatar, `Order 1:`, the order sentence, and a small picture ticket (container, numbered scoops in order, topping).
-- Under the pill are the big **`🔊 Hear Order`** and prominent **`🎤 Say it!`** buttons, side by side.
-- Then the compact builder card:
-  1. **Container** — `Cone` / `Cup` (2 pills in one row)
-  2. **Scoops** — Strawberry Pink, Vanilla Cream, Chocolate Brown, Blueberry Blue, Lemon Yellow, Mint Green, Rainbow Swirl, in a compact **4 + 3** grid. Each tap **stacks a scoop live** onto the centered cone/cup (up to 3 scoops, bottom → top) with a pop animation.
-  3. **Topping** — Cherry, Sprinkles, Star, None (4 compact pills)
-- **`Clear`** empties the ice cream. **`Serve!`** checks the order. Sound toggle (`#muteBtn`) and **Change Level** sit under them.
-- **Correct order** → the customer cheers (*"Yummy! Thank you so much!"*), confetti pops, a chime plays, and a happy-customer badge is earned in the HUD.
-- **Wrong item** → no timer pressure, no game over, no harsh buzzer. A gentle hint appears inline (and is read aloud) telling the child **exactly** which container / scoop / topping to check, and the matching button glows gold. After 3 tries the hint adds a step-by-step "Let's build it together" path. Nothing is ever marked wrong permanently.
-- The page ends with one tiny caption: `No timers · Turn sound on to play together!`
+- **Character demo first** — `demo.steps` glows the right buttons in order (e.g. `Cone → Pink → Vanilla → Cherry → Serve!`) with the buddy's line. It auto-plays on the first mission of a round (and on every BABY mission; and the first time a new mission kind appears). `Watch again` replays it. Any tap takes over immediately (`oneTapResponse`).
+- **Order missions** (KIDS / JUNIOR / EXPLORER): the big centered ice cream showcase stacks scoops live; the compact order pill shows the customer sentence + picture ticket (`Container`, numbered `Scoop 1 / 2 / 3`, `Topping`). Only the mission's `choicePool` buttons are shown (JUNIOR has no container step; EXPLORER shows a clue card). `Clear` empties the ice cream; `Serve!` checks the order with **gentle exact hints** and glows the matching button.
+- **Sentence missions** (JUNIOR ×4 / EXPLORER ×6): 3 sentence choice buttons under the question.
+- **`tap_picture` missions** (BABY ×16): no screen text — the buddy says the line, the demo taps the right picture, and the child taps one of **2 big picture cards** (scoop colour or cone/cup); the chosen scoop stacks on the showcase as a reward.
+- **Extension missions** (`extension: true`: JUNIOR 3-scoop orders ×6 + EXPLORER ×16 = 22) show a small `Extension` badge (`common.extensionLabel` in the pack is Korean "확장"; the public page is 100% English per the brand rule).
+- **`🔊 Hear it`** replays the mission speech; **`💡 Hint`** shows the in-flow hint and glows the next right control; **`🎤 Say it!`** is the optional mic helper. `Sound On` mutes/unmutes; `Change` returns to the entry with the change panel open.
+- A wrong Serve / wrong choice never ends the game: soft `boop`, inline hint (and focus glow), after 3 tries a `Let's build it together: …` step list. Nothing is marked wrong permanently.
+- The celebration modal (`Ice Cream Chef!`) shows score, stars, `Play Again`, `Try Next Level`, `Try Easier Level` (hidden for BABY), `Free Worksheets` (`https://eggmong.net/#sample`) and an age-matched workbook card (`https://eggmong.net/#books`, honest status: Theme 4 = Live on Etsy for BABY/KIDS; Theme 10 = Coming soon on Etsy for JUNIOR/EXPLORER).
 
-### Step 3 · `Ice Cream Chef!` Celebration Modal
+## Optional mic — `🎤 Say it!` and the 4-step diagnostic chip
 
-- Confetti, waving helper buddy, one badge per happy customer, and **`3 / 3 happy customers!`** (or 5 / 5).
-- **Play Again** (next fresh orders), **Try Next Level** (next band, wrapping EXPLORER 8–12 → BABY 2–4), **Free Worksheets** (`https://eggmong.net/#sample`), and one age-matched workbook card (`https://eggmong.net/#books`, honest status):
-  - `BABY 2–4` → EGGMONG Theme 4 — Colors & Shapes — **Live on Etsy**
-  - `KIDS 4–6` → EGGMONG Theme 4 — Colors & Shapes — **Live on Etsy**
-  - `JUNIOR 6–8` → EGGMONG Theme 10 — Food & Daily Life — **Coming soon on Etsy**
-  - `EXPLORER 8–12` → EGGMONG Theme 10 — Food & Daily Life — **Coming soon on Etsy**
+The mic is an **optional helper** (`common.mic.required=false`, `affectsProgress=false`, `noAudioStored=true`, `noTranscriptStored=true`). Taps alone finish every mission (`touchPath` in the pack).
 
-## Age bands & order rules
+`🎤 Say it!` builds the order live (container / flavor / topping / serve) and, for sentence / picture missions, matches the spoken answer against the choices. Multi-word phrases are matched first (`pink ice cream`, `vanilla cone`, …), then single flavor words, container, topping and serve words. Spoken items not in the current mission's `choicePool` are gently refused.
 
-| Band | id | Scoops | Container | Topping | Stack order | Example order |
-| --- | --- | --- | --- | --- | --- | --- |
-| `BABY 2–4` | `baby_2_4` | 1 | not ordered (any) | not ordered (any) | — | *"One pink scoop, please!"* |
-| `KIDS 4–6` | `kids_4_6` | 2 | cone or cup | cherry / sprinkles / star | any order | *"Pink and vanilla in a cone with a cherry, please!"* |
-| `JUNIOR 6–8` | `junior_6_8` | 2–3 | not ordered (any) | cherry / sprinkles / star / none | **exact order** (first … then … last) | *"First pink, then vanilla, with a cherry, please!"* |
-| `EXPLORER 8–12` | `explorer_8_12` | 3 | cone or cup | cherry / sprinkles / star / none | **exact order** + polite, longer listening | *"Good afternoon! Could I please have three scoops: first vanilla, then lemon, and last chocolate, in a cone, with a cherry on top? Thank you!"* |
+A compact **`🎤 Mic check`** chip sits under the actions (collapsed by default, in normal flow — never an overlay; tapping `Say it!` opens it). It reports 4 steps:
 
-**30 orders per band, 120 orders total.** Order ids are globally unique (`baby-01` … `explorer-30`), and every spoken line is unique. Each round takes the next orders from the pool, so repeat plays rotate through all 30.
-
-In the JSON, `container: null` and `topping: null` mean *not part of that band's order* (the child may pick anything or nothing). `topping: "none"` means the customer explicitly asks for *no topping* — the child must tap **None** (or leave the topping empty).
-
-### Order shape
-
-```json
-{
-  "id": "junior-01",
-  "say": "First pink, then vanilla, with a cherry, please!",
-  "container": null,
-  "scoops": ["pink", "vanilla"],
-  "topping": "cherry",
-  "orderMatters": true
-}
-```
-
-| Field | What it is |
+| Step | What it shows |
 | --- | --- |
-| `id` | unique id in the pack |
-| `say` | plain-ASCII English sentence read aloud by TTS and shown in the order pill (no digits, no emoji, ends with `.` `!` or `?`) |
-| `container` | `"cone"`, `"cup"` or `null` (any container accepted) |
-| `scoops` | flavor ids, **bottom → top** (first mentioned scoop is the bottom scoop) |
-| `topping` | `"cherry"`, `"sprinkles"`, `"star"`, `"none"` or `null` (not ordered) |
-| `orderMatters` | `true` → the stack must match the exact order of `scoops`; `false` → the same set of scoops in any order is accepted |
+| 1 `Permission` | `granted` / `prompt — the browser will ask` / `denied — microphone is blocked` / `unsupported — this browser has no voice recognition` (queried via `navigator.permissions.query({name:'microphone'})`; falls back to "unknown — the browser will ask") |
+| 2 `Listening` | `started (onstart fired)` / `started — hearing you…` (`onaudiostart`) / `failed — not-allowed`, `no-speech`, `network`, `aborted`, `audio-capture`, `timed out (9s)`, `could not start (busy?)` … |
+| 3 `Heard` | the exact raw transcript returned (e.g. `“pink” (not saved)`), or `no-speech — I heard nothing`, `aborted`, the error code, `timeout — no result` |
+| 4 `Matched` | whether the transcript matched a mission flavor/container/topping/action & was applied (e.g. `Matched “pink” → Yay! Added Pink scoop!`) or `I heard “…” → …` when it did not |
 
-Flavor ids: `pink` (Strawberry Pink), `vanilla` (Vanilla Cream), `chocolate` (Chocolate Brown), `blueberry` (Blueberry Blue), `lemon` (Lemon Yellow), `mint` (Mint Green), `rainbow` (Rainbow Swirl). Spoken orders use the short word (`pink`, `vanilla`, …); the buttons and tickets show the full name.
+Guidance shown in the chip for blocked environments:
 
-### Adding or changing orders
+- **Android in-app browsers** (WebView `; wv)`, KakaoTalk, NAVER, Instagram, Facebook, etc.): "You are in an app's built-in browser, which usually blocks voice. Open eggmong.net in Chrome and allow the microphone — or just tap to play!"
+- **Samsung Internet**: "Samsung Internet needs the Google app + microphone permission for voice. If it will not start, open this page in Chrome. Taps always work!"
+- `not-allowed` / `service-not-allowed`: allow the mic in the address-bar lock settings (or just tap).
+- `network`, `audio-capture`, iOS: specific, friendly guidance.
 
-1. Edit `orders.json` (keep each band's rules: scoop count, container/topping, `orderMatters`).
-2. Run the Python validator in the build workspace (structure, band rules, text ↔ data accuracy, unique ids, and a strict word whitelist for zero typos).
-3. Reload the page — no other file changes needed.
+When the browser exposes no `SpeechRecognition` at all, the `Say it!` button is **hidden** (`common.mic.ifUnsupported`) and the chip still reports `unsupported` + the browser guidance. **No audio or transcript is ever recorded, stored, logged or sent** — the transcript only appears in the step-3 line until the next mission resets it.
 
-## Deep links
+## Age bands (same ids as v2 — backward compatible)
 
-- `?buddy=raramong` — pre-select one of the 9 buddies (`eggmong`, `bemong`, `qumong`, `raramong`, `shumong`, `jjamong`, `byeolsarang`, `tamong`, `rocco`).
-- `?level=junior_6_8` — pre-select an age band (`baby_2_4`, `kids_4_6`, `junior_6_8`, `explorer_8_12`).
-- `?len=5` — pre-select the customer count (`3` or `5`; default `3`).
+| Band | id | Missions (16) |
+| --- | --- | --- |
+| `BABY 2–4` | `baby_2_4` | `tap_picture` ×16 — listen & tap 1 of 2 pictures (no screen text) |
+| `KIDS 4–6` | `kids_4_6` | `order` ×16 — 2 scoops + container + topping |
+| `JUNIOR 6–8` | `junior_6_8` | `order` ×12 (2–3 scoops, exact order; 6 are Extension) + `sentence` ×4 |
+| `EXPLORER 8–12` | `explorer_8_12` | `order` ×10 (clue card, 3 scoops exact order) + `sentence` ×6 — all Extension |
 
-## Audio & the optional "Say it!" mic
-
-- **Sound effects** — chime on a correct order, gentle boop on a wrong tap, soft plop on each scoop, tick on taps, fanfare at the finish modal — all generated live with the Web Audio API (guarded; silent where `AudioContext` is unavailable or sound is muted).
-- **Read-aloud** — the customer's order and gentle hints use `window.speechSynthesis` (guarded, `en-US`, slightly slowed). The `🔊 Hear Order` button replays the current order. If sound is muted, a friendly note asks the child to tap **Sound On**.
-- **`🎤 Say it!` — speaking ACTUALLY BUILDS the ice cream live** using the clean `window.SpeechRecognition || window.webkitSpeechRecognition` pattern.
-  - Tapping it shows a pulsing guide line: `🎤 Listening... say a flavor, cone, cup, or topping! (e.g. "Pink", "Chocolate", "Cherry")`.
-  - **Container** (`cone`, `cup`) → actually selects Cone/Cup on the showcase + chime + `You said Cone! 🍦`.
-  - **Flavor** (`pink`/`strawberry`, `vanilla`, `chocolate`, `blueberry`, `lemon`, `mint`, `rainbow`) → actually stacks that scoop onto the centered ice cream with a pop animation + chime + `Yay! Added Pink scoop!` (3-scoop limit is respected: a gentle "stack is full" note).
-  - **Topping** (`cherry`, `sprinkles`, `star`, `none`) → actually puts that topping on top + chime + `Sparkle! Added Cherry!` (or `Okay! No topping!`).
-  - **Serve** (`serve`, `done`, `ready`, `here you go`) → actually triggers **`Serve!`** (the order is checked exactly as if the button were tapped).
-  - **Multi-word phrases are matched first** (`pink ice cream`, `vanilla cone`, `chocolate scoop`, `strawberry pink`, …), then single flavor words, then container words (`cone`, `cup`), topping words (`cherry`, `sprinkles`, `star`, `none`/`no topping`) and serve words (`serve`, `done`, `ready`, `here you go`).
-  - If the browser has no Speech Recognition, or the mic is blocked / quiet / offline, it shows a clear gentle fallback note and the child can keep tapping the buttons. **It never records, stores or sends any audio or transcript anywhere**, and serving an order never depends on it.
+Round lengths are **5 / 10 / 15 orders** with no repeats (16 missions per band), rotating to the next mission on the following round. Legacy v2 deep link `?len=3` maps to 5.
 
 ## QA API
 
-`window.ICECREAMShopEngine` exposes read-only helpers for QA tools and future worlds:
+`window.ICECREAMShopEngine` exposes read-only helpers for QA tools:
 
-- `getState()` — `{ phase, buddy, levelId, index, happy, total, muted, locked, attempts, built, micActive }`
-- `getLevels()` — `[{ id, label, blurb, count }]`
-- `getCurrentOrder()` — current order copy `{ id, say, container, scoops, topping, orderMatters }`
+- `getState()` — `{ phase:'entry'|'play'|'done', buddy, levelId, length, index, happy, total, muted, locked, attempts, missionKind, missionId, built:{container,scoops,topping}, micActive, demoActive }`
+- `getPrefs()` — `{ level, length }`
+- `getLevels()` — `[{ id, label, age, count }]`; `getMissionCount()` → 64
+- `getCurrentMission()` — `{ id, level, kind, prompt, speech, choices, answer, order, choicePool, extension, clueCard, demo }`
 - `getWorkbook(levelId)` — `{ title, sub, href, status }`
-- `hasSpeechRecognition()` — whether the browser exposes Speech Recognition
-- `matchSayIt(transcript)` — `{ type: 'flavor'|'container'|'topping'|'serve', id, phrase }` or `null` (multi-word flavor phrases first)
-- `getSayTarget()` — `{ id, name, phrase }` suggested flavor to say
-- `checkOrder(order, built)` — `{ ok: true }` or `{ ok: false, focus, hint }` (pure gentle-hint checker)
+- `hasSpeechRecognition()`, `getMicSupport()`, `getMicDiag()` — the 4-step diagnostic state + guide + panelOpen
+- `matchSayIt(transcript)`, `matchChoiceText(transcript)`, `getSayTarget()`, `checkOrder(order, built)`, `demoNodeFor(step)`

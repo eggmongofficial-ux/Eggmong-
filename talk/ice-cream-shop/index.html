@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Ice Cream Shop · EGGMONG Free Interactive Preview</title>
-<meta name="description" content="Free interactive preview: pick a buddy, choose an age band from BABY 2–4 to EXPLORER 8–12, listen to each customer's order, and build the ice cream — no timers, no ads, play at your own pace.">
+<meta name="description" content="Free interactive preview: tap Play Now to take a customer's ice cream order. Listen, stack scoops, add a topping and serve — 4 age bands, 5, 10 or 15 orders, no timers, no ads, play at your own pace.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F0508C">
 <link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
@@ -74,148 +74,139 @@
 
   <main>
 
-    <!-- ============ Step 1 · Pick Buddy & Level ============ -->
-    <section class="hero" id="pick" aria-labelledby="page-title">
+    <!-- ============ Entry · simple Play Now + Change ============ -->
+    <section class="hero" id="entry" aria-labelledby="page-title">
       <p class="hero-kicker">EGGMONG &middot; Take the Order, Make It Right!</p>
       <h1 id="page-title">Ice Cream Shop</h1>
 
-      <p class="say" id="pickSay" role="status" aria-live="polite">Hi friend! Pick a buddy and a level, then tap Open Shop!</p>
-
-      <div class="section-head">
-        <h2 class="step-title" id="pick-title"><span class="step-num" aria-hidden="true">1</span> Pick Buddy &amp; Age Band</h2>
-        <span class="picked-pill" id="pickedPill" hidden>Buddy: &mdash;</span>
+      <div class="entry-art" aria-hidden="true">
+        <svg viewBox="0 0 220 120" focusable="false">
+          <ellipse cx="110" cy="108" rx="92" ry="9" fill="#FFD3E8" opacity=".7"/>
+          <g transform="translate(24 12) rotate(-10 40 50)">
+            <path d="M22 62 H58 L40 106 Z" fill="#F2C57C" stroke="#1E293B" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M28 70 L52 88 M52 70 L28 88" stroke="#C98A00" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12 42 C12 26 24 16 40 16 C56 16 68 26 68 42 C68 52 56 60 40 60 C24 60 12 52 12 42 Z" fill="#FF8FB8" stroke="#1E293B" stroke-width="3.4"/>
+            <ellipse cx="29" cy="31" rx="7" ry="4" fill="#fff" opacity=".6"/>
+          </g>
+          <g transform="translate(88 4)">
+            <path d="M22 66 H58 L40 110 Z" fill="#F2C57C" stroke="#1E293B" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M28 74 L52 92 M52 74 L28 92" stroke="#C98A00" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12 46 C12 30 24 20 40 20 C56 20 68 30 68 46 C68 56 56 64 40 64 C24 64 12 56 12 46 Z" fill="#FFF1C2" stroke="#1E293B" stroke-width="3.4"/>
+            <path d="M12 30 C12 16 24 8 40 8 C56 8 68 16 68 30 C68 38 56 44 40 44 C24 44 12 38 12 30 Z" fill="#7ED9B5" stroke="#1E293B" stroke-width="3.4"/>
+            <circle cx="40" cy="8" r="6" fill="#FFC93C" stroke="#1E293B" stroke-width="3"/>
+          </g>
+          <g transform="translate(150 14) rotate(10 36 48)">
+            <path d="M22 62 H58 L40 106 Z" fill="#F2C57C" stroke="#1E293B" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M28 70 L52 88 M52 70 L28 88" stroke="#C98A00" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12 42 C12 26 24 16 40 16 C56 16 68 26 68 42 C68 52 56 60 40 60 C24 60 12 52 12 42 Z" fill="#8FB8FF" stroke="#1E293B" stroke-width="3.4"/>
+            <ellipse cx="29" cy="31" rx="7" ry="4" fill="#fff" opacity=".6"/>
+          </g>
+        </svg>
       </div>
 
-      <h3 class="pick-label">Choose a buddy</h3>
-      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
-        <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
-          <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Eggmong</span>
-          <span class="buddy-role">Friendly leader</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+      <p class="say" id="entrySay" role="status" aria-live="polite">Hi! Tap Play Now and let's make some ice cream!</p>
+
+      <div class="entry-actions">
+        <button class="start-btn play-now" id="playNowBtn" type="button">
+          <span class="start-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><use href="#ic-icecream"/></svg>
+          </span>
+          <span class="start-text">
+            <span class="start-title" id="playNowTitle">&#9654; Play Now (KIDS &middot; 5)</span>
+            <span class="start-sub" id="playNowSub">KIDS 4&ndash;6 &middot; 5 orders</span>
+          </span>
+          <span class="start-arrow" aria-hidden="true">&rarr;</span>
         </button>
-        <button class="buddy" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Bemong, rainbow scarf">
-          <span class="buddy-pic"><img src="../../img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Bemong</span>
-          <span class="buddy-role">Rainbow scarf</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="buddy" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Qumong, pink bow">
-          <span class="buddy-pic"><img src="../../img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Qumong</span>
-          <span class="buddy-role">Pink bow</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="buddy" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Raramong, music fairy">
-          <span class="buddy-pic"><img src="../../img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Raramong</span>
-          <span class="buddy-role">Music fairy</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="buddy" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Shumong, flying robot">
-          <span class="buddy-pic"><img src="../../img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Shumong</span>
-          <span class="buddy-role">Flying robot</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="buddy" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Jjamong, curious builder">
-          <span class="buddy-pic"><img src="../../img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Jjamong</span>
-          <span class="buddy-role">Curious builder</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="buddy" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Byeolsarang, star friend">
-          <span class="buddy-pic"><img src="../../img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Byeolsarang</span>
-          <span class="buddy-role">Star friend</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="buddy" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Tamong, flying bus">
-          <span class="buddy-pic"><img src="../../img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Tamong</span>
-          <span class="buddy-role">Flying bus</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="buddy" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Rocco, smiley robot">
-          <span class="buddy-pic"><img src="../../img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"></span>
-          <span class="buddy-name notranslate">Rocco</span>
-          <span class="buddy-role">Smiley robot</span>
-          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        <button class="change-mini" id="changeBtn" type="button" aria-expanded="false" aria-controls="changePanel">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-change"/></svg>
+          <span>Change</span>
         </button>
       </div>
+      <p class="entry-note">Talk, tap and listen &middot; No timers &middot; You can finish with taps only!</p>
 
-      <h3 class="pick-label pick-label-level">Choose your level</h3>
-      <div class="level-grid" id="levelGrid" role="group" aria-label="Age band">
-        <button class="level-card level-baby" type="button" data-level="baby_2_4" aria-pressed="false" aria-label="BABY 2–4: One scoop color match">
-          <span class="level-icon" aria-hidden="true"></span>
-          <span class="level-text">
-            <span class="level-label">BABY 2&ndash;4</span>
-            <span class="level-blurb">One scoop color match</span>
-          </span>
-          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="level-card level-kids" type="button" data-level="kids_4_6" aria-pressed="false" aria-label="KIDS 4–6: Two scoops, a cone or cup and a topping">
-          <span class="level-icon" aria-hidden="true"></span>
-          <span class="level-text">
-            <span class="level-label">KIDS 4&ndash;6</span>
-            <span class="level-blurb">Two scoops, a cone or cup &amp; a topping</span>
-          </span>
-          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="level-card level-junior" type="button" data-level="junior_6_8" aria-pressed="false" aria-label="JUNIOR 6–8: Two or three scoops in exact order, plus a topping">
-          <span class="level-icon" aria-hidden="true"></span>
-          <span class="level-text">
-            <span class="level-label">JUNIOR 6&ndash;8</span>
-            <span class="level-blurb">Two or three scoops in exact order, plus a topping</span>
-          </span>
-          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-        <button class="level-card level-explorer" type="button" data-level="explorer_8_12" aria-pressed="false" aria-label="EXPLORER 8–12: Three scoops, a container, a topping and polite listening">
-          <span class="level-icon" aria-hidden="true"></span>
-          <span class="level-text">
-            <span class="level-label">EXPLORER 8&ndash;12</span>
-            <span class="level-blurb">Three scoops, a container, a topping &amp; polite listening</span>
-          </span>
-          <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
-        </button>
-      </div>
+      <!-- Change panel (in normal flow, not an overlay) -->
+      <section class="change-panel" id="changePanel" hidden aria-labelledby="changeTitle">
+        <div class="change-head">
+          <h2 id="changeTitle">Change Level &amp; Length</h2>
+          <button class="change-done" id="changeDoneBtn" type="button">Done</button>
+        </div>
 
-      <h3 class="pick-label pick-label-length" id="lengthLabel">How many customers?</h3>
-      <div class="length-seg two" id="lengthSeg" role="group" aria-labelledby="lengthLabel">
-        <button class="length-btn is-picked" type="button" data-length="3" aria-pressed="true" aria-label="3 customers">
-          <span class="len-num">3</span><span class="len-word">Customers</span>
-        </button>
-        <button class="length-btn" type="button" data-length="5" aria-pressed="false" aria-label="5 customers">
-          <span class="len-num">5</span><span class="len-word">Customers</span>
-        </button>
-      </div>
+        <h3 class="pick-label">Age band</h3>
+        <div class="level-grid" id="levelGrid" role="group" aria-label="Age band">
+          <button class="level-card level-baby" type="button" data-level="baby_2_4" aria-pressed="false" aria-label="BABY 2–4: Listen and tap the picture, 2 choices">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">BABY 2&ndash;4</span>
+              <span class="level-blurb">Listen &amp; tap the picture</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+          <button class="level-card level-kids" type="button" data-level="kids_4_6" aria-pressed="false" aria-label="KIDS 4–6: One short sentence, 2 to 3 pictures">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">KIDS 4&ndash;6</span>
+              <span class="level-blurb">One short sentence &amp; a topping</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+          <button class="level-card level-junior" type="button" data-level="junior_6_8" aria-pressed="false" aria-label="JUNIOR 6–8: Two steps in order, or finish a sentence">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">JUNIOR 6&ndash;8</span>
+              <span class="level-blurb">Two steps in order &middot; sentence</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+          <button class="level-card level-explorer" type="button" data-level="explorer_8_12" aria-pressed="false" aria-label="EXPLORER 8–12: Listen for clues and order like a pro">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">EXPLORER 8&ndash;12</span>
+              <span class="level-blurb">Listen for clues &middot; put it in order</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+        </div>
+        <p class="change-note">Age is just a guide &mdash; switch any time! No birthday needed.</p>
 
-      <button class="start-btn" id="startBtn" type="button">
-        <span class="start-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><use href="#ic-icecream"/></svg>
-        </span>
-        <span class="start-text">
-          <span class="start-title" id="startTitle">Open Shop!</span>
-          <span class="start-sub" id="startSub">Pick a buddy and a level first</span>
-        </span>
-        <span class="start-arrow" aria-hidden="true">&rarr;</span>
-      </button>
+        <h3 class="pick-label pick-label-length" id="lengthLabel">How many orders?</h3>
+        <div class="length-seg" id="lengthSeg" role="group" aria-labelledby="lengthLabel">
+          <button class="length-btn" type="button" data-length="5" aria-pressed="false" aria-label="5 orders, short">
+            <span class="len-num">5</span><span class="len-word">orders</span><span class="len-tag">Short</span>
+          </button>
+          <button class="length-btn" type="button" data-length="10" aria-pressed="false" aria-label="10 orders, medium">
+            <span class="len-num">10</span><span class="len-word">orders</span><span class="len-tag">Medium</span>
+          </button>
+          <button class="length-btn" type="button" data-length="15" aria-pressed="false" aria-label="15 orders, long">
+            <span class="len-num">15</span><span class="len-word">orders</span><span class="len-tag">Long</span>
+          </button>
+        </div>
+        <p class="change-note">Saved on this device only &mdash; no account, no child info.</p>
+        <p class="sr-only" id="prefsSaved" aria-live="polite"></p>
+      </section>
     </section>
 
-    <!-- ============ Step 2 · Play the Ice Cream Shop! ============ -->
-    <section class="shop-sec" id="shop" hidden aria-labelledby="shop-title">
+    <!-- ============ Play the Ice Cream Shop! ============ -->
+    <section class="shop-sec" id="play" hidden aria-labelledby="play-title">
       <div class="section-head">
-        <h2 class="step-title" id="shop-title"><span class="step-num" aria-hidden="true">2</span> Play the Ice Cream Shop!</h2>
+        <h2 class="step-title" id="play-title"><span class="step-num" aria-hidden="true">2</span> Play the Ice Cream Shop!</h2>
         <div class="shop-hud">
           <span class="level-pill" id="levelPill">KIDS 4&ndash;6</span>
-          <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 3 happy</span>
+          <span class="ext-badge" id="extBadge" hidden>Extension</span>
+          <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 5 happy</span>
           <div class="badge-tray" id="badgeTray" aria-label="Happy customer badges"></div>
         </div>
       </div>
-      <p class="shop-sub sr-only" id="shopSub">Customer 1 of 3 &middot; No timers &middot; Take your time!</p>
+      <p class="shop-sub" id="shopSub">Order 1 of 5 &middot; No timers &middot; Take your time!</p>
+
+      <!-- Character demo banner (in flow, never sticky) -->
+      <div class="demo-banner" id="demoBanner" hidden>
+        <img id="demoBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="" decoding="async">
+        <p class="demo-line"><span class="demo-tag">Watch me!</span> <span id="demoText"></span></p>
+        <button class="demo-again" id="demoAgainBtn" type="button">Watch again</button>
+      </div>
 
       <!-- Big centered live ice cream showcase -->
-      <div class="showcase-center">
+      <div class="showcase-center" id="showcaseCenter">
         <div class="showcase" id="showcase" data-scoops="0" data-container="" aria-hidden="true">
           <p class="showcase-hint" id="showcaseHint">Tap a scoop below!</p>
           <div class="stack-topping" id="stackTopping"></div>
@@ -225,31 +216,57 @@
         <p class="stack-count sr-only" id="stackCount">Tap a scoop to start!</p>
       </div>
 
-      <!-- Compact centered order pill -->
-      <div class="order-pill" id="orderPill">
+      <!-- Compact centered mission pill -->
+      <div class="order-pill" id="missionPill">
         <span class="op-avatar"><img id="customerImg" src="../../img/char-bemong.jpg" width="480" height="491" alt="" decoding="async"></span>
         <div class="op-main">
-          <p class="op-line"><span class="op-label"><span class="op-who notranslate" id="customerName">Bemong</span> &middot; Order <span id="orderNum">1</span>:</span> <span class="op-text" id="orderText">&ldquo;One pink scoop, please!&rdquo;</span></p>
+          <p class="op-line"><span class="op-label" id="missionLabel">Order 1:</span> <span class="op-text" id="missionText">&ldquo;&rdquo;</span></p>
           <div class="order-ticket" id="orderTicket" role="img" aria-label="Order picture"></div>
         </div>
       </div>
+      <p class="clue-card" id="clueCard" hidden></p>
 
-      <!-- Big Hear Order + prominent Say it! -->
-      <div class="order-actions">
-        <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear the order again">
+      <!-- Hear it / Say it! / Hint -->
+      <div class="order-actions" id="orderActions">
+        <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear it again">
           <span class="ha-emoji" aria-hidden="true">&#128266;</span>
-          <span>Hear Order</span>
+          <span>Hear it</span>
         </button>
-        <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Say it! Build the ice cream with your voice">
+        <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Say it! Use your voice (optional)">
           <span aria-hidden="true">&#127908;</span>
           <span id="micLabel">Say it!</span>
+        </button>
+        <button class="hint-btn" id="hintBtn" type="button" aria-label="Show a hint">
+          <span aria-hidden="true">&#128161;</span>
+          <span>Hint</span>
         </button>
       </div>
 
       <p class="mic-note" id="micNote" role="status" aria-live="polite" hidden></p>
+
+      <!-- 4-step mic diagnostics chip (compact, toggleable, in flow) -->
+      <div class="mic-diag-wrap" id="micDiagWrap">
+        <button class="mic-chip" id="micChipBtn" type="button" aria-expanded="false" aria-controls="micDiagPanel">
+          <span class="mic-chip-title">&#127908; Mic check</span>
+          <span class="mic-chip-sum" id="micChipSum">not used yet &middot; 4 steps</span>
+          <span class="mic-chip-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="mic-diag" id="micDiagPanel" hidden>
+          <ol class="diag-steps">
+            <li class="diag-step" data-step="permission"><span class="ds-num">1</span><span class="ds-name">Permission</span><span class="ds-state" id="diagPermission">&mdash;</span></li>
+            <li class="diag-step" data-step="listening"><span class="ds-num">2</span><span class="ds-name">Listening</span><span class="ds-state" id="diagListening">&mdash;</span></li>
+            <li class="diag-step" data-step="heard"><span class="ds-num">3</span><span class="ds-name">Heard</span><span class="ds-state" id="diagHeard">&mdash;</span></li>
+            <li class="diag-step" data-step="matched"><span class="ds-num">4</span><span class="ds-name">Matched</span><span class="ds-state" id="diagMatched">&mdash;</span></li>
+          </ol>
+          <p class="diag-guide" id="diagGuide" hidden></p>
+          <p class="diag-foot">Voice is never recorded, stored or sent. The mic only helps &mdash; taps always work!</p>
+        </div>
+      </div>
+
       <p class="cheer" id="cheerLine" role="status" aria-live="polite" hidden>Yummy! Thank you so much!</p>
 
-      <section class="builder-card" aria-labelledby="builder-title">
+      <!-- ORDER builder card -->
+      <section class="builder-card" id="builderCard" aria-labelledby="builder-title">
         <div class="builder-head">
           <h3 class="builder-title" id="builder-title">Make the Ice Cream</h3>
           <span class="helper-chip">
@@ -258,7 +275,7 @@
           </span>
         </div>
 
-        <div class="step-line">
+        <div class="step-line" id="containerStep">
           <h4 class="pick-label-sm"><span class="step-dot">1</span> Container</h4>
           <div class="container-row" id="containerRow" role="group" aria-label="Choose a cone or cup"></div>
         </div>
@@ -266,15 +283,10 @@
         <h4 class="pick-label-sm pick-label-scoops"><span class="step-dot">2</span> Scoops <span class="label-note">Tap to stack!</span></h4>
         <div class="flavor-grid" id="flavorGrid" role="group" aria-label="Scoop flavors"></div>
 
-        <h4 class="pick-label-sm pick-label-topping"><span class="step-dot">3</span> Topping</h4>
+        <h4 class="pick-label-sm pick-label-topping" id="toppingLabel"><span class="step-dot">3</span> Topping</h4>
         <div class="topping-row" id="toppingRow" role="group" aria-label="Choose a topping"></div>
 
-        <div class="hint-box" id="hintBox" role="status" aria-live="polite" hidden>
-          <span class="hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-bulb"/></svg></span>
-          <span class="hint-text" id="hintText"></span>
-        </div>
-
-        <div class="serve-row">
+        <div class="serve-row" id="serveRow">
           <button class="act-btn clear-btn" id="clearBtn" type="button" aria-label="Clear the ice cream">
             <span class="act-sym" aria-hidden="true">&#8634;</span>
             <span>Clear</span>
@@ -284,19 +296,37 @@
             <span>Serve!</span>
           </button>
         </div>
-
-        <div class="shop-actions">
-          <button class="sound-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound on. Tap to mute.">
-            <svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
-            <svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-off"/></svg>
-            <span id="muteLabel">Sound On</span>
-          </button>
-          <button class="change-btn" id="changeLevelBtn" type="button">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-change"/></svg>
-            <span>Change Level</span>
-          </button>
-        </div>
       </section>
+
+      <!-- PICTURE choices card (BABY tap_picture) -->
+      <section class="choice-card" id="pictureCard" hidden aria-labelledby="pictureTitle">
+        <h3 class="builder-title" id="pictureTitle">Tap the picture!</h3>
+        <div class="picture-grid" id="pictureGrid" role="group" aria-label="Picture choices"></div>
+      </section>
+
+      <!-- SENTENCE choices card -->
+      <section class="choice-card" id="sentenceCard" hidden aria-labelledby="sentenceTitle">
+        <h3 class="builder-title" id="sentenceTitle">Pick the right sentence!</h3>
+        <div class="sentence-grid" id="sentenceGrid" role="group" aria-label="Sentence choices"></div>
+      </section>
+
+      <!-- Gentle hint — in normal flow, never sticky -->
+      <div class="hint-box" id="hintBox" role="status" aria-live="polite" hidden>
+        <span class="hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-bulb"/></svg></span>
+        <span class="hint-text" id="hintText"></span>
+      </div>
+
+      <div class="shop-actions">
+        <button class="sound-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound on. Tap to mute.">
+          <svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+          <svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-off"/></svg>
+          <span id="muteLabel">Sound On</span>
+        </button>
+        <button class="change-btn" id="changeLevelBtn" type="button">
+          <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-change"/></svg>
+          <span>Change</span>
+        </button>
+      </div>
       <p class="sr-only" id="srStatus" aria-live="polite"></p>
     </section>
   </main>
@@ -304,7 +334,7 @@
   <p class="tiny-foot">No timers &middot; Turn sound on to play together!</p>
 </div>
 
-<!-- ============ Step 3 · Ice Cream Chef! Celebration Modal ============ -->
+<!-- ============ Ice Cream Chef! Celebration Modal ============ -->
 <div class="celebration" id="celebration" hidden>
   <div class="celeb-backdrop"></div>
   <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
@@ -315,12 +345,13 @@
     <p class="celeb-kicker">All Orders Served!</p>
     <h2 class="celeb-title" id="celebTitle">Ice Cream Chef!</h2>
     <div class="celeb-stars" id="celebStars" aria-hidden="true"></div>
-    <p class="celeb-stars-text" id="celebStarsText">3 / 3 happy customers!</p>
+    <p class="celeb-stars-text" id="celebStarsText">5 / 5 happy customers!</p>
     <p class="celeb-text" id="celebText">You made every order just right!</p>
     <p class="celeb-buddy-line"><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</p>
     <div class="celeb-actions">
       <button class="celeb-btn primary" id="playAgainBtn" type="button">Play Again</button>
       <button class="celeb-btn secondary" id="nextLevelBtn" type="button">Try Next Level</button>
+      <button class="celeb-btn secondary" id="easierLevelBtn" type="button" hidden>Try Easier Level</button>
       <a class="celeb-btn outline" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">Free Worksheets</a>
     </div>
     <a class="celeb-workbook" id="workbookCard" href="https://eggmong.net/#books" target="_blank" rel="noopener" data-level="kids_4_6">
@@ -328,10 +359,10 @@
         <span class="wb-kicker">Recommended Workbook</span>
         <span class="wb-level" id="workbookLevel">KIDS 4&ndash;6</span>
       </span>
-      <span class="wb-title" id="workbookTitle">EGGMONG Theme 4 — Colors &amp; Shapes</span>
-      <span class="wb-sub" id="workbookSub">Colors, sorting &amp; patterns · 80 pages + 10 songs</span>
+      <span class="wb-title" id="workbookTitle">EGGMONG Theme 10 &mdash; Food &amp; Daily Life</span>
+      <span class="wb-sub" id="workbookSub">Food words, meals &amp; routines · 80 pages + 10 songs</span>
       <span class="wb-foot">
-        <span class="wb-status" id="workbookStatus">Live on Etsy</span>
+        <span class="wb-status" id="workbookStatus">Coming soon on Etsy</span>
         <span class="wb-go" id="workbookGo">Explore English Books &rarr;</span>
       </span>
     </a>

@@ -1,38 +1,42 @@
 /* ============================================================
-   EGGMONG · Ice Cream Shop — JSON-driven order engine (v1.0)
+   EGGMONG · Ice Cream Shop — v3 mission-pack engine
    ------------------------------------------------------------
-   Everything that lives in orders.json is data:
-     - flavors[]     (id, name, short, color, shade)
-     - containers[]  (cone, cup)
-     - toppings[]    (cherry, sprinkles, star, none)
-     - levels[]      (4 age bands: id, label, blurb, iconScoops,
-                      iconTopping, rules, orders[])
-     - order         (id, say, container, scoops[] bottom->top,
-                      topping, orderMatters)
-   null container / topping = not part of that band's order.
-   "none" topping           = the customer explicitly asks for no topping.
+   Data:
+     - theme10_icecream_missions.json : Hana team mission pack
+         (4 age bands × 16 = 64 missions: order / sentence /
+          tap_picture, common.playNowLabel / changeButton / mic)
+     - orders.json                    : flavor / container / topping
+         art metadata (and the legacy v2 120-order pack)
 
-   Audio: crisp Web Audio API sound effects + window.speechSynthesis
-   read-aloud (customer orders + encouraging hints).
+   Entry: simple ▶ Play Now (KIDS · 5) + compact Change button
+   (age band + length 5/10/15, saved on this device only).
 
-   Optional mic ("Say it!"): the clean
-   window.SpeechRecognition || window.webkitSpeechRecognition pattern.
-   Speaking ACTUALLY BUILDS the ice cream live: a flavor stacks that scoop,
-   "cone"/"cup" selects the container, a topping word puts it on top, and
-   "serve"/"done"/"ready" serves the order. Multi-word phrases are matched
-   first ("pink ice cream", "vanilla cone", "chocolate scoop") before single
-   flavor, container, topping and serve words. It never records, stores, or
-   sends anything anywhere, and gameplay never depends on it.
+   Mission kinds:
+     - order       — build the ice cream (scoops stack live on the
+                     centered showcase). KIDS / JUNIOR / EXPLORER.
+     - sentence    — pick the right sentence (KIDS? no: JUNIOR /
+                     EXPLORER sentence missions).
+     - tap_picture — BABY: listen and tap one of two big pictures.
 
-   No backend, no accounts, no storage of any child data.
+   Every mission has a character demo (demo.steps) that glows the
+   right buttons first. Taps always finish the game; the mic is an
+   optional helper with a 4-step diagnostic chip:
+       1 Permission · 2 Listening · 3 Heard · 4 Matched
+   Voice is never recorded, stored or sent anywhere.
+
+   No backend, no accounts, no child data. Only the two UI prefs
+   (level + length) are kept in this device's localStorage.
    ============================================================ */
 (function () {
   'use strict';
 
   /* ---------- engine configuration ---------- */
-  var DATA_URL = 'orders.json';
-  var CUSTOMER_COUNTS = [3, 5];
-  var DEFAULT_COUNT = 3;
+  var DATA_URL = 'theme10_icecream_missions.json';
+  var META_URL = 'orders.json';
+  var PREFS_KEY = 'eggmong.icecream.v3.prefs';
+  var CUSTOMER_COUNTS = [5, 10, 15];
+  var DEFAULT_LEVEL = 'kids_4_6';
+  var DEFAULT_LENGTH = 5;
   var SPEECH_RATE = 0.9;
   var MAX_SCOOPS = 3;
 
@@ -48,6 +52,42 @@
     byeolsarang: { name: 'Byeolsarang', img: '../../img/char-byeolsarang.jpg', w: 480, h: 686 },
     tamong:      { name: 'Tamong',      img: '../../img/char-tamong.jpg',      w: 480, h: 480 },
     rocco:       { name: 'Rocco',       img: '../../img/char-rocco.jpg',       w: 480, h: 656 }
+  };
+
+  /* ---------- fallback art metadata (same as orders.json) ---------- */
+  var FALLBACK_META = {
+    flavors: [
+      { id: 'pink', name: 'Strawberry Pink', short: 'pink', color: '#FF8FB8', shade: '#D95E8C' },
+      { id: 'vanilla', name: 'Vanilla Cream', short: 'vanilla', color: '#FFEFC2', shade: '#D9A852' },
+      { id: 'chocolate', name: 'Chocolate Brown', short: 'chocolate', color: '#9B6A4A', shade: '#6B432A' },
+      { id: 'blueberry', name: 'Blueberry Blue', short: 'blueberry', color: '#7FB2FF', shade: '#3D70D6' },
+      { id: 'lemon', name: 'Lemon Yellow', short: 'lemon', color: '#FFE45C', shade: '#C9A200' },
+      { id: 'mint', name: 'Mint Green', short: 'mint', color: '#7ED9B5', shade: '#2E9E7A' },
+      { id: 'rainbow', name: 'Rainbow Swirl', short: 'rainbow', color: '#C7A6FF', shade: '#8B6CF6' }
+    ],
+    containers: [
+      { id: 'cone', name: 'Cone' },
+      { id: 'cup', name: 'Cup' }
+    ],
+    toppings: [
+      { id: 'cherry', name: 'Cherry' },
+      { id: 'sprinkles', name: 'Sprinkles' },
+      { id: 'star', name: 'Star' },
+      { id: 'none', name: 'None' }
+    ]
+  };
+
+  var LEVEL_ICONS = {
+    baby_2_4: ['pink'],
+    kids_4_6: ['vanilla', 'chocolate'],
+    junior_6_8: ['mint', 'blueberry', 'pink'],
+    explorer_8_12: ['blueberry', 'lemon', 'rainbow']
+  };
+  var LEVEL_BLURBS = {
+    baby_2_4: 'Listen & tap the picture',
+    kids_4_6: 'One short sentence & a topping',
+    junior_6_8: 'Two steps in order · sentence',
+    explorer_8_12: 'Listen for clues · put it in order'
   };
 
   /* ---------- age-matched recommended workbook (finish modal) ----------
@@ -85,28 +125,31 @@
 
   /* ---------- state ---------- */
   var state = {
-    data: null,
+    data: null,          /* Theme 10 mission pack */
+    meta: FALLBACK_META, /* flavors / containers / toppings art */
     dataError: false,
     levels: [],
-    rotate: {},          /* per-level order rotation so every order gets a turn */
-    buddy: null,
-    levelId: null,
-    total: DEFAULT_COUNT,
-    countChosen: false,
-    orders: [],
-    customers: [],
-    customerOffset: 0,
+    rotate: {},          /* per-level mission rotation */
+    buddy: 'eggmong',
+    levelId: DEFAULT_LEVEL,
+    length: DEFAULT_LENGTH,
+    missions: [],
+    mission: null,
     index: 0,
     happy: 0,
+    total: DEFAULT_LENGTH,
     built: { container: null, scoops: [], topping: null },
     lastScoopCount: 0,
     locked: false,
     muted: false,
-    phase: 'pick',       /* pick | shop | done */
+    phase: 'entry',      /* entry | play | done */
     attempts: 0,
     timer: null,
     confettiTimer: null,
-    micActive: false
+    micActive: false,
+    demoActive: false,
+    demoToken: 0,
+    demoKinds: {}
   };
 
   /* ---------- tiny DOM helpers ---------- */
@@ -149,25 +192,44 @@
     target.classList.add('pop');
   }
   var CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>';
-  var STAR_HTML = '<svg viewBox="0 48 48 48" aria-hidden="true"><use href="#ic-star"/></svg>';
+
+  /* ---------- prefs (level + length only, this device only) ---------- */
+  function readPrefs() {
+    try {
+      var raw = window.localStorage.getItem(PREFS_KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== 'object') return null;
+      var out = {};
+      if (typeof p.level === 'string') out.level = p.level;
+      var n = Number(p.length);
+      if (CUSTOMER_COUNTS.indexOf(n) !== -1) out.length = n;
+      return out;
+    } catch (e) { return null; }
+  }
+  function writePrefs() {
+    try {
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify({ level: state.levelId, length: state.length }));
+    } catch (e) {}
+  }
 
   /* ---------- data helpers ---------- */
   function flavorById(id) {
-    var list = (state.data && state.data.flavors) || [];
+    var list = state.meta.flavors || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
   function containerById(id) {
-    var list = (state.data && state.data.containers) || [];
+    var list = state.meta.containers || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
   function toppingById(id) {
-    var list = (state.data && state.data.toppings) || [];
+    var list = state.meta.toppings || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
-  function numberWord(n) { return ['zero', 'one', 'two', 'three'][n] || String(n); }
+  function numberWord(n) { return ['zero', 'one', 'two', 'three', 'four'][n] || String(n); }
   function toppingPhrase(t) {
     if (t === 'cherry') return 'a cherry';
     if (t === 'sprinkles') return 'sprinkles';
@@ -186,29 +248,30 @@
     }
     return { level: list[0], wraps: true };
   }
+  function getEasierLevel(id) {
+    var data = state.data;
+    var map = (data && data.common && data.common.easierLevelPath) || {};
+    var next = map[id];
+    return next && getLevel(next) ? getLevel(next) : null;
+  }
+  function shortBand(lv) {
+    if (lv && lv.label) return String(lv.label).split(' ')[0];
+    var map = { baby_2_4: 'BABY', kids_4_6: 'KIDS', junior_6_8: 'JUNIOR', explorer_8_12: 'EXPLORER' };
+    return map[state.levelId] || 'KIDS';
+  }
   function allowedCounts() {
-    var list = (state.data && Array.isArray(state.data.customerCounts)) ? state.data.customerCounts : CUSTOMER_COUNTS;
+    var list = (state.data && state.data.common && Array.isArray(state.data.common.lengths)) ? state.data.common.lengths : CUSTOMER_COUNTS;
     var out = [];
     list.forEach(function (v) { v = Number(v); if (v > 0 && Math.floor(v) === v && out.indexOf(v) === -1) out.push(v); });
     return out.length ? out : CUSTOMER_COUNTS.slice();
   }
-  function defaultCount() {
-    var d = Number(state.data && state.data.defaultCustomerCount);
-    return allowedCounts().indexOf(d) !== -1 ? d : DEFAULT_COUNT;
-  }
   function validateData(data) {
-    if (!data || !Array.isArray(data.levels) || !Array.isArray(data.flavors)) return false;
-    if (!Array.isArray(data.containers) || !Array.isArray(data.toppings)) return false;
-    data.levels = data.levels.filter(function (lv) {
-      return lv && typeof lv.id === 'string' && lv.id && Array.isArray(lv.orders) && lv.orders.length > 0;
-    });
+    if (!data || !Array.isArray(data.levels) || !data.levels.length) return false;
+    var ok = true;
     data.levels.forEach(function (lv) {
-      lv.orders = lv.orders.filter(function (o) {
-        return o && typeof o.say === 'string' && Array.isArray(o.scoops) && o.scoops.length > 0 &&
-          typeof o.orderMatters === 'boolean';
-      });
+      if (!lv || typeof lv.id !== 'string' || !Array.isArray(lv.missions) || !lv.missions.length) ok = false;
     });
-    return data.flavors.length >= 7 && data.levels.length > 0 && data.levels.every(function (lv) { return lv.orders.length > 0; });
+    return ok;
   }
 
   /* ============================================================
@@ -372,18 +435,159 @@
   }
 
   /* ============================================================
-     OPTIONAL MIC — "Say it!" (clean Web Speech API pattern)
-     Multi-word phrases are matched BEFORE single flavor words:
-     "pink ice cream", "vanilla cone", "chocolate scoop" are checked
-     first, then "blueberry", "lemon", "mint", "rainbow", "cherry".
-     Nothing is recorded, stored or sent anywhere.
+     4-STEP MIC DIAGNOSTICS — Permission · Listening · Heard · Matched
+     A compact, toggleable in-flow chip (never an overlay).
+     Voice is never recorded, stored or sent.
      ============================================================ */
   var mic = { rec: null, timer: null };
+  var micDiag = {
+    permission: { st: 'idle', text: 'not checked yet' },
+    listening: { st: 'idle', text: 'not started' },
+    heard: { st: 'idle', text: '—' },
+    matched: { st: 'idle', text: '—' },
+    guide: ''
+  };
+  var ST_FORCE = { ok: 'ok', fail: 'fail', busy: 'busy', warn: 'warn', idle: 'idle' };
+  var ST_MARK = { ok: '✓', fail: '✗', busy: '…', warn: '!', idle: '—' };
 
   function getSpeechRecognition() {
     try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
     catch (e) { return null; }
   }
+  function micEnv() {
+    var ua = '';
+    try { ua = navigator.userAgent || ''; } catch (e) {}
+    var isSamsung = /SamsungBrowser/i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var inApp = /; wv\)/i.test(ua) || /KAKAOTALK|NAVER|Daum|Instagram|FBAN|FBAV|Line\/|Twitter|Snapchat|WhatsApp|MicroMessenger|musical_ly|BytedanceWebview|Pickle/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    return { isSamsung: isSamsung, isAndroid: isAndroid, inApp: inApp, isIOS: isIOS, hasSR: !!getSpeechRecognition() };
+  }
+  function diagReset() {
+    micDiag.permission = { st: 'idle', text: 'not checked yet' };
+    micDiag.listening = { st: 'idle', text: 'not started' };
+    micDiag.heard = { st: 'idle', text: '—' };
+    micDiag.matched = { st: 'idle', text: '—' };
+    micDiag.guide = '';
+    var env0 = micEnv();
+    if (!env0.hasSR) {
+      micDiag.permission = { st: 'fail', text: 'unsupported — this browser has no voice recognition' };
+      micDiag.guide = micGuideFor(env0);
+    }
+    renderMicDiag();
+  }
+  function setDiag(step, st, text) {
+    micDiag[step] = { st: st || 'idle', text: text == null ? '—' : String(text) };
+    renderMicDiag();
+  }
+  function setDiagGuide(text) {
+    micDiag.guide = text || '';
+    renderMicDiag();
+  }
+  function renderMicDiag() {
+    var map = { permission: 'diagPermission', listening: 'diagListening', heard: 'diagHeard', matched: 'diagMatched' };
+    var steps = ['permission', 'listening', 'heard', 'matched'];
+    steps.forEach(function (k) {
+      var box = $(map[k]);
+      if (box) box.textContent = micDiag[k].text;
+      var li = document.querySelector('.diag-step[data-step="' + k + '"]');
+      if (li) {
+        li.classList.remove('is-ok', 'is-fail', 'is-busy', 'is-warn');
+        if (micDiag[k].st && micDiag[k].st !== 'idle') li.classList.add('is-' + (ST_FORCE[micDiag[k].st] || 'idle'));
+      }
+    });
+    var guide = $('diagGuide');
+    if (guide) {
+      if (micDiag.guide) { guide.hidden = false; guide.textContent = micDiag.guide; }
+      else { guide.hidden = true; guide.textContent = ''; }
+    }
+    var sum = $('micChipSum');
+    if (sum) {
+      var any = steps.some(function (k) { return micDiag[k].st !== 'idle'; });
+      var env = micEnv();
+      if (!env.hasSR) {
+        sum.textContent = env.inApp ? 'in-app browser: voice not supported · taps work!' : 'voice not supported here · taps work!';
+      } else if (!any) {
+        sum.textContent = 'not used yet · 4 steps';
+      } else {
+        var heardShort = micDiag.heard.st === 'ok' ? micDiag.heard.text.split(' (not saved)')[0] : ST_MARK[micDiag.heard.st] || '—';
+        sum.textContent = '1' + (ST_MARK[micDiag.permission.st] || '—') + ' 2' + (ST_MARK[micDiag.listening.st] || '—') +
+          ' 3' + heardShort + ' 4' + (ST_MARK[micDiag.matched.st] || '—');
+      }
+    }
+  }
+  function toggleDiag(force) {
+    var btn = $('micChipBtn'), panel = $('micDiagPanel');
+    if (!btn || !panel) return;
+    var open = typeof force === 'boolean' ? force : panel.hidden;
+    if (open && micDiag.permission.st === 'idle') {
+      var env1 = micEnv();
+      if (!env1.hasSR) {
+        setDiag('permission', 'fail', 'unsupported — this browser has no voice recognition');
+        setDiagGuide(micGuideFor(env1));
+      } else if (env1.inApp || env1.isSamsung) {
+        setDiagGuide(micGuideFor(env1));
+      }
+    }
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function micGuideFor(env, code) {
+    if (env.inApp) {
+      return 'You are in an app\'s built-in browser, which usually blocks voice. Open eggmong.net in Chrome and allow the microphone — or just tap to play!';
+    }
+    if (env.isSamsung) {
+      return 'Samsung Internet needs the Google app + microphone permission for voice. If it will not start, open this page in Chrome. Taps always work!';
+    }
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      return 'The microphone is blocked. Tap the lock icon in the address bar and allow Microphone, then try again — or just tap to play!';
+    }
+    if (code === 'network') {
+      return 'Voice needs an internet connection to recognize speech. Check the connection or try Chrome — taps always work!';
+    }
+    if (code === 'audio-capture') {
+      return 'No microphone was found. Tap to play — the game works 100% without the mic!';
+    }
+    if (env.isIOS) {
+      return 'On iPhone/iPad, allow Microphone for this site in Settings. Taps always work!';
+    }
+    return '';
+  }
+  function checkMicPermission() {
+    var env = micEnv();
+    if (!env.hasSR) {
+      setDiag('permission', 'fail', 'unsupported — this browser has no voice recognition');
+      setDiagGuide(micGuideFor(env));
+      return Promise.resolve('unsupported');
+    }
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        return navigator.permissions.query({ name: 'microphone' })
+          .then(function (perm) {
+            var s = perm.state || 'prompt';
+            if (s === 'granted') setDiag('permission', 'ok', 'granted');
+            else if (s === 'denied') { setDiag('permission', 'fail', 'denied — microphone is blocked'); setDiagGuide(micGuideFor(env, 'not-allowed')); }
+            else setDiag('permission', 'warn', 'prompt — the browser will ask');
+            try {
+              perm.onchange = function () {
+                var now = perm.state;
+                if (now === 'granted') setDiag('permission', 'ok', 'granted');
+                else if (now === 'denied') { setDiag('permission', 'fail', 'denied — microphone is blocked'); setDiagGuide(micGuideFor(env, 'not-allowed')); }
+                else setDiag('permission', 'warn', 'prompt — the browser will ask');
+              };
+            } catch (e2) {}
+            return s;
+          })
+          .catch(function () {
+            setDiag('permission', 'warn', 'unknown — the browser will ask');
+            return 'unknown';
+          });
+      }
+    } catch (e) {}
+    setDiag('permission', 'warn', 'unknown — the browser will ask');
+    return Promise.resolve('unknown');
+  }
+
   function normalizeSpeech(s) {
     return String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   }
@@ -393,25 +597,21 @@
     if (flavor.id === 'pink') bases.push('strawberry');
     var multi = [], single = [];
     bases.forEach(function (b) {
-      if (b.indexOf(' ') !== -1) multi.push(b);         /* full names: "chocolate brown" */
-      else single.push(b);                              /* single words: "blueberry", "mint" */
+      if (b.indexOf(' ') !== -1) multi.push(b);
+      else single.push(b);
       SAY_TAILS.forEach(function (t) { multi.push(b + ' ' + t); });
     });
     return { multi: multi, single: single };
   }
   function hasPhrase(padded, phrase) { return padded.indexOf(' ' + phrase + ' ') !== -1; }
-  /* Returns { type: 'flavor'|'container'|'topping'|'serve', id, phrase } or null.
-     Multi-word flavor phrases are matched FIRST ("pink ice cream", "chocolate scoop",
-     "vanilla cone", ...), then single flavor words, then container ("cone"/"cup"),
-     topping ("cherry"/"sprinkles"/"star"/"none") and serve ("serve"/"done"/"ready"/
-     "here you go") words. */
+  /* Order-mission matcher: flavor / container / topping / serve.
+     Multi-word flavor phrases are matched FIRST. */
   function matchSayIt(transcript) {
     var text = normalizeSpeech(transcript);
     if (!text) return null;
     var padded = ' ' + text + ' ';
     var best = null;
-    var flavors = (state.data && state.data.flavors) || [];
-    /* Pass 1: multi-word phrases (flavor + ice cream / scoop / cone / cup / swirl, or a full name) */
+    var flavors = state.meta.flavors || [];
     flavors.forEach(function (f) {
       sayVariants(f).multi.forEach(function (ph) {
         if (hasPhrase(padded, ph) && (!best || ph.length > best.phrase.length)) {
@@ -420,7 +620,6 @@
       });
     });
     if (best) return best;
-    /* Pass 2: single flavor words ("pink", "strawberry", "vanilla", "blueberry", "lemon", "mint", "rainbow") */
     flavors.forEach(function (f) {
       sayVariants(f).single.forEach(function (w) {
         if (hasPhrase(padded, w) && (!best || w.length > best.phrase.length)) {
@@ -429,7 +628,6 @@
       });
     });
     if (best) return best;
-    /* Pass 3: container words ("cone", "cup") */
     var containers = [
       { id: 'cone', words: ['waffle cone', 'sugar cone', 'ice cream cone', 'cone'] },
       { id: 'cup', words: ['paper cup', 'ice cream cup', 'cup'] }
@@ -441,7 +639,6 @@
         }
       }
     }
-    /* Pass 4: topping words ("cherry", "sprinkles", "star", "none") */
     var tops = [
       { id: 'cherry', words: ['cherry', 'cherries'] },
       { id: 'sprinkles', words: ['sprinkles', 'sprinkle'] },
@@ -455,25 +652,56 @@
         }
       }
     }
-    /* Pass 5: serve triggers ("serve", "done", "ready", "here you go") */
     var serves = ['here you go', 'serve it', 'that s it', 'serve', 'done', 'ready'];
     for (var k = 0; k < serves.length; k++) {
       if (hasPhrase(padded, serves[k])) return { type: 'serve', id: 'serve', phrase: serves[k] };
     }
     return null;
   }
-  function sayTargetFlavor() {
-    if (state.built.scoops.length) {
-      return flavorById(state.built.scoops[state.built.scoops.length - 1]);
+  /* Generic word matcher for sentence / tap_picture missions.
+     Returns { idx, matched: true } for the best choice, or null. */
+  function matchChoiceText(transcript) {
+    var m = state.mission;
+    if (!m) return null;
+    var text = normalizeSpeech(transcript);
+    if (!text) return null;
+    var padded = ' ' + text + ' ';
+    if (m.kind === 'sentence') {
+      var best = null;
+      (m.choices || []).forEach(function (ch, i) {
+        var nc = normalizeSpeech(ch);
+        if (!nc) return;
+        var hit = hasPhrase(padded, nc) || text === nc;
+        if (!hit && nc.length >= 3 && padded.indexOf(' ' + nc.replace(/\.$/, '') + ' ') !== -1) hit = true;
+        if (hit && (!best || nc.length > best.len)) best = { idx: i, len: nc.length };
+      });
+      if (best) return { idx: best.idx };
+      /* fallback: sayWords / answer words */
+      var ansN = normalizeSpeech(m.answer);
+      if (ansN && padded.indexOf(ansN) !== -1) {
+        return { idx: (m.choices || []).indexOf(m.answer) };
+      }
+      return null;
     }
-    var order = state.orders[state.index];
-    if (order && order.scoops.length) return flavorById(order.scoops[0]);
+    if (m.kind === 'tap_picture') {
+      var best2 = null;
+      (m.choices || []).forEach(function (val, i) {
+        var words = [String(val)];
+        var f = flavorById(String(val));
+        if (f) { words.push(f.short); words.push(f.name); }
+        if (String(val) === 'none') words.push('no topping');
+        words.forEach(function (w) {
+          var nw = normalizeSpeech(w);
+          if (nw && hasPhrase(padded, nw) && (!best2 || nw.length > best2.len)) best2 = { idx: i, len: nw.length };
+        });
+      });
+      if (best2) return { idx: best2.idx };
+      return null;
+    }
     return null;
   }
-  function sayTargetPhrase() {
-    var f = sayTargetFlavor();
-    return f ? cap(f.short) + ' ice cream!' : 'Pink ice cream!';
-  }
+
+  /* ---------- mic status UI ---------- */
   function setMicNote(text, tone) {
     var note = $('micNote');
     if (!note) return;
@@ -487,7 +715,7 @@
     if (!btn) return;
     btn.classList.toggle('is-listening', !!listening);
     btn.setAttribute('aria-pressed', listening ? 'true' : 'false');
-    btn.setAttribute('aria-label', listening ? 'Listening. Tap to stop.' : 'Say it! Optional microphone');
+    btn.setAttribute('aria-label', listening ? 'Listening. Tap to stop.' : 'Say it! Use your voice (optional)');
     var lbl = $('micLabel');
     if (lbl) lbl.textContent = listening ? 'Listening…' : 'Say it!';
   }
@@ -496,13 +724,13 @@
     var rec = mic.rec;
     mic.rec = null; state.micActive = false;
     if (rec) {
-      try { rec.onresult = null; rec.onerror = null; rec.onend = null; } catch (e) {}
+      try { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.onstart = null; rec.onaudiostart = null; } catch (e) {}
       try { if (rec.abort) rec.abort(); else if (rec.stop) rec.stop(); } catch (e) {}
     }
     setMicButton(false);
     if (!silent) setMicNote('', '');
   }
-  var SAY_GUIDE = '🎤 Listening... say a flavor, cone, cup, or topping! (e.g. "Pink", "Chocolate", "Cherry")';
+  var SAY_GUIDE = '🎤 Listening… say a flavor, cone, cup, or topping! (e.g. "Pink", "Chocolate", "Cherry")';
 
   function speakOk(text) {
     var sr = $('srStatus');
@@ -510,29 +738,49 @@
     readAloud(text);
   }
 
+  function poolAllows(type, id) {
+    var m = state.mission;
+    if (!m || m.kind !== 'order' || !m.choicePool) return true;
+    var cp = m.choicePool;
+    if (type === 'flavor') return (cp.scoops || []).indexOf(id) !== -1;
+    if (type === 'container') return (cp.container || []).indexOf(id) !== -1;
+    if (type === 'topping') return (cp.topping || []).indexOf(id) !== -1;
+    return true;
+  }
+
   /* "Say it!" result → actually builds the ice cream live. */
   function applySayAction(m) {
-    if (!m || state.phase !== 'shop' || state.locked) return;
+    if (!m || state.phase !== 'play' || state.locked) return { ok: false, msg: 'not playing' };
+    cancelDemo();
+    var mission = state.mission;
+    if (m.type === 'serve') { onServe(true); return { ok: true, msg: 'Serve!' }; }
+    if (!poolAllows(m.type, m.id)) {
+      playFx('boop');
+      var noMsg = '“' + m.phrase + '” is not one of this order’s choices. Try another one!';
+      setMicNote(noMsg, 'soft');
+      return { ok: false, msg: noMsg };
+    }
     if (m.type === 'flavor') {
       var f = flavorById(m.id);
-      if (!f) return;
+      if (!f) return { ok: false, msg: 'unknown flavor' };
       if (state.built.scoops.length >= MAX_SCOOPS) {
         playFx('boop');
-        setMicNote('The stack is full! Say “Serve” or tap Clear.', 'soft');
-        return;
+        var full = 'The stack is full! Say “Serve” or tap Clear.';
+        setMicNote(full, 'soft');
+        return { ok: false, msg: full };
       }
       state.built.scoops.push(f.id);
       hideHint();
       playFx('chime');
       var fmsg = 'Yay! Added ' + cap(f.short) + ' scoop!';
       setMicNote(fmsg, 'good');
-      renderBuild(true);          /* pop animation on the new scoop */
+      renderBuild(true);
       speakOk(fmsg);
-      return;
+      return { ok: true, msg: fmsg };
     }
     if (m.type === 'container') {
       var c = containerById(m.id);
-      if (!c) return;
+      if (!c) return { ok: false, msg: 'unknown container' };
       state.built.container = c.id;
       hideHint();
       playFx('chime');
@@ -540,68 +788,85 @@
       setMicNote(cmsg, 'good');
       renderBuild(false);
       speakOk('You said ' + c.name + '!');
-      return;
+      return { ok: true, msg: cmsg };
     }
     if (m.type === 'topping') {
       var t = toppingById(m.id);
-      if (!t) return;
+      if (!t) return { ok: false, msg: 'unknown topping' };
       state.built.topping = t.id;
       hideHint();
       playFx('chime');
       var tmsg = (t.id === 'none') ? 'Okay! No topping!' : ('Sparkle! Added ' + t.name + '!');
       setMicNote(tmsg, 'good');
-      renderBuild(false);         /* topping pop animation */
+      renderBuild(false);
       speakOk((t.id === 'none') ? 'Okay! No topping!' : ('Sparkle! Added ' + t.name + '!'));
-      return;
+      return { ok: true, msg: tmsg };
     }
-    if (m.type === 'serve') {
-      onServe();
-      return;
-    }
+    return { ok: false, msg: 'no match' };
   }
 
-  function handleSayResult(alts) {
-    if (state.phase !== 'shop' || state.locked || !state.data) return;
-    var i, m, best = null;
-    for (i = 0; i < alts.length; i++) {
-      m = matchSayIt(alts[i]);
-      if (m && (!best || m.phrase.length > best.match.phrase.length)) {
-        best = { match: m, heard: (alts[i] || '').trim() };
-      }
-    }
-    if (!best) {
-      var clean = (alts[0] || '').trim();
-      playFx('boop');
-      if (!clean) setMicNote('I did not catch that. Tap 🎤 and say a flavor, cone, cup, or topping!', 'soft');
-      else setMicNote('I heard “' + clean + '”. Try a flavor, cone, cup, or topping — like “Pink” or “Cherry”!', 'soft');
-      return;
-    }
-    applySayAction(best.match);
-  }
   function onSayItClick() {
-    if (state.phase !== 'shop' || state.locked) return;
-    if (state.micActive) { stopMic(false); return; }
+    if (state.phase !== 'play' || state.locked) return;
+    if (state.micActive) { stopMic(false); setDiag('listening', 'warn', 'stopped by tap'); return; }
+    cancelDemo();
+    cancelSpeech();
+    var env = micEnv();
+    diagReset();
+    toggleDiag(true);
+    setDiag('permission', 'busy', 'checking…');
+    setMicButton(true);
+    state.micActive = true;
+    setMicNote(SAY_GUIDE, 'listen');
+
+    checkMicPermission().then(function (permState) {
+      if (!state.micActive) return;
+      if (permState === 'unsupported') {
+        state.micActive = false; setMicButton(false);
+        setDiag('listening', 'fail', 'not started — no SpeechRecognition');
+        setMicNote('Voice is not available in this browser. Tap the pictures and buttons — you can still finish everything!', 'soft');
+        return;
+      }
+      if (permState === 'denied') {
+        state.micActive = false; setMicButton(false);
+        setDiag('listening', 'fail', 'not started — microphone blocked');
+        setMicNote('The microphone is blocked. Allow it in the browser settings, or just tap to play — taps always work!', 'soft');
+        return;
+      }
+      startRecognition(env);
+    });
+  }
+
+  function startRecognition(env) {
     var SR = getSpeechRecognition();
     if (!SR) {
-      playFx('boop');
-      setMicNote('The microphone is not available in this browser. Say a flavor, cone, cup, or topping out loud: “Pink”, “Chocolate”, “Cherry”!', 'soft');
+      state.micActive = false; setMicButton(false);
+      setDiag('listening', 'fail', 'not started — no SpeechRecognition');
       return;
     }
-    cancelSpeech();
     var rec;
     try { rec = new SR(); }
     catch (e) {
-      playFx('boop');
-      setMicNote('The microphone could not start here. Say a flavor, cone, cup, or topping out loud!', 'soft');
+      state.micActive = false; setMicButton(false);
+      setDiag('listening', 'fail', 'could not create SpeechRecognition');
+      setMicNote('The microphone could not start here. Tap the buttons — taps always work!', 'soft');
       return;
     }
     rec.lang = 'en-US';
     rec.continuous = false;
     rec.interimResults = false;
     rec.maxAlternatives = 3;
-    mic.rec = rec; state.micActive = true;
-    setMicButton(true);
-    setMicNote(SAY_GUIDE, 'listen');
+    mic.rec = rec;
+    setDiag('listening', 'busy', 'starting…');
+    var gotStart = false;
+    rec.onstart = function () {
+      gotStart = true;
+      if (mic.rec !== rec) return;
+      setDiag('listening', 'ok', 'started (onstart fired)');
+    };
+    rec.onaudiostart = function () {
+      if (mic.rec !== rec) return;
+      setDiag('listening', 'ok', 'started — hearing you…');
+    };
     rec.onresult = function (ev) {
       var alts = [];
       try {
@@ -610,26 +875,73 @@
       } catch (e) {}
       stopMic(true);
       if (state.locked) return;
-      handleSayResult(alts);
+      var raw = (alts[0] || '').trim();
+      setDiag('listening', 'ok', 'started — result received');
+      setDiag('heard', raw ? 'ok' : 'fail', raw ? '“' + raw + '” (not saved)' : 'empty transcript');
+      if (!raw) {
+        playFx('boop');
+        setDiag('matched', 'fail', 'nothing heard — tap Say it! and try again');
+        setMicNote('I did not catch that. Tap 🎤 and say a flavor, cone, cup, or topping!', 'soft');
+        return;
+      }
+      var res2 = handleSayTranscript(raw, alts);
+      if (res2.ok) {
+        setDiag('matched', 'ok', res2.msg);
+        setMicNote(res2.msg, 'good');
+      } else {
+        playFx('boop');
+        setDiag('matched', 'fail', res2.msg);
+        setMicNote(res2.msg, 'soft');
+      }
     };
     rec.onerror = function (ev) {
-      var code = (ev && ev.error) ? ev.error : '';
+      var code = (ev && ev.error) ? ev.error : 'unknown';
+      var wasStarted = gotStart;
       stopMic(true);
       try { playFx('boop'); } catch (e) {}
-      if (code === 'no-speech' || code === 'aborted') {
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        setDiag('permission', 'fail', 'denied — microphone is blocked');
+        setDiag('listening', 'fail', 'failed — ' + code + (wasStarted ? '' : ' (never started)'));
+        setDiag('heard', 'fail', code);
+        setDiag('matched', 'idle', '—');
+        setDiagGuide(micGuideFor(env, code));
+        setMicNote('The microphone is off or blocked. Allow the mic in the browser settings, or just tap the buttons to build!', 'soft');
+      } else if (code === 'no-speech') {
+        setDiag('listening', 'ok', wasStarted ? 'started — then silence' : 'ended (no speech)');
+        setDiag('heard', 'fail', 'no-speech — I heard nothing');
+        setDiag('matched', 'idle', '—');
         setMicNote('I did not hear anything. Tap 🎤 and say a flavor, cone, cup, or topping!', 'soft');
-      } else if (code === 'not-allowed' || code === 'service-not-allowed') {
-        setMicNote('The microphone is off. Ask a grown-up to allow it, or just tap the buttons to build!', 'soft');
+      } else if (code === 'aborted') {
+        setDiag('listening', 'warn', 'stopped (aborted)');
+        setDiag('heard', 'fail', 'aborted — no result');
+        setMicNote('', '');
       } else if (code === 'network') {
-        setMicNote('The microphone needs the internet here. You can still tap the buttons to build!', 'soft');
+        setDiag('listening', 'fail', 'failed — network error');
+        setDiag('heard', 'fail', 'network');
+        setDiagGuide(micGuideFor(env, code));
+        setMicNote('Voice needs the internet here. You can still tap the buttons to build!', 'soft');
+      } else if (code === 'audio-capture') {
+        setDiag('listening', 'fail', 'failed — no microphone found');
+        setDiag('heard', 'fail', 'audio-capture');
+        setDiagGuide(micGuideFor(env, code));
+        setMicNote('No microphone was found. Tap the buttons to build — everything works with taps!', 'soft');
       } else {
+        setDiag('listening', 'fail', 'failed — ' + code);
+        setDiag('heard', 'fail', code);
+        setDiagGuide(micGuideFor(env, code));
         setMicNote('Oops! I could not hear that. Tap 🎤 to try again, or tap the buttons to build!', 'soft');
       }
     };
     rec.onend = function () {
+      if (mic.rec !== rec) return;
       if (state.micActive) {
         stopMic(true);
-        if (state.phase === 'shop' && !state.locked) {
+        if (state.phase === 'play' && !state.locked) {
+          if (micDiag.heard.st === 'idle') {
+            setDiag('listening', gotStart ? 'ok' : 'fail', gotStart ? 'started — ended' : 'ended before starting');
+            setDiag('heard', 'fail', 'no-speech — ended with no result');
+            setDiag('matched', 'idle', '—');
+          }
           setMicNote('I did not hear anything. Tap 🎤 and say a flavor, cone, cup, or topping!', 'soft');
         }
       }
@@ -638,141 +950,251 @@
       rec.start();
       clearTimeout(mic.timer);
       mic.timer = setTimeout(function () {
-        if (!state.micActive) return;
+        if (mic.rec !== rec) return;
         stopMic(true);
-        if (state.phase === 'shop' && !state.locked) {
-          setMicNote('Tap 🎤 to try again, or tap the buttons to build!', 'soft');
-        }
+        setDiag('listening', 'fail', 'timed out (9s)');
+        setDiag('heard', 'fail', 'timeout — no result');
+        setDiag('matched', 'idle', '—');
+        if (state.phase === 'play' && !state.locked) setMicNote('Tap 🎤 to try again, or tap the buttons to build!', 'soft');
       }, 9000);
     } catch (e) {
       stopMic(true);
+      setDiag('listening', 'fail', 'could not start (busy?)');
       setMicNote('The microphone is busy. Try again in a second!', 'soft');
     }
   }
 
+  function handleSayTranscript(raw, alts) {
+    var m = state.mission;
+    if (!m) return { ok: false, msg: 'no mission' };
+    if (m.kind === 'order') {
+      var best = null;
+      (alts && alts.length ? alts : [raw]).forEach(function (t) {
+        var mm = matchSayIt(t);
+        if (mm && (!best || mm.phrase.length > best.match.phrase.length)) best = { match: mm, heard: t };
+      });
+      if (!best) {
+        var hintWords = (m.sayWords || []).slice(0, 4).join(', ');
+        return { ok: false, msg: 'I heard “' + raw + '”. Try a flavor, cone, cup, or topping' + (hintWords ? ' — like ' + hintWords : '') + '!' };
+      }
+      var r = applySayAction(best.match);
+      return { ok: r.ok, msg: r.ok ? ('Matched “' + best.match.phrase + '” → ' + r.msg) : ('Heard “' + best.match.phrase + '” — ' + r.msg) };
+    }
+    /* sentence / tap_picture: match against the choices */
+    var hit = matchChoiceText(raw);
+    var choices = m.choices || [];
+    if (hit && choices[hit.idx] != null) {
+      if (String(choices[hit.idx]) === String(m.answer)) {
+        var okMsg = 'Matched “' + raw + '” → correct!';
+        if (m.kind === 'sentence') handleCorrect();
+        else { applyPictureShowcase(m.answer); handleCorrect(); }
+        return { ok: true, msg: okMsg };
+      }
+      return { ok: false, msg: 'I heard “' + raw + '” → that is not the answer. Listen again and try!' };
+    }
+    return { ok: false, msg: 'I heard “' + raw + '”. ' + (m.sayTarget ? 'Try saying “' + m.sayTarget + '”.' : 'Try again!') };
+  }
+
   /* ============================================================
-     STEP 1 · PICK BUDDY, LEVEL & CUSTOMER COUNT
+     ENTRY · Play Now + Change (level & length, saved on device)
      ============================================================ */
-  function updateStartButton() {
-    var b = state.buddy ? BUDDIES[state.buddy] : null;
+  function updateEntry() {
     var lv = state.levelId ? getLevel(state.levelId) : null;
-    var sub = $('startSub');
-    var btn = $('startBtn');
-    if (!state.data) {
-      if (sub && state.dataError) sub.textContent = 'Orders are not ready yet — please refresh';
-      return;
+    var title = $('playNowTitle'), sub = $('playNowSub');
+    if (title) title.textContent = '▶ Play Now (' + shortBand(lv) + ' · ' + state.length + ')';
+    if (sub && lv) sub.textContent = lv.label + ' · ' + state.length + ' orders · ' + ((lv.missions && lv.missions.length) || 16) + ' missions';
+    var say = $('entrySay');
+    if (say) {
+      if (state.dataError) say.textContent = "Oops! We couldn't load the orders. Please refresh the page and try again.";
+      else if (!state.data) say.textContent = 'Getting the ice cream ready…';
+      else say.textContent = 'Hi! Tap Play Now and let’s make some ice cream!';
     }
-    if (b && lv) {
-      sub.textContent = b.name + ' · ' + lv.label + ' · ' + state.total + ' customer' + (state.total === 1 ? '' : 's');
-      btn.classList.add('is-ready');
-    } else if (b) {
-      sub.textContent = b.name + ' · pick a level next';
-      btn.classList.remove('is-ready');
-    } else if (lv) {
-      sub.textContent = lv.label + ' · pick a buddy next';
-      btn.classList.remove('is-ready');
-    } else {
-      sub.textContent = 'Pick a buddy and a level first';
-      btn.classList.remove('is-ready');
-    }
-  }
-  function updatePickSay() {
-    var bubble = $('pickSay');
-    if (!bubble) return;
-    var b = state.buddy ? BUDDIES[state.buddy] : null;
-    var lv = state.levelId ? getLevel(state.levelId) : null;
-    if (state.dataError) { bubble.textContent = "Oops! We couldn't load the orders. Please refresh the page and try again."; return; }
-    if (b && lv) bubble.textContent = 'Great! Tap Open Shop to welcome your first customer!';
-    else if (b) bubble.textContent = 'Hi! I am ' + b.name + '! Now pick a level for the shop.';
-    else bubble.textContent = 'Hi friend! Pick a buddy and a level, then tap Open Shop!';
-  }
-  function syncLengthButtons() {
-    qsa('.length-btn[data-length]').forEach(function (btn) {
-      var on = Number(btn.getAttribute('data-length')) === Number(state.total);
-      btn.classList.toggle('is-picked', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  function selectLength(value, opts) {
-    var n = Number(value);
-    if (allowedCounts().indexOf(n) === -1) return;
-    state.total = n;
-    state.countChosen = true;
-    syncLengthButtons();
-    updateStartButton();
-    if (!(opts && opts.silent)) playFx('tick');
-  }
-  function selectBuddy(key, opts) {
-    if (!BUDDIES[key]) return;
-    state.buddy = key;
-    qsa('.buddy[data-buddy]').forEach(function (btn) {
-      var on = btn.getAttribute('data-buddy') === key;
-      btn.classList.toggle('is-picked', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
     var pill = $('pickedPill');
-    if (pill) { pill.hidden = false; pill.textContent = 'Buddy: ' + BUDDIES[key].name; }
-    updateStartButton();
-    updatePickSay();
-    if (!(opts && opts.silent)) playFx('plop');
-  }
-  function selectLevel(id, opts) {
-    var lv = getLevel(id);
-    if (!lv) return;
-    state.levelId = id;
-    qsa('.level-card[data-level]').forEach(function (btn) {
-      var on = btn.getAttribute('data-level') === id;
-      btn.classList.toggle('is-picked', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    updateStartButton();
-    updatePickSay();
-    if (!(opts && opts.silent)) playFx('tick');
+    if (pill) pill.hidden = true;
   }
   function syncLevelCards() {
-    state.levels.forEach(function (lv, idx) {
+    state.levels.forEach(function (lv) {
       var btn = document.querySelector('.level-card[data-level="' + lv.id + '"]');
       if (!btn) return;
+      var on = lv.id === state.levelId;
+      btn.classList.toggle('is-picked', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       var label = btn.querySelector('.level-label');
       var blurb = btn.querySelector('.level-blurb');
       var icon = btn.querySelector('.level-icon');
       if (label && lv.label) label.textContent = lv.label;
-      if (blurb && typeof lv.blurb === 'string') blurb.textContent = lv.blurb;
+      if (blurb) blurb.textContent = LEVEL_BLURBS[lv.id] || 'Listen, tap & play';
       if (icon) {
-        var scoops = (lv.iconScoops || []).map(function (fid) { return flavorById(fid); }).filter(Boolean);
-        icon.innerHTML = scoops.length
-          ? scoops.map(function (f) { return scoopSVG(f); }).join('')
-          : '<span class="level-letter">' + esc((lv.icon || String(idx + 1))) + '</span>';
+        var ids = LEVEL_ICONS[lv.id] || [];
+        var scoops = ids.map(function (fid) { return flavorById(fid); }).filter(Boolean);
+        icon.innerHTML = scoops.length ? scoops.map(function (f) { return scoopSVG(f); }).join('') : '<span class="level-letter">' + esc(String(lv.label || '').charAt(0)) + '</span>';
       }
-      btn.setAttribute('aria-label', (lv.label || lv.id) + (lv.blurb ? ': ' + lv.blurb : ''));
+      var count = lv.missions ? lv.missions.length : 16;
+      btn.setAttribute('aria-label', (lv.label || lv.id) + ': ' + (LEVEL_BLURBS[lv.id] || '') + ' · ' + count + ' missions');
     });
   }
-  function onStart() {
-    if (state.phase !== 'pick') return;
+  function syncLengthButtons() {
+    qsa('.length-btn[data-length]').forEach(function (btn) {
+      var on = Number(btn.getAttribute('data-length')) === Number(state.length);
+      btn.classList.toggle('is-picked', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function selectLevel(id, opts) {
+    if (!getLevel(id)) return;
+    state.levelId = id;
+    syncLevelCards();
+    updateEntry();
+    if (!(opts && opts.silent)) { writePrefs(); playFx('tick'); }
+  }
+  function selectLength(n, opts) {
+    n = Number(n);
+    if (allowedCounts().indexOf(n) === -1) return;
+    state.length = n;
+    syncLengthButtons();
+    updateEntry();
+    if (!(opts && opts.silent)) { writePrefs(); playFx('tick'); }
+  }
+  function toggleChange(force) {
+    var panel = $('changePanel'), btn = $('changeBtn');
+    if (!panel || !btn) return;
+    var open = typeof force === 'boolean' ? force : panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      try {
+        var y = panel.getBoundingClientRect().top + window.pageYOffset - 70;
+        window.scrollTo({ top: Math.max(0, y), behavior: prefersReduced() ? 'auto' : 'smooth' });
+      } catch (e) {}
+    }
+  }
+  function onPlayNow() {
     if (!state.data) {
-      setSay($('pickSay'), state.dataError ? 'Oops! The orders did not load. Please refresh the page.' : 'One moment — still getting the orders ready!');
+      setSay($('entrySay'), state.dataError ? 'Oops! The orders did not load. Please refresh the page.' : 'One moment — still getting the orders ready!');
       return;
     }
-    if (!state.buddy) {
-      setSay($('pickSay'), 'Pick a buddy first! Tap one of the 9 friends.');
-      flash($('buddyGrid'));
-      return;
-    }
-    if (!state.levelId || !getLevel(state.levelId)) {
-      setSay($('pickSay'), 'Pick a level first! Tap one of the 4 cards.');
-      flash($('levelGrid'));
-      return;
-    }
-    startShop();
+    toggleChange(false);
+    startRound();
+  }
+  function onChangeLevel() {
+    stopMic(true);
+    clearTimeout(state.timer); state.timer = null;
+    cancelDemo();
+    cancelSpeech();
+    state.phase = 'entry';
+    state.locked = false;
+    setMicNote('', '');
+    $('play').hidden = true;
+    $('entry').hidden = false;
+    updateEntry();
+    toggleChange(true);
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   /* ============================================================
-     STEP 2 · PLAY THE ICE CREAM SHOP!
+     PLAY · round & mission rendering
      ============================================================ */
-  function buildFlavorButtons() {
+  function startRound() {
+    var level = getLevel(state.levelId);
+    if (!level) return;
+    stopMic(true);
+    cancelDemo();
+    clearTimeout(state.timer); state.timer = null;
+    cancelSpeech();
+    state.phase = 'play';
+    var n = allowedCounts().indexOf(Number(state.length)) !== -1 ? Number(state.length) : DEFAULT_LENGTH;
+    state.length = n;
+    state.total = n;
+    var offset = state.rotate[level.id] || 0;
+    var round = [];
+    for (var i = 0; i < n; i++) round.push(level.missions[(offset + i) % level.missions.length]);
+    state.rotate[level.id] = (offset + n) % level.missions.length;
+    state.missions = round;
+    state.index = 0;
+    state.happy = 0;
+    state.locked = false;
+    state.attempts = 0;
+    state.demoKinds = {};
+
+    var helper = BUDDIES[state.buddy] || BUDDIES.eggmong;
+    var hImg = $('helperImg');
+    if (hImg) { hImg.src = helper.img; hImg.alt = helper.name + ' your helper'; }
+    if ($('helperName')) $('helperName').textContent = helper.name;
+    if ($('levelPill')) $('levelPill').textContent = level.label;
+
+    buildBadges();
+    updateScore(false);
+
+    $('entry').hidden = true;
+    $('play').hidden = false;
+    renderMission();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+
+  function buildBadges() {
+    var tray = $('badgeTray');
+    if (!tray) return;
+    tray.innerHTML = '';
+    tray.classList.toggle('is-long', state.total > 10);
+    for (var i = 0; i < state.total; i++) {
+      var slot = el('span', 'badge-slot');
+      slot.setAttribute('data-badge', String(i + 1));
+      slot.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-star"/></svg>';
+      tray.appendChild(slot);
+    }
+    tray.setAttribute('aria-label', 'Happy customer badges: 0 of ' + state.total);
+  }
+  function markBadge(i) {
+    var tray = $('badgeTray');
+    if (!tray) return;
+    var slot = tray.querySelector('.badge-slot[data-badge="' + (i + 1) + '"]');
+    if (slot) slot.classList.add('is-earned');
+    tray.setAttribute('aria-label', 'Happy customer badges: ' + state.happy + ' of ' + state.total);
+  }
+  function updateScore(bump) {
+    var score = $('score');
+    if (!score) return;
+    score.innerHTML = '<span class="score-star" aria-hidden="true">★</span> ' + state.happy + ' / ' + state.total + ' happy';
+    if (bump) {
+      score.classList.remove('bump');
+      void score.offsetWidth;
+      score.classList.add('bump');
+    }
+  }
+
+  function resetBuild() {
+    state.built = { container: null, scoops: [], topping: null };
+    state.lastScoopCount = 0;
+  }
+  /* Showcase geometry (px) — keep in sync with style.css */
+  var GEO = { coneTop: 151, cupTop: 103, scoopH: 89, step: 34, rim: 28, toppingOverlap: 36 };
+
+  function buildContainerButtons(list) {
+    var row = $('containerRow');
+    row.innerHTML = '';
+    list.forEach(function (cid) {
+      var c = containerById(cid) || { id: cid, name: cap(cid) };
+      var btn = el('button', 'pick-btn container-btn');
+      btn.type = 'button';
+      btn.setAttribute('data-container', c.id);
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', c.name);
+      btn.innerHTML =
+        '<span class="pb-ic" aria-hidden="true">' + containerSVG(c.id) + '</span>' +
+        '<span class="pb-label">' + esc(c.name) + '</span>' +
+        '<span class="pb-check" aria-hidden="true">' + CHECK_HTML + '</span>';
+      btn.addEventListener('click', function () { onContainerTap(c.id); });
+      row.appendChild(btn);
+    });
+  }
+  function buildFlavorButtons(list) {
     var grid = $('flavorGrid');
     grid.innerHTML = '';
-    state.data.flavors.forEach(function (f) {
+    list.forEach(function (fid) {
+      var f = flavorById(fid);
+      if (!f) return;
       var parts = f.name.split(' ');
       var p2 = parts.length > 1 ? parts[parts.length - 1] : f.name;
       var p1 = parts.length > 1 ? parts.slice(0, -1).join(' ') : '';
@@ -788,27 +1210,11 @@
       grid.appendChild(btn);
     });
   }
-  function buildContainerButtons() {
-    var row = $('containerRow');
-    row.innerHTML = '';
-    state.data.containers.forEach(function (c) {
-      var btn = el('button', 'pick-btn container-btn');
-      btn.type = 'button';
-      btn.setAttribute('data-container', c.id);
-      btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('aria-label', c.name);
-      btn.innerHTML =
-        '<span class="pb-ic" aria-hidden="true">' + containerSVG(c.id) + '</span>' +
-        '<span class="pb-label">' + esc(c.name) + '</span>' +
-        '<span class="pb-check" aria-hidden="true">' + CHECK_HTML + '</span>';
-      btn.addEventListener('click', function () { onContainerTap(c.id); });
-      row.appendChild(btn);
-    });
-  }
-  function buildToppingButtons() {
+  function buildToppingButtons(list) {
     var row = $('toppingRow');
     row.innerHTML = '';
-    state.data.toppings.forEach(function (t) {
+    list.forEach(function (tid) {
+      var t = toppingById(tid) || { id: tid, name: cap(tid) };
       var btn = el('button', 'pick-btn topping-btn');
       btn.type = 'button';
       btn.setAttribute('data-topping', t.id);
@@ -822,14 +1228,194 @@
       row.appendChild(btn);
     });
   }
-
-  /* Showcase geometry (px) — keep in sync with style.css:
-     .stack-base width:130px  .stack-scoop width:98px  .stack-topping width:44px */
-  var GEO = { coneTop: 151, cupTop: 103, scoopH: 89, step: 34, rim: 28, toppingOverlap: 36 };
-  function resetBuild() {
-    state.built = { container: null, scoops: [], topping: null };
-    state.lastScoopCount = 0;
+  function buildPictureButtons(m) {
+    var grid = $('pictureGrid');
+    grid.innerHTML = '';
+    (m.choices || []).forEach(function (val, i) {
+      var btn = el('button', 'picture-btn');
+      btn.type = 'button';
+      btn.setAttribute('data-choice', String(val));
+      btn.setAttribute('data-idx', String(i));
+      var label = (m.choiceLabels && m.choiceLabels[i]) ? m.choiceLabels[i] : String(val);
+      btn.setAttribute('aria-label', label);
+      var art;
+      if (m.choiceType === 'container') art = containerSVG(String(val));
+      else art = scoopSVG(flavorById(String(val)) || { id: String(val), color: '#FF8FB8', shade: '#D95E8C' });
+      btn.innerHTML = '<span class="pic-ic" aria-hidden="true" style="display:block;width:100%">' + art + '</span>';
+      btn.addEventListener('click', function () { onPictureTap(String(val), btn); });
+      grid.appendChild(btn);
+    });
   }
+  function buildSentenceButtons(m) {
+    var grid = $('sentenceGrid');
+    grid.innerHTML = '';
+    (m.choices || []).forEach(function (choice, i) {
+      var btn = el('button', 'sentence-btn');
+      btn.type = 'button';
+      btn.setAttribute('data-choice', String(choice));
+      btn.setAttribute('data-idx', String(i));
+      btn.innerHTML = '<span class="sb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5 H20 V16 H11 L6 20 V16 H4 Z" fill="#FFE9A8" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/></svg></span>' +
+        '<span class="sb-text">' + esc(choice) + '</span>';
+      btn.addEventListener('click', function () { onSentenceTap(String(choice), btn); });
+      grid.appendChild(btn);
+    });
+  }
+
+  function ticketHTML(order) {
+    var chips = [];
+    if (order.container) {
+      chips.push('<span class="tk is-container">' + containerSVG(order.container) + '<span>' + cap(order.container) + '</span></span>');
+    }
+    order.scoops.forEach(function (fid, i) {
+      var f = flavorById(fid);
+      if (!f) return;
+      chips.push('<span class="tk">' + scoopSVG(f) + '<span>' + esc(f.short) + '</span>' +
+        (order.scoops.length > 1 ? '<span class="tk-num" aria-hidden="true">' + (i + 1) + '</span>' : '') + '</span>');
+    });
+    if (order.topping === 'none') {
+      chips.push('<span class="tk is-topping is-none">' + toppingSVG('none') + '<span>no topping</span></span>');
+    } else if (order.topping) {
+      var t = toppingById(order.topping);
+      chips.push('<span class="tk is-topping">' + toppingSVG(order.topping) + '<span>' + esc((t ? t.name : order.topping).toLowerCase()) + '</span></span>');
+    }
+    return chips.join('');
+  }
+  function renderTicket(order) {
+    var box = $('orderTicket');
+    if (!box) return;
+    if (!order) { box.innerHTML = ''; box.setAttribute('aria-label', 'Order picture'); return; }
+    box.innerHTML = ticketHTML(order);
+    var bits = [];
+    if (order.container) bits.push('in a ' + order.container);
+    order.scoops.forEach(function (fid, i) {
+      var f = flavorById(fid);
+      bits.push((order.scoops.length > 1 ? 'scoop ' + (i + 1) + ' ' : 'one ') + (f ? f.name : fid));
+    });
+    if (order.topping === 'none') bits.push('no topping');
+    else if (order.topping) bits.push(toppingPhrase(order.topping));
+    box.setAttribute('aria-label', 'Order picture: ' + bits.join(', '));
+  }
+
+  function customerBuddy(m) {
+    var key = m && m.demo && m.demo.buddy ? String(m.demo.buddy).toLowerCase() : '';
+    return BUDDIES[key] ? { key: key, b: BUDDIES[key] } : { key: 'bemong', b: BUDDIES.bemong };
+  }
+
+  function showMission() {
+    var m = state.mission;
+    if (!m) return;
+    var kind = m.kind;
+    var lv = getLevel(state.levelId);
+    var cb = customerBuddy(m);
+
+    stopMic(true);
+    cancelDemo();
+    hideHint();
+    setMicNote('', '');
+    diagReset();
+    toggleDiag(false);
+    resetBuild();
+    state.locked = false;
+    state.attempts = 0;
+    var cheerEl = $('cheerLine');
+    if (cheerEl) cheerEl.hidden = true;
+    if ($('serveRow')) $('serveRow').classList.remove('is-locked');
+
+    /* HUD */
+    if ($('extBadge')) $('extBadge').hidden = !m.extension;
+    if ($('levelPill')) $('levelPill').textContent = lv ? lv.label : '';
+    var unitWord = kind === 'order' ? 'Order' : (kind === 'sentence' ? 'Question' : 'Order');
+    $('shopSub').textContent = unitWord + ' ' + (state.index + 1) + ' of ' + state.total + ' · No timers · Take your time!';
+
+    /* pill */
+    var img = $('customerImg');
+    img.src = cb.b.img; img.alt = cb.b.name + ', your customer'; img.width = cb.b.w; img.height = cb.b.h;
+    var pill = document.getElementById('missionPill');
+    restartAnim(pill);
+    var labelEl = $('missionLabel'), textEl = $('missionText');
+    if (m.screenText === false) {
+      labelEl.textContent = '';
+      textEl.textContent = '🔊';
+      textEl.style.fontSize = '22px';
+      textEl.setAttribute('aria-label', 'Listen');
+    } else {
+      textEl.style.fontSize = '';
+      labelEl.textContent = kind === 'order' ? ('Order ' + (state.index + 1) + ':') : ('Question ' + (state.index + 1) + ':');
+      textEl.textContent = (kind === 'order' ? '“' + m.prompt + '”' : m.prompt);
+    }
+    renderTicket(kind === 'order' ? m.order : null);
+
+    /* clue card */
+    var clue = $('clueCard');
+    if (clue) {
+      if (m.clueCard) { clue.hidden = false; clue.textContent = 'Clue: ' + String(m.clueCard).replace(/\s+/g, ' ').trim(); }
+      else { clue.hidden = true; clue.textContent = ''; }
+    }
+
+    /* cards */
+    var isOrder = kind === 'order';
+    var isPicture = kind === 'tap_picture';
+    var isSentence = kind === 'sentence';
+    $('builderCard').hidden = !isOrder;
+    $('pictureCard').hidden = !isPicture;
+    $('sentenceCard').hidden = !isSentence;
+    $('showcaseCenter').hidden = isSentence;
+
+    if (isOrder) {
+      var cp = m.choicePool || {};
+      var contList = cp.container || [];
+      var scoopList = cp.scoops || [];
+      var topList = cp.topping || [];
+      $('containerStep').hidden = contList.length === 0;
+      buildContainerButtons(contList);
+      buildFlavorButtons(scoopList);
+      $('toppingLabel').hidden = topList.length === 0;
+      $('toppingRow').hidden = topList.length === 0;
+      buildToppingButtons(topList);
+      var scHint = $('showcaseHint');
+      if (scHint) scHint.textContent = 'Tap a scoop below!';
+    } else if (isPicture) {
+      buildPictureButtons(m);
+      var scHint2 = $('showcaseHint');
+      if (scHint2) scHint2.textContent = 'Tap the right picture!';
+    } else if (isSentence) {
+      buildSentenceButtons(m);
+    }
+    renderBuild(false);
+
+    /* demo banner */
+    var db = $('demoBanner');
+    if (db) {
+      db.hidden = !(m.demo && m.demo.line);
+      var dimg = $('demoBuddyImg');
+      if (dimg) { dimg.src = cb.b.img; dimg.alt = cb.b.name; dimg.width = cb.b.w; dimg.height = cb.b.h; }
+      var dt = $('demoText');
+      if (dt) {
+        var dline = (m.demo && m.demo.line) ? String(m.demo.line) : '';
+        dt.textContent = dline.replace(/^watch me!?\s*/i, '');
+      }
+    }
+
+    /* auto read the mission prompt / speech */
+    setTimeout(function () {
+      if (state.phase === 'play' && state.mission === m && !state.locked && !state.muted) readAloud(m.speech || m.prompt || '');
+    }, 320);
+
+    /* auto demo: first mission of a round, every BABY mission, or the first time a kind appears */
+    var autoDemo = false;
+    if (m.demo && m.demo.steps && m.demo.steps.length) {
+      if (state.index === 0 || state.levelId === 'baby_2_4') autoDemo = true;
+      else if (!state.demoKinds[kind]) autoDemo = true;
+    }
+    state.demoKinds[kind] = true;
+    if (autoDemo) setTimeout(function () {
+      if (state.phase === 'play' && state.mission === m && !state.locked) runDemo();
+    }, 650);
+
+    var sr = $('srStatus');
+    if (sr) sr.textContent = (kind === 'order' ? 'Order ' : 'Question ') + (state.index + 1) + ' of ' + state.total + ': ' + (m.prompt || m.speech || '');
+  }
+
   function renderBuild(animateNew) {
     var built = state.built;
     qsa('#containerRow .pick-btn').forEach(function (btn) {
@@ -887,11 +1473,10 @@
     var scHint = $('showcaseHint');
     if (scHint) scHint.hidden = built.scoops.length > 0;
 
-    var lv = getLevel(state.levelId);
-    var containerNeeded = !!(lv && lv.rules && lv.rules.container);
+    var m = state.mission;
     var parts = [];
     if (built.container) parts.push(containerById(built.container).name);
-    else parts.push(containerNeeded ? 'No container yet' : 'Cone or cup (any)');
+    else parts.push('No container yet');
     if (built.scoops.length) {
       var names = built.scoops.map(function (fid) { var f = flavorById(fid); return f ? f.name : fid; });
       parts.push(built.scoops.length + (built.scoops.length === 1 ? ' scoop' : ' scoops') + ': ' + names.join(' \u2192 '));
@@ -919,8 +1504,11 @@
     var sr = $('srStatus'); if (sr) sr.textContent = text;
   }
 
+  /* ---------- taps on the order builder ---------- */
   function onContainerTap(id) {
-    if (state.phase !== 'shop' || state.locked) return;
+    if (state.phase !== 'play' || state.locked) return;
+    cancelDemo();
+    if (!poolAllows('container', id)) return;
     state.built.container = id;
     playFx('tick');
     hideHint();
@@ -928,7 +1516,9 @@
     renderBuild(false);
   }
   function onFlavorTap(id) {
-    if (state.phase !== 'shop' || state.locked) return;
+    if (state.phase !== 'play' || state.locked) return;
+    cancelDemo();
+    if (!poolAllows('flavor', id)) return;
     if (state.built.scoops.length >= MAX_SCOOPS) {
       playFx('boop');
       showHint('That is the tallest stack! Three scoops is the limit here. Tap Serve! or Clear.');
@@ -942,7 +1532,9 @@
     renderBuild(true);
   }
   function onToppingTap(id) {
-    if (state.phase !== 'shop' || state.locked) return;
+    if (state.phase !== 'play' || state.locked) return;
+    cancelDemo();
+    if (!poolAllows('topping', id)) return;
     state.built.topping = id;
     playFx('tick');
     hideHint();
@@ -950,7 +1542,8 @@
     renderBuild(false);
   }
   function onClear() {
-    if (state.phase !== 'shop' || state.locked) return;
+    if (state.phase !== 'play' || state.locked) return;
+    cancelDemo();
     resetBuild();
     hideHint();
     setMicNote('', '');
@@ -958,7 +1551,7 @@
     renderBuild(false);
   }
 
-  /* ---------- order checking: gentle, exact hints ---------- */
+  /* ---------- order checking: gentle, exact hints (same as v2) ---------- */
   function missingFlavors(exp, have) {
     var pool = have.slice();
     return exp.filter(function (f) {
@@ -986,7 +1579,6 @@
   function checkOrder(order, built) {
     var exp = order.scoops, have = built.scoops;
 
-    /* container — only when the order names one (KIDS, EXPLORER) */
     if (order.container) {
       if (!built.container) {
         return fail('container', order.container, 'The order comes in a ' + order.container + '. Pick ' + cap(order.container) + ' first!');
@@ -997,7 +1589,6 @@
     }
 
     if (order.orderMatters) {
-      /* exact stacking order (JUNIOR, EXPLORER) */
       if (have.length === 0) {
         var first = flavorById(exp[0]);
         return fail('flavor', first.id, 'Let\'s build it! This order has ' + numberWord(exp.length) + ' scoops. First comes ' + first.short + ' (' + first.name + '). Tap ' + first.name + '!');
@@ -1018,7 +1609,6 @@
         return fail('clear', null, 'That is too many scoops! This order has ' + numberWord(exp.length) + ' scoops. Tap Clear to rebuild.');
       }
     } else {
-      /* scoops in any order (BABY 1 scoop, KIDS 2 scoops) */
       if (have.length === 0) {
         var f0 = flavorById(exp[0]);
         if (exp.length === 1) {
@@ -1052,7 +1642,6 @@
       }
     }
 
-    /* topping — only when the order names one (KIDS, JUNIOR, EXPLORER) */
     if (order.topping) {
       if (order.topping === 'none') {
         if (built.topping && built.topping !== 'none') {
@@ -1087,6 +1676,13 @@
     steps.push('Tap Serve!');
     return steps.join(' \u2192 ') + '.';
   }
+  function findChoiceButton(value) {
+    var btns = qsa('#pictureGrid .picture-btn, #sentenceGrid .sentence-btn');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-choice') === String(value)) return btns[i];
+    }
+    return null;
+  }
   function flashFocus(focus) {
     if (!focus) return;
     var target = null;
@@ -1094,208 +1690,233 @@
     else if (focus.type === 'flavor') target = document.querySelector('#flavorGrid .flavor-btn[data-flavor="' + focus.id + '"]');
     else if (focus.type === 'topping') target = document.querySelector('#toppingRow .topping-btn[data-topping="' + focus.id + '"]');
     else if (focus.type === 'clear') target = $('clearBtn');
+    else if (focus.type === 'choice') target = findChoiceButton(focus.id);
     if (!target) return;
     flash(target);
     try { target.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' }); } catch (e) {}
   }
+  function nextFocus(m) {
+    if (!m) return null;
+    if (m.kind === 'order') {
+      var cp = m.choicePool || {}, o = m.order, b = state.built;
+      if ((cp.container || []).length && o.container && b.container !== o.container) return { type: 'container', id: o.container };
+      if (b.scoops.length < o.scoops.length) {
+        var want;
+        if (o.orderMatters) want = o.scoops[b.scoops.length];
+        else { var miss = missingFlavors(o.scoops, b.scoops); want = miss[0]; }
+        if (want) return { type: 'flavor', id: want };
+      }
+      if (o.topping && b.topping !== o.topping) {
+        return { type: 'topping', id: o.topping };
+      }
+      return { type: 'choice', id: '__serve__' };
+    }
+    return { type: 'choice', id: m.answer };
+  }
 
-  function onServe() {
-    if (state.phase !== 'shop' || state.locked) return;
-    var order = state.orders[state.index];
-    if (!order) return;
+  function onServe(fromMic) {
+    if (state.phase !== 'play' || state.locked) return;
+    var m = state.mission;
+    if (!m || m.kind !== 'order') return;
+    cancelDemo();
     stopMic(true);
     setMicNote('', '');
-    var res = checkOrder(order, state.built);
+    var res = checkOrder(m.order, state.built);
     if (res.ok) { handleCorrect(); return; }
     state.attempts += 1;
     playFx('boop');
     var text = res.hint;
-    if (state.attempts >= 3) text += ' Let\'s build it together: ' + stepsText(order);
+    if (state.attempts >= 3) text += ' Let\'s build it together: ' + stepsText(m.order);
     showHint(text);
     speak(text);
-    flashFocus(res.focus);
+    if (res.focus && res.focus.type === 'choice') flash($('serveBtn'));
+    else flashFocus(res.focus);
   }
 
-  /* ---------- customer flow ---------- */
-  function ticketHTML(order) {
-    var chips = [];
-    if (order.container) {
-      chips.push('<span class="tk is-container">' + containerSVG(order.container) + '<span>' + cap(order.container) + '</span></span>');
-    }
-    order.scoops.forEach(function (fid, i) {
-      var f = flavorById(fid);
-      if (!f) return;
-      chips.push('<span class="tk">' + scoopSVG(f) + '<span>' + esc(f.short) + '</span>' +
-        (order.scoops.length > 1 ? '<span class="tk-num" aria-hidden="true">' + (i + 1) + '</span>' : '') + '</span>');
-    });
-    if (order.topping === 'none') {
-      chips.push('<span class="tk is-topping is-none">' + toppingSVG('none') + '<span>no topping</span></span>');
-    } else if (order.topping) {
-      var t = toppingById(order.topping);
-      chips.push('<span class="tk is-topping">' + toppingSVG(order.topping) + '<span>' + esc((t ? t.name : order.topping).toLowerCase()) + '</span></span>');
-    }
-    return chips.join('');
-  }
-  function renderTicket(order) {
-    var box = $('orderTicket');
-    if (!box) return;
-    box.innerHTML = ticketHTML(order);
-    var bits = [];
-    if (order.container) bits.push('in a ' + order.container);
-    order.scoops.forEach(function (fid, i) {
-      var f = flavorById(fid);
-      bits.push((order.scoops.length > 1 ? 'scoop ' + (i + 1) + ' ' : 'one ') + (f ? f.name : fid));
-    });
-    if (order.topping === 'none') bits.push('no topping');
-    else if (order.topping) bits.push(toppingPhrase(order.topping));
-    box.setAttribute('aria-label', 'Order picture: ' + bits.join(', '));
-  }
-  function updateScore(bump) {
-    var score = $('score');
-    if (!score) return;
-    score.innerHTML = '<span class="score-star" aria-hidden="true">\u2605</span> ' + state.happy + ' / ' + state.total + ' happy';
-    if (bump) {
-      score.classList.remove('bump');
-      void score.offsetWidth;
-      score.classList.add('bump');
+  /* ---------- picture / sentence mission taps ---------- */
+  function applyPictureShowcase(value) {
+    var m = state.mission;
+    if (!m) return;
+    if (m.choiceType === 'container') {
+      state.built.container = String(value);
+      renderBuild(false);
+    } else {
+      state.built.scoops = [String(value)];
+      renderBuild(true);
     }
   }
-  function buildBadges() {
-    var tray = $('badgeTray');
-    if (!tray) return;
-    tray.innerHTML = '';
-    for (var i = 0; i < state.total; i++) {
-      var slot = el('span', 'badge-slot');
-      slot.setAttribute('data-badge', String(i + 1));
-      slot.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-star"/></svg>';
-      tray.appendChild(slot);
+  function wrongChoice(btn, m) {
+    state.attempts += 1;
+    playFx('boop');
+    if (btn) {
+      btn.classList.remove('is-wrong');
+      void btn.offsetWidth;
+      btn.classList.add('is-wrong');
+      setTimeout(function () { btn.classList.remove('is-wrong'); }, 520);
     }
-    tray.setAttribute('aria-label', 'Happy customer badges: 0 of ' + state.total);
+    var h = m.hint || 'Listen again and try another one!';
+    showHint(h);
+    speak(h);
+    if (state.attempts >= 2) flashFocus(nextFocus(m));
   }
-  function markBadge(i) {
-    var tray = $('badgeTray');
-    if (!tray) return;
-    var slot = tray.querySelector('.badge-slot[data-badge="' + (i + 1) + '"]');
-    if (slot) slot.classList.add('is-earned');
-    tray.setAttribute('aria-label', 'Happy customer badges: ' + state.happy + ' of ' + state.total);
+  function onPictureTap(value, btn) {
+    if (state.phase !== 'play' || state.locked) return;
+    var m = state.mission;
+    if (!m) return;
+    cancelDemo();
+    if (String(value) === String(m.answer)) {
+      applyPictureShowcase(value);
+      handleCorrect();
+    } else {
+      wrongChoice(btn, m);
+    }
   }
-  function renderCustomer() {
-    var order = state.orders[state.index];
-    if (!order) return;
+  function onSentenceTap(value, btn) {
+    if (state.phase !== 'play' || state.locked) return;
+    var m = state.mission;
+    if (!m) return;
+    cancelDemo();
+    if (String(value) === String(m.answer)) handleCorrect();
+    else wrongChoice(btn, m);
+  }
+
+  /* ---------- character demo (glows the right controls in order) ---------- */
+  function cancelDemo() {
+    state.demoToken += 1;
+    state.demoActive = false;
+    qsa('.demo-glow').forEach(function (n) { n.classList.remove('demo-glow'); });
+  }
+  function demoNodeFor(step) {
+    var m = state.mission;
+    if (!m || !step) return null;
+    var parts = String(step).split(':');
+    if (parts[0] !== 'tap') return null;
+    if (parts[1] === 'serve') return $('serveBtn');
+    if (m.kind === 'tap_picture') {
+      var val = parts[parts.length - 1];
+      return findChoiceButton(val);
+    }
+    if (m.kind === 'sentence') {
+      if (parts[1] === 'sentence') return findChoiceButton(m.answer);
+      return findChoiceButton(parts.slice(1).join(':'));
+    }
+    if (parts[1] === 'container') return document.querySelector('#containerRow .pick-btn[data-container="' + parts[2] + '"]');
+    if (parts[1] === 'scoop') return document.querySelector('#flavorGrid .flavor-btn[data-flavor="' + parts[2] + '"]');
+    if (parts[1] === 'topping') return document.querySelector('#toppingRow .topping-btn[data-topping="' + parts[2] + '"]');
+    return null;
+  }
+  function runDemo() {
+    var m = state.mission;
+    if (!m || state.phase !== 'play' || state.locked) return;
+    cancelDemo();
+    var token = state.demoToken;
+    var steps = (m.demo && m.demo.steps) || [];
+    if (!steps.length) return;
+    state.demoActive = true;
+    if (m.demo && m.demo.line && !state.muted) speak(m.demo.line);
+    var i = 0;
+    function tick() {
+      if (token !== state.demoToken || state.phase !== 'play' || state.locked) return;
+      if (i >= steps.length) { state.demoActive = false; return; }
+      var node = demoNodeFor(steps[i]);
+      if (node) {
+        node.classList.remove('demo-glow');
+        void node.offsetWidth;
+        node.classList.add('demo-glow');
+        setTimeout(function () { if (node) node.classList.remove('demo-glow'); }, 720);
+      }
+      i += 1;
+      setTimeout(tick, 620);
+    }
+    setTimeout(tick, 200);
+  }
+  function onDemoAgain() {
+    if (state.phase !== 'play' || state.locked) return;
+    runDemo();
+  }
+
+  /* ---------- mic / hint / hear / mute ---------- */
+  function onHear() {
+    if (state.phase !== 'play') return;
+    var m = state.mission;
+    if (!m) return;
+    if (state.muted) {
+      setMicNote('Sound is off. Tap Sound On to hear the order!', 'soft');
+      flash($('muteBtn'));
+      return;
+    }
+    cancelDemo();
     stopMic(true);
-    hideHint();
-    setMicNote('', '');
-    state.locked = false;
-    state.attempts = 0;
-    var row = document.querySelector('.serve-row');
-    if (row) row.classList.remove('is-locked');
-
-    var ck = state.customers[state.index] || 'bemong';
-    var cb = BUDDIES[ck] || BUDDIES.bemong;
-    var img = $('customerImg');
-    img.src = cb.img; img.alt = cb.name + ', a happy customer'; img.width = cb.w; img.height = cb.h;
-    $('customerName').textContent = cb.name;
-    var pic = document.querySelector('.op-avatar'); restartAnim(pic);
-    var pill = document.querySelector('.order-pill'); restartAnim(pill);
-
-    $('customerName').textContent = cb.name;
-    $('orderNum').textContent = String(state.index + 1);
-    var line = $('orderText');
-    line.textContent = '\u201C' + order.say + '\u201D';
-    renderTicket(order);
-
-    var cheer = $('cheerLine');
-    cheer.hidden = true;
-    cheer.textContent = CHEER;
-
-    resetBuild();
-    renderBuild(false);
-    updateScore(false);
-    $('shopSub').textContent = 'Customer ' + (state.index + 1) + ' of ' + state.total + ' \u00B7 No timers \u00B7 Take your time!';
-    var sr = $('srStatus');
-    if (sr) sr.textContent = 'Customer ' + (state.index + 1) + ' of ' + state.total + ' says: ' + order.say;
-
-    setTimeout(function () {
-      if (state.phase === 'shop' && !state.locked) readAloud(order.say);
-    }, 260);
+    readAloud(m.speech || m.prompt || '');
   }
-  function startShop() {
-    var level = getLevel(state.levelId);
-    if (!level) return;
-    stopMic(true);
-    clearTimeout(state.timer); state.timer = null;
-    cancelSpeech();
-    state.phase = 'shop';
-    var n = allowedCounts().indexOf(Number(state.total)) !== -1 ? Number(state.total) : defaultCount();
-    state.total = n;
-    var offset = state.rotate[level.id] || 0;
-    var round = [];
-    for (var i = 0; i < n; i++) round.push(level.orders[(offset + i) % level.orders.length]);
-    state.rotate[level.id] = (offset + n) % level.orders.length;
-    state.orders = round;
-
-    /* customers: EGGMONG friends other than your helper buddy */
-    var pool = BUDDY_ORDER.filter(function (k) { return k !== state.buddy; });
-    var customers = [];
-    for (var c = 0; c < n; c++) customers.push(pool[(state.customerOffset + c) % pool.length]);
-    state.customerOffset = (state.customerOffset + n) % pool.length;
-    state.customers = customers;
-
-    state.index = 0;
-    state.happy = 0;
-    state.locked = false;
-    state.attempts = 0;
-
-    var helper = BUDDIES[state.buddy] || BUDDIES.eggmong;
-    var hImg = $('helperImg');
-    hImg.src = helper.img; hImg.alt = helper.name + ' your helper';
-    $('helperName').textContent = helper.name;
-
-    $('levelPill').textContent = level.label;
-    buildBadges();
-    updateScore(false);
-
-    $('pick').hidden = true;
-    $('shop').hidden = false;
-    renderCustomer();
-    try { window.scrollTo(0, 0); } catch (e) {}
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+  function onHint() {
+    if (state.phase !== 'play' || state.locked) return;
+    var m = state.mission;
+    if (!m) return;
+    cancelDemo();
+    var text = m.hint || 'Tap Hear it and listen again!';
+    if (m.kind === 'order' && state.attempts >= 1) text += ' ' + stepsText(m.order);
+    showHint(text);
+    if (!state.muted) speak(m.hint || text);
+    var f = nextFocus(m);
+    if (f && f.id === '__serve__') flash($('serveBtn'));
+    else flashFocus(f);
+  }
+  function onMuteToggle() {
+    state.muted = !state.muted;
+    var btn = $('muteBtn');
+    btn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+    btn.setAttribute('aria-label', state.muted ? 'Muted. Tap to turn sound on.' : 'Sound on. Tap to mute.');
+    $('muteLabel').textContent = state.muted ? 'Muted' : 'Sound On';
+    if (state.muted) {
+      cancelSpeech();
+      stopMic(true);
+    } else {
+      playFx('tick');
+      if (state.phase === 'play' && state.mission && !state.locked) readAloud(state.mission.speech || state.mission.prompt || '');
+    }
   }
 
-  function handleWrong(res) {
-    /* (handled inside onServe; kept for clarity) */
-  }
+  /* ---------- correct → cheer → next ---------- */
   function handleCorrect() {
     if (state.locked) return;
     state.locked = true;
     state.attempts = 0;
-    var row = document.querySelector('.serve-row');
-    if (row) row.classList.add('is-locked');
+    cancelDemo();
+    stopMic(true);
+    if ($('serveRow')) $('serveRow').classList.add('is-locked');
     hideHint();
     playFx('chime');
     popConfetti(30);
+    var m = state.mission;
+    var cheerText = (m && m.kind === 'sentence') ? 'Great job! That is right!' : CHEER;
     var cheer = $('cheerLine');
-    cheer.textContent = CHEER;
+    cheer.textContent = cheerText;
     cheer.hidden = false;
     restartAnim(cheer);
     state.happy += 1;
     markBadge(state.index);
     updateScore(true);
-    speak(CHEER);
-    var sr = $('srStatus'); if (sr) sr.textContent = CHEER + ' Customer ' + (state.index + 1) + ' of ' + state.total + ' is happy!';
+    speak(cheerText);
+    var sr = $('srStatus'); if (sr) sr.textContent = cheerText + ' ' + (state.index + 1) + ' of ' + state.total + ' done!';
     clearTimeout(state.timer);
-    state.timer = setTimeout(nextCustomer, 1750);
+    state.timer = setTimeout(nextMission, 1750);
   }
-  function nextCustomer() {
+  function nextMission() {
     state.timer = null;
-    if (state.index + 1 >= state.total) { finishShop(); return; }
+    if (state.index + 1 >= state.total) { finishRound(); return; }
     state.index += 1;
-    renderCustomer();
+    renderMission();
   }
-  function finishShop() {
+  function renderMission() {
+    state.mission = state.missions[state.index] || null;
+    if (!state.mission) { finishRound(); return; }
+    showMission();
+  }
+  function finishRound() {
     state.phase = 'done';
     stopMic(true);
+    cancelDemo();
     setMicNote('', '');
     openCelebration();
   }
@@ -1323,9 +1944,8 @@
   }
 
   /* ============================================================
-     STEP 3 · ICE CREAM CHEF! FINISH MODAL
+     CELEBRATION · Ice Cream Chef!
      ============================================================ */
-  var lastFocus = null;
   function updateWorkbookCard(level) {
     var card = $('workbookCard');
     if (!card || !level) return;
@@ -1362,9 +1982,17 @@
     nextBtn.setAttribute('data-next-level', next.level.id);
     nextBtn.textContent = 'Try Next Level';
     nextBtn.setAttribute('aria-label', 'Try next level: ' + next.level.label);
+    var easier = getEasierLevel(level.id);
+    var eBtn = $('easierLevelBtn');
+    if (eBtn) {
+      eBtn.hidden = !easier;
+      if (easier) {
+        eBtn.setAttribute('data-easier-level', easier.id);
+        eBtn.setAttribute('aria-label', 'Try easier level: ' + easier.label);
+      }
+    }
     updateWorkbookCard(level);
     popConfetti(48);
-    lastFocus = document.activeElement;
     $('celebration').hidden = false;
     document.body.classList.add('modal-open');
     playFx('fanfare');
@@ -1382,160 +2010,196 @@
   }
   function onPlayAgain() {
     closeCelebration();
-    startShop();
+    startRound();
   }
   function onNextLevel() {
     closeCelebration();
     var next = getNextLevel(state.levelId);
     state.levelId = next.level.id;
-    selectLevel(next.level.id, { silent: true });
-    startShop();
+    writePrefs();
+    syncLevelCards();
+    updateEntry();
+    startRound();
   }
-  function onChangeLevel() {
-    stopMic(true);
-    clearTimeout(state.timer); state.timer = null;
-    cancelSpeech();
-    state.phase = 'pick';
-    state.locked = false;
-    setMicNote('', '');
-    $('shop').hidden = true;
-    $('pick').hidden = false;
-    updateStartButton();
-    setSay($('pickSay'), 'Pick a new level, then tap Open Shop!');
-    var grid = $('levelGrid');
-    try {
-      var y = grid.getBoundingClientRect().top + window.pageYOffset - 10;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-    } catch (e) {}
-    var cur = document.querySelector('.level-card[data-level="' + state.levelId + '"]');
-    if (cur) setTimeout(function () { try { cur.focus({ preventScroll: true }); } catch (e) { cur.focus(); } }, 40);
-  }
-  function onMuteToggle() {
-    state.muted = !state.muted;
-    var btn = $('muteBtn');
-    btn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
-    btn.setAttribute('aria-label', state.muted ? 'Muted. Tap to turn sound on.' : 'Sound on. Tap to mute.');
-    $('muteLabel').textContent = state.muted ? 'Muted' : 'Sound On';
-    if (state.muted) {
-      cancelSpeech();
-      stopMic(true);
-    } else {
-      playFx('tick');
-      if (state.phase === 'shop' && state.orders[state.index] && !state.locked) readAloud(state.orders[state.index].say);
-    }
-  }
-  function onHear() {
-    if (state.phase !== 'shop') return;
-    if (state.muted) {
-      setMicNote('Sound is off. Tap Sound On to hear the order!', 'soft');
-      flash($('muteBtn'));
-      return;
-    }
-    stopMic(true);
-    var order = state.orders[state.index];
-    if (order) readAloud(order.say);
+  function onEasierLevel() {
+    var easier = getEasierLevel(state.levelId);
+    if (!easier) return;
+    closeCelebration();
+    state.levelId = easier.id;
+    writePrefs();
+    syncLevelCards();
+    updateEntry();
+    startRound();
   }
 
   /* ============================================================
      INIT
      ============================================================ */
-  function loadData(presetLevelId) {
-    fetch(DATA_URL, { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        if (!validateData(data)) throw new Error('Invalid order data');
-        state.data = data;
-        state.levels = data.levels;
-        if (!state.countChosen || allowedCounts().indexOf(Number(state.total)) === -1) state.total = defaultCount();
-        syncLengthButtons();
-        syncLevelCards();
-        buildFlavorButtons();
-        buildContainerButtons();
-        buildToppingButtons();
-        var want = presetLevelId && getLevel(presetLevelId) ? presetLevelId
-          : (data.defaultLevel && getLevel(data.defaultLevel) ? data.defaultLevel : data.levels[0].id);
-        selectLevel(want, { silent: true });
-        updateStartButton();
-        updatePickSay();
-        renderBuild(false);
-      })
-      .catch(function (err) {
-        state.dataError = true;
-        try { console.warn('[IceCreamShop] Could not load orders.json:', err && err.message); } catch (e) {}
-        setSay($('pickSay'), "Oops! We couldn't load the orders. Please refresh the page and try again.");
-        $('startSub').textContent = 'Orders are not ready yet';
-      });
+  function fetchJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + url);
+      return res.json();
+    });
+  }
+  function loadData() {
+    Promise.all([
+      fetchJson(DATA_URL),
+      fetchJson(META_URL).catch(function () { return null; })
+    ]).then(function (pair) {
+      var data = pair[0], meta = pair[1];
+      if (!validateData(data)) throw new Error('Invalid mission pack');
+      state.data = data;
+      state.levels = data.levels;
+      if (meta && Array.isArray(meta.flavors) && meta.flavors.length >= 7 && Array.isArray(meta.containers) && Array.isArray(meta.toppings)) {
+        state.meta = { flavors: meta.flavors, containers: meta.containers, toppings: meta.toppings };
+      }
+      var common = data.common || {};
+      if (common.defaultLevel && getLevel(common.defaultLevel) && !getLevel(state.levelId)) state.levelId = common.defaultLevel;
+      if (!getLevel(state.levelId)) state.levelId = state.levels[0].id;
+      if (allowedCounts().indexOf(Number(state.length)) === -1) state.length = allowedCounts()[0];
+      syncLevelCards();
+      syncLengthButtons();
+      updateEntry();
+      renderMicDiag();
+      /* apply query deep links after data is ready (?level= &len=) */
+      applyQueryParams();
+    }).catch(function (err) {
+      state.dataError = true;
+      try { console.warn('[IceCreamShop] Could not load the mission pack:', err && err.message); } catch (e) {}
+      setSay($('entrySay'), "Oops! We couldn't load the orders. Please refresh the page and try again.");
+      updateEntry();
+      setSay($('entrySay'), "Oops! We couldn't load the orders. Please refresh the page and try again.");
+    });
+  }
+  function applyQueryParams() {
+    var params = null;
+    try { params = new URLSearchParams(window.location.search || ''); } catch (e) {}
+    if (!params) return;
+    var qBuddy = (params.get('buddy') || '').toLowerCase();
+    var qLevel = (params.get('level') || '').toLowerCase();
+    var qLen = Number(params.get('len'));
+    if (qBuddy && BUDDIES[qBuddy]) state.buddy = qBuddy;
+    var changed = false;
+    if (qLevel && getLevel(qLevel) && qLevel !== state.levelId) { state.levelId = qLevel; changed = true; }
+    if (qLen === 3) qLen = 5; /* legacy v2 customer count maps to the shortest round */
+    if (allowedCounts().indexOf(qLen) !== -1 && qLen !== state.length) { state.length = qLen; changed = true; }
+    if (changed) { writePrefs(); }
+    syncLevelCards();
+    syncLengthButtons();
+    updateEntry();
   }
   function init() {
-    qsa('.buddy[data-buddy]').forEach(function (btn) {
-      btn.addEventListener('click', function () { selectBuddy(btn.getAttribute('data-buddy')); });
-    });
+    /* load prefs (level + length) before the data arrives */
+    var prefs = readPrefs();
+    if (prefs && prefs.level) state.levelId = prefs.level;
+    if (prefs && prefs.length) state.length = prefs.length;
+    if (allowedCounts().indexOf(Number(state.length)) === -1) state.length = DEFAULT_LENGTH;
+
+    /* wire events */
+    $('playNowBtn').addEventListener('click', onPlayNow);
+    $('changeBtn').addEventListener('click', function () { toggleChange(); });
+    $('changeDoneBtn').addEventListener('click', function () { toggleChange(false); });
     qsa('.level-card[data-level]').forEach(function (btn) {
       btn.addEventListener('click', function () { selectLevel(btn.getAttribute('data-level')); });
     });
     qsa('.length-btn[data-length]').forEach(function (btn) {
       btn.addEventListener('click', function () { selectLength(btn.getAttribute('data-length')); });
     });
-    $('startBtn').addEventListener('click', onStart);
-    $('muteBtn').addEventListener('click', onMuteToggle);
-    $('changeLevelBtn').addEventListener('click', onChangeLevel);
-    $('hearBtn').addEventListener('click', onHear);
-    $('clearBtn').addEventListener('click', onClear);
-    $('serveBtn').addEventListener('click', onServe);
+    $('micChipBtn').addEventListener('click', function () { toggleDiag(); });
     $('micBtn').addEventListener('click', onSayItClick);
+    $('hearBtn').addEventListener('click', onHear);
+    $('hintBtn').addEventListener('click', onHint);
+    $('muteBtn').addEventListener('click', onMuteToggle);
+    $('clearBtn').addEventListener('click', onClear);
+    $('serveBtn').addEventListener('click', function () { onServe(false); });
+    $('changeLevelBtn').addEventListener('click', onChangeLevel);
+    $('demoAgainBtn').addEventListener('click', onDemoAgain);
     $('playAgainBtn').addEventListener('click', onPlayAgain);
     $('nextLevelBtn').addEventListener('click', onNextLevel);
+    $('easierLevelBtn').addEventListener('click', onEasierLevel);
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { cancelSpeech(); stopMic(true); }
+      if (document.hidden) { cancelSpeech(); cancelDemo(); stopMic(true); }
     });
-    /* deep links: ?buddy=raramong &level=kids_4_6 &len=3|5 */
-    var params = null;
-    try { params = new URLSearchParams(window.location.search || ''); } catch (e) {}
-    var qBuddy = params ? (params.get('buddy') || '').toLowerCase() : '';
-    var qLevel = params ? (params.get('level') || '').toLowerCase() : '';
-    var qLen = params ? Number(params.get('len')) : NaN;
-    if (CUSTOMER_COUNTS.indexOf(qLen) !== -1) { state.total = qLen; state.countChosen = true; }
+
+    /* hide Say it! when the browser has no SpeechRecognition (per mission pack rule) */
+    if (!getSpeechRecognition()) {
+      var mb = $('micBtn');
+      if (mb) mb.hidden = true;
+    }
     syncLengthButtons();
-    updateStartButton();
-    if (qBuddy && BUDDIES[qBuddy]) selectBuddy(qBuddy, { silent: true });
-    loadData(qLevel || null);
+    updateEntry();
+    renderMicDiag();
+    loadData();
   }
 
   /* small read-only API for QA tools and future worlds */
   window.ICECREAMShopEngine = {
-    version: '2.0',
+    version: '3.0',
     getState: function () {
       return {
         phase: state.phase, buddy: state.buddy, levelId: state.levelId,
-        index: state.index, happy: state.happy, total: state.total,
+        length: state.length, index: state.index, happy: state.happy, total: state.total,
         muted: state.muted, locked: state.locked, attempts: state.attempts,
+        missionKind: state.mission ? state.mission.kind : null,
+        missionId: state.mission ? state.mission.id : null,
         built: { container: state.built.container, scoops: state.built.scoops.slice(), topping: state.built.topping },
-        micActive: state.micActive
+        micActive: state.micActive, demoActive: state.demoActive
       };
     },
+    getPrefs: function () { return { level: state.levelId, length: state.length }; },
     getLevels: function () {
       return state.levels.map(function (lv) {
-        return { id: lv.id, label: lv.label, blurb: lv.blurb, count: lv.orders.length };
+        return { id: lv.id, label: lv.label, age: lv.age, count: lv.missions.length };
       });
     },
-    getCurrentOrder: function () {
-      var o = state.orders[state.index];
-      return o ? { id: o.id, say: o.say, container: o.container, scoops: o.scoops.slice(), topping: o.topping, orderMatters: o.orderMatters } : null;
+    getMissionCount: function () {
+      return state.levels.reduce(function (n, lv) { return n + lv.missions.length; }, 0);
+    },
+    getCurrentMission: function () {
+      var m = state.mission;
+      if (!m) return null;
+      return {
+        id: m.id, level: m.level, kind: m.kind, prompt: m.prompt, speech: m.speech,
+        choices: m.choices ? m.choices.slice() : null, answer: m.answer,
+        order: m.order ? { container: m.order.container, scoops: m.order.scoops.slice(), topping: m.order.topping, orderMatters: m.order.orderMatters } : null,
+        choicePool: m.choicePool || null, extension: !!m.extension,
+        clueCard: m.clueCard || null, demo: m.demo || null
+      };
     },
     getWorkbook: function (levelId) {
       var wb = WORKBOOKS[levelId];
       return wb ? { title: wb.title, sub: wb.sub, href: wb.href, status: wb.status } : null;
     },
     hasSpeechRecognition: function () { return !!getSpeechRecognition(); },
-    matchSayIt: matchSayIt,
-    getSayTarget: function () {
-      var f = sayTargetFlavor();
-      return f ? { id: f.id, name: f.name, phrase: sayTargetPhrase() } : null;
+    getMicSupport: function () { return micEnv(); },
+    getMicDiag: function () {
+      return {
+        permission: { st: micDiag.permission.st, text: micDiag.permission.text },
+        listening: { st: micDiag.listening.st, text: micDiag.listening.text },
+        heard: { st: micDiag.heard.st, text: micDiag.heard.text },
+        matched: { st: micDiag.matched.st, text: micDiag.matched.text },
+        guide: micDiag.guide,
+        panelOpen: !!($('micDiagPanel') && !$('micDiagPanel').hidden)
+      };
     },
-    checkOrder: checkOrder
+    matchSayIt: matchSayIt,
+    matchChoiceText: matchChoiceText,
+    getSayTarget: function () {
+      var m = state.mission;
+      if (!m) return null;
+      if (m.kind === 'order') {
+        var o = m.order, b = state.built;
+        var fid = null;
+        if (b.scoops.length < o.scoops.length) {
+          fid = o.orderMatters ? o.scoops[b.scoops.length] : missingFlavors(o.scoops, b.scoops)[0];
+        }
+        var f = fid ? flavorById(fid) : null;
+        return { id: fid, name: f ? f.name : null, phrase: f ? (cap(f.short) + ' ice cream!') : (o.topping ? toppingPhrase(o.topping) : 'Serve!') };
+      }
+      return { id: m.answer, name: m.sayTarget || m.answer, phrase: m.sayTarget || m.answer };
+    },
+    checkOrder: checkOrder,
+    demoNodeFor: demoNodeFor
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
