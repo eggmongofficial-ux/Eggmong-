@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Basketball Numbers · EGGMONG Free Interactive Preview</title>
+<meta name="description" content="Free interactive preview: tap Play Now, count the basketballs and shoot into the right numbered hoop. 4 age bands, 5, 10 or 15 problems, no timers, no ads, play at your own pace.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F58B2E">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- inline icon sprite (no external image assets) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-speaker-on" viewBox="0 0 24 24">
+    <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16 9 Q18 12 16 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M18.5 6.5 Q22.5 12 18.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-speaker-off" viewBox="0 0 24 24">
+    <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16.5 9.5 L21.5 14.5 M21.5 9.5 L16.5 14.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24">
+    <path d="M12 3 C8.5 3 6 5.6 6 8.8 C6 11 7.2 12.6 8.6 13.9 C9.2 14.5 9.5 15.2 9.5 16 H14.5 C14.5 15.2 14.8 14.5 15.4 13.9 C16.8 12.6 18 11 18 8.8 C18 5.6 15.5 3 12 3 Z" fill="#FFE27A" stroke="#8A6500" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M9.5 18.2 H14.5 M10.3 20.6 H13.7" stroke="#8A6500" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-star" viewBox="0 0 48 48">
+    <path d="M24 5.5 L30 18 L43.5 19.6 L33.5 28.8 L36.4 42 L24 35.2 L11.6 42 L14.5 28.8 L4.5 19.6 L18 18 Z" fill="#FFC93C" stroke="#C98A00" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M18.5 20.5 Q24 16.5 29.5 20.5" fill="none" stroke="#FFF3BF" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+  </symbol>
+  <symbol id="ic-basketball" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="27" fill="#F58B2E" stroke="#1E293B" stroke-width="3.6"/>
+    <path d="M5 32 H59 M32 5 V59 M12 13 Q32 32 12 51 M52 13 Q32 32 52 51" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-hoop" viewBox="0 0 64 64">
+    <rect x="10" y="8" width="44" height="30" rx="6" fill="#fff" stroke="#1E293B" stroke-width="3.4"/>
+    <path d="M20 40 H48" stroke="#F0508C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M23 42 L26 56 M32 42 V58 M41 42 L38 56 M24 56 Q32 61 40 56" fill="none" stroke="#8FB8FF" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Free Interactive Preview</span>
+  </header>
+
+  <main>
+
+    <!-- ============ Entry · simple Play Now + Change ============ -->
+    <section class="hero" id="entry" aria-labelledby="page-title">
+      <p class="hero-kicker">EGGMONG &middot; Count, Aim, Score!</p>
+      <h1 id="page-title">Basketball Numbers</h1>
+
+      <div class="entry-art" aria-hidden="true">
+        <svg viewBox="0 0 260 130" focusable="false">
+          <ellipse cx="130" cy="118" rx="112" ry="9" fill="#FFD9B0" opacity=".75"/>
+          <!-- hoop -->
+          <g transform="translate(178 6)">
+            <rect x="26" y="2" width="44" height="12" rx="4" fill="#EAF2FF" stroke="#1E293B" stroke-width="3.4"/>
+            <rect x="20" y="14" width="8" height="62" rx="3" fill="#fff" stroke="#1E293B" stroke-width="3.2"/>
+            <path d="M0 40 H28" stroke="#F0508C" stroke-width="6" stroke-linecap="round"/>
+            <path d="M4 43 L9 64 M13 43 L15 68 M21 43 L21 68 M27 43 L27 64 M6 64 Q16 71 26 64" fill="none" stroke="#8FB8FF" stroke-width="2.8" stroke-linecap="round"/>
+            <rect x="46" y="18" width="8" height="8" fill="#1E293B"/>
+          </g>
+          <!-- flying ball -->
+          <g transform="translate(148 26) rotate(-14 16 16)">
+            <circle cx="16" cy="16" r="15" fill="#F58B2E" stroke="#1E293B" stroke-width="3.2"/>
+            <path d="M1 16 H31 M16 1 V31 M5 5 Q16 16 5 27 M27 5 Q16 16 27 27" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- three big balls -->
+          <g transform="translate(16 46)">
+            <circle cx="22" cy="30" r="20" fill="#F58B2E" stroke="#1E293B" stroke-width="3.4"/>
+            <path d="M2 30 H42 M22 10 V50 M8 15 Q22 30 8 45 M36 15 Q22 30 36 45" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(70 28)">
+            <circle cx="22" cy="30" r="20" fill="#FFB25A" stroke="#1E293B" stroke-width="3.4"/>
+            <path d="M2 30 H42 M22 10 V50 M8 15 Q22 30 8 45 M36 15 Q22 30 36 45" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(112 58)">
+            <circle cx="18" cy="24" r="16" fill="#F58B2E" stroke="#1E293B" stroke-width="3.2"/>
+            <path d="M2 24 H34 M18 8 V40 M7 12 Q18 24 7 36 M29 12 Q18 24 29 36" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="say" id="entrySay" role="status" aria-live="polite">Hi! Tap Play Now and let's shoot some numbers!</p>
+
+      <div class="entry-actions">
+        <button class="start-btn play-now" id="playNowBtn" type="button">
+          <span class="start-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><use href="#ic-basketball"/></svg>
+          </span>
+          <span class="start-text">
+            <span class="start-title" id="playNowTitle">&#9654; Play Now (KIDS &middot; 5)</span>
+            <span class="start-sub" id="playNowSub">KIDS 4&ndash;6 &middot; 5 problems</span>
+          </span>
+          <span class="start-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <button class="change-mini" id="changeBtn" type="button" aria-expanded="false" aria-controls="changePanel">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-hoop"/></svg>
+          <span>Change</span>
+        </button>
+      </div>
+      <p class="entry-note">Listen, count &amp; tap the right hoop &middot; No timers &middot; You can finish with taps only!</p>
+
+      <section class="change-panel" id="changePanel" hidden aria-labelledby="changeTitle">
+        <div class="change-head">
+          <h2 id="changeTitle">Change Level &amp; Length</h2>
+          <button class="change-done" id="changeDoneBtn" type="button">Done</button>
+        </div>
+
+        <h3 class="pick-label">Age band</h3>
+        <div class="level-grid" id="levelGrid" role="group" aria-label="Age band">
+          <button class="level-card level-baby" type="button" data-level="baby_2_4" aria-pressed="false" aria-label="BABY 2–4: Count and tap hoop 0 to 5">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">BABY 2&ndash;4</span>
+              <span class="level-blurb">Count &amp; tap a hoop (0&ndash;5)</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+          <button class="level-card level-kids" type="button" data-level="kids_4_6" aria-pressed="false" aria-label="KIDS 4–6: Count to 10, add, take away and compare">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">KIDS 4&ndash;6</span>
+              <span class="level-blurb">Count, add &amp; take away to 10</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+          <button class="level-card level-junior" type="button" data-level="junior_6_8" aria-pressed="false" aria-label="JUNIOR 6–8: Add and take away to 10, count 11 to 20, order and skip count">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">JUNIOR 6&ndash;8</span>
+              <span class="level-blurb">Math to 20 &middot; order &amp; skip count</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+          <button class="level-card level-explorer" type="button" data-level="explorer_8_12" aria-pressed="false" aria-label="EXPLORER 8–12: Word problems, number patterns and sentences up to 100">
+            <span class="level-icon" aria-hidden="true"></span>
+            <span class="level-text">
+              <span class="level-label">EXPLORER 8&ndash;12</span>
+              <span class="level-blurb">Word problems &amp; patterns to 100</span>
+            </span>
+            <span class="level-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+          </button>
+        </div>
+        <p class="change-note">Age is just a guide &mdash; switch any time! No birthday needed.</p>
+
+        <h3 class="pick-label pick-label-length" id="lengthLabel">How many problems?</h3>
+        <div class="length-seg" id="lengthSeg" role="group" aria-labelledby="lengthLabel">
+          <button class="length-btn" type="button" data-length="5" aria-pressed="false" aria-label="5 problems, short">
+            <span class="len-num">5</span><span class="len-word">problems</span><span class="len-tag">Short</span>
+          </button>
+          <button class="length-btn" type="button" data-length="10" aria-pressed="false" aria-label="10 problems, medium">
+            <span class="len-num">10</span><span class="len-word">problems</span><span class="len-tag">Medium</span>
+          </button>
+          <button class="length-btn" type="button" data-length="15" aria-pressed="false" aria-label="15 problems, long">
+            <span class="len-num">15</span><span class="len-word">problems</span><span class="len-tag">Long</span>
+          </button>
+        </div>
+        <p class="change-note">Saved on this device only &mdash; no account, no child info.</p>
+        <p class="sr-only" id="prefsSaved" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <!-- ============ Play Basketball Numbers! ============ -->
+    <section class="play-sec" id="play" hidden aria-labelledby="play-title">
+      <div class="section-head">
+        <h2 class="step-title" id="play-title"><span class="step-num" aria-hidden="true">2</span> Play Basketball Numbers!</h2>
+        <div class="shop-hud">
+          <span class="level-pill" id="levelPill">KIDS 4&ndash;6</span>
+          <span class="ext-badge" id="extBadge" hidden>Extension</span>
+          <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 5 baskets</span>
+          <div class="badge-tray" id="badgeTray" aria-label="Basket badges"></div>
+        </div>
+      </div>
+      <p class="shop-sub" id="shopSub">Problem 1 of 5 &middot; No timers &middot; Take your time!</p>
+
+      <!-- Character demo banner (in flow, never sticky) -->
+      <div class="demo-banner" id="demoBanner" hidden>
+        <img id="demoBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="" decoding="async">
+        <p class="demo-line"><span class="demo-tag">Watch me!</span> <span id="demoText"></span></p>
+        <button class="demo-again" id="demoAgainBtn" type="button">Watch again</button>
+      </div>
+
+      <!-- Question card -->
+      <div class="order-pill question-pill" id="questionPill">
+        <span class="op-avatar"><img id="coachImg" src="../../img/char-qumong.jpg" width="480" height="644" alt="" decoding="async"></span>
+        <div class="op-main">
+          <p class="op-line"><span class="op-label" id="questionLabel">Question 1:</span> <span class="op-text" id="questionText">&ldquo;&rdquo;</span></p>
+          <p class="frame-line" id="frameLine" hidden></p>
+        </div>
+      </div>
+
+      <!-- Court stage: court + numbered hoops / sentence buttons + flying ball -->
+      <div class="stage" id="stage">
+        <div class="court" id="court" data-kind="">
+          <svg class="court-svg" viewBox="0 0 420 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F8E0B8"/>
+                <stop offset="1" stop-color="#EDC27F"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="420" height="240" fill="url(#woodGrad)"/>
+            <g stroke="#C98A3C" stroke-width="1.4" opacity=".35">
+              <path d="M0 40 H420 M0 80 H420 M0 120 H420 M0 160 H420 M0 200 H420"/>
+            </g>
+            <rect x="252" y="66" width="150" height="108" fill="rgba(240,80,140,.10)" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="252" cy="120" r="36" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M34 28 C188 28 252 66 252 120 C252 174 188 212 34 212" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M34 0 V240" stroke="#FFFFFF" stroke-width="3" opacity=".8"/>
+            <!-- hoop -->
+            <rect x="386" y="76" width="9" height="88" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+            <rect x="394" y="112" width="26" height="9" fill="#1E293B"/>
+            <path d="M346 104 H388" stroke="#F0508C" stroke-width="6" stroke-linecap="round"/>
+            <g class="court-net" id="courtNet" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+              <path d="M350 108 L357 140 M362 108 L366 143 M374 108 L376 143 M386 108 L386 140 M352 140 Q370 150 386 140"/>
+            </g>
+            <circle cx="30" cy="214" r="7" fill="#F58B2E" stroke="#1E293B" stroke-width="2.4"/>
+            <path d="M23 214 H37 M30 207 V221" stroke="#1E293B" stroke-width="1.8"/>
+          </svg>
+          <div class="visual" id="visualArea"></div>
+          <span class="shoot-ball" id="shootBall" hidden aria-hidden="true"></span>
+        </div>
+
+        <div class="hoop-row" id="hoopRow" role="group" aria-label="Numbered hoops"></div>
+        <div class="sentence-row" id="sentenceRow" hidden role="group" aria-label="Sentence choices"></div>
+      </div>
+
+      <!-- Hear it / Say it! / Hint -->
+      <div class="order-actions" id="orderActions">
+        <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear it again">
+          <span class="ha-emoji" aria-hidden="true">&#128266;</span>
+          <span>Hear it</span>
+        </button>
+        <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Say it! Use your voice (optional)">
+          <span aria-hidden="true">&#127908;</span>
+          <span id="micLabel">Say it!</span>
+        </button>
+        <button class="hint-btn" id="hintBtn" type="button" aria-label="Show a hint">
+          <span aria-hidden="true">&#128161;</span>
+          <span>Hint</span>
+        </button>
+      </div>
+
+      <p class="mic-note" id="micNote" role="status" aria-live="polite" hidden></p>
+
+      <!-- 4-step mic diagnostics chip (compact, toggleable, in flow) -->
+      <div class="mic-diag-wrap" id="micDiagWrap">
+        <button class="mic-chip" id="micChipBtn" type="button" aria-expanded="false" aria-controls="micDiagPanel">
+          <span class="mic-chip-title">&#127908; Mic check</span>
+          <span class="mic-chip-sum" id="micChipSum">not used yet &middot; 4 steps</span>
+          <span class="mic-chip-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="mic-diag" id="micDiagPanel" hidden>
+          <ol class="diag-steps">
+            <li class="diag-step" data-step="permission"><span class="ds-num">1</span><span class="ds-name">Permission</span><span class="ds-state" id="diagPermission">&mdash;</span></li>
+            <li class="diag-step" data-step="listening"><span class="ds-num">2</span><span class="ds-name">Listening</span><span class="ds-state" id="diagListening">&mdash;</span></li>
+            <li class="diag-step" data-step="heard"><span class="ds-num">3</span><span class="ds-name">Heard</span><span class="ds-state" id="diagHeard">&mdash;</span></li>
+            <li class="diag-step" data-step="matched"><span class="ds-num">4</span><span class="ds-name">Matched</span><span class="ds-state" id="diagMatched">&mdash;</span></li>
+          </ol>
+          <p class="diag-guide" id="diagGuide" hidden></p>
+          <p class="diag-foot">Voice is never recorded, stored or sent. The mic only helps &mdash; taps always work!</p>
+        </div>
+      </div>
+
+      <p class="cheer" id="cheerLine" role="status" aria-live="polite" hidden>Swish! Great shot!</p>
+
+      <!-- Gentle hint — in normal flow, never sticky -->
+      <div class="hint-box" id="hintBox" role="status" aria-live="polite" hidden>
+        <span class="hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-bulb"/></svg></span>
+        <span class="hint-text" id="hintText"></span>
+      </div>
+
+      <div class="shop-actions">
+        <button class="sound-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound on. Tap to mute.">
+          <svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+          <svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-off"/></svg>
+          <span id="muteLabel">Sound On</span>
+        </button>
+        <button class="change-btn" id="changeLevelBtn" type="button">
+          <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-hoop"/></svg>
+          <span>Change</span>
+        </button>
+      </div>
+      <p class="sr-only" id="srStatus" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <p class="tiny-foot">No timers &middot; Turn sound on to play together!</p>
+</div>
+
+<!-- ============ Basketball Star! Celebration Modal ============ -->
+<div class="celebration" id="celebration" hidden>
+  <div class="celeb-backdrop"></div>
+  <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
+    <div class="celeb-top">
+      <span class="celeb-flag" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ic-basketball"/></svg></span>
+      <span class="celeb-buddy-pic"><img id="celebBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt=""></span>
+    </div>
+    <p class="celeb-kicker">All Hoops Shot!</p>
+    <h2 class="celeb-title" id="celebTitle">Basketball Star!</h2>
+    <div class="celeb-stars" id="celebStars" aria-hidden="true"></div>
+    <p class="celeb-stars-text" id="celebStarsText">5 / 5 baskets!</p>
+    <p class="celeb-text" id="celebText">You made every shot!</p>
+    <p class="celeb-buddy-line"><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</p>
+    <div class="celeb-actions">
+      <button class="celeb-btn primary" id="playAgainBtn" type="button">Play Again</button>
+      <button class="celeb-btn secondary" id="nextLevelBtn" type="button">Try Next Level</button>
+      <button class="celeb-btn secondary" id="easierLevelBtn" type="button" hidden>Try Easier Level</button>
+      <a class="celeb-btn outline" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">Free Worksheets</a>
+    </div>
+    <a class="celeb-workbook" id="workbookCard" href="https://eggmong.net/#books" target="_blank" rel="noopener" data-level="kids_4_6">
+      <span class="wb-head">
+        <span class="wb-kicker">Recommended Workbook</span>
+        <span class="wb-level" id="workbookLevel">KIDS 4&ndash;6</span>
+      </span>
+      <span class="wb-title" id="workbookTitle">EGGMONG Theme 3 &mdash; Numbers &amp; Counting</span>
+      <span class="wb-sub" id="workbookSub">My First Numbers · 0 to 100, counting &amp; first math · 80 pages + 10 songs</span>
+      <span class="wb-foot">
+        <span class="wb-status" id="workbookStatus">Live on Etsy</span>
+        <span class="wb-go" id="workbookGo">Explore English Books &rarr;</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<noscript><p class="noscript">Please turn on JavaScript to play Basketball Numbers!</p></noscript>
+
+<script src="engine.js" defer></script>
+</body>
+</html>

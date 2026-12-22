@@ -1,0 +1,3384 @@
+{
+ "schemaVersion": "1.0",
+ "packId": "theme03_basketball_numbers",
+ "game": "basketball-numbers",
+ "gameVersion": "신규 (Basketball Numbers v1 mission pack)",
+ "title": "EGGMONG Theme 03 — Numbers & Counting · Basketball Numbers (4 bands × 16 = 64)",
+ "theme": {
+  "number": 3,
+  "title": "Numbers & Counting",
+  "bookTitle": "My First Numbers"
+ },
+ "createdAt": "2026-12-22",
+ "author": "하나 팀장",
+ "sourceThread": "1a29eef24d21aa9b",
+ "sourceBook": {
+  "file": "Theme03_Numbers_and_Counting_80p_Final.pdf",
+  "location": "work/series03/Theme03_Numbers_and_Counting_80p_Final.pdf (로컬)",
+  "pages": 80,
+  "age": "3–7",
+  "verified": "2026-12-22 직접 열어 80쪽 전체 텍스트 추출(pymupdf)로 쪽수·단원·수 범위·표현 확인. QA PASS(겹침 0·여백 0·최소 8pt).",
+  "parts": [
+   {
+    "part": "Part 1 · Welcome",
+    "pages": "1–4"
+   },
+   {
+    "part": "Part 2 · Recognition & Warm-up",
+    "pages": "5–12"
+   },
+   {
+    "part": "Part 3 · Numbers 0–10",
+    "pages": "13–28"
+   },
+   {
+    "part": "Part 4 · Numbers 11–20",
+    "pages": "29–40"
+   },
+   {
+    "part": "Part 5 · Numbers 21–100",
+    "pages": "41–50"
+   },
+   {
+    "part": "Part 6 · Compare & First Math",
+    "pages": "51–60"
+   },
+   {
+    "part": "Part 7 · Sing & Listen",
+    "pages": "61–68"
+   },
+   {
+    "part": "Part 8 · Games & Missions",
+    "pages": "69–76"
+   },
+   {
+    "part": "Part 9 · Review, Answers & Certificate",
+    "pages": "77–80"
+   }
+  ],
+  "numberRange": "0–10 → 11–20 → 21–100 (tens to 100)",
+  "firstMath": "Add to 5 (p.56), Add to 10 with stars (p.57), Take away to 10 (p.58), Add or take away? (p.59)",
+  "keyPhrases": [
+   "Count 1–5 things",
+   "Count 6–10, then write it",
+   "Say hello to 0–10",
+   "Say hello to 11–20",
+   "Ten and some more",
+   "Count by tens to 100",
+   "Big and small numbers",
+   "More or less",
+   "Same, more, fewer",
+   "Bigger or smaller",
+   "Smallest to biggest",
+   "Add to 5",
+   "Add to 10",
+   "Take away to 10",
+   "How many?",
+   "There are seven balls."
+  ],
+  "pageRefsUsed": [
+   "p.6 Count 1–5 things",
+   "p.13 Say Hello to 0–10",
+   "p.18 Ten and Zero",
+   "p.19 Count 1–5, Then Write It",
+   "p.20 Count 6–10, Then Write It",
+   "p.21 Match the Dots 0–10",
+   "p.29 Say Hello to 11–20",
+   "p.35 Count 11–20, Then Write It",
+   "p.37 The number line to 20",
+   "p.41 Count by tens to 100",
+   "p.44 Count 11–20 things",
+   "p.50 The 1–100 chart",
+   "p.51 Big and Small Numbers",
+   "p.52 More or Less",
+   "p.53 Same, More, Fewer",
+   "p.54 Bigger or Smaller",
+   "p.55 Smallest to Biggest",
+   "p.56 Add to 5",
+   "p.57 Add to 10 with Stars",
+   "p.58 Take Away to 10",
+   "p.62 How Many? Game",
+   "p.67 Say the Numbers",
+   "p.72 TAMONG's Number Bus Trip"
+  ]
+ },
+ "common": {
+  "playNowLabel": "▶ Play Now (KIDS · 5)",
+  "playNowLabelRule": "기본 진입 버튼: 지난 판의 난이도·분량을 기억했다면 그 값으로 (예: KIDS · 5). 처음이면 KIDS · 5.",
+  "changeButton": "Change",
+  "changeButtonRule": "작은 보조 버튼. 누르면 난이도(4연령)와 분량(5/10/15)을 독립적으로 선택. 다음 판에도 같은 기기에서 유지(기기 로컬 저장만, 계정·아동 정보 저장 없음).",
+  "ageIsReferenceOnly": true,
+  "noBirthDate": true,
+  "ageFreeSwitch": "나이는 참고용이며 생년월일 입력 없이 자유롭게 바꿉니다.",
+  "lengths": [
+   5,
+   10,
+   15
+  ],
+  "lengthLabels": {
+   "5": "Short · 5",
+   "10": "Medium · 10",
+   "15": "Long · 15"
+  },
+  "lengthUnit": "problem",
+  "lengthUnitPlural": "problems",
+  "lengthMeaning": "숫자 게임은 '문제(problems)' — 5/10/15 문제.",
+  "defaultLevel": "kids_4_6",
+  "defaultLength": 5,
+  "lengthRule": "한 판 5/10/15 중복 없음. 레벨마다 16개 보유 → 15개 라운드도 중복 0. 다음 판은 이어서 회전.",
+  "noTimer": true,
+  "timerPressure": false,
+  "noGameOver": true,
+  "replay": true,
+  "hint": true,
+  "easierLevel": true,
+  "easierLevelPath": {
+   "explorer_8_12": "junior_6_8",
+   "junior_6_8": "kids_4_6",
+   "kids_4_6": "baby_2_4",
+   "baby_2_4": null
+  },
+  "firstMoveIsCharacterDemo": true,
+  "oneTapResponse": true,
+  "mic": {
+   "required": false,
+   "affectsProgress": false,
+   "affectsStars": false,
+   "label": "🎤 Say it! (optional)",
+   "ifUnsupported": "Say it! 버튼을 숨기고 🔊 Hear it! + 터치 버튼만 표시. 진행·별·완료에 영향 없음.",
+   "altPath": "touch_only",
+   "noAudioStored": true,
+   "noTranscriptStored": true,
+   "fieldIssue": "현장 피드백: Ice Cream Shop 마이크 미작동. 김실장이 기기·브라우저별 권한→듣기 시작→인식 결과→주문 반영을 구분해 재현하기 전까지 마이크는 보조 기능으로만 둡니다."
+  },
+  "touchOnlyComplete": true,
+  "touchOnlyRule": "모든 미션은 터치만으로 100% 완료 가능합니다. 미션마다 touchPath(터치 동선)가 들어 있습니다.",
+  "extensionLabel": "확장",
+  "extensionRule": "교재 수준(3–7세)을 넘어서는 활동은 mission.extension=true 로 표시하고 카드에 '확장' 라벨을 붙입니다.",
+  "songUse": "테마 앨범 트랙은 배경음·챈트 후보로만 매칭. 실제 음원 파일과 트랙명은 교재·MP3 ZIP의 SONG-LIST.txt에서 확인.",
+  "qrPlaceholder": "QR 목적지 검수 대기",
+  "salesLinkRule": "미확인 판매 링크·QR 목적지는 추측하지 않고 '미확인·보류'로 표시."
+ },
+ "levels": [
+  {
+   "id": "baby_2_4",
+   "label": "BABY 2–4",
+   "age": "2–4",
+   "design": "함께 듣고 그림 2개(골대 2개) 중 하나를 터치. 화면 글자 없음 — QUMONG/EGGMONG이 세고 슛하는 시범 먼저.",
+   "rules": {
+    "numbers": [
+     0,
+     5
+    ],
+    "choices": 2,
+    "screenText": false,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t03-baby-01",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count the basketballs! One! Shoot into hoop one!",
+     "screenText": false,
+     "speech": "Count the basketballs! One! Shoot into hoop one!",
+     "chant": "Count the basketballs! Shoot into hoop 1!",
+     "visual": {
+      "type": "basketballs",
+      "count": 1
+     },
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 1,
+     "answerValue": 1,
+     "hint": "There is one basketball. Tap hoop 1!",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Count! one. Hoop one!",
+      "steps": [
+       "count:1",
+       "tap:hoop:1"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "one",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 Count 1–5, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-02",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count the basketballs! One, two. Shoot into hoop two!",
+     "screenText": false,
+     "speech": "Count the basketballs! One, two. Shoot into hoop two!",
+     "chant": "Count the basketballs! Shoot into hoop 2!",
+     "visual": {
+      "type": "basketballs",
+      "count": 2
+     },
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 2,
+     "answerValue": 2,
+     "hint": "Touch each ball: one, two. Tap hoop 2!",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Count! one, two. Hoop two!",
+      "steps": [
+       "count:2",
+       "tap:hoop:2"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "two",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 Count 1–5, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-03",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count the basketballs! One, two, three. Shoot into hoop three!",
+     "screenText": false,
+     "speech": "Count the basketballs! One, two, three. Shoot into hoop three!",
+     "chant": "Count the basketballs! Shoot into hoop 3!",
+     "visual": {
+      "type": "basketballs",
+      "count": 3
+     },
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 3,
+     "answerValue": 3,
+     "hint": "Count: one, two, three. Tap hoop 3!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Count! one, two, three. Hoop three!",
+      "steps": [
+       "count:3",
+       "tap:hoop:3"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "three",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 Count 1–5, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-04",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count the basketballs! One, two, three, four. Shoot into hoop four!",
+     "screenText": false,
+     "speech": "Count the basketballs! One, two, three, four. Shoot into hoop four!",
+     "chant": "Count the basketballs! Shoot into hoop 4!",
+     "visual": {
+      "type": "basketballs",
+      "count": 4
+     },
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 4,
+     "answerValue": 4,
+     "hint": "Count with a finger: one, two, three, four. Tap hoop 4!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Count! one, two, three, four. Hoop four!",
+      "steps": [
+       "count:4",
+       "tap:hoop:4"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "four",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 Count 1–5, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-05",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count the basketballs! One, two, three, four, five. Shoot into hoop five!",
+     "screenText": false,
+     "speech": "Count the basketballs! One, two, three, four, five. Shoot into hoop five!",
+     "chant": "Count the basketballs! Shoot into hoop 5!",
+     "visual": {
+      "type": "basketballs",
+      "count": 5
+     },
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 5,
+     "answerValue": 5,
+     "hint": "Count them all: one, two, three, four, five. Tap hoop 5!",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! Count! one, two, three, four, five. Hoop five!",
+      "steps": [
+       "count:5",
+       "tap:hoop:5"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 Count 1–5, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-06",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "How many basketballs? None! Zero. Shoot into hoop zero!",
+     "screenText": false,
+     "speech": "How many basketballs? None! Zero. Shoot into hoop zero!",
+     "chant": "Count the basketballs! Shoot into hoop 0!",
+     "visual": {
+      "type": "basketballs",
+      "count": 0
+     },
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 0,
+     "answerValue": 0,
+     "hint": "There are no basketballs. Zero means none. Tap hoop 0!",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! No balls. Zero! Hoop zero!",
+      "steps": [
+       "count:0",
+       "tap:hoop:0"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "zero",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.18 Ten and Zero"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-07",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Look at the court. Two basketballs! Shoot into hoop two!",
+     "screenText": false,
+     "speech": "Look at the court. Two basketballs! Shoot into hoop two!",
+     "chant": "Count the basketballs! Shoot into hoop 2!",
+     "visual": {
+      "type": "basketballs",
+      "count": 2
+     },
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 2,
+     "answerValue": 2,
+     "hint": "There are two basketballs. Tap hoop 2!",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Count! one, two. Hoop two!",
+      "steps": [
+       "count:2",
+       "tap:hoop:2"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "two",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.6 Count 1–5 things"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-08",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count with me. One, two, three, four. Shoot into hoop four!",
+     "screenText": false,
+     "speech": "Count with me. One, two, three, four. Shoot into hoop four!",
+     "chant": "Count the basketballs! Shoot into hoop 4!",
+     "visual": {
+      "type": "basketballs",
+      "count": 4
+     },
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 4,
+     "answerValue": 4,
+     "hint": "One, two, three, four. Tap hoop 4!",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Count! one, two, three, four. Hoop four!",
+      "steps": [
+       "count:4",
+       "tap:hoop:4"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "four",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.6 Count 1–5 things"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-09",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "How many basketballs? One, two, three, four, five. Hoop five!",
+     "screenText": false,
+     "speech": "How many basketballs? One, two, three, four, five. Hoop five!",
+     "chant": "Count the basketballs! Shoot into hoop 5!",
+     "visual": {
+      "type": "basketballs",
+      "count": 5
+     },
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 5,
+     "answerValue": 5,
+     "hint": "Count again: one, two, three, four, five. Tap hoop 5!",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Count! one, two, three, four, five. Hoop five!",
+      "steps": [
+       "count:5",
+       "tap:hoop:5"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.13 Say Hello to 0–10"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-10",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "One basketball on the court. Shoot into hoop one!",
+     "screenText": false,
+     "speech": "One basketball on the court. Shoot into hoop one!",
+     "chant": "Count the basketballs! Shoot into hoop 1!",
+     "visual": {
+      "type": "basketballs",
+      "count": 1
+     },
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 1,
+     "answerValue": 1,
+     "hint": "Just one basketball. Tap hoop 1!",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Count! one. Hoop one!",
+      "steps": [
+       "count:1",
+       "tap:hoop:1"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "one",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.6 Count 1–5 things"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-11",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Let's count together: one, two, three. Shoot into hoop three!",
+     "screenText": false,
+     "speech": "Let's count together: one, two, three. Shoot into hoop three!",
+     "chant": "Count the basketballs! Shoot into hoop 3!",
+     "visual": {
+      "type": "basketballs",
+      "count": 3
+     },
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 3,
+     "answerValue": 3,
+     "hint": "Count slowly: one, two, three. Tap hoop 3!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Count! one, two, three. Hoop three!",
+      "steps": [
+       "count:3",
+       "tap:hoop:3"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "three",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.13 Say Hello to 0–10"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-12",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count them all: one, two, three, four, five. Shoot into hoop five!",
+     "screenText": false,
+     "speech": "Count them all: one, two, three, four, five. Shoot into hoop five!",
+     "chant": "Count the basketballs! Shoot into hoop 5!",
+     "visual": {
+      "type": "basketballs",
+      "count": 5
+     },
+     "choices": [
+      0,
+      5
+     ],
+     "answer": 5,
+     "answerValue": 5,
+     "hint": "Start at one: one, two, three, four, five. Tap hoop 5!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Count! one, two, three, four, five. Hoop five!",
+      "steps": [
+       "count:5",
+       "tap:hoop:5"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 Count 1–5, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-13",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Two basketballs here. Tap the hoop that says two!",
+     "screenText": false,
+     "speech": "Two basketballs here. Tap the hoop that says two!",
+     "chant": "Count the basketballs! Shoot into hoop 2!",
+     "visual": {
+      "type": "basketballs",
+      "count": 2
+     },
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 2,
+     "answerValue": 2,
+     "hint": "Count them: one, two. Tap hoop 2!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Count! one, two. Hoop two!",
+      "steps": [
+       "count:2",
+       "tap:hoop:2"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "two",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 Match the Dots 0–10"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-14",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Count: one, two, three, four. Find hoop four!",
+     "screenText": false,
+     "speech": "Count: one, two, three, four. Find hoop four!",
+     "chant": "Count the basketballs! Shoot into hoop 4!",
+     "visual": {
+      "type": "basketballs",
+      "count": 4
+     },
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 4,
+     "answerValue": 4,
+     "hint": "One, two, three, four. Tap hoop 4!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Count! one, two, three, four. Hoop four!",
+      "steps": [
+       "count:4",
+       "tap:hoop:4"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "four",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 Match the Dots 0–10"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-15",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Ready? One, two, three. Shoot into hoop three!",
+     "screenText": false,
+     "speech": "Ready? One, two, three. Shoot into hoop three!",
+     "chant": "Count the basketballs! Shoot into hoop 3!",
+     "visual": {
+      "type": "basketballs",
+      "count": 3
+     },
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 3,
+     "answerValue": 3,
+     "hint": "Count each ball once: one, two, three. Tap hoop 3!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Count! one, two, three. Hoop three!",
+      "steps": [
+       "count:3",
+       "tap:hoop:3"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "three",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 Match the Dots 0–10"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    },
+    {
+     "id": "t03-baby-16",
+     "level": "baby_2_4",
+     "kind": "count_shoot",
+     "prompt": "",
+     "ariaLabel": "Just one basketball. Shoot into hoop one!",
+     "screenText": false,
+     "speech": "Just one basketball. Shoot into hoop one!",
+     "chant": "Count the basketballs! Shoot into hoop 1!",
+     "visual": {
+      "type": "basketballs",
+      "count": 1
+     },
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 1,
+     "answerValue": 1,
+     "hint": "Only one ball. Tap hoop 1!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Count! one. Hoop one!",
+      "steps": [
+       "count:1",
+       "tap:hoop:1"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "one",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.6 Count 1–5 things"
+     ],
+     "songMatch": "A2 Count 1-10 Song"
+    }
+   ]
+  },
+  {
+   "id": "kids_4_6",
+   "label": "KIDS 4–6",
+   "age": "4–6",
+   "design": "짧은 영어 한 문장 + 골대 3개(보기 3개)로 한 가지 지시 수행. 0–10 세기, 그림 덧셈·뺄셈, 더 많고 적음, 앞뒤 수, 문장 고르기.",
+   "rules": {
+    "numbers": [
+     0,
+     10
+    ],
+    "choices": 3,
+    "screenText": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t03-kids-01",
+     "level": "kids_4_6",
+     "kind": "count_shoot",
+     "prompt": "Count the basketballs! Shoot into the right hoop.",
+     "ariaLabel": "Count the basketballs! Shoot into the right hoop.",
+     "screenText": true,
+     "speech": "Count the basketballs! One, two, three, four, five, six. Shoot into hoop six!",
+     "chant": "Count the basketballs! Shoot into hoop 6!",
+     "visual": {
+      "type": "basketballs",
+      "count": 6
+     },
+     "choices": [
+      5,
+      6,
+      7
+     ],
+     "answer": 6,
+     "answerValue": 6,
+     "hint": "Count them one by one: one, two, three, four, five, six. Tap hoop 6!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! One, two, three, four, five, six. Hoop six!",
+      "steps": [
+       "count:6",
+       "tap:hoop:6"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "six",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 Count 6–10, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song",
+     "sentenceFrame": "There are ___ basketballs."
+    },
+    {
+     "id": "t03-kids-02",
+     "level": "kids_4_6",
+     "kind": "count_shoot",
+     "prompt": "Count the basketballs! How many? Shoot!",
+     "ariaLabel": "Count the basketballs! How many? Shoot!",
+     "screenText": true,
+     "speech": "Count the basketballs! Count to seven: one, two, three, four, five, six, seven. Shoot into hoop seven!",
+     "chant": "Count the basketballs! Shoot into hoop 7!",
+     "visual": {
+      "type": "basketballs",
+      "count": 7
+     },
+     "choices": [
+      7,
+      8,
+      9
+     ],
+     "answer": 7,
+     "answerValue": 7,
+     "hint": "Count: one, two, three, four, five, six, seven. Tap hoop 7!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! One, two, three, four, five, six, seven. Hoop seven!",
+      "steps": [
+       "count:7",
+       "tap:hoop:7"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "seven",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 Count 6–10, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song",
+     "sentenceFrame": "There are ___ basketballs."
+    },
+    {
+     "id": "t03-kids-03",
+     "level": "kids_4_6",
+     "kind": "count_shoot",
+     "prompt": "How many basketballs? Count and shoot!",
+     "ariaLabel": "How many basketballs? Count and shoot!",
+     "screenText": true,
+     "speech": "Count the basketballs! How many? One, two, three, four, five, six, seven, eight. Shoot into hoop eight!",
+     "chant": "Count the basketballs! Shoot into hoop 8!",
+     "visual": {
+      "type": "basketballs",
+      "count": 8
+     },
+     "choices": [
+      6,
+      8,
+      10
+     ],
+     "answer": 8,
+     "answerValue": 8,
+     "hint": "Count every ball: one, two, three, four, five, six, seven, eight. Tap hoop 8!",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! One, two, three, four, five, six, seven, eight. Hoop eight!",
+      "steps": [
+       "count:8",
+       "tap:hoop:8"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "eight",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 Count 6–10, Then Write It"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "There are ___ basketballs."
+    },
+    {
+     "id": "t03-kids-04",
+     "level": "kids_4_6",
+     "kind": "count_shoot",
+     "prompt": "Count the basketballs! How many?",
+     "ariaLabel": "Count the basketballs! How many?",
+     "screenText": true,
+     "speech": "Count every basketball. One, two, three, four, five, six, seven, eight, nine. Shoot into hoop nine!",
+     "chant": "Count the basketballs! Shoot into hoop 9!",
+     "visual": {
+      "type": "basketballs",
+      "count": 9
+     },
+     "choices": [
+      8,
+      9,
+      10
+     ],
+     "answer": 9,
+     "answerValue": 9,
+     "hint": "Count again: one, two, three, four, five, six, seven, eight, nine. Tap hoop 9!",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! One, two, three, four, five, six, seven, eight, nine. Hoop nine!",
+      "steps": [
+       "count:9",
+       "tap:hoop:9"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "nine",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 Count 6–10, Then Write It"
+     ],
+     "songMatch": "A2 Count 1-10 Song",
+     "sentenceFrame": "There are ___ basketballs."
+    },
+    {
+     "id": "t03-kids-05",
+     "level": "kids_4_6",
+     "kind": "count_shoot",
+     "prompt": "Count all the basketballs! How many?",
+     "ariaLabel": "Count all the basketballs! How many?",
+     "screenText": true,
+     "speech": "Count all the basketballs! One, two, three, four, five, six, seven, eight, nine, ten. Shoot into hoop ten!",
+     "chant": "Count the basketballs! Shoot into hoop 10!",
+     "visual": {
+      "type": "basketballs",
+      "count": 10
+     },
+     "choices": [
+      9,
+      10,
+      8
+     ],
+     "answer": 10,
+     "answerValue": 10,
+     "hint": "One, two, three, four, five, six, seven, eight, nine, ten. Tap hoop 10!",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! One, two, three, four, five, six, seven, eight, nine, ten. Hoop ten!",
+      "steps": [
+       "count:10",
+       "tap:hoop:10"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "ten",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 Count 6–10, Then Write It",
+      "p.13 Two hands are ten"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "There are ___ basketballs."
+    },
+    {
+     "id": "t03-kids-06",
+     "level": "kids_4_6",
+     "kind": "add_shoot",
+     "prompt": "Four basketballs and two more. How many in all?",
+     "ariaLabel": "Four basketballs and two more. How many in all?",
+     "screenText": true,
+     "speech": "Four basketballs and two more basketballs. How many in all? Shoot into hoop six!",
+     "chant": "Count the basketballs! Shoot into hoop 6!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       4,
+       2
+      ]
+     },
+     "choices": [
+      5,
+      6,
+      7
+     ],
+     "answer": 6,
+     "answerValue": 6,
+     "hint": "Start at four and count on two: five, six. Tap hoop 6!",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Four basketballs, and two more. Five, six. Hoop six!",
+      "steps": [
+       "count:4",
+       "count:2",
+       "tap:hoop:6"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "six",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.56 Add to 5",
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "Four and two make ___."
+    },
+    {
+     "id": "t03-kids-07",
+     "level": "kids_4_6",
+     "kind": "add_shoot",
+     "prompt": "Three basketballs and three more. How many in all?",
+     "ariaLabel": "Three basketballs and three more. How many in all?",
+     "screenText": true,
+     "speech": "Three basketballs and three more basketballs. How many in all? Shoot into hoop six!",
+     "chant": "Count the basketballs! Shoot into hoop 6!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       3,
+       3
+      ]
+     },
+     "choices": [
+      6,
+      7,
+      8
+     ],
+     "answer": 6,
+     "answerValue": 6,
+     "hint": "Count both groups: one, two, three and four, five, six. Tap hoop 6!",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Three and three more. One, two, three, four, five, six. Hoop six!",
+      "steps": [
+       "count:3",
+       "count:3",
+       "tap:hoop:6"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "six",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.56 Add to 5",
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "Three and three make ___."
+    },
+    {
+     "id": "t03-kids-08",
+     "level": "kids_4_6",
+     "kind": "add_shoot",
+     "prompt": "Five basketballs and five more. How many in all?",
+     "ariaLabel": "Five basketballs and five more. How many in all?",
+     "screenText": true,
+     "speech": "Five basketballs and five more basketballs. How many in all? Shoot into hoop ten!",
+     "chant": "Count the basketballs! Shoot into hoop 10!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       5,
+       5
+      ]
+     },
+     "choices": [
+      9,
+      10,
+      11
+     ],
+     "answer": 10,
+     "answerValue": 10,
+     "hint": "Two hands are ten: five and five make ten. Tap hoop 10!",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Five and five more. Ten! Hoop ten!",
+      "steps": [
+       "count:5",
+       "count:5",
+       "tap:hoop:10"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "ten",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.57 Add to 10 with Stars",
+      "p.13 Two hands are ten"
+     ],
+     "songMatch": "A2 Count 1-10 Song",
+     "sentenceFrame": "Five and five make ___."
+    },
+    {
+     "id": "t03-kids-09",
+     "level": "kids_4_6",
+     "kind": "take_away_shoot",
+     "prompt": "Eight basketballs. Two roll away. How many are left?",
+     "ariaLabel": "Eight basketballs. Two roll away. How many are left?",
+     "screenText": true,
+     "speech": "Eight basketballs. Two roll away. How many are left? Shoot into hoop six!",
+     "chant": "Count the basketballs! Shoot into hoop 6!",
+     "visual": {
+      "type": "take_away",
+      "total": 8,
+      "away": 2
+     },
+     "choices": [
+      5,
+      6,
+      7
+     ],
+     "answer": 6,
+     "answerValue": 6,
+     "hint": "Start at eight and count back two: seven, six. Tap hoop 6!",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Eight basketballs. Two roll away. Seven, six. Hoop six!",
+      "steps": [
+       "count:8",
+       "cross:2",
+       "tap:hoop:6"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "six",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.58 Take Away to 10"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "Eight take away two is ___."
+    },
+    {
+     "id": "t03-kids-10",
+     "level": "kids_4_6",
+     "kind": "take_away_shoot",
+     "prompt": "Ten basketballs. Three roll away. How many are left?",
+     "ariaLabel": "Ten basketballs. Three roll away. How many are left?",
+     "screenText": true,
+     "speech": "Ten basketballs. Three roll away. How many are left? Shoot into hoop seven!",
+     "chant": "Count the basketballs! Shoot into hoop 7!",
+     "visual": {
+      "type": "take_away",
+      "total": 10,
+      "away": 3
+     },
+     "choices": [
+      6,
+      7,
+      8
+     ],
+     "answer": 7,
+     "answerValue": 7,
+     "hint": "Count back from ten: nine, eight, seven. Tap hoop 7!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Ten basketballs. Three roll away. Nine, eight, seven. Hoop seven!",
+      "steps": [
+       "count:10",
+       "cross:3",
+       "tap:hoop:7"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "seven",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.58 Take Away to 10"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "Ten take away three is ___."
+    },
+    {
+     "id": "t03-kids-11",
+     "level": "kids_4_6",
+     "kind": "compare_groups",
+     "prompt": "Which group has MORE basketballs?",
+     "ariaLabel": "Which group has MORE basketballs?",
+     "screenText": true,
+     "speech": "Which group has more basketballs? The left group has four. The right group has seven. Shoot into hoop seven!",
+     "chant": "Count the basketballs! Shoot into hoop 7!",
+     "visual": {
+      "type": "compare",
+      "groups": [
+       4,
+       7
+      ],
+      "ask": "more"
+     },
+     "choices": [
+      4,
+      7,
+      9
+     ],
+     "answer": 7,
+     "answerValue": 7,
+     "hint": "Count both groups: four and seven. Seven is more. Tap hoop 7!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Four on the left, seven on the right. Seven is more. Hoop seven!",
+      "steps": [
+       "count:4",
+       "count:7",
+       "tap:hoop:7"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "seven",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.52 More or Less",
+      "p.53 Same, More, Fewer"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "The group with ___ basketballs has more."
+    },
+    {
+     "id": "t03-kids-12",
+     "level": "kids_4_6",
+     "kind": "compare_groups",
+     "prompt": "Which group has FEWER basketballs?",
+     "ariaLabel": "Which group has FEWER basketballs?",
+     "screenText": true,
+     "speech": "Which group has fewer basketballs? The left group has nine. The right group has five. Shoot into hoop five!",
+     "chant": "Count the basketballs! Shoot into hoop 5!",
+     "visual": {
+      "type": "compare",
+      "groups": [
+       9,
+       5
+      ],
+      "ask": "fewer"
+     },
+     "choices": [
+      4,
+      5,
+      9
+     ],
+     "answer": 5,
+     "answerValue": 5,
+     "hint": "Count both groups: nine and five. Five is fewer. Tap hoop 5!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Nine on the left, five on the right. Five is fewer. Hoop five!",
+      "steps": [
+       "count:9",
+       "count:5",
+       "tap:hoop:5"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.52 More or Less",
+      "p.53 Same, More, Fewer"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "The group with ___ basketballs has fewer."
+    },
+    {
+     "id": "t03-kids-13",
+     "level": "kids_4_6",
+     "kind": "next_number",
+     "prompt": "What number comes next? 5, 6, 7, ___",
+     "ariaLabel": "What number comes next? 5, 6, 7, ___",
+     "screenText": true,
+     "speech": "What number comes next? Five, six, seven. Shoot into hoop eight!",
+     "chant": "Count the basketballs! Shoot into hoop 8!",
+     "visual": {
+      "type": "sequence",
+      "numbers": [
+       5,
+       6,
+       7
+      ],
+      "blank": "next"
+     },
+     "choices": [
+      7,
+      8,
+      9
+     ],
+     "answer": 8,
+     "answerValue": 8,
+     "hint": "Count on from five: five, six, seven, eight. Tap hoop 8!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Five, six, seven... eight! Hoop eight!",
+      "steps": [
+       "count:5",
+       "count:6",
+       "count:7",
+       "tap:hoop:8"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "eight",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.62 How Many? Game",
+      "p.67 Say the Numbers"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "5, 6, 7, ___"
+    },
+    {
+     "id": "t03-kids-14",
+     "level": "kids_4_6",
+     "kind": "before_number",
+     "prompt": "What number comes before 8?",
+     "ariaLabel": "What number comes before 8?",
+     "screenText": true,
+     "speech": "What number comes before eight? Shoot into hoop seven!",
+     "chant": "Count the basketballs! Shoot into hoop 7!",
+     "visual": {
+      "type": "sequence",
+      "numbers": [
+       8,
+       9
+      ],
+      "blank": "before"
+     },
+     "choices": [
+      6,
+      7,
+      8
+     ],
+     "answer": 7,
+     "answerValue": 7,
+     "hint": "Count back one from eight: seven. Tap hoop 7!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Before eight comes seven. Hoop seven!",
+      "steps": [
+       "count:8",
+       "tap:hoop:7"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "seven",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.62 How Many? Game"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "___, 8, 9"
+    },
+    {
+     "id": "t03-kids-15",
+     "level": "kids_4_6",
+     "kind": "sentence_build",
+     "prompt": "Look at the basketballs. Which sentence is right?",
+     "ariaLabel": "Look at the basketballs. Which sentence is right?",
+     "screenText": true,
+     "speech": "Look at the basketballs. Which sentence is right? There are four basketballs. There are two basketballs. There are six basketballs.",
+     "chant": "Say the whole sentence: There are four basketballs.",
+     "visual": {
+      "type": "basketballs",
+      "count": 4
+     },
+     "choices": [
+      "There are four basketballs.",
+      "There are two basketballs.",
+      "There are six basketballs."
+     ],
+     "answer": "There are four basketballs.",
+     "answerValue": 4,
+     "hint": "Count them: one, two, three, four. Say the whole sentence: There are four basketballs.",
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! One, two, three, four. There are four basketballs.",
+      "steps": [
+       "count:4",
+       "tap:sentence"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "There are four basketballs.",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.62 How Many? Game · Say the whole sentence"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "There are ___ basketballs.",
+     "answerShort": "There are four basketballs."
+    },
+    {
+     "id": "t03-kids-16",
+     "level": "kids_4_6",
+     "kind": "sentence_build",
+     "prompt": "Count the basketballs. Which sentence is right?",
+     "ariaLabel": "Count the basketballs. Which sentence is right?",
+     "screenText": true,
+     "speech": "Look at the basketballs. Which sentence is right? There are five basketballs. There are seven basketballs. There are nine basketballs.",
+     "chant": "Say the whole sentence: There are seven basketballs.",
+     "visual": {
+      "type": "basketballs",
+      "count": 7
+     },
+     "choices": [
+      "There are five basketballs.",
+      "There are seven basketballs.",
+      "There are nine basketballs."
+     ],
+     "answer": "There are seven basketballs.",
+     "answerValue": 7,
+     "hint": "Count them: one, two, three, four, five, six, seven. Say: There are seven basketballs.",
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! One, two, three, four, five, six, seven. There are seven basketballs.",
+      "steps": [
+       "count:7",
+       "tap:sentence"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "There are seven basketballs.",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.62 How Many? Game · Say the whole sentence"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "There are ___ basketballs.",
+     "answerShort": "There are seven basketballs."
+    }
+   ]
+  },
+  {
+   "id": "junior_6_8",
+   "label": "JUNIOR 6–8",
+   "age": "6–8",
+   "design": "두 가지 조건을 기억하고 순서대로 수행(10까지 더하기·빼기, 11–20 세기, 크고 작음, 순서, 10씩 세기) 또는 문장 완성.",
+   "rules": {
+    "numbers": [
+     0,
+     100
+    ],
+    "choices": 3,
+    "screenText": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t03-junior-01",
+     "level": "junior_6_8",
+     "kind": "add_shoot",
+     "prompt": "6 + 4 = ?  How many in all?",
+     "ariaLabel": "6 + 4 = ?  How many in all?",
+     "screenText": true,
+     "speech": "Six basketballs and four basketballs. How many in all? Shoot into hoop ten!",
+     "chant": "Count the basketballs! Shoot into hoop 10!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       6,
+       4
+      ]
+     },
+     "choices": [
+      9,
+      10,
+      11
+     ],
+     "answer": 10,
+     "answerValue": 10,
+     "hint": "Make ten: six and four make ten. Tap hoop 10!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Six and four make ten. Hoop ten!",
+      "steps": [
+       "count:6",
+       "count:4",
+       "tap:hoop:10"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "ten",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A2 Count 1-10 Song",
+     "sentenceFrame": "Six and four make ___."
+    },
+    {
+     "id": "t03-junior-02",
+     "level": "junior_6_8",
+     "kind": "add_shoot",
+     "prompt": "7 + 3 = ?  How many in all?",
+     "ariaLabel": "7 + 3 = ?  How many in all?",
+     "screenText": true,
+     "speech": "Seven basketballs and three basketballs. How many in all? Shoot into hoop ten!",
+     "chant": "Count the basketballs! Shoot into hoop 10!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       7,
+       3
+      ]
+     },
+     "choices": [
+      9,
+      10,
+      12
+     ],
+     "answer": 10,
+     "answerValue": 10,
+     "hint": "Seven and three are a pair that makes ten. Tap hoop 10!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Seven and three make ten. Hoop ten!",
+      "steps": [
+       "count:7",
+       "count:3",
+       "tap:hoop:10"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "ten",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A2 Count 1-10 Song",
+     "sentenceFrame": "Seven and three make ___."
+    },
+    {
+     "id": "t03-junior-03",
+     "level": "junior_6_8",
+     "kind": "add_shoot",
+     "prompt": "5 + 3 = ?  How many in all?",
+     "ariaLabel": "5 + 3 = ?  How many in all?",
+     "screenText": true,
+     "speech": "Five basketballs and three more. How many in all? Shoot into hoop eight!",
+     "chant": "Count the basketballs! Shoot into hoop 8!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       5,
+       3
+      ]
+     },
+     "choices": [
+      7,
+      8,
+      9
+     ],
+     "answer": 8,
+     "answerValue": 8,
+     "hint": "Start at five and count on three: six, seven, eight. Tap hoop 8!",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Five, then six, seven, eight. Hoop eight!",
+      "steps": [
+       "count:5",
+       "count:3",
+       "tap:hoop:8"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "eight",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "Five and three make ___."
+    },
+    {
+     "id": "t03-junior-04",
+     "level": "junior_6_8",
+     "kind": "add_shoot",
+     "prompt": "4 + 4 = ?  How many in all?",
+     "ariaLabel": "4 + 4 = ?  How many in all?",
+     "screenText": true,
+     "speech": "Four basketballs and four more. How many in all? Shoot into hoop eight!",
+     "chant": "Count the basketballs! Shoot into hoop 8!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       4,
+       4
+      ]
+     },
+     "choices": [
+      6,
+      8,
+      10
+     ],
+     "answer": 8,
+     "answerValue": 8,
+     "hint": "Double four: four and four make eight. Tap hoop 8!",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Four and four make eight. Hoop eight!",
+      "steps": [
+       "count:4",
+       "count:4",
+       "tap:hoop:8"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "eight",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "Four and four make ___."
+    },
+    {
+     "id": "t03-junior-05",
+     "level": "junior_6_8",
+     "kind": "take_away_shoot",
+     "prompt": "9 - 4 = ?  How many are left?",
+     "ariaLabel": "9 - 4 = ?  How many are left?",
+     "screenText": true,
+     "speech": "Nine basketballs. Four go in the hoop. How many are left? Shoot into hoop five!",
+     "chant": "Count the basketballs! Shoot into hoop 5!",
+     "visual": {
+      "type": "take_away",
+      "total": 9,
+      "away": 4
+     },
+     "choices": [
+      4,
+      5,
+      6
+     ],
+     "answer": 5,
+     "answerValue": 5,
+     "hint": "Count back from nine: eight, seven, six, five. Tap hoop 5!",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Nine take away four: eight, seven, six, five. Hoop five!",
+      "steps": [
+       "count:9",
+       "cross:4",
+       "tap:hoop:5"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.58 Take Away to 10"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "Nine take away four is ___."
+    },
+    {
+     "id": "t03-junior-06",
+     "level": "junior_6_8",
+     "kind": "take_away_shoot",
+     "prompt": "10 - 6 = ?  How many are left?",
+     "ariaLabel": "10 - 6 = ?  How many are left?",
+     "screenText": true,
+     "speech": "Ten basketballs. Six go in the hoop. How many are left? Shoot into hoop four!",
+     "chant": "Count the basketballs! Shoot into hoop 4!",
+     "visual": {
+      "type": "take_away",
+      "total": 10,
+      "away": 6
+     },
+     "choices": [
+      3,
+      4,
+      5
+     ],
+     "answer": 4,
+     "answerValue": 4,
+     "hint": "Count back from ten: nine, eight, seven, six, five, four. Tap hoop 4!",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Ten take away six: nine, eight, seven, six, five, four. Hoop four!",
+      "steps": [
+       "count:10",
+       "cross:6",
+       "tap:hoop:4"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "four",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.58 Take Away to 10"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "Ten take away six is ___."
+    },
+    {
+     "id": "t03-junior-07",
+     "level": "junior_6_8",
+     "kind": "take_away_shoot",
+     "prompt": "8 - 3 = ?  How many are left?",
+     "ariaLabel": "8 - 3 = ?  How many are left?",
+     "screenText": true,
+     "speech": "Eight basketballs. Three roll away. How many are left? Shoot into hoop five!",
+     "chant": "Count the basketballs! Shoot into hoop 5!",
+     "visual": {
+      "type": "take_away",
+      "total": 8,
+      "away": 3
+     },
+     "choices": [
+      4,
+      5,
+      6
+     ],
+     "answer": 5,
+     "answerValue": 5,
+     "hint": "Count back from eight: seven, six, five. Tap hoop 5!",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Eight take away three: seven, six, five. Hoop five!",
+      "steps": [
+       "count:8",
+       "cross:3",
+       "tap:hoop:5"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.58 Take Away to 10"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "Eight take away three is ___."
+    },
+    {
+     "id": "t03-junior-08",
+     "level": "junior_6_8",
+     "kind": "sentence_build",
+     "prompt": "Seven basketballs. Seven roll away. Which sentence is right?",
+     "ariaLabel": "Seven basketballs. Seven roll away. Which sentence is right?",
+     "screenText": true,
+     "speech": "Seven basketballs. Seven roll away. Which sentence is right? There are zero basketballs. There are seven basketballs. There are fourteen basketballs.",
+     "chant": "Say the whole sentence: There are zero basketballs.",
+     "visual": {
+      "type": "take_away",
+      "total": 7,
+      "away": 7
+     },
+     "choices": [
+      "There are zero basketballs.",
+      "There are seven basketballs.",
+      "There are fourteen basketballs."
+     ],
+     "answer": "There are zero basketballs.",
+     "answerValue": 0,
+     "hint": "Seven take away seven leaves none. Zero means none. Say: There are zero basketballs.",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Seven take away seven is zero. There are zero basketballs.",
+      "steps": [
+       "count:7",
+       "cross:7",
+       "tap:sentence"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "There are zero basketballs.",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.58 Take Away to 10",
+      "p.18 Ten and Zero"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "There are ___ basketballs.",
+     "answerShort": "There are zero basketballs."
+    },
+    {
+     "id": "t03-junior-09",
+     "level": "junior_6_8",
+     "kind": "count_shoot",
+     "prompt": "Count the basketballs! Ten and three more. Shoot!",
+     "ariaLabel": "Count the basketballs! Ten and three more. Shoot!",
+     "screenText": true,
+     "speech": "Count the basketballs! Ten and three more. How many? One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen. Shoot into hoop thirteen!",
+     "chant": "Count the basketballs! Shoot into hoop 13!",
+     "visual": {
+      "type": "basketballs",
+      "count": 13
+     },
+     "choices": [
+      12,
+      13,
+      14
+     ],
+     "answer": 13,
+     "answerValue": 13,
+     "hint": "Ten is a full row. Then eleven, twelve, thirteen. Tap hoop 13!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Ten, and three more: eleven, twelve, thirteen. Hoop thirteen!",
+      "steps": [
+       "count:10",
+       "count:3",
+       "tap:hoop:13"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "thirteen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Say Hello to 11–20",
+      "p.35 Count 11–20, Then Write It"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "There are ___ basketballs."
+    },
+    {
+     "id": "t03-junior-10",
+     "level": "junior_6_8",
+     "kind": "count_shoot",
+     "prompt": "Count the basketballs! Ten and six more. Shoot!",
+     "ariaLabel": "Count the basketballs! Ten and six more. Shoot!",
+     "screenText": true,
+     "speech": "Count the basketballs! Ten and six more. How many? Ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen. Shoot into hoop sixteen!",
+     "chant": "Count the basketballs! Shoot into hoop 16!",
+     "visual": {
+      "type": "basketballs",
+      "count": 16
+     },
+     "choices": [
+      15,
+      16,
+      17
+     ],
+     "answer": 16,
+     "answerValue": 16,
+     "hint": "Ten and six more is sixteen. Tap hoop 16!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Ten and six more: eleven, twelve, thirteen, fourteen, fifteen, sixteen. Hoop sixteen!",
+      "steps": [
+       "count:10",
+       "count:6",
+       "tap:hoop:16"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sixteen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Say Hello to 11–20",
+      "p.35 Count 11–20, Then Write It"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "There are ___ basketballs."
+    },
+    {
+     "id": "t03-junior-11",
+     "level": "junior_6_8",
+     "kind": "add_shoot",
+     "prompt": "Ten and some more: 10 + 4 = ?",
+     "ariaLabel": "Ten and some more: 10 + 4 = ?",
+     "screenText": true,
+     "speech": "Ten basketballs and four more basketballs. How many? Ten and four more. Shoot into hoop fourteen!",
+     "chant": "Count the basketballs! Shoot into hoop 14!",
+     "visual": {
+      "type": "add",
+      "groups": [
+       10,
+       4
+      ]
+     },
+     "choices": [
+      13,
+      14,
+      15
+     ],
+     "answer": 14,
+     "answerValue": 14,
+     "hint": "A full ten and four more: ten, eleven, twelve, thirteen, fourteen. Tap hoop 14!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Ten and four more: eleven, twelve, thirteen, fourteen. Hoop fourteen!",
+      "steps": [
+       "count:10",
+       "count:4",
+       "tap:hoop:14"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "fourteen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Say Hello to 11–20 · Ten and some more"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "Ten and four make ___."
+    },
+    {
+     "id": "t03-junior-12",
+     "level": "junior_6_8",
+     "kind": "compare_numbers",
+     "prompt": "Which number is BIGGER: 12 or 15?",
+     "ariaLabel": "Which number is BIGGER: 12 or 15?",
+     "screenText": true,
+     "speech": "Which number is bigger: twelve or fifteen? Shoot into hoop fifteen!",
+     "chant": "Count the basketballs! Shoot into hoop 15!",
+     "visual": {
+      "type": "number_compare",
+      "numbers": [
+       12,
+       15
+      ],
+      "ask": "bigger"
+     },
+     "choices": [
+      12,
+      15,
+      17
+     ],
+     "answer": 15,
+     "answerValue": 15,
+     "hint": "Fifteen comes after twelve when you count. Tap hoop 15!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Twelve, thirteen, fourteen, fifteen. Fifteen is bigger. Hoop fifteen!",
+      "steps": [
+       "show:12",
+       "show:15",
+       "tap:hoop:15"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "fifteen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.51 Big and Small Numbers",
+      "p.54 Bigger or Smaller"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "___ is bigger."
+    },
+    {
+     "id": "t03-junior-13",
+     "level": "junior_6_8",
+     "kind": "compare_numbers",
+     "prompt": "Which number is SMALLER: 18 or 13?",
+     "ariaLabel": "Which number is SMALLER: 18 or 13?",
+     "screenText": true,
+     "speech": "Which number is smaller: eighteen or thirteen? Shoot into hoop thirteen!",
+     "chant": "Count the basketballs! Shoot into hoop 13!",
+     "visual": {
+      "type": "number_compare",
+      "numbers": [
+       18,
+       13
+      ],
+      "ask": "smaller"
+     },
+     "choices": [
+      13,
+      18,
+      16
+     ],
+     "answer": 13,
+     "answerValue": 13,
+     "hint": "Thirteen comes before eighteen when you count. Tap hoop 13!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Thirteen comes before eighteen. Thirteen is smaller. Hoop thirteen!",
+      "steps": [
+       "show:18",
+       "show:13",
+       "tap:hoop:13"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "thirteen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.51 Big and Small Numbers",
+      "p.54 Bigger or Smaller"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "___ is smaller."
+    },
+    {
+     "id": "t03-junior-14",
+     "level": "junior_6_8",
+     "kind": "order_pick",
+     "prompt": "8, 3, 5 — which number is SMALLEST?",
+     "ariaLabel": "8, 3, 5 — which number is SMALLEST?",
+     "screenText": true,
+     "speech": "Eight, three, five. Which number is smallest? Shoot into hoop three!",
+     "chant": "Count the basketballs! Shoot into hoop 3!",
+     "visual": {
+      "type": "order",
+      "numbers": [
+       8,
+       3,
+       5
+      ],
+      "ask": "smallest"
+     },
+     "choices": [
+      3,
+      5,
+      8
+     ],
+     "answer": 3,
+     "answerValue": 3,
+     "hint": "Look for the smallest first: three. Tap hoop 3!",
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! Three is the smallest. Hoop three!",
+      "steps": [
+       "show:8",
+       "show:3",
+       "show:5",
+       "tap:hoop:3"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "three",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.55 Smallest to Biggest"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "The smallest number is ___."
+    },
+    {
+     "id": "t03-junior-15",
+     "level": "junior_6_8",
+     "kind": "sentence_build",
+     "prompt": "Count: ten and two more. Which sentence is right?",
+     "ariaLabel": "Count: ten and two more. Which sentence is right?",
+     "screenText": true,
+     "speech": "Count: ten and two more. Which sentence is right? There are twelve basketballs. There are twenty basketballs. There are eleven basketballs.",
+     "chant": "Say the whole sentence: There are twelve basketballs.",
+     "visual": {
+      "type": "basketballs",
+      "count": 12
+     },
+     "choices": [
+      "There are twelve basketballs.",
+      "There are twenty basketballs.",
+      "There are eleven basketballs."
+     ],
+     "answer": "There are twelve basketballs.",
+     "answerValue": 12,
+     "hint": "Ten and two more is twelve. Say the whole sentence: There are twelve basketballs.",
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! Ten and two more is twelve. There are twelve basketballs.",
+      "steps": [
+       "count:10",
+       "count:2",
+       "tap:sentence"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "There are twelve basketballs.",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Say Hello to 11–20",
+      "p.62 How Many? Game · Say the whole sentence"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "There are ___ basketballs.",
+     "answerShort": "There are twelve basketballs."
+    },
+    {
+     "id": "t03-junior-16",
+     "level": "junior_6_8",
+     "kind": "skip_count",
+     "prompt": "Count by tens: 10, 20, 30, ___",
+     "ariaLabel": "Count by tens: 10, 20, 30, ___",
+     "screenText": true,
+     "speech": "Count by tens: ten, twenty, thirty. What comes next? Shoot into hoop forty!",
+     "chant": "Count the basketballs! Shoot into hoop 40!",
+     "visual": {
+      "type": "skip_count",
+      "start": 10,
+      "step": 10,
+      "shown": [
+       10,
+       20,
+       30
+      ]
+     },
+     "choices": [
+      35,
+      40,
+      31
+     ],
+     "answer": 40,
+     "answerValue": 40,
+     "hint": "Count by tens: ten, twenty, thirty, forty. Tap hoop 40!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Ten, twenty, thirty, forty. Hoop forty!",
+      "steps": [
+       "count:10",
+       "count:20",
+       "count:30",
+       "tap:hoop:40"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "forty",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.41 Count by tens to 100",
+      "p.67 Say the Numbers"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "10, 20, 30, ___"
+    }
+   ]
+  },
+  {
+   "id": "explorer_8_12",
+   "label": "EXPLORER 8–12",
+   "age": "8–12",
+   "design": "주제 어휘로 상황 단서를 듣고 추론하거나 직접 문장을 구성. 100까지, 두 단계 문제, 건너 세기. 전 미션 확장 라벨.",
+   "rules": {
+    "numbers": [
+     0,
+     100
+    ],
+    "choices": 3,
+    "screenText": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t03-explorer-01",
+     "level": "explorer_8_12",
+     "kind": "skip_count",
+     "prompt": "Count by tens: 10, 20, 30, 40, ___",
+     "ariaLabel": "Count by tens: 10, 20, 30, 40, ___",
+     "screenText": true,
+     "speech": "Count by tens: ten, twenty, thirty, forty. What comes next? Shoot into hoop fifty!",
+     "chant": "Count the basketballs! Shoot into hoop 50!",
+     "visual": {
+      "type": "skip_count",
+      "start": 10,
+      "step": 10,
+      "shown": [
+       10,
+       20,
+       30,
+       40
+      ]
+     },
+     "choices": [
+      45,
+      50,
+      60
+     ],
+     "answer": 50,
+     "answerValue": 50,
+     "hint": "Count by tens: ten, twenty, thirty, forty, fifty. Tap hoop 50!",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Ten, twenty, thirty, forty, fifty. Hoop fifty!",
+      "steps": [
+       "count:10",
+       "count:20",
+       "count:30",
+       "count:40",
+       "tap:hoop:50"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "fifty",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.41 Count by tens to 100",
+      "p.50 The 1–100 chart"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "10, 20, 30, 40, ___"
+    },
+    {
+     "id": "t03-explorer-02",
+     "level": "explorer_8_12",
+     "kind": "skip_count",
+     "prompt": "Count by fives: 5, 10, 15, 20, ___",
+     "ariaLabel": "Count by fives: 5, 10, 15, 20, ___",
+     "screenText": true,
+     "speech": "Count by fives: five, ten, fifteen, twenty. What comes next? Shoot into hoop twenty-five!",
+     "chant": "Count the basketballs! Shoot into hoop 25!",
+     "visual": {
+      "type": "skip_count",
+      "start": 5,
+      "step": 5,
+      "shown": [
+       5,
+       10,
+       15,
+       20
+      ]
+     },
+     "choices": [
+      24,
+      25,
+      30
+     ],
+     "answer": 25,
+     "answerValue": 25,
+     "hint": "Count by fives: five, ten, fifteen, twenty, twenty-five. Tap hoop 25!",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Five, ten, fifteen, twenty, twenty-five. Hoop twenty-five!",
+      "steps": [
+       "count:5",
+       "count:10",
+       "count:15",
+       "count:20",
+       "tap:hoop:25"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "twenty-five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.67 Say the Numbers · counting by twos and fives"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "5, 10, 15, 20, ___"
+    },
+    {
+     "id": "t03-explorer-03",
+     "level": "explorer_8_12",
+     "kind": "skip_count",
+     "prompt": "Count by twos: 2, 4, 6, 8, ___",
+     "ariaLabel": "Count by twos: 2, 4, 6, 8, ___",
+     "screenText": true,
+     "speech": "Count by twos: two, four, six, eight. What comes next? Shoot into hoop ten!",
+     "chant": "Count the basketballs! Shoot into hoop 10!",
+     "visual": {
+      "type": "skip_count",
+      "start": 2,
+      "step": 2,
+      "shown": [
+       2,
+       4,
+       6,
+       8
+      ]
+     },
+     "choices": [
+      9,
+      10,
+      12
+     ],
+     "answer": 10,
+     "answerValue": 10,
+     "hint": "Count by twos: two, four, six, eight, ten. Tap hoop 10!",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! Two, four, six, eight, ten. Hoop ten!",
+      "steps": [
+       "count:2",
+       "count:4",
+       "count:6",
+       "count:8",
+       "tap:hoop:10"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "ten",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.67 Say the Numbers · counting by twos and fives"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "2, 4, 6, 8, ___"
+    },
+    {
+     "id": "t03-explorer-04",
+     "level": "explorer_8_12",
+     "kind": "sentence_build",
+     "prompt": "Three rows of four basketballs. Which sentence is right?",
+     "ariaLabel": "Three rows of four basketballs. Which sentence is right?",
+     "screenText": true,
+     "speech": "Three rows of four basketballs. Which sentence is right? There are twelve basketballs in all. There are seven basketballs in all. There are sixteen basketballs in all.",
+     "chant": "Say the whole sentence: There are twelve basketballs in all.",
+     "visual": {
+      "type": "rows",
+      "rows": 3,
+      "per": 4
+     },
+     "choices": [
+      "There are twelve basketballs in all.",
+      "There are seven basketballs in all.",
+      "There are sixteen basketballs in all."
+     ],
+     "answer": "There are twelve basketballs in all.",
+     "answerValue": 12,
+     "hint": "Four, eight, twelve: four in each of three rows makes twelve. Say: There are twelve basketballs in all.",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Four, eight, twelve. There are twelve basketballs in all.",
+      "steps": [
+       "count:4",
+       "count:4",
+       "count:4",
+       "tap:sentence"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "There are twelve basketballs in all.",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.57 Add to 10 with Stars",
+      "p.62 How Many? Game"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "Three rows of four make ___ basketballs.",
+     "answerShort": "There are twelve basketballs in all."
+    },
+    {
+     "id": "t03-explorer-05",
+     "level": "explorer_8_12",
+     "kind": "add_word",
+     "prompt": "The team scored 12 points, then 5 more. How many points in all?",
+     "ariaLabel": "The team scored 12 points, then 5 more. How many points in all?",
+     "screenText": true,
+     "speech": "The team scored twelve points, then five more points. How many points in all? Shoot into hoop seventeen!",
+     "chant": "Count the basketballs! Shoot into hoop 17!",
+     "visual": {
+      "type": "word_add",
+      "a": 12,
+      "b": 5
+     },
+     "choices": [
+      16,
+      17,
+      18
+     ],
+     "answer": 17,
+     "answerValue": 17,
+     "hint": "Start at twelve and count on five: thirteen, fourteen, fifteen, sixteen, seventeen. Tap hoop 17!",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Twelve points, then five more: thirteen, fourteen, fifteen, sixteen, seventeen. Hoop seventeen!",
+      "steps": [
+       "show:12",
+       "count:5",
+       "tap:hoop:17"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "seventeen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.56 Add to 5",
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "12 and 5 make ___ points."
+    },
+    {
+     "id": "t03-explorer-06",
+     "level": "explorer_8_12",
+     "kind": "take_away_word",
+     "prompt": "There were 15 basketballs. 6 went into the hoop. How many are left?",
+     "ariaLabel": "There were 15 basketballs. 6 went into the hoop. How many are left?",
+     "screenText": true,
+     "speech": "There were fifteen basketballs. Six went into the hoop. How many are left? Shoot into hoop nine!",
+     "chant": "Count the basketballs! Shoot into hoop 9!",
+     "visual": {
+      "type": "word_take_away",
+      "a": 15,
+      "b": 6
+     },
+     "choices": [
+      8,
+      9,
+      10
+     ],
+     "answer": 9,
+     "answerValue": 9,
+     "hint": "Count back from fifteen six times: fourteen, thirteen, twelve, eleven, ten, nine. Tap hoop 9!",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Fifteen take away six: fourteen, thirteen, twelve, eleven, ten, nine. Hoop nine!",
+      "steps": [
+       "show:15",
+       "cross:6",
+       "tap:hoop:9"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "nine",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.58 Take Away to 10"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "15 take away 6 is ___."
+    },
+    {
+     "id": "t03-explorer-07",
+     "level": "explorer_8_12",
+     "kind": "add_word",
+     "prompt": "Mina has 18 basketballs. Jun has 9 more. How many does Jun have?",
+     "ariaLabel": "Mina has 18 basketballs. Jun has 9 more. How many does Jun have?",
+     "screenText": true,
+     "speech": "Mina has eighteen basketballs. Jun has nine more. How many does Jun have? Shoot into hoop twenty-seven!",
+     "chant": "Count the basketballs! Shoot into hoop 27!",
+     "visual": {
+      "type": "word_add",
+      "a": 18,
+      "b": 9
+     },
+     "choices": [
+      26,
+      27,
+      29
+     ],
+     "answer": 27,
+     "answerValue": 27,
+     "hint": "Eighteen and nine: add ten to get twenty-eight, then one less is twenty-seven. Tap hoop 27!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Eighteen and nine more: nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven. Hoop twenty-seven!",
+      "steps": [
+       "show:18",
+       "count:9",
+       "tap:hoop:27"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "twenty-seven",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.35 Count 11–20, Then Write It",
+      "p.44 Count 11–20 things"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "18 and 9 make ___."
+    },
+    {
+     "id": "t03-explorer-08",
+     "level": "explorer_8_12",
+     "kind": "compare_numbers",
+     "prompt": "Which number is GREATER: 46 or 64?",
+     "ariaLabel": "Which number is GREATER: 46 or 64?",
+     "screenText": true,
+     "speech": "Which number is greater: forty-six or sixty-four? Shoot into hoop sixty-four!",
+     "chant": "Count the basketballs! Shoot into hoop 64!",
+     "visual": {
+      "type": "number_compare",
+      "numbers": [
+       46,
+       64
+      ],
+      "ask": "greater"
+     },
+     "choices": [
+      44,
+      46,
+      64
+     ],
+     "answer": 64,
+     "answerValue": 64,
+     "hint": "Compare the tens: six tens is more than four tens, so sixty-four is greater. Tap hoop 64!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Six tens is more than four tens. Sixty-four is greater. Hoop sixty-four!",
+      "steps": [
+       "show:46",
+       "show:64",
+       "tap:hoop:64"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sixty-four",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.51 Big and Small Numbers",
+      "p.54 Bigger or Smaller"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "___ is greater."
+    },
+    {
+     "id": "t03-explorer-09",
+     "level": "explorer_8_12",
+     "kind": "missing_number",
+     "prompt": "What number comes between 39 and 41?",
+     "ariaLabel": "What number comes between 39 and 41?",
+     "screenText": true,
+     "speech": "What number comes between thirty-nine and forty-one? Shoot into hoop forty!",
+     "chant": "Count the basketballs! Shoot into hoop 40!",
+     "visual": {
+      "type": "sequence",
+      "numbers": [
+       39,
+       41
+      ],
+      "blank": "between"
+     },
+     "choices": [
+      38,
+      40,
+      42
+     ],
+     "answer": 40,
+     "answerValue": 40,
+     "hint": "Count on from thirty-nine: forty comes next, then forty-one. Tap hoop 40!",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! Thirty-nine, forty, forty-one. Hoop forty!",
+      "steps": [
+       "show:39",
+       "show:41",
+       "tap:hoop:40"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "forty",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.37 The number line to 20",
+      "p.50 The 1–100 chart"
+     ],
+     "songMatch": "A8 Find the Number Song",
+     "sentenceFrame": "39, ___, 41"
+    },
+    {
+     "id": "t03-explorer-10",
+     "level": "explorer_8_12",
+     "kind": "take_away_word",
+     "prompt": "There are 20 seats on the bus. 13 seats are full. How many are empty?",
+     "ariaLabel": "There are 20 seats on the bus. 13 seats are full. How many are empty?",
+     "screenText": true,
+     "speech": "There are twenty seats on the bus. Thirteen seats are full. How many are empty? Shoot into hoop seven!",
+     "chant": "Count the basketballs! Shoot into hoop 7!",
+     "visual": {
+      "type": "word_take_away",
+      "a": 20,
+      "b": 13
+     },
+     "choices": [
+      6,
+      7,
+      8
+     ],
+     "answer": 7,
+     "answerValue": 7,
+     "hint": "Twenty take away thirteen: count back from twenty thirteen times, or think thirteen and seven make twenty. Tap hoop 7!",
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! Thirteen and seven make twenty. So seven seats are empty. Hoop seven!",
+      "steps": [
+       "show:20",
+       "cross:13",
+       "tap:hoop:7"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "seven",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.72 TAMONG's Number Bus Trip"
+     ],
+     "songMatch": "A3 Count 11-20 Song",
+     "sentenceFrame": "20 take away 13 is ___."
+    },
+    {
+     "id": "t03-explorer-11",
+     "level": "explorer_8_12",
+     "kind": "sentence_build",
+     "prompt": "A basket is 2 points. Six baskets. Which sentence is right?",
+     "ariaLabel": "A basket is 2 points. Six baskets. Which sentence is right?",
+     "screenText": true,
+     "speech": "A basket is two points. Six baskets. Which sentence is right? That is twelve points. That is eight points. That is ten points.",
+     "chant": "Say the whole sentence: That is twelve points.",
+     "visual": {
+      "type": "points",
+      "baskets": 6,
+      "points": 2
+     },
+     "choices": [
+      "That is twelve points.",
+      "That is eight points.",
+      "That is ten points."
+     ],
+     "answer": "That is twelve points.",
+     "answerValue": 12,
+     "hint": "Count by twos six times: two, four, six, eight, ten, twelve. Say: That is twelve points.",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Two, four, six, eight, ten, twelve. That is twelve points.",
+      "steps": [
+       "count:2",
+       "count:2",
+       "count:2",
+       "count:2",
+       "count:2",
+       "count:2",
+       "tap:sentence"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "That is twelve points.",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.67 Say the Numbers · counting by twos"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "Six baskets of two points is ___ points.",
+     "answerShort": "That is twelve points."
+    },
+    {
+     "id": "t03-explorer-12",
+     "level": "explorer_8_12",
+     "kind": "take_away_word",
+     "prompt": "You make 10 baskets. Your friend makes 2 fewer. How many baskets does your friend make?",
+     "ariaLabel": "You make 10 baskets. Your friend makes 2 fewer. How many baskets does your friend make?",
+     "screenText": true,
+     "speech": "You make ten baskets. Your friend makes two fewer baskets. How many baskets does your friend make? Shoot into hoop eight!",
+     "chant": "Count the basketballs! Shoot into hoop 8!",
+     "visual": {
+      "type": "word_take_away",
+      "a": 10,
+      "b": 2
+     },
+     "choices": [
+      7,
+      8,
+      9
+     ],
+     "answer": 8,
+     "answerValue": 8,
+     "hint": "Two fewer than ten: count back two from ten: nine, eight. Tap hoop 8!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Two fewer than ten is eight. Hoop eight!",
+      "steps": [
+       "show:10",
+       "cross:2",
+       "tap:hoop:8"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "eight",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.52 More or Less",
+      "p.58 Take Away to 10"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "Two fewer than 10 is ___."
+    },
+    {
+     "id": "t03-explorer-13",
+     "level": "explorer_8_12",
+     "kind": "add_word",
+     "prompt": "4 rows of 5 basketballs, plus 3 more. How many in all?",
+     "ariaLabel": "4 rows of 5 basketballs, plus 3 more. How many in all?",
+     "screenText": true,
+     "speech": "Four rows of five basketballs, and three more. How many in all? Shoot into hoop twenty-three!",
+     "chant": "Count the basketballs! Shoot into hoop 23!",
+     "visual": {
+      "type": "rows_plus",
+      "rows": 4,
+      "per": 5,
+      "more": 3
+     },
+     "choices": [
+      20,
+      23,
+      25
+     ],
+     "answer": 23,
+     "answerValue": 23,
+     "hint": "Count by fives: five, ten, fifteen, twenty. Then three more: twenty-one, twenty-two, twenty-three. Tap hoop 23!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Five, ten, fifteen, twenty. Twenty-one, twenty-two, twenty-three. Hoop twenty-three!",
+      "steps": [
+       "count:5",
+       "count:10",
+       "count:15",
+       "count:20",
+       "count:3",
+       "tap:hoop:23"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "twenty-three",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.41 Count by tens to 100",
+      "p.67 Say the Numbers · counting by fives"
+     ],
+     "songMatch": "A9 Say the Numbers with Eggmong",
+     "sentenceFrame": "Four rows of five, plus three, make ___."
+    },
+    {
+     "id": "t03-explorer-14",
+     "level": "explorer_8_12",
+     "kind": "skip_count",
+     "prompt": "What is the missing number? 50, 60, ___, 80",
+     "ariaLabel": "What is the missing number? 50, 60, ___, 80",
+     "screenText": true,
+     "speech": "What is the missing number? Fifty, sixty, what, eighty? Shoot into hoop seventy!",
+     "chant": "Count the basketballs! Shoot into hoop 70!",
+     "visual": {
+      "type": "skip_count",
+      "start": 50,
+      "step": 10,
+      "shown": [
+       50,
+       60,
+       null,
+       80
+      ]
+     },
+     "choices": [
+      65,
+      70,
+      75
+     ],
+     "answer": 70,
+     "answerValue": 70,
+     "hint": "Count by tens: fifty, sixty, seventy, eighty. Tap hoop 70!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Fifty, sixty, seventy, eighty. Hoop seventy!",
+      "steps": [
+       "count:50",
+       "count:60",
+       "count:80",
+       "tap:hoop:70"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "seventy",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.50 The 1–100 chart",
+      "p.41 Count by tens to 100"
+     ],
+     "songMatch": "A8 Find the Number Song",
+     "sentenceFrame": "50, 60, ___, 80"
+    },
+    {
+     "id": "t03-explorer-15",
+     "level": "explorer_8_12",
+     "kind": "compare_numbers",
+     "prompt": "Which number is GREATER: 78 or 87?",
+     "ariaLabel": "Which number is GREATER: 78 or 87?",
+     "screenText": true,
+     "speech": "Which number is greater: seventy-eight or eighty-seven? Shoot into hoop eighty-seven!",
+     "chant": "Count the basketballs! Shoot into hoop 87!",
+     "visual": {
+      "type": "number_compare",
+      "numbers": [
+       78,
+       87
+      ],
+      "ask": "greater"
+     },
+     "choices": [
+      78,
+      87,
+      88
+     ],
+     "answer": 87,
+     "answerValue": 87,
+     "hint": "Compare the tens: eight tens is more than seven tens, so eighty-seven is greater. Tap hoop 87!",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Eight tens beats seven tens. Eighty-seven is greater. Hoop eighty-seven!",
+      "steps": [
+       "show:78",
+       "show:87",
+       "tap:hoop:87"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "eighty-seven",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.51 Big and Small Numbers",
+      "p.54 Bigger or Smaller"
+     ],
+     "songMatch": "A6 Big and Small Numbers",
+     "sentenceFrame": "___ is greater."
+    },
+    {
+     "id": "t03-explorer-16",
+     "level": "explorer_8_12",
+     "kind": "add_word",
+     "prompt": "The scoreboard says 36. Two more baskets of 2 points each. How many points?",
+     "ariaLabel": "The scoreboard says 36. Two more baskets of 2 points each. How many points?",
+     "screenText": true,
+     "speech": "The scoreboard says thirty-six points. Two more baskets, two points each. How many points now? Shoot into hoop forty!",
+     "chant": "Count the basketballs! Shoot into hoop 40!",
+     "visual": {
+      "type": "word_add",
+      "a": 36,
+      "b": 4
+     },
+     "choices": [
+      38,
+      40,
+      44
+     ],
+     "answer": 40,
+     "answerValue": 40,
+     "hint": "Two baskets of two points make four points. Thirty-six and four more: thirty-seven, thirty-eight, thirty-nine, forty. Tap hoop 40!",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Two baskets of two make four. Thirty-six and four more is forty. Hoop forty!",
+      "steps": [
+       "show:36",
+       "count:2",
+       "count:2",
+       "tap:hoop:40"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "forty",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (it counts and shoots first)",
+      "Tap the hoop with the right number",
+      "Hear it! replays the sentence; HINT shows the next step; no timer"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.56 Add to 5",
+      "p.57 Add to 10 with Stars"
+     ],
+     "songMatch": "A7 How Many? Game Song",
+     "sentenceFrame": "36 and 4 make ___ points."
+    }
+   ]
+  }
+ ],
+ "songCandidates": [
+  {
+   "code": "A1",
+   "title": "Hello Counting Song",
+   "bookPage": 68,
+   "file": "01_Hello_Counting_Song.mp3",
+   "use": "게임 시작 인사 챈트 (BABY 진입)",
+   "verifiedFrom": "Theme03 PDF p.68 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A2",
+   "title": "Count 1-10 Song",
+   "bookPage": 63,
+   "file": "02_Count_1-10_Song.mp3",
+   "use": "1–10 세기 라운드 배경 후보 (BABY/KIDS)",
+   "verifiedFrom": "Theme03 PDF p.63 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A3",
+   "title": "Count 11-20 Song",
+   "bookPage": 64,
+   "file": "03_Count_11-20_Song.mp3",
+   "use": "11–20 세기 라운드 배경 후보 (JUNIOR/EXPLORER)",
+   "verifiedFrom": "Theme03 PDF p.64 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A4",
+   "title": "Count with Claps",
+   "bookPage": 61,
+   "file": "04_Count_with_Claps.mp3",
+   "use": "박수 세기 챈트 — 시작 전 워밍업",
+   "verifiedFrom": "Theme03 PDF p.61 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A5",
+   "title": "Count the Animals",
+   "bookPage": 61,
+   "file": "05_Count_the_Animals.mp3",
+   "use": "세고 쓰기 챈트 후보",
+   "verifiedFrom": "Theme03 PDF p.61 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A6",
+   "title": "Big and Small Numbers",
+   "bookPage": 65,
+   "file": "06_Big_and_Small_Numbers.mp3",
+   "use": "비교(크다·작다) 미션 배경 후보 (KIDS/JUNIOR)",
+   "verifiedFrom": "Theme03 PDF p.65 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A7",
+   "title": "How Many? Game Song",
+   "bookPage": 62,
+   "file": "07_How_Many_Game_Song.mp3",
+   "use": "공 세기 라운드 배경 후보 (KIDS)",
+   "verifiedFrom": "Theme03 PDF p.62 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A8",
+   "title": "Find the Number Song",
+   "bookPage": 66,
+   "file": "08_Find_the_Number_Song.mp3",
+   "use": "숫자 찾기 미션 배경 후보 (EXPLORER)",
+   "verifiedFrom": "Theme03 PDF p.66 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A9",
+   "title": "Say the Numbers with Eggmong",
+   "bookPage": 67,
+   "file": "09_Say_the_Numbers_with_Eggmong.mp3",
+   "use": "따라 말하기·건너 세기 활동 후보",
+   "verifiedFrom": "Theme03 PDF p.67 + Theme03 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A10",
+   "title": "Goodbye Counting Song",
+   "bookPage": 68,
+   "file": "10_Goodbye_Counting_Song.mp3",
+   "use": "라운드 종료 챈트",
+   "verifiedFrom": "Theme03 PDF p.68 + Theme03 MP3 ZIP SONG-LIST.txt"
+  }
+ ],
+ "assetStatus": {
+  "salesLink": {
+   "status": "live",
+   "note": "Etsy 라이브 · $4.39",
+   "url": "https://www.etsy.com/listing/4643398277/eggmong-numbers-counting-workbook-80"
+  },
+  "etsy": "라이브 · $4.39 · listing 4643398277",
+  "homepage": "eggmong.net #books 구매 링크 활성",
+  "audio": "Theme 3 MP3 ZIP 확인 (10곡, 160kbps) — Drive 실파일 + SONG-LIST.txt. 게임 사용 전 사람 청취 미실시.",
+  "shorts": "Theme 3 기존 쇼츠 2편 확인: 'Can You Count to 10', 'How Many Altogether' (Drive, 2026-12-20)",
+  "qr": "QR 목적지 검수 대기 — 추측 금지"
+ }
+}
