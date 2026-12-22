@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dinosaur World · EGGMONG Free Interactive Preview</title>
+<meta name="description" content="Free interactive preview: pick an EGGMONG buddy, explore Dino Island, tap 8 cute dinosaurs to hear their names and fun facts, say a dinosaur name out loud, and hatch 4 dino eggs in a gentle no-timer quiz.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2E9E5B">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- inline SVG sprite: icons + 8 cute dinosaur artworks (no external image assets) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-speaker-on" viewBox="0 0 24 24">
+    <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16 9 Q18 12 16 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M18.5 6.5 Q22.5 12 18.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-speaker-off" viewBox="0 0 24 24">
+    <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16.5 9.5 L21.5 14.5 M21.5 9.5 L16.5 14.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24">
+    <path d="M12 3 C8.5 3 6 5.6 6 8.8 C6 11 7.2 12.6 8.6 13.9 C9.2 14.5 9.5 15.2 9.5 16 H14.5 C14.5 15.2 14.8 14.5 15.4 13.9 C16.8 12.6 18 11 18 8.8 C18 5.6 15.5 3 12 3 Z" fill="#FFE27A" stroke="#8A6500" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M9.5 18.2 H14.5 M10.3 20.6 H13.7" stroke="#8A6500" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24">
+    <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-change" viewBox="0 0 24 24">
+    <path d="M4 12 A8 8 0 0 1 20 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M20 12 A8 8 0 0 1 4 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+    <path d="M17 4 L20 8 L15.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7 20 L4 16 L8.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-egg" viewBox="0 0 48 56">
+    <path d="M24 5 C34 5 42 21 42 34 C42 45 34 51 24 51 C14 51 6 45 6 34 C6 21 14 5 24 5 Z" fill="#FFF8E6" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M13 30 L19 34 L25 28 L31 34 L37 30" fill="none" stroke="#F2B544" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="17" cy="40" r="2.6" fill="#9AD8B0"/>
+    <circle cx="31" cy="41" r="2.6" fill="#FFB8D9"/>
+  </symbol>
+
+  <!-- 1 · T-Rex -->
+  <symbol id="art-trex" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M38 76 C22 76 12 66 6 50 C20 54 32 58 46 62 Z" fill="#57C97A" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M50 78 L46 96 Q45 101 51 101 L60 101 Q65 101 64 96 L62 78 Z" fill="#57C97A" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M64 78 L66 96 Q67 101 73 101 L82 101 Q87 101 85 96 L80 76 Z" fill="#57C97A" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="64" cy="62" rx="30" ry="24" fill="#57C97A" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="68" cy="68" rx="16" ry="13" fill="#D6F7DE"/>
+      <path d="M72 60 Q82 62 86 69" fill="none" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M86 69 L91 72 M86 69 L90 66" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M42 42 C40 20 56 8 76 8 C96 8 112 20 110 38 C109 50 98 58 82 58 C66 58 46 54 42 42 Z" fill="#57C97A" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="48" cy="36" r="5" fill="#3FAE63"/>
+      <path d="M70 44 Q88 58 106 42" fill="#FFF6F0" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M78 48 L82 53 L86 50 M92 52 L95 56 L99 50" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+      <circle cx="101" cy="30" r="2.2" fill="#1E293B"/>
+      <circle cx="78" cy="28" r="8" fill="#fff" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="80" cy="29" r="4" fill="#1E293B"/>
+      <circle cx="78.6" cy="27.4" r="1.4" fill="#fff"/>
+      <circle cx="62" cy="42" r="5" fill="#FF9DB5" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <!-- 2 · Triceratops (3 horns!) -->
+  <symbol id="art-triceratops" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M28 72 L6 64 L20 84 Z" fill="#FFA366" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M24 44 C18 20 38 8 58 12 C76 6 100 20 96 44 C94 54 80 58 62 56 C44 58 28 54 24 44 Z" fill="#FFD36E" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="28" cy="30" r="6" fill="#FF9C6B" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="44" cy="15" r="6" fill="#FF9C6B" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="66" cy="13" r="6" fill="#FF9C6B" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="86" cy="22" r="6" fill="#FF9C6B" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="94" cy="40" r="5" fill="#FF9C6B" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M36 82 L34 98 Q34 102 39 102 L48 102 Q53 102 52 98 L50 82 Z" fill="#FFA366" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M60 84 L60 99 Q60 103 65 103 L74 103 Q79 103 77 99 L74 84 Z" fill="#FFA366" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M80 80 L84 95 Q85 99 90 99 L97 99 Q102 99 99 94 L92 78 Z" fill="#FFA366" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="58" cy="74" rx="34" ry="22" fill="#FFA366" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="60" cy="80" rx="18" ry="11" fill="#FFE0C2"/>
+      <ellipse cx="74" cy="52" rx="29" ry="21" fill="#FFA366" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M62 36 L70 12 L78 34 Z" fill="#FFF3C9" stroke="#1E293B" stroke-width="3"/>
+      <path d="M82 34 L92 12 L96 38 Z" fill="#FFF3C9" stroke="#1E293B" stroke-width="3"/>
+      <path d="M96 48 L112 38 L102 54 Z" fill="#FFF3C9" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="78" cy="48" r="7" fill="#fff" stroke="#1E293B" stroke-width="2.8"/>
+      <circle cx="80" cy="49" r="3.6" fill="#1E293B"/>
+      <circle cx="78.8" cy="47.6" r="1.3" fill="#fff"/>
+      <path d="M86 58 Q95 64 104 57" fill="none" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="68" cy="58" r="4.6" fill="#FF9DB5" opacity=".5"/>
+      <circle cx="56" cy="36" r="3" fill="#FFE9A8"/>
+      <circle cx="72" cy="30" r="3" fill="#FFE9A8"/>
+    </g>
+  </symbol>
+
+  <!-- 3 · Stegosaurus (spiky back plates!) -->
+  <symbol id="art-stegosaurus" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M26 70 C16 70 8 66 2 60 C6 74 14 84 28 86 Z" fill="#3FB8AA" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M12 64 L4 48 L20 58 Z" fill="#FFF3C9" stroke="#1E293B" stroke-width="2.8"/>
+      <path d="M18 74 L8 86 L26 78 Z" fill="#FFF3C9" stroke="#1E293B" stroke-width="2.8"/>
+      <path d="M16 58 Q24 30 34 58 Z" fill="#FFC93C" stroke="#1E293B" stroke-width="3"/>
+      <path d="M30 52 Q42 20 54 50 Z" fill="#FFD95E" stroke="#1E293B" stroke-width="3"/>
+      <path d="M46 48 Q60 14 74 46 Z" fill="#FFC93C" stroke="#1E293B" stroke-width="3"/>
+      <path d="M64 48 Q76 22 88 48 Z" fill="#FFD95E" stroke="#1E293B" stroke-width="3"/>
+      <path d="M38 82 L36 98 Q36 102 41 102 L50 102 Q55 102 54 98 L52 82 Z" fill="#3FB8AA" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M56 86 L58 100 Q59 104 64 104 L72 104 Q77 104 75 100 L72 86 Z" fill="#3FB8AA" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M76 80 L80 95 Q81 99 86 99 L94 99 Q99 99 96 94 L90 78 Z" fill="#3FB8AA" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="60" cy="70" rx="36" ry="22" fill="#3FB8AA" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="62" cy="77" rx="20" ry="10" fill="#C7F3EE"/>
+      <circle cx="98" cy="66" r="15" fill="#3FB8AA" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M108 70 Q115 70 114 76 Q108 78 104 76" fill="#3FB8AA" stroke="#1E293B" stroke-width="2.8"/>
+      <circle cx="100" cy="61" r="6" fill="#fff" stroke="#1E293B" stroke-width="2.6"/>
+      <circle cx="102" cy="62" r="3.2" fill="#1E293B"/>
+      <circle cx="101" cy="61" r="1.2" fill="#fff"/>
+      <path d="M96 73 Q102 79 110 73" fill="none" stroke="#1E293B" stroke-width="2.8"/>
+      <circle cx="89" cy="70" r="4.4" fill="#FF9DB5" opacity=".5"/>
+    </g>
+  </symbol>
+
+  <!-- 4 · Brachiosaurus (super long neck!) -->
+  <symbol id="art-brachiosaurus" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M26 84 C14 86 8 92 4 102 C16 100 26 96 34 92 Z" fill="#7FAEFF" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M38 82 L36 100 Q36 104 42 104 L50 104 Q55 104 53 100 L52 82 Z" fill="#6E9FF5" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M72 80 L74 97 Q75 101 80 101 L88 101 Q93 101 90 96 L84 78 Z" fill="#6E9FF5" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="56" cy="82" rx="32" ry="19" fill="#8FB8FF" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="58" cy="88" rx="18" ry="9" fill="#D9E8FF"/>
+      <path d="M64 76 C66 56 74 32 82 20 L98 26 C90 44 86 62 84 82 Z" fill="#8FB8FF" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M54 84 L52 101 Q52 105 58 105 L66 105 Q71 105 69 101 L66 84 Z" fill="#8FB8FF" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="92" cy="18" rx="17" ry="12" fill="#8FB8FF" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M104 16 Q112 17 110 23 Q104 25 100 22" fill="#8FB8FF" stroke="#1E293B" stroke-width="2.8"/>
+      <circle cx="96" cy="13" r="5.4" fill="#fff" stroke="#1E293B" stroke-width="2.6"/>
+      <circle cx="98" cy="14" r="2.8" fill="#1E293B"/>
+      <circle cx="97" cy="13" r="1.1" fill="#fff"/>
+      <path d="M88 24 Q95 29 103 24" fill="none" stroke="#1E293B" stroke-width="2.6"/>
+      <circle cx="84" cy="20" r="3.8" fill="#FF9DB5" opacity=".5"/>
+      <circle cx="70" cy="58" r="4" fill="#C7DBFF"/>
+      <circle cx="76" cy="42" r="3.2" fill="#C7DBFF"/>
+      <circle cx="78" cy="70" r="2.6" fill="#C7DBFF"/>
+      <circle cx="44" cy="76" r="4" fill="#C7DBFF"/>
+    </g>
+  </symbol>
+
+  <!-- 5 · Pterodactyl (flying dino!) -->
+  <symbol id="art-pterodactyl" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M56 52 C38 26 16 20 5 28 C16 36 20 50 24 66 C34 56 46 56 56 62 Z" fill="#FFB8D9" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M64 52 C82 26 104 20 115 28 C104 36 100 50 96 66 C86 56 74 56 64 62 Z" fill="#FFB8D9" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M54 56 C40 40 26 32 12 30 M58 58 C46 48 34 44 22 46" fill="none" stroke="#F58FBB" stroke-width="2.6"/>
+      <path d="M66 56 C80 40 94 32 108 30 M62 58 C74 48 86 44 98 46" fill="none" stroke="#F58FBB" stroke-width="2.6"/>
+      <ellipse cx="60" cy="62" rx="14" ry="20" fill="#B99BFF" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="60" cy="68" rx="7" ry="10" fill="#E8DEFF"/>
+      <path d="M54 80 L52 90 M66 80 L68 90" fill="none" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="60" cy="34" r="15" fill="#B99BFF" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M52 24 L36 12 L50 36 Z" fill="#FF8FA3" stroke="#1E293B" stroke-width="3"/>
+      <path d="M72 32 L102 38 L74 46 Z" fill="#FFC93C" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="64" cy="32" r="5.6" fill="#fff" stroke="#1E293B" stroke-width="2.6"/>
+      <circle cx="66" cy="33" r="2.8" fill="#1E293B"/>
+      <circle cx="65" cy="32" r="1.1" fill="#fff"/>
+      <circle cx="52" cy="40" r="3.6" fill="#FF9DB5" opacity=".5"/>
+    </g>
+  </symbol>
+
+  <!-- 6 · Ankylosaurus (armored tail!) -->
+  <symbol id="art-ankylosaurus" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M32 74 C24 76 20 76 16 74" fill="none" stroke="#1E293B" stroke-width="11"/>
+      <path d="M32 74 C24 76 20 76 16 74" fill="none" stroke="#D9A066" stroke-width="5.5"/>
+      <circle cx="15" cy="74" r="12" fill="#F0C987" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M8 65 L3 57 L13 62 Z" fill="#F0C987" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M22 65 L28 57 L19 61 Z" fill="#F0C987" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M8 84 L4 93 L15 85 Z" fill="#F0C987" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M34 82 L32 98 Q32 102 37 102 L46 102 Q51 102 50 98 L48 82 Z" fill="#C98F55" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M54 86 L56 100 Q57 104 62 104 L70 104 Q75 104 73 100 L70 86 Z" fill="#C98F55" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M76 82 L80 96 Q81 100 86 100 L94 100 Q99 100 96 95 L90 80 Z" fill="#C98F55" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="62" cy="72" rx="38" ry="22" fill="#D9A066" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="64" cy="80" rx="20" ry="9" fill="#F5D7A8"/>
+      <path d="M26 66 C30 42 46 34 62 34 C80 34 96 42 100 64 C84 56 42 56 26 66 Z" fill="#B9814C" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="42" cy="50" r="5.5" fill="#F0C987" stroke="#1E293B" stroke-width="2.2"/>
+      <circle cx="60" cy="44" r="6.5" fill="#F0C987" stroke="#1E293B" stroke-width="2.2"/>
+      <circle cx="78" cy="48" r="5.5" fill="#F0C987" stroke="#1E293B" stroke-width="2.2"/>
+      <circle cx="90" cy="56" r="4.2" fill="#F0C987" stroke="#1E293B" stroke-width="2.2"/>
+      <circle cx="100" cy="72" r="14" fill="#D9A066" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M108 60 L114 52 L110 64 Z" fill="#F0C987" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="102" cy="68" r="5.2" fill="#fff" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="104" cy="69" r="2.8" fill="#1E293B"/>
+      <circle cx="103" cy="68" r="1.1" fill="#fff"/>
+      <path d="M98 78 Q104 84 112 78" fill="none" stroke="#1E293B" stroke-width="2.8"/>
+      <circle cx="92" cy="76" r="3.8" fill="#FF9DB5" opacity=".5"/>
+    </g>
+  </symbol>
+
+  <!-- 7 · Velociraptor (fast runner!) -->
+  <symbol id="art-velociraptor" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M34 68 C22 68 12 64 4 54 C10 70 22 78 36 78 Z" fill="#FFB347" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M8 58 L2 49 L12 54 Z" fill="#FF8A5B" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M46 76 Q42 90 48 98 Q50 102 56 100 L70 96" fill="none" stroke="#1E293B" stroke-width="10"/>
+      <path d="M46 76 Q42 90 48 98 Q50 102 56 100 L70 96" fill="none" stroke="#F29B2E" stroke-width="5"/>
+      <path d="M66 78 Q74 90 70 100 Q68 104 74 104 L88 102" fill="none" stroke="#1E293B" stroke-width="10"/>
+      <path d="M66 78 Q74 90 70 100 Q68 104 74 104 L88 102" fill="none" stroke="#FFB347" stroke-width="5"/>
+      <ellipse cx="58" cy="64" rx="26" ry="20" fill="#FFB347" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="60" cy="70" rx="14" ry="10" fill="#FFE3B8"/>
+      <path d="M72 62 Q80 66 82 72" fill="none" stroke="#1E293B" stroke-width="3.2"/>
+      <ellipse cx="86" cy="42" rx="20" ry="15" fill="#FFB347" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M100 38 Q112 40 110 48 Q102 52 96 50" fill="#FFB347" stroke="#1E293B" stroke-width="3"/>
+      <path d="M74 30 L64 14 L80 26 M80 28 L76 10 L88 26 M68 34 L54 24 L72 40" fill="#FF8A5B" stroke="#1E293B" stroke-width="2.6"/>
+      <circle cx="86" cy="38" r="6.4" fill="#fff" stroke="#1E293B" stroke-width="2.6"/>
+      <circle cx="88" cy="39" r="3.4" fill="#1E293B"/>
+      <circle cx="87" cy="38" r="1.2" fill="#fff"/>
+      <path d="M94 48 Q101 53 107 47" fill="none" stroke="#1E293B" stroke-width="2.6"/>
+      <circle cx="77" cy="45" r="3.6" fill="#FF9DB5" opacity=".5"/>
+    </g>
+  </symbol>
+
+  <!-- 8 · Baby Dino (hatching from an egg!) -->
+  <symbol id="art-babydino" viewBox="0 0 120 110">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M24 70 L32 98 Q36 104 44 102 L76 102 Q84 104 88 98 L96 70 C88 80 80 68 72 78 C64 86 56 74 48 80 C40 86 32 78 24 70 Z" fill="#FFFDF2" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M36 88 L46 94 M62 92 L72 98 M84 86 L76 94" fill="none" stroke="#F5D98A" stroke-width="2.6"/>
+      <ellipse cx="60" cy="68" rx="22" ry="14" fill="#8FE3A6" stroke="#1E293B" stroke-width="3.2"/>
+      <path d="M40 68 Q32 62 36 56 M80 68 Q88 62 84 56" fill="none" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="60" cy="46" r="24" fill="#8FE3A6" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="50" cy="45" r="7" fill="#fff" stroke="#1E293B" stroke-width="2.8"/>
+      <circle cx="52" cy="46" r="3.6" fill="#1E293B"/>
+      <circle cx="51" cy="44.8" r="1.3" fill="#fff"/>
+      <circle cx="70" cy="45" r="7" fill="#fff" stroke="#1E293B" stroke-width="2.8"/>
+      <circle cx="72" cy="46" r="3.6" fill="#1E293B"/>
+      <circle cx="71" cy="44.8" r="1.3" fill="#fff"/>
+      <path d="M52 56 Q60 64 68 56" fill="none" stroke="#1E293B" stroke-width="3.2"/>
+      <circle cx="42" cy="55" r="4.6" fill="#FF9DB5" opacity=".55"/>
+      <circle cx="78" cy="55" r="4.6" fill="#FF9DB5" opacity=".55"/>
+      <path d="M40 26 C44 8 76 8 80 26 C72 22 66 28 60 23 C54 28 46 22 40 26 Z" fill="#FFFDF2" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="60" cy="16" r="3" fill="#FFE08A"/>
+      <path d="M18 40 L20 34 L22 40 L28 42 L22 44 L20 50 L18 44 L12 42 Z" fill="#FFE45C"/>
+      <path d="M100 34 L102 29 L104 34 L109 36 L104 38 L102 43 L100 38 L95 36 Z" fill="#FFE45C"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Free Interactive Preview</span>
+  </header>
+
+  <main>
+
+    <!-- ============ Step 1 · Pick Buddy & Dino Island ============ -->
+    <section class="hero" id="pick" aria-labelledby="page-title">
+      <p class="hero-kicker">EGGMONG &middot; Roar Into Dino Island!</p>
+      <h1 id="page-title">Dinosaur World</h1>
+
+      <p class="say" id="pickSay" role="status" aria-live="polite">Hi friend! Pick a buddy to explore Dino Island with you!</p>
+
+      <div class="section-head">
+        <h2 class="step-title" id="pick-title"><span class="step-num" aria-hidden="true">1</span> Pick Buddy &amp; Dino Island</h2>
+        <span class="picked-pill" id="pickedPill" hidden>Buddy: &mdash;</span>
+      </div>
+
+      <h3 class="pick-label">Choose a buddy</h3>
+      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
+        <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
+          <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Eggmong</span>
+          <span class="buddy-role">Friendly leader</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Bemong, rainbow scarf">
+          <span class="buddy-pic"><img src="../../img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Bemong</span>
+          <span class="buddy-role">Rainbow scarf</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Qumong, pink bow">
+          <span class="buddy-pic"><img src="../../img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Qumong</span>
+          <span class="buddy-role">Pink bow</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Raramong, music fairy">
+          <span class="buddy-pic"><img src="../../img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Raramong</span>
+          <span class="buddy-role">Music fairy</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Shumong, flying robot">
+          <span class="buddy-pic"><img src="../../img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Shumong</span>
+          <span class="buddy-role">Flying robot</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Jjamong, curious builder">
+          <span class="buddy-pic"><img src="../../img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Jjamong</span>
+          <span class="buddy-role">Curious builder</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Byeolsarang, star friend">
+          <span class="buddy-pic"><img src="../../img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Byeolsarang</span>
+          <span class="buddy-role">Star friend</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Tamong, flying bus">
+          <span class="buddy-pic"><img src="../../img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Tamong</span>
+          <span class="buddy-role">Flying bus</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="buddy" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Rocco, smiley robot">
+          <span class="buddy-pic"><img src="../../img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Rocco</span>
+          <span class="buddy-role">Smiley robot</span>
+          <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+      </div>
+
+      <button class="start-btn" id="startBtn" type="button">
+        <span class="start-icon" aria-hidden="true"><svg viewBox="0 0 120 110"><use href="#art-trex"/></svg></span>
+        <span class="start-text">
+          <span class="start-title" id="startTitle">Explore Dino Island!</span>
+          <span class="start-sub" id="startSub">Pick a buddy first &#9757;&#65039;</span>
+        </span>
+        <span class="start-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- ============ Step 2 · Interactive Dino Island ============ -->
+    <section class="island-sec" id="island" hidden aria-labelledby="island-title">
+      <div class="section-head">
+        <h2 class="step-title" id="island-title"><span class="step-num" aria-hidden="true">2</span> Dino Island</h2>
+        <span class="score" id="foundPill" aria-live="polite"><span class="score-star" aria-hidden="true">&#9733;</span> <span id="foundText">0 / 8 found!</span></span>
+      </div>
+
+      <p class="say say-island" id="islandSay" role="status" aria-live="polite">Tap a dinosaur to say hello!</p>
+
+      <!-- centered lush prehistoric island scene -->
+      <div class="island-scene" id="islandScene" role="group" aria-label="Dino Island: a sunny prehistoric island with a volcano, palm trees, and the ocean">
+        <svg class="scene-svg" viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8ED8FF"/>
+              <stop offset="0.62" stop-color="#D6F3FF"/>
+              <stop offset="1" stop-color="#FFF1CC"/>
+            </linearGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#58C7ED"/>
+              <stop offset="1" stop-color="#2E93D6"/>
+            </linearGradient>
+            <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8FDF6E"/>
+              <stop offset="1" stop-color="#3FA65B"/>
+            </linearGradient>
+            <linearGradient id="volcanoGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8E6BA8"/>
+              <stop offset="1" stop-color="#5A3A72"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="260" fill="url(#skyGrad)"/>
+          <!-- sun -->
+          <g>
+            <circle cx="458" cy="46" r="30" fill="#FFF0A8" opacity=".6"/>
+            <circle cx="458" cy="46" r="22" fill="#FFE45C" stroke="#F2B21B" stroke-width="3"/>
+            <circle cx="451" cy="43" r="2.4" fill="#7A5200"/>
+            <circle cx="465" cy="43" r="2.4" fill="#7A5200"/>
+            <path d="M452 51 Q458 56 464 51" fill="none" stroke="#7A5200" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="445" cy="50" r="3" fill="#FFB37A" opacity=".6"/>
+            <circle cx="471" cy="50" r="3" fill="#FFB37A" opacity=".6"/>
+          </g>
+          <!-- clouds -->
+          <g fill="#FFFFFF" opacity=".92">
+            <ellipse cx="92" cy="44" rx="34" ry="15"/>
+            <ellipse cx="118" cy="36" rx="24" ry="14"/>
+            <ellipse cx="70" cy="36" rx="20" ry="11"/>
+            <ellipse cx="236" cy="30" rx="26" ry="11"/>
+            <ellipse cx="256" cy="24" rx="18" ry="10"/>
+          </g>
+          <!-- little birds -->
+          <path d="M150 62 Q156 56 162 62 Q168 56 174 62" fill="none" stroke="#5C7FA8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M318 52 Q323 47 328 52 Q333 47 338 52" fill="none" stroke="#5C7FA8" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- sea -->
+          <rect x="0" y="118" width="520" height="142" fill="url(#seaGrad)"/>
+          <path d="M0 132 Q30 127 60 132 T120 132 T180 132 T240 132 T300 132 T360 132 T420 132 T480 132 T540 132" fill="none" stroke="#9BE3FF" stroke-width="3" opacity=".8"/>
+          <path d="M0 148 Q30 143 60 148 T120 148 T180 148 T240 148 T300 148 T360 148 T420 148 T480 148 T540 148" fill="none" stroke="#9BE3FF" stroke-width="2.4" opacity=".55"/>
+          <!-- volcano -->
+          <g>
+            <path d="M318 190 L372 66 Q382 52 392 66 L452 190 Z" fill="url(#volcanoGrad)" stroke="#3D2650" stroke-width="3.4" stroke-linejoin="round"/>
+            <ellipse cx="382" cy="66" rx="17" ry="6" fill="#FF9A3D" stroke="#3D2650" stroke-width="3"/>
+            <path d="M374 66 Q372 92 366 108 Q376 94 380 78 Q384 100 380 122 Q390 100 388 78 Q394 94 400 104 Q394 78 390 66 Z" fill="#FF7B3D"/>
+            <path d="M366 108 Q360 128 366 146 Q374 126 374 112 Z" fill="#FF9A3D"/>
+            <g fill="#FFF8EA" opacity=".92">
+              <circle class="smoke sm1" cx="384" cy="44" r="9"/>
+              <circle class="smoke sm2" cx="396" cy="28" r="12"/>
+              <circle class="smoke sm3" cx="380" cy="14" r="8"/>
+              <circle class="smoke sm2" cx="410" cy="12" r="7"/>
+            </g>
+          </g>
+          <!-- island hills -->
+          <path d="M0 260 L0 196 C48 172 110 176 168 190 C236 156 330 156 402 184 C446 172 492 178 520 192 L520 260 Z" fill="url(#hillGrad)" stroke="#2E8A4A" stroke-width="3"/>
+          <path d="M0 260 L0 224 C80 206 160 214 240 224 C320 206 420 214 520 226 L520 260 Z" fill="#FFE3A3"/>
+          <!-- palm tree left -->
+          <g>
+            <path d="M84 214 C76 176 78 140 90 112" fill="none" stroke="#A66A3A" stroke-width="12" stroke-linecap="round"/>
+            <path d="M84 214 C76 176 78 140 90 112" fill="none" stroke="#C98A55" stroke-width="5" stroke-linecap="round"/>
+            <path d="M90 112 C66 94 42 96 28 112 C48 110 68 114 86 124 Z" fill="#3FA65B" stroke="#2E8A4A" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M90 112 C112 88 138 90 152 106 C130 104 108 110 94 122 Z" fill="#58C96C" stroke="#2E8A4A" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M90 112 C84 86 96 66 116 58 C108 78 102 96 98 116 Z" fill="#3FA65B" stroke="#2E8A4A" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M90 112 C70 88 46 80 26 86 C48 94 68 104 84 120 Z" fill="#58C96C" stroke="#2E8A4A" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="82" cy="116" r="4.5" fill="#8A5228"/>
+            <circle cx="96" cy="118" r="4.5" fill="#8A5228"/>
+          </g>
+          <!-- small palm right -->
+          <g>
+            <path d="M438 216 C432 188 434 162 442 142" fill="none" stroke="#A66A3A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M442 142 C424 128 406 130 396 142 C412 140 426 144 440 152 Z" fill="#3FA65B" stroke="#2E8A4A" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M442 142 C458 124 478 126 488 138 C470 138 454 142 444 150 Z" fill="#58C96C" stroke="#2E8A4A" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M442 142 C438 122 448 106 462 100 C456 116 450 130 448 146 Z" fill="#3FA65B" stroke="#2E8A4A" stroke-width="2.4" stroke-linejoin="round"/>
+          </g>
+          <!-- bushes -->
+          <g fill="#2E8A4A">
+            <circle cx="150" cy="232" r="12"/>
+            <circle cx="164" cy="228" r="9"/>
+            <circle cx="138" cy="236" r="8"/>
+            <circle cx="330" cy="238" r="11"/>
+            <circle cx="346" cy="234" r="8"/>
+            <circle cx="486" cy="232" r="12"/>
+            <circle cx="470" cy="238" r="8"/>
+          </g>
+          <!-- little eggs on the grass -->
+          <g>
+            <ellipse cx="210" cy="240" rx="8" ry="10" fill="#FFF8E6" stroke="#1E293B" stroke-width="2.2"/>
+            <ellipse cx="226" cy="244" rx="7" ry="9" fill="#E6F8EE" stroke="#1E293B" stroke-width="2.2"/>
+            <circle cx="208" cy="238" r="1.8" fill="#9AD8B0"/>
+            <circle cx="227" cy="243" r="1.6" fill="#FFB8D9"/>
+          </g>
+          <!-- foreground grass -->
+          <g fill="#3FA65B">
+            <path d="M30 260 L36 240 L44 260 Z"/>
+            <path d="M400 260 L408 240 L416 260 Z"/>
+            <path d="M112 260 L118 244 L124 260 Z"/>
+          </g>
+        </svg>
+        <span class="scene-badge">Dino Island</span>
+        <div class="buddy-float" id="buddyFloat" aria-hidden="true">
+          <div class="bf-frame"><img id="buddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt=""></div>
+          <span class="buddy-tag" id="buddyTag">Buddy</span>
+        </div>
+      </div>
+
+      <!-- Hear it + Say it! -->
+      <div class="island-actions">
+        <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear it: listen to a dinosaur again">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+          <span>Hear it</span>
+        </button>
+        <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Say it! Say a dinosaur name out loud">
+          <span aria-hidden="true">&#127908;</span>
+          <span id="micLabel">Say it!</span>
+        </button>
+      </div>
+      <p class="mic-note" id="micNote" role="status" aria-live="polite" hidden></p>
+      <p class="cheer" id="cheerLine" role="status" aria-live="polite" hidden></p>
+
+      <!-- 8 cute dinosaurs -->
+      <div class="dino-grid" id="dinoGrid" role="group" aria-label="Eight dinosaurs on Dino Island">
+        <button class="dino" type="button" data-dino="trex" aria-label="T-Rex. Roar! I'm T-Rex!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-trex"/></svg></span>
+          <span class="dino-name">T-Rex</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="dino" type="button" data-dino="triceratops" aria-label="Triceratops. Three horns!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-triceratops"/></svg></span>
+          <span class="dino-name">Triceratops</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="dino" type="button" data-dino="stegosaurus" aria-label="Stegosaurus. Spiky back plates!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-stegosaurus"/></svg></span>
+          <span class="dino-name">Stegosaurus</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="dino" type="button" data-dino="brachiosaurus" aria-label="Brachiosaurus. Super long neck!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-brachiosaurus"/></svg></span>
+          <span class="dino-name">Brachiosaurus</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="dino" type="button" data-dino="pterodactyl" aria-label="Pterodactyl. Flying dino!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-pterodactyl"/></svg></span>
+          <span class="dino-name">Pterodactyl</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="dino" type="button" data-dino="ankylosaurus" aria-label="Ankylosaurus. Armored tail!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-ankylosaurus"/></svg></span>
+          <span class="dino-name">Ankylosaurus</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="dino" type="button" data-dino="velociraptor" aria-label="Velociraptor. Fast runner!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-velociraptor"/></svg></span>
+          <span class="dino-name">Velociraptor</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+        <button class="dino" type="button" data-dino="babydino" aria-label="Baby Dino. Hatching from an egg!" aria-pressed="false">
+          <span class="dino-art"><svg viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#art-babydino"/></svg></span>
+          <span class="dino-name">Baby Dino</span>
+          <span class="dino-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        </button>
+      </div>
+
+      <div class="island-tools">
+        <button class="tool-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound on. Tap to mute.">
+          <svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+          <svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-off"/></svg>
+          <span id="muteLabel">Sound On</span>
+        </button>
+        <button class="tool-btn" id="changeBuddyBtn" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-change"/></svg>
+          <span>Change Buddy</span>
+        </button>
+      </div>
+
+      <!-- Step 3 invitation -->
+      <div class="quiz-cta" id="quizCta">
+        <div class="quiz-cta-text">
+          <h3 class="quiz-cta-title"><span aria-hidden="true">&#129370;</span> Dino Egg Find</h3>
+          <p class="quiz-cta-sub">4 fun rounds &middot; No timer!</p>
+        </div>
+        <button class="quiz-btn" id="quizBtn" type="button">Play Quiz! <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </section>
+
+    <!-- ============ Step 3 · 4-Round Dino Egg Find Quiz ============ -->
+    <section class="quiz-sec" id="quiz" hidden aria-labelledby="quiz-title">
+      <div class="section-head">
+        <h2 class="step-title" id="quiz-title"><span class="step-num" aria-hidden="true">3</span> Dino Egg Find</h2>
+        <span class="score" id="quizScore"><span aria-hidden="true">&#129370;</span> <span id="quizScoreText">0 / 4</span></span>
+      </div>
+
+      <p class="say say-island" id="quizSay" role="status" aria-live="polite">Find the right dinosaur to hatch each egg!</p>
+
+      <div class="quiz-card">
+        <span class="quiz-round" id="quizRound">Egg 1 of 4</span>
+        <p class="quiz-prompt" id="quizPrompt">Which dinosaur has three horns?</p>
+        <div class="quiz-actions">
+          <button class="hear-btn" id="quizHearBtn" type="button" aria-label="Hear it: listen to the question again">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+            <span>Hear it</span>
+          </button>
+          <button class="mic-btn" id="quizMicBtn" type="button" aria-pressed="false" aria-label="Say it! Say a dinosaur name out loud">
+            <span aria-hidden="true">&#127908;</span>
+            <span id="quizMicLabel">Say it!</span>
+          </button>
+        </div>
+        <p class="mic-note" id="quizMicNote" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="quiz-choices" id="quizChoices" role="group" aria-label="Choose a dinosaur"></div>
+
+      <div class="hint-box" id="hintBox" role="status" aria-live="polite" hidden>
+        <span class="hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-bulb"/></svg></span>
+        <span class="hint-text" id="hintText"></span>
+      </div>
+      <p class="cheer" id="quizCheer" role="status" aria-live="polite" hidden></p>
+
+      <div class="quiz-tools">
+        <button class="tool-btn" id="quizBackBtn" type="button"><span aria-hidden="true">&larr;</span> Back to Island</button>
+        <button class="tool-btn" id="quizChangeBuddyBtn" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-change"/></svg>
+          <span>Change Buddy</span>
+        </button>
+      </div>
+      <p class="sr-only" id="srStatus" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <p class="tiny-foot">No timers &middot; Turn sound on to hear the dinosaurs!</p>
+</div>
+
+<!-- ============ Dinosaur Spotlight Card ============ -->
+<div class="spotlight" id="spotlight" hidden>
+  <div class="spot-backdrop" id="spotBackdrop"></div>
+  <div class="spot-card" id="spotCard" role="dialog" aria-modal="true" aria-labelledby="spotName" aria-describedby="spotFact">
+    <button class="spot-close" id="spotClose" type="button" aria-label="Close dinosaur card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>
+    </button>
+    <div class="spot-head">
+      <span class="spot-kicker">You found a dinosaur!</span>
+      <span class="spot-found" id="spotFound">0 / 8 found!</span>
+    </div>
+    <div class="spot-art" id="spotArt" aria-hidden="true">
+      <svg viewBox="0 0 120 110" class="spot-svg"><use id="spotUse" href="#art-trex"/></svg>
+    </div>
+    <h2 class="spot-name" id="spotName">T-Rex</h2>
+    <p class="spot-sound" id="spotSound">Roar!</p>
+    <p class="spot-fact" id="spotFact">T-Rex had huge sharp teeth and very tiny arms!</p>
+    <div class="spot-actions">
+      <button class="hear-btn" id="spotHearBtn" type="button" aria-label="Hear it: listen to this dinosaur again">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+        <span>Hear it</span>
+      </button>
+      <button class="mic-btn" id="spotMicBtn" type="button" aria-pressed="false" aria-label="Say it! Say a dinosaur name out loud">
+        <span aria-hidden="true">&#127908;</span>
+        <span id="spotMicLabel">Say it!</span>
+      </button>
+    </div>
+    <p class="mic-note" id="spotMicNote" role="status" aria-live="polite" hidden></p>
+    <p class="cheer" id="spotCheer" role="status" aria-live="polite" hidden></p>
+    <button class="spot-back-btn" id="spotBackBtn" type="button">&#8592; Back to Island</button>
+  </div>
+</div>
+
+<!-- ============ Step 4 · Dino Explorer! Celebration Modal ============ -->
+<div class="celebration" id="celebration" hidden>
+  <div class="celeb-backdrop"></div>
+  <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
+    <div class="celeb-top">
+      <span class="celeb-flag" aria-hidden="true"><svg viewBox="0 0 48 56"><use href="#ic-egg"/></svg></span>
+      <span class="celeb-buddy-pic"><img id="celebBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt=""></span>
+    </div>
+    <p class="celeb-kicker">All 4 Eggs Hatched!</p>
+    <h2 class="celeb-title" id="celebTitle">Dino Explorer!</h2>
+    <p class="celeb-stars-text" id="celebStarsText">4 / 4 eggs hatched!</p>
+    <p class="celeb-text" id="celebText">You finished Dino Egg Find and hatched every egg!</p>
+    <p class="celeb-buddy-line"><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</p>
+    <div class="celeb-actions">
+      <button class="celeb-btn primary" id="playAgainBtn" type="button">Play Again</button>
+      <a class="celeb-btn outline" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">Free Worksheets</a>
+    </div>
+    <a class="celeb-workbook" id="workbookCard" href="https://eggmong.net/#books" target="_blank" rel="noopener" aria-label="Recommended workbook: EGGMONG Theme 6 Animals. Live on Etsy. Explore English books.">
+      <span class="wb-head">
+        <span class="wb-kicker">Recommended Workbook</span>
+        <span class="wb-level">Theme 6 &middot; Animals</span>
+      </span>
+      <span class="wb-title">EGGMONG Theme 6 &mdash; Animals</span>
+      <span class="wb-sub">Pets, farm &amp; wild animals with sounds &middot; 80 pages + 10 songs</span>
+      <span class="wb-foot">
+        <span class="wb-status">Live on Etsy</span>
+        <span class="wb-go">Explore English Books &rarr;</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<noscript><p class="noscript">Please turn on JavaScript to play Dinosaur World!</p></noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>
