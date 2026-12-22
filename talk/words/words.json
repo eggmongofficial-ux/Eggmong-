@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "EGGMONG Word Builder",
+    "version": "1.0",
+    "decks": 4,
+    "wordsPerDeck": 12,
+    "totalWords": 48
+  },
+  "decks": [
+    {
+      "id": "food",
+      "title": "Fruit & Food",
+      "emoji": "🍎",
+      "tagline": "Yummy words to say and eat!",
+      "sample": ["🍎", "🍌", "🍕", "🍪"],
+      "color": "#FF7A3D",
+      "colorDeep": "#B8481A",
+      "colorSoft": "#FFEADF",
+      "words": [
+        { "id": "apple", "word": "apple", "emoji": "🍎", "phrase": "A red apple!", "sayWord": "apple", "quizHint": "Good try! That starts with A — tap again!" },
+        { "id": "banana", "word": "banana", "emoji": "🍌", "phrase": "A yellow banana!", "sayWord": "banana", "quizHint": "Good try! That starts with B — tap again!" },
+        { "id": "orange", "word": "orange", "emoji": "🍊", "phrase": "A juicy orange!", "sayWord": "orange", "quizHint": "Good try! That starts with O — tap again!" },
+        { "id": "strawberry", "word": "strawberry", "emoji": "🍓", "phrase": "A sweet strawberry!", "sayWord": "strawberry", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "milk", "word": "milk", "emoji": "🥛", "phrase": "A glass of milk!", "sayWord": "milk", "quizHint": "Good try! That starts with M — tap again!" },
+        { "id": "bread", "word": "bread", "emoji": "🍞", "phrase": "Soft warm bread!", "sayWord": "bread", "quizHint": "Good try! That starts with B — tap again!" },
+        { "id": "egg", "word": "egg", "emoji": "🥚", "phrase": "A little egg!", "sayWord": "egg", "quizHint": "Good try! That starts with E — tap again!" },
+        { "id": "pizza", "word": "pizza", "emoji": "🍕", "phrase": "A hot pizza!", "sayWord": "pizza", "quizHint": "Good try! That starts with P — tap again!" },
+        { "id": "cookie", "word": "cookie", "emoji": "🍪", "phrase": "A crunchy cookie!", "sayWord": "cookie", "quizHint": "Good try! That starts with C — tap again!" },
+        { "id": "cheese", "word": "cheese", "emoji": "🧀", "phrase": "A yellow cheese!", "sayWord": "cheese", "quizHint": "Good try! That starts with C — tap again!" },
+        { "id": "rice", "word": "rice", "emoji": "🍚", "phrase": "A bowl of rice!", "sayWord": "rice", "quizHint": "Good try! That starts with R — tap again!" },
+        { "id": "water", "word": "water", "emoji": "💧", "phrase": "A cup of water!", "sayWord": "water", "quizHint": "Good try! That starts with W — tap again!" }
+      ]
+    },
+    {
+      "id": "colors",
+      "title": "Colors & Shapes",
+      "emoji": "🎨",
+      "tagline": "Bright colors and fun shapes!",
+      "sample": ["🔴", "🟦", "⭐", "❤️"],
+      "color": "#8A63E8",
+      "colorDeep": "#5B3CB8",
+      "colorSoft": "#EFE7FF",
+      "words": [
+        { "id": "red", "word": "red", "emoji": "🟥", "phrase": "It is red!", "sayWord": "red", "quizHint": "Good try! That starts with R — tap again!" },
+        { "id": "blue", "word": "blue", "emoji": "🟦", "phrase": "It is blue!", "sayWord": "blue", "quizHint": "Good try! That starts with B — tap again!" },
+        { "id": "yellow", "word": "yellow", "emoji": "🟨", "phrase": "It is yellow!", "sayWord": "yellow", "quizHint": "Good try! That starts with Y — tap again!" },
+        { "id": "green", "word": "green", "emoji": "🟩", "phrase": "It is green!", "sayWord": "green", "quizHint": "Good try! That starts with G — tap again!" },
+        { "id": "pink", "word": "pink", "emoji": "🩷", "phrase": "It is pink!", "sayWord": "pink", "quizHint": "Good try! That starts with P — tap again!" },
+        { "id": "purple", "word": "purple", "emoji": "🟪", "phrase": "It is purple!", "sayWord": "purple", "quizHint": "Good try! That starts with P — tap again!" },
+        { "id": "circle", "word": "circle", "emoji": "⭕", "phrase": "A round circle!", "sayWord": "circle", "quizHint": "Good try! That starts with C — tap again!" },
+        { "id": "square", "word": "square", "emoji": "⬜", "phrase": "A neat square!", "sayWord": "square", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "triangle", "word": "triangle", "emoji": "🔺", "phrase": "A pointy triangle!", "sayWord": "triangle", "quizHint": "Good try! That starts with T — tap again!" },
+        { "id": "star", "word": "star", "emoji": "⭐", "phrase": "A bright star!", "sayWord": "star", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "heart", "word": "heart", "emoji": "❤️", "phrase": "A big heart!", "sayWord": "heart", "quizHint": "Good try! That starts with H — tap again!" },
+        { "id": "oval", "word": "oval", "emoji": "🥚", "phrase": "A smooth oval!", "sayWord": "oval", "quizHint": "Good try! That starts with O — tap again!" }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Family & Home",
+      "emoji": "👨‍👩‍👧",
+      "tagline": "The people and places we love!",
+      "sample": ["👩", "👨", "🛏️", "🪑"],
+      "color": "#2E9E5B",
+      "colorDeep": "#1B7340",
+      "colorSoft": "#DCF7E4",
+      "words": [
+        { "id": "mom", "word": "mom", "emoji": "👩", "phrase": "I love my mom!", "sayWord": "mom", "quizHint": "Good try! That starts with M — tap again!" },
+        { "id": "dad", "word": "dad", "emoji": "👨", "phrase": "I love my dad!", "sayWord": "dad", "quizHint": "Good try! That starts with D — tap again!" },
+        { "id": "baby", "word": "baby", "emoji": "👶", "phrase": "A tiny baby!", "sayWord": "baby", "quizHint": "Good try! That starts with B — tap again!" },
+        { "id": "sister", "word": "sister", "emoji": "👧", "phrase": "My sister smiles!", "sayWord": "sister", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "brother", "word": "brother", "emoji": "👦", "phrase": "My brother is fun!", "sayWord": "brother", "quizHint": "Good try! That starts with B — tap again!" },
+        { "id": "grandma", "word": "grandma", "emoji": "👵", "phrase": "I hug my grandma!", "sayWord": "grandma", "quizHint": "Good try! That starts with G — tap again!" },
+        { "id": "bed", "word": "bed", "emoji": "🛏️", "phrase": "A cozy bed!", "sayWord": "bed", "quizHint": "Good try! That starts with B — tap again!" },
+        { "id": "chair", "word": "chair", "emoji": "🪑", "phrase": "A little chair!", "sayWord": "chair", "quizHint": "Good try! That starts with C — tap again!" },
+        { "id": "table", "word": "table", "emoji": "🍽️", "phrase": "A wooden table!", "sayWord": "table", "quizHint": "Good try! That starts with T — tap again!" },
+        { "id": "door", "word": "door", "emoji": "🚪", "phrase": "A tall door!", "sayWord": "door", "quizHint": "Good try! That starts with D — tap again!" },
+        { "id": "window", "word": "window", "emoji": "🪟", "phrase": "Look out the window!", "sayWord": "window", "quizHint": "Good try! That starts with W — tap again!" },
+        { "id": "lamp", "word": "lamp", "emoji": "💡", "phrase": "A bright lamp!", "sayWord": "lamp", "quizHint": "Good try! That starts with L — tap again!" }
+      ]
+    },
+    {
+      "id": "feelings",
+      "title": "Feelings & Actions",
+      "emoji": "😀",
+      "tagline": "Show how you feel and what you do!",
+      "sample": ["😀", "😢", "🤸", "👏"],
+      "color": "#E85D9B",
+      "colorDeep": "#B92D65",
+      "colorSoft": "#FFE3EF",
+      "words": [
+        { "id": "happy", "word": "happy", "emoji": "😀", "phrase": "I am happy!", "sayWord": "happy", "quizHint": "Good try! That starts with H — tap again!" },
+        { "id": "sad", "word": "sad", "emoji": "😢", "phrase": "I feel sad!", "sayWord": "sad", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "angry", "word": "angry", "emoji": "😠", "phrase": "I feel angry!", "sayWord": "angry", "quizHint": "Good try! That starts with A — tap again!" },
+        { "id": "sleepy", "word": "sleepy", "emoji": "🥱", "phrase": "I am sleepy!", "sayWord": "sleepy", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "excited", "word": "excited", "emoji": "🤩", "phrase": "I am excited!", "sayWord": "excited", "quizHint": "Good try! That starts with E — tap again!" },
+        { "id": "surprised", "word": "surprised", "emoji": "😲", "phrase": "I am surprised!", "sayWord": "surprised", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "jump", "word": "jump", "emoji": "🤸", "phrase": "Jump up high!", "sayWord": "jump", "quizHint": "Good try! That starts with J — tap again!" },
+        { "id": "run", "word": "run", "emoji": "🏃", "phrase": "I can run!", "sayWord": "run", "quizHint": "Good try! That starts with R — tap again!" },
+        { "id": "clap", "word": "clap", "emoji": "👏", "phrase": "Clap your hands!", "sayWord": "clap", "quizHint": "Good try! That starts with C — tap again!" },
+        { "id": "sing", "word": "sing", "emoji": "🎤", "phrase": "Sing a song!", "sayWord": "sing", "quizHint": "Good try! That starts with S — tap again!" },
+        { "id": "read", "word": "read", "emoji": "📖", "phrase": "Read a book!", "sayWord": "read", "quizHint": "Good try! That starts with R — tap again!" },
+        { "id": "sleep", "word": "sleep", "emoji": "😴", "phrase": "Time to sleep!", "sayWord": "sleep", "quizHint": "Good try! That starts with S — tap again!" }
+      ]
+    }
+  ]
+}
