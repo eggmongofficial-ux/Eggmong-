@@ -446,40 +446,72 @@
     return p;
   }
 
+  function paintPreviewFills(ctx, fills) {
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    for (var i = 0; i < fills.length; i++) {
+      var it = fills[i], p = shapeToPath(it.shape);
+      if (it.fill) { ctx.fillStyle = it.fill; ctx.fill(p); }
+      if (it.stroke !== false) { ctx.strokeStyle = it.color || INK; ctx.lineWidth = it.width || 12; ctx.stroke(p); }
+    }
+  }
+
   function renderTraceBase(ctx, page, info) {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, W);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    // soft guide band
+    // faint finished-picture ghost so kids can see what they are making
+    if (page.preview && page.preview.fills && page.preview.fills.length) {
+      ctx.save(); ctx.globalAlpha = 0.16; paintPreviewFills(ctx, page.preview.fills); ctx.restore();
+    }
+    // soft guide corridor
     for (var i = 0; i < page.guides.length; i++) {
       var g = page.guides[i];
-      ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.lineWidth = 30;
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 38;
       var p = polylinePath(g.points); if (g.closed) p.closePath();
       ctx.stroke(p);
     }
-    // dots (covered dots turn gold)
+    // dotted guide (uncovered dots; covered ones turn gold on top of the stroke)
     for (var a = 0; a < page.guides.length; a++) {
       var gg = page.guides[a], flags = info && info.covered ? info.covered[a] : null;
       for (var b = 0; b < gg.points.length; b++) {
         var pt = gg.points[b];
-        var hit = flags && flags[b];
+        if (flags && flags[b]) continue;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, hit ? 10 : 8, 0, Math.PI * 2);
-        ctx.fillStyle = hit ? '#FFB800' : '#A9B8CC';
+        ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+        ctx.fillStyle = '#94A3B8';
         ctx.fill();
-        if (hit) { ctx.lineWidth = 3; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); }
+        ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
       }
     }
     // start marker
     var g0 = page.guides[0];
     if (g0 && g0.points.length) {
       var s = g0.points[0];
-      ctx.beginPath(); ctx.arc(s.x, s.y, 20, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(s.x, s.y, 26, 0, Math.PI * 2);
       ctx.fillStyle = '#22C55E'; ctx.fill();
-      ctx.lineWidth = 5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
-      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.lineWidth = 6; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 26px system-ui, sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★', s.x, s.y + 1);
+    }
+    ctx.restore();
+  }
+
+  function renderTraceGold(ctx, page, info) {
+    if (!info || !info.covered) return;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (var a = 0; a < page.guides.length; a++) {
+      var g = page.guides[a], flags = info.covered[a] || [];
+      for (var b = 0; b < g.points.length; b++) {
+        if (!flags[b]) continue;
+        var pt = g.points[b];
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,196,0,0.30)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFB800'; ctx.fill();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFF7D6'; ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -489,18 +521,13 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, W);
     var f = page.preview && page.preview.fills ? page.preview.fills : [];
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    for (var i = 0; i < f.length; i++) {
-      var it = f[i], p = shapeToPath(it.shape);
-      if (it.fill) { ctx.fillStyle = it.fill; ctx.fill(p); }
-      if (it.stroke !== false) { ctx.strokeStyle = INK; ctx.lineWidth = it.width || 12; ctx.stroke(p); }
-    }
+    paintPreviewFills(ctx, f);
     // dotted overlay hint
     for (var a = 0; a < page.guides.length; a++) {
       var g = page.guides[a];
       for (var b = 0; b < g.points.length; b += 2) {
-        ctx.beginPath(); ctx.arc(g.points[b].x, g.points[b].y, 7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(30,41,59,0.28)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(g.points[b].x, g.points[b].y, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(30,41,59,0.26)'; ctx.fill();
       }
     }
     ctx.restore();
@@ -705,6 +732,8 @@
     outCtx.drawImage(strokeCanvas, 0, 0);
     // stickers
     for (var i = 0; i < ed.state.stickers.length; i++) drawSticker(outCtx, ed.state.stickers[i]);
+    // trace: golden dots collected on top of the child's stroke
+    if (ed.mode === 'trace') renderTraceGold(outCtx, ed.page, ed.traceInfo);
     outCtx.restore();
   }
 
@@ -820,9 +849,37 @@
     commitHistory(ed);
     SFX.play('click');
     if (ed.mode === 'trace') {
+      var before = ed.traceInfo;
       ed.traceInfo = computeTraceCoverage(ed);
       updateProgressUI();
-      if (ed.traceInfo.ratio >= 0.8 && !ed.complete) {
+      var gained = false;
+      if (before && before.covered) {
+        var shown = 0, rect = mainCanvas.getBoundingClientRect();
+        for (var ta = 0; ta < ed.traceInfo.covered.length; ta++) {
+          var row = ed.traceInfo.covered[ta], oldRow = before.covered[ta] || [];
+          for (var tb = 0; tb < row.length; tb++) {
+            if (row[tb] && !oldRow[tb]) {
+              gained = true;
+              if (shown < 3 && rect.width) {
+                var gpt = ed.page.guides[ta].points[tb];
+                sparkleAt(rect.left + gpt.x / W * rect.width, rect.top + gpt.y / W * rect.height, '#FFC93C');
+                shown++;
+              }
+            }
+          }
+        }
+      }
+      if (gained) SFX.play('sparkle');
+      var ratio = ed.traceInfo.ratio;
+      var tMarks = [[0.25, 'Great tracing! Keep going!'], [0.5, 'Halfway there! You are doing great!'], [0.75, 'Almost there! Finish the dots!']];
+      for (var tm = 0; tm < tMarks.length; tm++) {
+        if (ratio >= tMarks[tm][0] && ed.milestones.indexOf(tMarks[tm][0]) < 0) {
+          ed.milestones.push(tMarks[tm][0]);
+          SFX.play('sparkle');
+          buddySay(tMarks[tm][1]);
+        }
+      }
+      if (ratio >= 0.8 && !ed.complete) {
         ed.complete = true;
         setTimeout(function () { if (state.editor === ed) celebrateTrace(); }, 420);
       }
@@ -1020,7 +1077,7 @@
     launchConfetti(85);
     if (!ed.rewardGiven) { ed.rewardGiven = true; addStars(2); }
     openReward({
-      ribbon: 'TRACE STAR!',
+      ribbon: 'ART STAR!',
       title: "Perfect tracing!",
       msg: 'You followed the dots of "' + ed.page.title + '"! ' + currentBuddy().name + ' says: ' + praiseFor(state.buddyId),
       stars: '+2 ⭐',
