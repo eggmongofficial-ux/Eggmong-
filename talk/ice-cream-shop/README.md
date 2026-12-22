@@ -21,10 +21,10 @@ A customer-order ice cream shop mini-game for EGGMONG WORLD. The whole game live
 
 ## How to play
 
-### Step 1 · Pick Buddy & Level
+### Step 1 · Pick Buddy & Age Band
 
 - **Choose a buddy** — 9 EGGMONG friends (`?buddy=` deep link). Your buddy stands beside the builder as your shop helper; each customer is another EGGMONG friend.
-- **Choose your level** — 4 age bands (see the table below).
+- **Choose your level (age band)** — 4 age bands (see the table below).
 - **How many customers?** — **3 Customers** (default) or **5 Customers** (`?len=3|5`).
 - Tap **`Open Shop!`** — the start button sublabel updates live (e.g. `Raramong · KIDS 4–6 · 3 customers`).
 
