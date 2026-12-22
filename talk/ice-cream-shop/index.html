@@ -209,40 +209,45 @@
         <div class="shop-hud">
           <span class="level-pill" id="levelPill">KIDS 4&ndash;6</span>
           <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 3 happy</span>
+          <div class="badge-tray" id="badgeTray" aria-label="Happy customer badges"></div>
         </div>
       </div>
-      <p class="shop-sub" id="shopSub">Customer 1 of 3 &middot; No timers &middot; Take your time!</p>
+      <p class="shop-sub sr-only" id="shopSub">Customer 1 of 3 &middot; No timers &middot; Take your time!</p>
 
-      <div class="order-bar" id="orderBar" hidden aria-hidden="true">
-        <span class="ob-label">Order <span id="obNum">1</span></span>
-        <p class="ob-text" id="obText"></p>
-        <div class="ob-ticket" id="obTicket"></div>
-      </div>
-
-      <div class="shop-scene" id="shopScene">
-        <div class="awning" aria-hidden="true"></div>
-        <div class="customer-row">
-          <div class="customer-fig">
-            <span class="customer-pic"><img id="customerImg" src="../../img/char-bemong.jpg" width="480" height="491" alt="" decoding="async"></span>
-            <span class="customer-name notranslate" id="customerName">Bemong</span>
-          </div>
-          <div class="order-bubble">
-            <p class="order-label">Order <span id="orderNum">1</span></p>
-            <p class="order-line" id="orderText">&ldquo;One pink scoop, please!&rdquo;</p>
-            <div class="order-ticket" id="orderTicket" role="img" aria-label="Order picture"></div>
-            <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear the order again">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
-              <span>Hear Order</span>
-            </button>
-          </div>
+      <!-- Big centered live ice cream showcase -->
+      <div class="showcase-center">
+        <div class="showcase" id="showcase" data-scoops="0" data-container="" aria-hidden="true">
+          <p class="showcase-hint" id="showcaseHint">Tap a scoop below!</p>
+          <div class="stack-topping" id="stackTopping"></div>
+          <div class="stack-scoops" id="stackScoops"></div>
+          <div class="stack-base" id="stackBase"></div>
         </div>
-        <p class="cheer" id="cheerLine" role="status" aria-live="polite" hidden>Yummy! Thank you so much!</p>
+        <p class="stack-count sr-only" id="stackCount">Tap a scoop to start!</p>
       </div>
 
-      <div class="badge-row">
-        <span class="badge-title">Happy customers</span>
-        <div class="badge-tray" id="badgeTray" aria-label="Happy customer badges"></div>
+      <!-- Compact centered order pill -->
+      <div class="order-pill" id="orderPill">
+        <span class="op-avatar"><img id="customerImg" src="../../img/char-bemong.jpg" width="480" height="491" alt="" decoding="async"></span>
+        <div class="op-main">
+          <p class="op-line"><span class="op-label"><span class="op-who notranslate" id="customerName">Bemong</span> &middot; Order <span id="orderNum">1</span>:</span> <span class="op-text" id="orderText">&ldquo;One pink scoop, please!&rdquo;</span></p>
+          <div class="order-ticket" id="orderTicket" role="img" aria-label="Order picture"></div>
+        </div>
       </div>
+
+      <!-- Big Hear Order + prominent Say it! -->
+      <div class="order-actions">
+        <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear the order again">
+          <span class="ha-emoji" aria-hidden="true">&#128266;</span>
+          <span>Hear Order</span>
+        </button>
+        <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Say it! Build the ice cream with your voice">
+          <span aria-hidden="true">&#127908;</span>
+          <span id="micLabel">Say it!</span>
+        </button>
+      </div>
+
+      <p class="mic-note" id="micNote" role="status" aria-live="polite" hidden></p>
+      <p class="cheer" id="cheerLine" role="status" aria-live="polite" hidden>Yummy! Thank you so much!</p>
 
       <section class="builder-card" aria-labelledby="builder-title">
         <div class="builder-head">
@@ -253,34 +258,21 @@
           </span>
         </div>
 
-        <div class="builder-top">
-          <div class="showcase-wrap">
-            <div class="showcase" id="showcase" data-scoops="0" data-container="" aria-hidden="true">
-              <div class="stack-topping" id="stackTopping"></div>
-              <div class="stack-scoops" id="stackScoops"></div>
-              <div class="stack-base" id="stackBase"></div>
-            </div>
-            <p class="stack-count" id="stackCount">Tap a scoop to start!</p>
-          </div>
-          <div class="builder-side">
-            <h4 class="pick-label-sm"><span class="step-dot">1</span> Container</h4>
-            <div class="container-row" id="containerRow" role="group" aria-label="Choose a cone or cup"></div>
-            <p class="builder-tip" id="builderTip">Scoops stack from bottom to top.</p>
-          </div>
+        <div class="step-line">
+          <h4 class="pick-label-sm"><span class="step-dot">1</span> Container</h4>
+          <div class="container-row" id="containerRow" role="group" aria-label="Choose a cone or cup"></div>
         </div>
 
-        <h4 class="pick-label-sm"><span class="step-dot">2</span> Scoops <span class="label-note">Tap to stack!</span></h4>
+        <h4 class="pick-label-sm pick-label-scoops"><span class="step-dot">2</span> Scoops <span class="label-note">Tap to stack!</span></h4>
         <div class="flavor-grid" id="flavorGrid" role="group" aria-label="Scoop flavors"></div>
 
-        <h4 class="pick-label-sm"><span class="step-dot">3</span> Topping</h4>
+        <h4 class="pick-label-sm pick-label-topping"><span class="step-dot">3</span> Topping</h4>
         <div class="topping-row" id="toppingRow" role="group" aria-label="Choose a topping"></div>
 
         <div class="hint-box" id="hintBox" role="status" aria-live="polite" hidden>
           <span class="hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-bulb"/></svg></span>
           <span class="hint-text" id="hintText"></span>
         </div>
-
-        <p class="mic-note" id="micNote" role="status" aria-live="polite" hidden></p>
 
         <div class="serve-row">
           <button class="act-btn clear-btn" id="clearBtn" type="button" aria-label="Clear the ice cream">
@@ -290,10 +282,6 @@
           <button class="act-btn serve-btn" id="serveBtn" type="button">
             <span class="serve-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ic-icecream"/></svg></span>
             <span>Serve!</span>
-          </button>
-          <button class="act-btn mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Say it! Optional microphone">
-            <span aria-hidden="true">🎤</span>
-            <span id="micLabel">Say it!</span>
           </button>
         </div>
 
@@ -311,26 +299,9 @@
       </section>
       <p class="sr-only" id="srStatus" aria-live="polite"></p>
     </section>
-
-    <!-- ============ Grown-up Tip ============ -->
-    <section class="grownup" id="grownup" aria-label="Grown-up tip">
-      <div class="grownup-head">
-        <span class="g-emoji" aria-hidden="true">&#128106;</span>
-        <div>
-          <p class="grownup-title">Grown-up Tip</p>
-          <p class="grownup-text">Have fun learning together! Turn the sound on to hear each order.</p>
-        </div>
-      </div>
-      <p class="grownup-more">No timers &middot; No ads &middot; Play at your own pace.</p>
-      <p class="grownup-more">Optional microphone — we don't save or collect any voice recordings.</p>
-      <p class="grownup-more">All sounds play right in your browser. No sign-up required.</p>
-    </section>
   </main>
 
-  <footer class="foot">
-    <p>Free interactive preview of EGGMONG Ice Cream Shop &mdash; a first look at what is coming next.</p>
-    <p>&copy; EGGMONG &middot; Made with &#10084;&#65039; for little learners</p>
-  </footer>
+  <p class="tiny-foot">No timers &middot; Turn sound on to play together!</p>
 </div>
 
 <!-- ============ Step 3 · Ice Cream Chef! Celebration Modal ============ -->

@@ -16,11 +16,13 @@
    read-aloud (customer orders + encouraging hints).
 
    Optional mic ("Say it!"): the clean
-   window.SpeechRecognition || window.webkitSpeechRecognition pattern,
-   matching multi-word phrases first ("pink ice cream", "vanilla cone",
-   "chocolate scoop") before single flavor words ("blueberry", "mint")
-   and topping words ("cherry"). It never records, stores, or sends
-   anything anywhere, and gameplay never depends on it.
+   window.SpeechRecognition || window.webkitSpeechRecognition pattern.
+   Speaking ACTUALLY BUILDS the ice cream live: a flavor stacks that scoop,
+   "cone"/"cup" selects the container, a topping word puts it on top, and
+   "serve"/"done"/"ready" serves the order. Multi-word phrases are matched
+   first ("pink ice cream", "vanilla cone", "chocolate scoop") before single
+   flavor, container, topping and serve words. It never records, stores, or
+   sends anything anywhere, and gameplay never depends on it.
 
    No backend, no accounts, no storage of any child data.
    ============================================================ */
@@ -80,7 +82,6 @@
 
   var CHEER = 'Yummy! Thank you so much!';
   var CONFETTI_COLORS = ['#FFC93C', '#F0508C', '#37C9A8', '#8FB8FF', '#FF9C93', '#B58CFF', '#FFE45C', '#FF7A59'];
-  var MIC_FALLBACK_END = 'You can still practice out loud!';
 
   /* ---------- state ---------- */
   var state = {
@@ -398,7 +399,12 @@
     });
     return { multi: multi, single: single };
   }
-  /* Returns { type: 'flavor'|'topping', id, phrase } or null. Multi-word first. */
+  function hasPhrase(padded, phrase) { return padded.indexOf(' ' + phrase + ' ') !== -1; }
+  /* Returns { type: 'flavor'|'container'|'topping'|'serve', id, phrase } or null.
+     Multi-word flavor phrases are matched FIRST ("pink ice cream", "chocolate scoop",
+     "vanilla cone", ...), then single flavor words, then container ("cone"/"cup"),
+     topping ("cherry"/"sprinkles"/"star"/"none") and serve ("serve"/"done"/"ready"/
+     "here you go") words. */
   function matchSayIt(transcript) {
     var text = normalizeSpeech(transcript);
     if (!text) return null;
@@ -408,33 +414,51 @@
     /* Pass 1: multi-word phrases (flavor + ice cream / scoop / cone / cup / swirl, or a full name) */
     flavors.forEach(function (f) {
       sayVariants(f).multi.forEach(function (ph) {
-        if (padded.indexOf(' ' + ph + ' ') !== -1) {
-          if (!best || ph.length > best.phrase.length) best = { type: 'flavor', id: f.id, phrase: ph };
+        if (hasPhrase(padded, ph) && (!best || ph.length > best.phrase.length)) {
+          best = { type: 'flavor', id: f.id, phrase: ph };
         }
       });
     });
     if (best) return best;
-    /* Pass 2: single flavor words ("blueberry", "lemon", "mint", "rainbow", "pink", "strawberry") */
+    /* Pass 2: single flavor words ("pink", "strawberry", "vanilla", "blueberry", "lemon", "mint", "rainbow") */
     flavors.forEach(function (f) {
       sayVariants(f).single.forEach(function (w) {
-        if (padded.indexOf(' ' + w + ' ') !== -1) {
-          if (!best || w.length > best.phrase.length) best = { type: 'flavor', id: f.id, phrase: w };
+        if (hasPhrase(padded, w) && (!best || w.length > best.phrase.length)) {
+          best = { type: 'flavor', id: f.id, phrase: w };
         }
       });
     });
     if (best) return best;
-    /* Pass 3: topping words ("cherry", "sprinkles", "star") */
+    /* Pass 3: container words ("cone", "cup") */
+    var containers = [
+      { id: 'cone', words: ['waffle cone', 'sugar cone', 'ice cream cone', 'cone'] },
+      { id: 'cup', words: ['paper cup', 'ice cream cup', 'cup'] }
+    ];
+    for (var c = 0; c < containers.length; c++) {
+      for (var cw = 0; cw < containers[c].words.length; cw++) {
+        if (hasPhrase(padded, containers[c].words[cw])) {
+          return { type: 'container', id: containers[c].id, phrase: containers[c].words[cw] };
+        }
+      }
+    }
+    /* Pass 4: topping words ("cherry", "sprinkles", "star", "none") */
     var tops = [
       { id: 'cherry', words: ['cherry', 'cherries'] },
       { id: 'sprinkles', words: ['sprinkles', 'sprinkle'] },
-      { id: 'star', words: ['star', 'stars'] }
+      { id: 'star', words: ['star', 'stars'] },
+      { id: 'none', words: ['no toppings', 'no topping', 'nothing', 'none', 'no top'] }
     ];
     for (var i = 0; i < tops.length; i++) {
       for (var j = 0; j < tops[i].words.length; j++) {
-        if (padded.indexOf(' ' + tops[i].words[j] + ' ') !== -1) {
+        if (hasPhrase(padded, tops[i].words[j])) {
           return { type: 'topping', id: tops[i].id, phrase: tops[i].words[j] };
         }
       }
+    }
+    /* Pass 5: serve triggers ("serve", "done", "ready", "here you go") */
+    var serves = ['here you go', 'serve it', 'that s it', 'serve', 'done', 'ready'];
+    for (var k = 0; k < serves.length; k++) {
+      if (hasPhrase(padded, serves[k])) return { type: 'serve', id: 'serve', phrase: serves[k] };
     }
     return null;
   }
@@ -478,48 +502,89 @@
     setMicButton(false);
     if (!silent) setMicNote('', '');
   }
+  var SAY_GUIDE = '🎤 Listening... say a flavor, cone, cup, or topping! (e.g. "Pink", "Chocolate", "Cherry")';
+
+  function speakOk(text) {
+    var sr = $('srStatus');
+    if (sr) sr.textContent = text;
+    readAloud(text);
+  }
+
+  /* "Say it!" result → actually builds the ice cream live. */
+  function applySayAction(m) {
+    if (!m || state.phase !== 'shop' || state.locked) return;
+    if (m.type === 'flavor') {
+      var f = flavorById(m.id);
+      if (!f) return;
+      if (state.built.scoops.length >= MAX_SCOOPS) {
+        playFx('boop');
+        setMicNote('The stack is full! Say “Serve” or tap Clear.', 'soft');
+        return;
+      }
+      state.built.scoops.push(f.id);
+      hideHint();
+      playFx('chime');
+      var fmsg = 'Yay! Added ' + cap(f.short) + ' scoop!';
+      setMicNote(fmsg, 'good');
+      renderBuild(true);          /* pop animation on the new scoop */
+      speakOk(fmsg);
+      return;
+    }
+    if (m.type === 'container') {
+      var c = containerById(m.id);
+      if (!c) return;
+      state.built.container = c.id;
+      hideHint();
+      playFx('chime');
+      var cmsg = 'You said ' + c.name + '! 🍦';
+      setMicNote(cmsg, 'good');
+      renderBuild(false);
+      speakOk('You said ' + c.name + '!');
+      return;
+    }
+    if (m.type === 'topping') {
+      var t = toppingById(m.id);
+      if (!t) return;
+      state.built.topping = t.id;
+      hideHint();
+      playFx('chime');
+      var tmsg = (t.id === 'none') ? 'Okay! No topping!' : ('Sparkle! Added ' + t.name + '!');
+      setMicNote(tmsg, 'good');
+      renderBuild(false);         /* topping pop animation */
+      speakOk((t.id === 'none') ? 'Okay! No topping!' : ('Sparkle! Added ' + t.name + '!'));
+      return;
+    }
+    if (m.type === 'serve') {
+      onServe();
+      return;
+    }
+  }
+
   function handleSayResult(alts) {
-    var target = sayTargetFlavor();
-    if (!target) return;
-    var phrase = cap(target.short) + ' ice cream!';
-    var clean = (alts[0] || '').trim();
-    var i, m;
+    if (state.phase !== 'shop' || state.locked || !state.data) return;
+    var i, m, best = null;
     for (i = 0; i < alts.length; i++) {
       m = matchSayIt(alts[i]);
-      if (m && m.type === 'flavor' && m.id === target.id) {
-        var said = (alts[i] || '').trim() || m.phrase;
-        playFx('chime');
-        popConfetti(16);
-        setMicNote('Yay! You said “' + said + '”! ' + cap(target.short) + ' ice cream! ⭐', 'good');
-        var sr = $('srStatus'); if (sr) sr.textContent = 'You said ' + said + '. Great saying!';
-        return;
+      if (m && (!best || m.phrase.length > best.match.phrase.length)) {
+        best = { match: m, heard: (alts[i] || '').trim() };
       }
     }
-    for (i = 0; i < alts.length; i++) {
-      m = matchSayIt(alts[i]);
-      if (m) {
-        var heard = (alts[i] || '').trim() || m.phrase;
-        playFx('chime');
-        if (m.type === 'flavor') {
-          setMicNote('I heard “' + heard + '”! Great saying! Now try: “' + phrase + '”', 'good');
-        } else {
-          setMicNote('I heard “' + heard + '”! Yummy! Now say the scoop: “' + phrase + '”', 'good');
-        }
-        return;
-      }
+    if (!best) {
+      var clean = (alts[0] || '').trim();
+      playFx('boop');
+      if (!clean) setMicNote('I did not catch that. Tap 🎤 and say a flavor, cone, cup, or topping!', 'soft');
+      else setMicNote('I heard “' + clean + '”. Try a flavor, cone, cup, or topping — like “Pink” or “Cherry”!', 'soft');
+      return;
     }
-    playFx('boop');
-    if (!clean) setMicNote('I did not catch that. Tap the 🎤 and say “' + phrase + '”!', 'soft');
-    else setMicNote('I heard “' + clean + '”. Try saying “' + phrase + '”!', 'soft');
+    applySayAction(best.match);
   }
   function onSayItClick() {
     if (state.phase !== 'shop' || state.locked) return;
     if (state.micActive) { stopMic(false); return; }
-    var phrase = sayTargetPhrase();
     var SR = getSpeechRecognition();
     if (!SR) {
       playFx('boop');
-      setMicNote('The microphone is not available in this browser. Say it out loud: “' + phrase + '” — ' + MIC_FALLBACK_END, 'soft');
+      setMicNote('The microphone is not available in this browser. Say a flavor, cone, cup, or topping out loud: “Pink”, “Chocolate”, “Cherry”!', 'soft');
       return;
     }
     cancelSpeech();
@@ -527,7 +592,7 @@
     try { rec = new SR(); }
     catch (e) {
       playFx('boop');
-      setMicNote('The microphone could not start here. Say it out loud: “' + phrase + '” — ' + MIC_FALLBACK_END, 'soft');
+      setMicNote('The microphone could not start here. Say a flavor, cone, cup, or topping out loud!', 'soft');
       return;
     }
     rec.lang = 'en-US';
@@ -536,7 +601,7 @@
     rec.maxAlternatives = 3;
     mic.rec = rec; state.micActive = true;
     setMicButton(true);
-    setMicNote('Listening… say “' + phrase + '”!', 'listen');
+    setMicNote(SAY_GUIDE, 'listen');
     rec.onresult = function (ev) {
       var alts = [];
       try {
@@ -552,20 +617,20 @@
       stopMic(true);
       try { playFx('boop'); } catch (e) {}
       if (code === 'no-speech' || code === 'aborted') {
-        setMicNote('I did not hear anything. Tap the 🎤 and say “' + phrase + '”!', 'soft');
+        setMicNote('I did not hear anything. Tap 🎤 and say a flavor, cone, cup, or topping!', 'soft');
       } else if (code === 'not-allowed' || code === 'service-not-allowed') {
-        setMicNote('The microphone is off. Ask a grown-up to allow it, or just say “' + phrase + '” out loud!', 'soft');
+        setMicNote('The microphone is off. Ask a grown-up to allow it, or just tap the buttons to build!', 'soft');
       } else if (code === 'network') {
-        setMicNote('The microphone needs the internet here. Say it out loud: “' + phrase + '” — ' + MIC_FALLBACK_END, 'soft');
+        setMicNote('The microphone needs the internet here. You can still tap the buttons to build!', 'soft');
       } else {
-        setMicNote('Oops! I could not hear that. Tap the 🎤 to try again, or say “' + phrase + '” out loud!', 'soft');
+        setMicNote('Oops! I could not hear that. Tap 🎤 to try again, or tap the buttons to build!', 'soft');
       }
     };
     rec.onend = function () {
       if (state.micActive) {
         stopMic(true);
         if (state.phase === 'shop' && !state.locked) {
-          setMicNote('I did not hear anything. Tap the 🎤 and say “' + phrase + '”!', 'soft');
+          setMicNote('I did not hear anything. Tap 🎤 and say a flavor, cone, cup, or topping!', 'soft');
         }
       }
     };
@@ -576,12 +641,12 @@
         if (!state.micActive) return;
         stopMic(true);
         if (state.phase === 'shop' && !state.locked) {
-          setMicNote('Tap the 🎤 to try again, or just say “' + phrase + '” out loud!', 'soft');
+          setMicNote('Tap 🎤 to try again, or tap the buttons to build!', 'soft');
         }
       }, 9000);
     } catch (e) {
       stopMic(true);
-      setMicNote('The microphone is busy. Try again in a second, or say “' + phrase + '” out loud!', 'soft');
+      setMicNote('The microphone is busy. Try again in a second!', 'soft');
     }
   }
 
@@ -758,6 +823,9 @@
     });
   }
 
+  /* Showcase geometry (px) — keep in sync with style.css:
+     .stack-base width:130px  .stack-scoop width:98px  .stack-topping width:44px */
+  var GEO = { coneTop: 151, cupTop: 103, scoopH: 89, step: 34, rim: 28, toppingOverlap: 36 };
   function resetBuild() {
     state.built = { container: null, scoops: [], topping: null };
     state.lastScoopCount = 0;
@@ -787,14 +855,15 @@
       base.innerHTML = showcaseBaseSVG('cone');
       base.className = 'stack-base is-ghost';
     }
-    var baseH = containerId === 'cup' ? 65 : 98;
+    var baseH = containerId === 'cup' ? GEO.cupTop : GEO.coneTop;
+    var firstBottom = baseH - GEO.rim;
 
     var stack = $('stackScoops');
     stack.innerHTML = '';
     built.scoops.forEach(function (fid, i) {
       var f = flavorById(fid);
       var d = el('div', 'stack-scoop' + (animateNew && i === built.scoops.length - 1 ? ' is-drop' : ''));
-      d.style.bottom = (baseH - 14 + i * 34) + 'px';
+      d.style.bottom = (firstBottom + i * GEO.step) + 'px';
       d.style.zIndex = String(10 + i);
       d.innerHTML = scoopSVG(f);
       stack.appendChild(d);
@@ -806,7 +875,7 @@
     if (built.topping && built.topping !== 'none') {
       top.innerHTML = toppingSVG(built.topping);
       var n = built.scoops.length;
-      top.style.bottom = (n ? (baseH - 14 + (n - 1) * 34 + 40) : (baseH - 26)) + 'px';
+      top.style.bottom = (n ? (firstBottom + (n - 1) * GEO.step + GEO.scoopH - GEO.toppingOverlap) : (baseH - 24)) + 'px';
       restartAnim(top);
     } else {
       top.style.bottom = '0px';
@@ -815,6 +884,8 @@
     var sc = $('showcase');
     sc.setAttribute('data-scoops', String(built.scoops.length));
     sc.setAttribute('data-container', built.container || '');
+    var scHint = $('showcaseHint');
+    if (scHint) scHint.hidden = built.scoops.length > 0;
 
     var lv = getLevel(state.levelId);
     var containerNeeded = !!(lv && lv.rules && lv.rules.container);
@@ -1078,19 +1149,6 @@
     if (order.topping === 'none') bits.push('no topping');
     else if (order.topping) bits.push(toppingPhrase(order.topping));
     box.setAttribute('aria-label', 'Order picture: ' + bits.join(', '));
-    var obNum = $('obNum'), obText = $('obText'), obTicket = $('obTicket');
-    if (obNum) obNum.textContent = String(state.index + 1);
-    if (obText) obText.textContent = order.say;
-    if (obTicket) obTicket.innerHTML = ticketHTML(order);
-  }
-  function updateOrderBar() {
-    var bar = $('orderBar');
-    if (!bar) return;
-    if (state.phase !== 'shop' || state.locked) { bar.hidden = true; return; }
-    var scene = $('shopScene');
-    if (!scene) { bar.hidden = true; return; }
-    var r = scene.getBoundingClientRect();
-    bar.hidden = !(r.bottom < 64);
   }
   function updateScore(bump) {
     var score = $('score');
@@ -1137,13 +1195,13 @@
     var img = $('customerImg');
     img.src = cb.img; img.alt = cb.name + ', a happy customer'; img.width = cb.w; img.height = cb.h;
     $('customerName').textContent = cb.name;
-    var pic = document.querySelector('.customer-pic'); restartAnim(pic);
-    var bubble = document.querySelector('.order-bubble'); restartAnim(bubble);
+    var pic = document.querySelector('.op-avatar'); restartAnim(pic);
+    var pill = document.querySelector('.order-pill'); restartAnim(pill);
 
+    $('customerName').textContent = cb.name;
     $('orderNum').textContent = String(state.index + 1);
     var line = $('orderText');
     line.textContent = '\u201C' + order.say + '\u201D';
-    line.className = 'order-line' + (order.say.length > 96 ? ' is-long' : '');
     renderTicket(order);
 
     var cheer = $('cheerLine');
@@ -1160,7 +1218,6 @@
     setTimeout(function () {
       if (state.phase === 'shop' && !state.locked) readAloud(order.say);
     }, 260);
-    setTimeout(updateOrderBar, 40);
   }
   function startShop() {
     var level = getLevel(state.levelId);
@@ -1215,7 +1272,6 @@
     state.attempts = 0;
     var row = document.querySelector('.serve-row');
     if (row) row.classList.add('is-locked');
-    var bar = $('orderBar'); if (bar) bar.hidden = true;
     hideHint();
     playFx('chime');
     popConfetti(30);
@@ -1240,7 +1296,7 @@
   function finishShop() {
     state.phase = 'done';
     stopMic(true);
-    var bar = $('orderBar'); if (bar) bar.hidden = true;
+    setMicNote('', '');
     openCelebration();
   }
 
@@ -1341,7 +1397,7 @@
     cancelSpeech();
     state.phase = 'pick';
     state.locked = false;
-    var bar = $('orderBar'); if (bar) bar.hidden = true;
+    setMicNote('', '');
     $('shop').hidden = true;
     $('pick').hidden = false;
     updateStartButton();
@@ -1435,9 +1491,6 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { cancelSpeech(); stopMic(true); }
     });
-    window.addEventListener('scroll', updateOrderBar, { passive: true });
-    window.addEventListener('resize', updateOrderBar);
-
     /* deep links: ?buddy=raramong &level=kids_4_6 &len=3|5 */
     var params = null;
     try { params = new URLSearchParams(window.location.search || ''); } catch (e) {}
@@ -1453,7 +1506,7 @@
 
   /* small read-only API for QA tools and future worlds */
   window.ICECREAMShopEngine = {
-    version: '1.0',
+    version: '2.0',
     getState: function () {
       return {
         phase: state.phase, buddy: state.buddy, levelId: state.levelId,
