@@ -643,7 +643,7 @@
 
   if (!micSupported) {
     consent.disabled = true;
-    micNote.textContent = "Voice Try-It isn't supported in this browser. The buddy and vehicle taps work everywhere!";
+    micNote.textContent = "The microphone isn't available in this browser. The buddy and vehicle taps work everywhere!";
   }
 
   function updateMicSub() {
@@ -661,10 +661,10 @@
   consent.addEventListener('change', function () {
     micArmed = consent.checked;
     if (micArmed) {
-      micNote.textContent = 'Voice Try-It is on for this visit only. Tap the \uD83C\uDFA4 button and say a vehicle! EGGMONG never records or stores your voice.';
+      micNote.textContent = 'The microphone is on for this visit. Tap the \uD83C\uDFA4 button and say a vehicle!';
     } else {
       stopListening();
-      micNote.textContent = "Optional. Uses your browser's speech tool for one short word. EGGMONG never records or stores audio.";
+      micNote.textContent = 'Optional. We don\u2019t save or collect any voice recordings.';
     }
     updateMicSub();
   });
@@ -692,7 +692,7 @@
       void grownup.offsetWidth;
       grownup.classList.add('attention');
       try { grownup.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { grownup.scrollIntoView(); }
-      setCitySay('Ask a grown-up to switch on Voice Try-It first!\u00A0\u261D\uFE0F');
+      setCitySay('Ask a grown-up to switch on the microphone first!\u00A0\u261D\uFE0F');
       return;
     }
     if (listening) { stopListening(); return; }

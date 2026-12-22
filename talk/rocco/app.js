@@ -21,7 +21,7 @@
     },
     safe: {
       src: '../../audio/rocco-safe-rule.mp3',
-      text: 'Remember our Golden Rule: never tell a computer your real name, address, or secret password! Good job!'
+      text: 'Here is Rocco\u2019s safety tip: always ask a grown-up before you share anything online. Good job!'
     },
     turn: {
       src: '../../audio/rocco-your-turn.mp3',
@@ -141,7 +141,7 @@
       return;
     }
 
-    // 'safe' keeps the Golden Rule on screen; others keep their subtitle.
+    // 'safe' keeps Rocco's safety tip on screen; others keep their subtitle.
   }
 
   // ---------- mission cards ----------
@@ -208,7 +208,7 @@
 
   if (!micSupported) {
     consent.disabled = true;
-    micNote.textContent = "Voice Try-It isn't supported in this browser. Rocco's 4 mission cards work everywhere!";
+    micNote.textContent = "The microphone isn't available in this browser. Rocco's 4 mission cards work everywhere!";
   }
 
   function updateMicSub() {
@@ -217,7 +217,7 @@
     } else if (listening) {
       micSub.textContent = 'Listening\u2026 say: Hello \u00b7 AI \u00b7 Help \u00b7 Safety \u00b7 Color';
     } else if (!micArmed) {
-      micSub.textContent = 'Grown-up: switch on Voice Try-It above first';
+      micSub.textContent = 'Grown-up: switch on the optional microphone above first';
     } else {
       micSub.textContent = LISTEN_HINT;
     }
@@ -226,10 +226,10 @@
   consent.addEventListener('change', function () {
     micArmed = consent.checked;
     if (micArmed) {
-      micNote.textContent = 'Voice Try-It is on for this visit only. Tap the \ud83c\udfa4 button and say Hello! EGGMONG never records or stores your voice.';
+      micNote.textContent = 'The microphone is on for this visit. Tap the \ud83c\udfa4 button and say Hello!';
     } else {
       stopListening();
-      micNote.textContent = "Optional. Uses your browser's speech tool for one short phrase. EGGMONG never records or stores audio.";
+      micNote.textContent = 'Optional. We don\u2019t save or collect any voice recordings.';
     }
     updateMicSub();
   });
@@ -257,7 +257,7 @@
       void grownup.offsetWidth;
       grownup.classList.add('attention');
       try { grownup.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { grownup.scrollIntoView(); }
-      setBubble('Ask a grown-up to switch on Voice Try-It first! \u261d\ufe0f');
+      setBubble('Ask a grown-up to switch on the microphone first! \u261d\ufe0f');
       return;
     }
     if (listening) { stopListening(); return; }
@@ -360,7 +360,7 @@
     }
 
     if (/\b(hello|hi|hey|howdy|rocco)\b/.test(text)) return 'hello';
-    if (/\b(safe|safety|rule|rules|golden|password|passwords|secret|secrets|address|stranger)\b/.test(text)) return 'safe';
+    if (/\b(safe|safety|rule|rules|tip|tips)\b/.test(text)) return 'safe';
     if (/\b(color|colors|colour|colours|animal|animals|favorite|favourite|favorites)\b/.test(text)) return 'turn';
     if (/\b(help|helps|helping|english|song|songs|music|school|learn|learning|practice|idea|ideas|read|reading|story|stories)\b/.test(text)) return 'help';
     if (/\b(ai|artificial|intelligence|computer|computers|smart|robot)\b/.test(text)) return 'ai';

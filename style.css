@@ -146,6 +146,8 @@ button{font-family:inherit}
 }
 .nav a:hover{color:var(--ink); background:var(--line-soft)}
 .nav a.nav-hot{color:var(--gold-deep)}
+.nav a.nav-world{color:#BE2F6B}
+.nav a.nav-world:hover{color:#8E1A4E; background:rgba(255,142,196,.2)}
 
 /* ---------- language switcher ---------- */
 .lang{position:relative; flex:0 0 auto; margin-left:2px}
@@ -389,8 +391,9 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .lnk{font-size:.85rem; font-weight:700; text-decoration:none; border-bottom:2px solid var(--mint); padding-bottom:1px}
 
 /* ---------- EGGMONG World hub · free interactive previews ---------- */
+.sec-worlds{padding-top:clamp(22px,3.4vw,40px); padding-bottom:clamp(30px,4.5vw,60px)}
 .worlds{
-  position:relative; overflow:hidden; isolation:isolate;
+  position:relative; overflow:hidden; isolation:isolate; scroll-margin-top:88px;
   margin-bottom:clamp(24px,3.4vw,42px);
   padding:clamp(22px,3.2vw,40px) clamp(16px,3.2vw,40px) clamp(16px,2.6vw,28px);
   border-radius:28px; border:2px solid #1E293B; color:#1E293B;
@@ -445,7 +448,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .buddy-pick-note{margin-top:8px; font-size:.82rem; font-weight:700; color:#556377; text-align:center; line-height:1.4}
 .buddy-pick-note.is-set{color:#0B6E63}
 
-.world-cards{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(12px,1.8vw,20px); margin-top:clamp(14px,2vw,22px)}
+.world-cards{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(12px,1.8vw,20px); margin-top:clamp(14px,2vw,22px)}
 .world-card{
   position:relative; display:flex; flex-direction:column; align-items:flex-start; min-width:0;
   padding:clamp(14px,2vw,24px) clamp(15px,2vw,24px) clamp(14px,1.8vw,20px);
@@ -473,6 +476,13 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
     linear-gradient(155deg, #FFE3F0 0%, #FFB3D9 34%, #F27AB8 74%, #B56AD9 122%);
   box-shadow:0 6px 0 #8E3A74, 0 24px 36px -24px rgba(90,20,60,.7);
 }
+.world-card--icecream{
+  color:#1F2E36;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255,255,255,.62), transparent 46%),
+    linear-gradient(155deg, #C4F6E6 0%, #C7E9FF 30%, #FFF0B8 56%, #FFD0B0 78%, #FFB8DA 112%);
+  box-shadow:0 6px 0 #4E9E96, 0 24px 36px -24px rgba(24,88,86,.6);
+}
 .world-card:hover{transform:translateY(-2px)}
 .world-card:active{transform:translateY(2px)}
 .world-card:focus-visible{outline:3px solid #1E293B; outline-offset:3px}
@@ -488,6 +498,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .world-card--ocean .world-card-desc{color:#EAF8FF}
 .world-card--city .world-card-desc{color:#4A2A00}
 .world-card--princess .world-card-desc{color:#57102F}
+.world-card--icecream .world-card-desc{color:#20424A}
 .world-card-go{
   margin-top:auto; display:inline-flex; align-items:center; gap:.5em;
   padding:.55em 1em .55em 1.05em; border-radius:999px; background:#fff; color:#1E293B;
@@ -504,6 +515,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
   .buddy-chip-pic{width:48px; height:48px}
   .buddy-chip-name{font-size:.62rem}
   .world-cards{grid-template-columns:1fr}
+  .worlds{scroll-margin-top:110px}
   .world-card-emoji{font-size:2rem}
   .world-card-desc{max-width:none}
 }
@@ -1219,6 +1231,8 @@ p,.lede,.sub,.bk-sub,.series-lead{text-wrap:pretty}
 @media (prefers-color-scheme: dark){
   .nav a.nav-math{color:#8FF2E7}
   .nav a.nav-math:hover{color:#FFF9EC; background:rgba(46,196,182,.2)}
+  .nav a.nav-world{color:#FFA6CB}
+  .nav a.nav-world:hover{color:#FFF9EC; background:rgba(255,142,196,.24)}
   .bk-math .bk-k{color:#8FF2E7}
   .sec-math{background:radial-gradient(1200px 420px at 85% -10%, rgba(46,196,182,.16), transparent 70%)}
 }

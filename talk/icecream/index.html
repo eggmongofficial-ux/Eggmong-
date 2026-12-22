@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Ice Cream &amp; Color Land · EGGMONG Sweet Explorer (Free Interactive Preview)</title>
+<meta name="description" content="Free interactive preview: pick 1 of 9 EGGMONG buddies, tap eight ice cream treats to hear English, and play Find It in Ice Cream Land — a 4-round quiz in simple English.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F0508C">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <span class="brand">EGGMONG</span>
+    <span class="proto-pill">Free Interactive Preview</span>
+  </header>
+
+  <main>
+
+    <!-- ============ 1 · Pick your Ice Cream Buddy ============ -->
+    <section class="hero" id="pick" aria-labelledby="page-title">
+      <h1 id="page-title">Ice Cream &amp; Color Land</h1>
+      <p class="hero-kicker">EGGMONG · Scoop Up Some Colors!</p>
+
+      <p class="say" id="pickSay" role="status" aria-live="polite">Hi friend! Pick a buddy to explore Ice Cream Land with you!</p>
+
+      <div class="section-head">
+        <h2 class="step-title" id="pick-title"><span class="step-num" aria-hidden="true">1</span> Pick Your Ice Cream Buddy</h2>
+        <span class="picked-pill" id="pickedPill" hidden>Buddy: &mdash;</span>
+      </div>
+
+      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
+        <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
+          <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Eggmong</span>
+          <span class="buddy-role">Friendly leader</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="bemong" aria-pressed="false" aria-label="Bemong, rainbow scarf">
+          <span class="buddy-pic"><img src="../../img/char-bemong.jpg" width="480" height="491" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Bemong</span>
+          <span class="buddy-role">Rainbow scarf</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="qumong" aria-pressed="false" aria-label="Qumong, pink bow">
+          <span class="buddy-pic"><img src="../../img/char-qumong.jpg" width="480" height="644" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Qumong</span>
+          <span class="buddy-role">Pink bow</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="raramong" aria-pressed="false" aria-label="Raramong, music fairy">
+          <span class="buddy-pic"><img src="../../img/char-raramong.jpg" width="480" height="509" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Raramong</span>
+          <span class="buddy-role">Music fairy</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="shumong" aria-pressed="false" aria-label="Shumong, flying robot">
+          <span class="buddy-pic"><img src="../../img/char-shumong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Shumong</span>
+          <span class="buddy-role">Flying robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="jjamong" aria-pressed="false" aria-label="Jjamong, curious builder">
+          <span class="buddy-pic"><img src="../../img/char-jjamong.jpg" width="480" height="482" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Jjamong</span>
+          <span class="buddy-role">Curious builder</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="byeolsarang" aria-pressed="false" aria-label="Byeolsarang, star friend">
+          <span class="buddy-pic"><img src="../../img/char-byeolsarang.jpg" width="480" height="686" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Byeolsarang</span>
+          <span class="buddy-role">Star friend</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="tamong" aria-pressed="false" aria-label="Tamong, flying bus">
+          <span class="buddy-pic"><img src="../../img/char-tamong.jpg" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Tamong</span>
+          <span class="buddy-role">Flying bus</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="buddy" type="button" data-buddy="rocco" aria-pressed="false" aria-label="Rocco, smiley robot">
+          <span class="buddy-pic"><img src="../../img/char-rocco.jpg" width="480" height="656" alt="" loading="lazy" decoding="async"></span>
+          <span class="buddy-name notranslate">Rocco</span>
+          <span class="buddy-role">Smiley robot</span>
+          <span class="buddy-check" aria-hidden="true">&#10003;</span>
+        </button>
+      </div>
+
+      <button class="dive-btn" id="diveBtn" type="button">
+        <span class="dive-emoji" aria-hidden="true">&#127846;</span>
+        <span class="dive-text">
+          <span class="dive-title" id="diveTitle">Scoop Into the Shop!</span>
+          <span class="dive-sub" id="diveSub">Pick a buddy first &#9757;&#65039;</span>
+        </span>
+        <span class="dive-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- ============ 2 · Explore Ice Cream Land! ============ -->
+    <section class="room-sec" id="room" aria-labelledby="room-title">
+      <div class="section-head">
+        <h2 class="step-title" id="room-title"><span class="step-num" aria-hidden="true">2</span> Explore Ice Cream Land!</h2>
+        <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 8</span>
+      </div>
+
+      <div class="quiz-hud" id="quizHud" hidden>
+        <span class="quiz-hud-title">&#127919; Find It in Ice Cream Land!</span>
+        <span class="quiz-hud-round" id="quizRound">Round 1 / 4</span>
+        <span class="quiz-hud-stars" id="quizStars" aria-label="Quiz stars">&#9734;&#9734;&#9734;&#9734;</span>
+      </div>
+
+      <p class="say say-room" id="roomSay" role="status" aria-live="polite">Pick a buddy, then let&rsquo;s explore Ice Cream Land! Tap a treat to hear its name.</p>
+
+      <div class="room" id="roomStage">
+        <div class="shop-wall" aria-hidden="true"></div>
+        <div class="shop-counter" aria-hidden="true"></div>
+
+        <!-- striped shop awning (decorative) -->
+        <div class="shop-awning" aria-hidden="true">
+          <svg viewBox="0 0 360 64" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width="30" height="46" fill="#FF9EC4"/><path d="M0 46 A15 15 0 0 0 30 46 Z" fill="#FF9EC4"/>
+            <rect x="30" y="0" width="30" height="46" fill="#FFFFFF"/><path d="M30 46 A15 15 0 0 0 60 46 Z" fill="#FFFFFF"/>
+            <rect x="60" y="0" width="30" height="46" fill="#FF9EC4"/><path d="M60 46 A15 15 0 0 0 90 46 Z" fill="#FF9EC4"/>
+            <rect x="90" y="0" width="30" height="46" fill="#FFFFFF"/><path d="M90 46 A15 15 0 0 0 120 46 Z" fill="#FFFFFF"/>
+            <rect x="120" y="0" width="30" height="46" fill="#FF9EC4"/><path d="M120 46 A15 15 0 0 0 150 46 Z" fill="#FF9EC4"/>
+            <rect x="150" y="0" width="30" height="46" fill="#FFFFFF"/><path d="M150 46 A15 15 0 0 0 180 46 Z" fill="#FFFFFF"/>
+            <rect x="180" y="0" width="30" height="46" fill="#FF9EC4"/><path d="M180 46 A15 15 0 0 0 210 46 Z" fill="#FF9EC4"/>
+            <rect x="210" y="0" width="30" height="46" fill="#FFFFFF"/><path d="M210 46 A15 15 0 0 0 240 46 Z" fill="#FFFFFF"/>
+            <rect x="240" y="0" width="30" height="46" fill="#FF9EC4"/><path d="M240 46 A15 15 0 0 0 270 46 Z" fill="#FF9EC4"/>
+            <rect x="270" y="0" width="30" height="46" fill="#FFFFFF"/><path d="M270 46 A15 15 0 0 0 300 46 Z" fill="#FFFFFF"/>
+            <rect x="300" y="0" width="30" height="46" fill="#FF9EC4"/><path d="M300 46 A15 15 0 0 0 330 46 Z" fill="#FF9EC4"/>
+            <rect x="330" y="0" width="30" height="46" fill="#FFFFFF"/><path d="M330 46 A15 15 0 0 0 360 46 Z" fill="#FFFFFF"/>
+            <rect x="0" y="0" width="360" height="8" fill="#FF7FB2"/>
+          </svg>
+        </div>
+
+        <!-- pastel sprinkles (decorative) -->
+        <span class="sprinkle sp1" aria-hidden="true"></span>
+        <span class="sprinkle sp2" aria-hidden="true"></span>
+        <span class="sprinkle sp3" aria-hidden="true"></span>
+        <span class="sprinkle sp4" aria-hidden="true"></span>
+        <span class="sprinkle sp5" aria-hidden="true"></span>
+        <span class="sprinkle sp6" aria-hidden="true"></span>
+        <span class="sprinkle sp7" aria-hidden="true"></span>
+        <span class="sprinkle sp8" aria-hidden="true"></span>
+        <span class="twinkle t1" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t2" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t3" aria-hidden="true">&#10022;</span>
+        <span class="twinkle t4" aria-hidden="true">&#10022;</span>
+
+        <!-- corner decorations: little sundae + popsicle -->
+        <div class="shop-sundae" aria-hidden="true">
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+            <path d="M22 84 L98 84 L84 136 Q82 142 74 142 L46 142 Q38 142 36 136 Z" fill="#FFF3D0" stroke="#E0B54A" stroke-width="4"/>
+            <rect x="16" y="76" width="88" height="14" rx="7" fill="#FFD9EC" stroke="#E87AA8" stroke-width="4"/>
+            <circle cx="60" cy="58" r="30" fill="#FFB37A" stroke="#E28448" stroke-width="4"/>
+            <circle cx="60" cy="36" r="20" fill="#FFE3F0" stroke="#E87AA8" stroke-width="4"/>
+            <circle cx="60" cy="20" r="8" fill="#E8384F" stroke="#A81E33" stroke-width="3"/>
+            <path d="M40 106 L80 106 M36 120 L84 120" stroke="#FFB37A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84 44 L108 20" stroke="#FFD24D" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="shop-pop" aria-hidden="true">
+          <svg viewBox="0 0 90 140" aria-hidden="true" focusable="false">
+            <rect x="36" y="74" width="18" height="58" rx="9" fill="#F2C48A" stroke="#C98F4A" stroke-width="4"/>
+            <path d="M18 50 C18 26 32 12 45 12 C58 12 72 26 72 50 L72 72 C72 80 66 84 60 84 L30 84 C24 84 18 80 18 72 Z" fill="#8FE8C4" stroke="#35B58C" stroke-width="4"/>
+            <path d="M18 50 C30 40 60 40 72 50" fill="none" stroke="#FF9EC4" stroke-width="7" stroke-linecap="round"/>
+            <path d="M20 64 C36 56 54 56 70 64" fill="none" stroke="#FFE45C" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="37" cy="42" r="3.5" fill="#fff"/><circle cx="53" cy="42" r="3.5" fill="#fff"/>
+            <path d="M40 50 Q45 55 50 50" fill="none" stroke="#1E7A62" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- chosen buddy visits the shop -->
+        <div class="buddy-float" id="buddyFloat" aria-hidden="true">
+          <div class="bf-frame">
+            <img id="buddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+          </div>
+          <span class="buddy-tag" id="buddyTag">Buddy</span>
+        </div>
+
+        <!-- 8 tappable ice cream treats -->
+
+        <!-- 1 · Pink ice cream -->
+        <button class="item item-pink" type="button" data-item="pink" aria-label="Pink ice cream">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M62 112 L138 112 L100 190 Z" fill="#F4B860" stroke="#C98236" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M74 124 L118 124 M80 140 L110 140 M88 158 L102 158 M84 118 L104 166 M100 118 L86 168 M116 118 L96 166" stroke="#C98236" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <rect x="55" y="104" width="90" height="14" rx="7" fill="#F7C77A" stroke="#C98236" stroke-width="5"/>
+              <path d="M50 96 C46 54 74 30 100 30 C126 30 154 54 150 96 C142 114 58 114 50 96 Z" fill="#FF8FC0" stroke="#E85D9C" stroke-width="5"/>
+              <path d="M68 62 C78 50 90 46 100 46" fill="none" stroke="#FFD3E8" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+              <!-- strawberry on top -->
+              <path d="M100 14 C88 14 82 24 84 34 C86 44 94 50 100 50 C106 50 114 44 116 34 C118 24 112 14 100 14 Z" fill="#E8384F" stroke="#A81E33" stroke-width="4"/>
+              <path d="M100 18 L94 8 L100 12 L106 8 Z" fill="#5FBF5A" stroke="#2F8A3A" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="93" cy="30" r="2.2" fill="#FFE27A"/><circle cx="106" cy="28" r="2.2" fill="#FFE27A"/><circle cx="100" cy="39" r="2.2" fill="#FFE27A"/>
+              <!-- sprinkles on the scoop -->
+              <rect x="70" y="80" width="9" height="4" rx="2" fill="#FFE45C" transform="rotate(-24 74 82)"/>
+              <rect x="126" y="70" width="9" height="4" rx="2" fill="#8FB8FF" transform="rotate(28 130 72)"/>
+              <rect x="118" y="98" width="9" height="4" rx="2" fill="#FFFFFF" transform="rotate(-14 122 100)"/>
+              <!-- face -->
+              <circle cx="82" cy="88" r="10" fill="#fff"/><circle cx="82" cy="89.5" r="5.2" fill="#4A1830"/><circle cx="80.4" cy="87.5" r="1.9" fill="#fff"/>
+              <circle cx="118" cy="88" r="10" fill="#fff"/><circle cx="118" cy="89.5" r="5.2" fill="#4A1830"/><circle cx="116.4" cy="87.5" r="1.9" fill="#fff"/>
+              <ellipse cx="66" cy="98" rx="6.5" ry="4.2" fill="#FFC2DE" opacity=".9"/>
+              <ellipse cx="134" cy="98" rx="6.5" ry="4.2" fill="#FFC2DE" opacity=".9"/>
+              <path d="M91 98 Q100 108 109 98" fill="none" stroke="#8E1F47" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="item-label">pink ice cream</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 2 · Vanilla cone -->
+        <button class="item item-vanilla" type="button" data-item="vanilla" aria-label="Vanilla cone">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M60 126 L140 126 L100 192 Z" fill="#F4B860" stroke="#C98236" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M74 138 L116 138 M82 154 L108 154 M88 170 L102 170 M84 130 L104 176 M100 130 L86 178 M116 130 L96 176" stroke="#C98236" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <rect x="54" y="116" width="92" height="14" rx="7" fill="#F7C77A" stroke="#C98236" stroke-width="5"/>
+              <!-- soft serve swirl -->
+              <ellipse cx="100" cy="106" rx="52" ry="20" fill="#FFF6DF" stroke="#DDBB7A" stroke-width="5"/>
+              <ellipse cx="100" cy="82" rx="40" ry="18" fill="#FFFAEC" stroke="#DDBB7A" stroke-width="5"/>
+              <ellipse cx="100" cy="60" rx="28" ry="16" fill="#FFFDF5" stroke="#DDBB7A" stroke-width="5"/>
+              <path d="M88 56 C86 40 96 28 112 26 C122 25 128 30 130 38 C120 34 112 38 112 48 C112 54 106 58 100 58 Z" fill="#FFFDF5" stroke="#DDBB7A" stroke-width="5" stroke-linejoin="round"/>
+              <!-- face -->
+              <circle cx="82" cy="106" r="10" fill="#fff"/><circle cx="82" cy="107.5" r="5.2" fill="#5A4A2A"/><circle cx="80.4" cy="105.5" r="1.9" fill="#fff"/>
+              <circle cx="118" cy="106" r="10" fill="#fff"/><circle cx="118" cy="107.5" r="5.2" fill="#5A4A2A"/><circle cx="116.4" cy="105.5" r="1.9" fill="#fff"/>
+              <ellipse cx="66" cy="114" rx="6.5" ry="4.2" fill="#FFD9B8" opacity=".95"/>
+              <ellipse cx="134" cy="114" rx="6.5" ry="4.2" fill="#FFD9B8" opacity=".95"/>
+              <path d="M91 115 Q100 124 109 115" fill="none" stroke="#8A6A2A" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M70 86 Q100 74 130 86" fill="none" stroke="#EBD3A0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            </svg>
+            <span class="item-label">vanilla cone</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 3 · Chocolate scoop -->
+        <button class="item item-chocolate" type="button" data-item="chocolate" aria-label="Chocolate scoop">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M44 110 H156 L142 182 Q140 190 132 190 H68 Q60 190 58 182 Z" fill="#FFF0BE" stroke="#D99A0B" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M54 128 H146 M58 146 H142 M62 164 H138" stroke="#FFD24D" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+              <rect x="40" y="100" width="120" height="16" rx="8" fill="#FFD24D" stroke="#D99A0B" stroke-width="5"/>
+              <!-- chocolate scoop -->
+              <path d="M52 92 C48 52 74 28 100 28 C126 28 152 52 148 92 C142 110 58 110 52 92 Z" fill="#8B5A3C" stroke="#5E3A24" stroke-width="5"/>
+              <path d="M68 62 C78 48 90 44 100 44" fill="none" stroke="#B98462" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+              <!-- drizzle -->
+              <path d="M62 76 C72 66 82 82 92 72 C102 62 112 82 124 72 C132 66 138 74 140 78" fill="none" stroke="#5E3A24" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+              <!-- chocolate chunk on top -->
+              <g transform="rotate(16 100 22)">
+                <rect x="84" y="8" width="32" height="28" rx="5" fill="#6B4226" stroke="#3E2A1A" stroke-width="4"/>
+                <path d="M84 18 H116 M84 28 H116 M94 8 V36 M106 8 V36" stroke="#3E2A1A" stroke-width="2.5" opacity=".7"/>
+              </g>
+              <!-- face -->
+              <circle cx="82" cy="86" r="10" fill="#fff"/><circle cx="82" cy="87.5" r="5.2" fill="#2B160C"/><circle cx="80.4" cy="85.5" r="1.9" fill="#fff"/>
+              <circle cx="118" cy="86" r="10" fill="#fff"/><circle cx="118" cy="87.5" r="5.2" fill="#2B160C"/><circle cx="116.4" cy="85.5" r="1.9" fill="#fff"/>
+              <ellipse cx="66" cy="96" rx="6.5" ry="4.2" fill="#C98A6A" opacity=".85"/>
+              <ellipse cx="134" cy="96" rx="6.5" ry="4.2" fill="#C98A6A" opacity=".85"/>
+              <path d="M91 96 Q100 106 109 96" fill="none" stroke="#3E1F0F" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="item-label">chocolate scoop</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 4 · Blueberry -->
+        <button class="item item-blueberry" type="button" data-item="blueberry" aria-label="Blueberry ice cream">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M56 100 L144 100 L130 174 Q128 184 118 184 H82 Q72 184 70 174 Z" fill="#EAF6FF" stroke="#6FA8FF" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M62 124 H138 M64 144 H136 M68 164 H132" stroke="#BFD9FF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+              <rect x="94" y="182" width="12" height="10" fill="#BFD9FF"/>
+              <ellipse cx="100" cy="194" rx="34" ry="6" fill="#9FC4FF" stroke="#6FA8FF" stroke-width="4"/>
+              <rect x="50" y="92" width="100" height="15" rx="7.5" fill="#BFD9FF" stroke="#4E6FE0" stroke-width="5"/>
+              <!-- blueberry scoop -->
+              <path d="M50 84 C46 44 74 22 100 22 C126 22 154 44 150 84 C142 102 58 102 50 84 Z" fill="#7C9CFF" stroke="#4E6FE0" stroke-width="5"/>
+              <path d="M70 56 C80 44 90 40 100 40" fill="none" stroke="#C9D8FF" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+              <!-- blueberries on top -->
+              <circle cx="78" cy="30" r="11" fill="#3E5BD6" stroke="#23379A" stroke-width="4"/>
+              <circle cx="100" cy="20" r="12" fill="#4E6FE0" stroke="#23379A" stroke-width="4"/>
+              <circle cx="123" cy="31" r="10" fill="#3E5BD6" stroke="#23379A" stroke-width="4"/>
+              <circle cx="75" cy="26" r="3" fill="#AFC4FF"/><circle cx="96" cy="15" r="3.4" fill="#AFC4FF"/><circle cx="120" cy="27" r="2.8" fill="#AFC4FF"/>
+              <path d="M100 12 L100 6 M94 14 L98 9 M106 14 L102 9" stroke="#23379A" stroke-width="3" stroke-linecap="round"/>
+              <!-- face -->
+              <circle cx="82" cy="76" r="10" fill="#fff"/><circle cx="82" cy="77.5" r="5.2" fill="#1A2A6A"/><circle cx="80.4" cy="75.5" r="1.9" fill="#fff"/>
+              <circle cx="118" cy="76" r="10" fill="#fff"/><circle cx="118" cy="77.5" r="5.2" fill="#1A2A6A"/><circle cx="116.4" cy="75.5" r="1.9" fill="#fff"/>
+              <ellipse cx="66" cy="86" rx="6.5" ry="4.2" fill="#B8C8FF" opacity=".9"/>
+              <ellipse cx="134" cy="86" rx="6.5" ry="4.2" fill="#B8C8FF" opacity=".9"/>
+              <path d="M91 86 Q100 96 109 86" fill="none" stroke="#1A2A6A" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="item-label">blueberry</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 5 · Lemon -->
+        <button class="item item-lemon" type="button" data-item="lemon" aria-label="Lemon ice cream">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M62 110 L138 110 L100 190 Z" fill="#F4B860" stroke="#C98236" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M74 122 L116 122 M80 138 L108 138 M88 156 L102 156 M84 116 L102 168 M100 116 L86 168 M116 116 L96 166" stroke="#C98236" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <rect x="55" y="102" width="90" height="14" rx="7" fill="#F7C77A" stroke="#C98236" stroke-width="5"/>
+              <!-- lemon scoop -->
+              <path d="M50 94 C46 52 74 28 100 28 C126 28 154 52 150 94 C142 112 58 112 50 94 Z" fill="#FFE45C" stroke="#DDB400" stroke-width="5"/>
+              <path d="M68 60 C78 48 90 44 100 44" fill="none" stroke="#FFF7B8" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+              <!-- lemon slice -->
+              <g transform="translate(136 40)">
+                <circle cx="0" cy="0" r="26" fill="#FFF07A" stroke="#DDB400" stroke-width="5"/>
+                <circle cx="0" cy="0" r="19" fill="#FFF9C4"/>
+                <path d="M0 -19 V19 M-19 0 H19 M-13 -13 L13 13 M13 -13 L-13 13" stroke="#F2CE2E" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="4" fill="#FFF07A"/>
+              </g>
+              <!-- face -->
+              <circle cx="78" cy="84" r="10" fill="#fff"/><circle cx="78" cy="85.5" r="5.2" fill="#6A5200"/><circle cx="76.4" cy="83.5" r="1.9" fill="#fff"/>
+              <circle cx="112" cy="84" r="10" fill="#fff"/><circle cx="112" cy="85.5" r="5.2" fill="#6A5200"/><circle cx="110.4" cy="83.5" r="1.9" fill="#fff"/>
+              <ellipse cx="62" cy="94" rx="6.5" ry="4.2" fill="#FFD24D" opacity=".95"/>
+              <ellipse cx="128" cy="94" rx="6.5" ry="4.2" fill="#FFD24D" opacity=".95"/>
+              <path d="M85 94 Q95 104 105 94" fill="none" stroke="#7A5C00" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="item-label">lemon</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 6 · Mint -->
+        <button class="item item-mint" type="button" data-item="mint" aria-label="Mint ice cream">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <!-- waffle bowl -->
+              <path d="M46 104 H154 L138 176 Q136 184 128 184 H72 Q64 184 62 176 Z" fill="#F4B860" stroke="#C98236" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M56 122 H144 M60 140 H140 M64 158 H136 M74 108 L78 180 M100 108 V182 M126 108 L122 180" stroke="#C98236" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <rect x="42" y="96" width="116" height="15" rx="7.5" fill="#F7C77A" stroke="#C98236" stroke-width="5"/>
+              <!-- mint scoop -->
+              <path d="M52 88 C48 46 74 22 100 22 C126 22 152 46 148 88 C140 106 60 106 52 88 Z" fill="#8FE8C4" stroke="#2FAE86" stroke-width="5"/>
+              <path d="M68 54 C78 42 90 38 100 38" fill="none" stroke="#D6FFF0" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+              <!-- choc chips -->
+              <path d="M70 62 L78 58 L80 66 L72 70 Z" fill="#5E3A24"/>
+              <path d="M120 56 L128 62 L124 70 L116 64 Z" fill="#5E3A24"/>
+              <path d="M120 88 L128 84 L132 92 L124 96 Z" fill="#5E3A24"/>
+              <path d="M64 82 L70 78 L74 84 L68 88 Z" fill="#5E3A24"/>
+              <!-- mint leaves on top -->
+              <path d="M98 18 C88 4 70 6 64 12 C74 26 90 26 98 18 Z" fill="#5FBF7A" stroke="#2F8A4A" stroke-width="3.5"/>
+              <path d="M102 18 C112 4 130 6 136 12 C126 26 110 26 102 18 Z" fill="#5FBF7A" stroke="#2F8A4A" stroke-width="3.5"/>
+              <path d="M100 20 V8" stroke="#2F8A4A" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- face -->
+              <circle cx="82" cy="80" r="10" fill="#fff"/><circle cx="82" cy="81.5" r="5.2" fill="#124A3A"/><circle cx="80.4" cy="79.5" r="1.9" fill="#fff"/>
+              <circle cx="118" cy="80" r="10" fill="#fff"/><circle cx="118" cy="81.5" r="5.2" fill="#124A3A"/><circle cx="116.4" cy="79.5" r="1.9" fill="#fff"/>
+              <ellipse cx="66" cy="90" rx="6.5" ry="4.2" fill="#5FD6B0" opacity=".9"/>
+              <ellipse cx="134" cy="90" rx="6.5" ry="4.2" fill="#5FD6B0" opacity=".9"/>
+              <path d="M91 90 Q100 100 109 90" fill="none" stroke="#0E5A45" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="item-label">mint</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 7 · Rainbow swirl -->
+        <button class="item item-rainbow" type="button" data-item="rainbow" aria-label="Rainbow swirl">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="icRainbowClip">
+                  <ellipse cx="100" cy="110" rx="52" ry="20"/>
+                  <ellipse cx="100" cy="88" rx="42" ry="18"/>
+                  <ellipse cx="100" cy="66" rx="32" ry="16"/>
+                  <ellipse cx="100" cy="46" rx="22" ry="14"/>
+                  <ellipse cx="108" cy="28" rx="12" ry="11"/>
+                </clipPath>
+              </defs>
+              <path d="M60 128 L140 128 L100 192 Z" fill="#F4B860" stroke="#C98236" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M74 140 L116 140 M82 156 L108 156 M88 172 L102 172 M84 132 L104 178 M100 132 L86 178 M116 132 L96 176" stroke="#C98236" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <rect x="54" y="118" width="92" height="14" rx="7" fill="#F7C77A" stroke="#C98236" stroke-width="5"/>
+              <!-- rainbow soft serve -->
+              <g clip-path="url(#icRainbowClip)">
+                <rect x="40" y="18" width="120" height="18" fill="#FF6FAE"/>
+                <rect x="40" y="34" width="120" height="18" fill="#FF9F43"/>
+                <rect x="40" y="50" width="120" height="18" fill="#FFE45C"/>
+                <rect x="40" y="68" width="120" height="18" fill="#5AD8A6"/>
+                <rect x="40" y="86" width="120" height="18" fill="#5AA9FF"/>
+                <rect x="40" y="104" width="120" height="30" fill="#9B7BFF"/>
+                <path d="M44 92 Q100 70 156 92" fill="none" stroke="#fff" stroke-width="6" opacity=".55"/>
+                <path d="M44 64 Q100 42 156 64" fill="none" stroke="#fff" stroke-width="5" opacity=".5"/>
+              </g>
+              <!-- face on the bottom tier -->
+              <circle cx="82" cy="108" r="10" fill="#fff"/><circle cx="82" cy="109.5" r="5.2" fill="#2A1A5A"/><circle cx="80.4" cy="107.5" r="1.9" fill="#fff"/>
+              <circle cx="118" cy="108" r="10" fill="#fff"/><circle cx="118" cy="109.5" r="5.2" fill="#2A1A5A"/><circle cx="116.4" cy="107.5" r="1.9" fill="#fff"/>
+              <ellipse cx="66" cy="116" rx="6.5" ry="4.2" fill="#C9A8FF" opacity=".9"/>
+              <ellipse cx="134" cy="116" rx="6.5" ry="4.2" fill="#C9A8FF" opacity=".9"/>
+              <path d="M91 116 Q100 125 109 116" fill="none" stroke="#2A1A5A" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- sparkle -->
+              <path d="M156 40 L159 49 L168 52 L159 55 L156 64 L153 55 L144 52 L153 49 Z" fill="#FFE27A"/>
+            </svg>
+            <span class="item-label">rainbow</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+
+        <!-- 8 · Cherry -->
+        <button class="item item-cherry" type="button" data-item="cherry" aria-label="Cherry">
+          <span class="item-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <!-- whipped cream -->
+              <path d="M40 168 C36 140 62 128 100 128 C138 128 164 140 160 168 C156 186 124 192 100 192 C76 192 44 186 40 168 Z" fill="#FFFDF5" stroke="#DDBB7A" stroke-width="5"/>
+              <path d="M54 166 Q100 152 146 166" fill="none" stroke="#F2E3C0" stroke-width="4" stroke-linecap="round"/>
+              <!-- stem + leaf -->
+              <path d="M100 52 C98 28 112 14 134 12" fill="none" stroke="#4E8A38" stroke-width="6" stroke-linecap="round"/>
+              <path d="M112 26 C126 8 150 10 160 16 C148 34 126 38 112 26 Z" fill="#6FBF5A" stroke="#3F8A3A" stroke-width="4" stroke-linejoin="round"/>
+              <!-- cherry -->
+              <circle cx="100" cy="92" r="48" fill="#E8384F" stroke="#A81E33" stroke-width="5"/>
+              <ellipse cx="82" cy="72" rx="13" ry="8" fill="#fff" opacity=".55" transform="rotate(-28 82 72)"/>
+              <circle cx="66" cy="86" r="4" fill="#fff" opacity=".45"/>
+              <!-- face -->
+              <circle cx="84" cy="94" r="10" fill="#fff"/><circle cx="84" cy="95.5" r="5.2" fill="#5A0A14"/><circle cx="82.4" cy="93.5" r="1.9" fill="#fff"/>
+              <circle cx="116" cy="94" r="10" fill="#fff"/><circle cx="116" cy="95.5" r="5.2" fill="#5A0A14"/><circle cx="114.4" cy="93.5" r="1.9" fill="#fff"/>
+              <ellipse cx="67" cy="104" rx="6" ry="4" fill="#FF8A9A" opacity=".85"/>
+              <ellipse cx="133" cy="104" rx="6" ry="4" fill="#FF8A9A" opacity=".85"/>
+              <path d="M90 104 Q100 114 110 104" fill="none" stroke="#5A0A14" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- sparkles -->
+              <path d="M40 42 L43 51 L52 54 L43 57 L40 66 L37 57 L28 54 L37 51 Z" fill="#FFE27A"/>
+              <path d="M148 112 L150 118 L156 120 L150 122 L148 128 L146 122 L140 120 L146 118 Z" fill="#FFFFFF" opacity=".9"/>
+            </svg>
+            <span class="item-label">cherry</span>
+          </span>
+          <span class="item-star" aria-hidden="true">&#9733;</span>
+        </button>
+      </div>
+
+      <div class="wordbar is-hint" id="wordbar" aria-live="polite">
+        <span class="wb-emoji" id="wbEmoji" aria-hidden="true">&#9757;&#65039;</span>
+        <span class="wb-text">
+          <span class="wb-word" id="wbWord">Tap a treat!</span>
+          <span class="wb-sound" id="wbSound">Hear its name in English</span>
+        </span>
+      </div>
+
+      <div class="room-actions">
+        <button class="quiz-btn" id="quizBtn" type="button">&#127919; Play Quiz!</button>
+        <button class="change-btn" id="changeBtn" type="button">&#128260; Change buddy</button>
+      </div>
+
+      <button class="mic-card" id="micBtn" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">&#127908;</span>
+        <span class="mic-text">
+          <span class="mic-title">Bonus: Say a treat!</span>
+          <span class="mic-sub" id="micSub">Grown-up: switch on the optional microphone below first</span>
+        </span>
+      </button>
+      <p class="heard" id="heard" hidden></p>
+    </section>
+
+    <!-- ============ Grown-up tip ============ -->
+    <section class="grownup" id="grownup" aria-label="Grown-up tip">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">&#128106;</span>
+        <div>
+          <p class="grownup-title">Grown-up Tip</p>
+          <p class="grownup-text">Have fun learning together! Turn the sound on to hear the words.</p>
+        </div>
+      </div>
+
+      <label class="mic-toggle" for="micConsent">
+        <input type="checkbox" id="micConsent">
+        <span class="switch" aria-hidden="true"></span>
+        <span>Optional microphone (turn on for this visit)</span>
+      </label>
+      <p class="mic-note" id="micNote">Optional. We don&rsquo;t save or collect any voice recordings.</p>
+      <p class="grownup-more">All sounds play right in your browser. No sign-up required.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Free interactive preview of EGGMONG Ice Cream &amp; Color Land &mdash; a first look at what is coming next.</p>
+    <p>&copy; EGGMONG &middot; Made with &#10084;&#65039; for little learners</p>
+  </footer>
+</div>
+
+<!-- milestone toast -->
+<div class="celebrate" id="toast" hidden aria-live="polite"><span id="toastText">&#127881; You found all 8 treats!</span></div>
+
+<!-- ============ 4 · Sweet Explorer celebration ============ -->
+<div class="celebration" id="celebration" hidden>
+  <div class="celeb-backdrop" id="celebBackdrop"></div>
+  <div class="celeb-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle" aria-describedby="celebText">
+    <div class="celeb-trophy" aria-hidden="true">&#127846;</div>
+    <p class="celeb-kicker">Badge Unlocked!</p>
+    <h2 class="celeb-title" id="celebTitle">Sweet Explorer!</h2>
+    <p class="celeb-text" id="celebText">You found 8 of 8 ice cream treats and earned 4 of 4 quiz stars!</p>
+    <p class="celeb-buddy">
+      <img id="celebBuddyImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt="">
+      <span><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</span>
+    </p>
+    <div class="celeb-actions">
+      <button class="celeb-btn primary" id="replayBtn" type="button">&#128257; Play Again</button>
+      <a class="celeb-btn secondary" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">&#128424;&#65039; Free Worksheets</a>
+    </div>
+    <button class="celeb-close" id="celebClose" type="button">Keep exploring Ice Cream Land</button>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
