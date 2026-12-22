@@ -255,6 +255,32 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 }
 .level-card.is-picked .level-check{opacity:1; transform:scale(1)}
 
+/* ---------- race length segmented picker (5 · 10 · 15) ---------- */
+.pick-label-length{margin-top:16px}
+.length-seg{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px;
+  padding:5px; border-radius:20px;
+  background:#fff; border:2.5px solid var(--ink);
+  box-shadow:0 4px 0 rgba(30,41,59,.16), 0 12px 16px -14px rgba(30,41,59,.35);
+}
+.length-btn{
+  display:flex; align-items:baseline; justify-content:center; gap:4px;
+  min-height:44px; padding:8px 4px 9px; border:0; border-radius:15px;
+  background:transparent; color:var(--ink-soft); cursor:pointer;
+  font-family:var(--display); line-height:1; white-space:nowrap;
+  transition:background .15s ease, color .15s ease, transform .12s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.length-btn:active{transform:translateY(2px)}
+.len-num{font-size:clamp(17px,4.8vw,20px); line-height:1}
+.len-word{font-size:clamp(10.5px,3vw,13px); line-height:1; opacity:.9}
+.length-btn.is-picked{
+  background:linear-gradient(135deg,#F0508C,#FF8A7A);
+  color:#fff;
+  box-shadow:0 3px 0 var(--berry-deep), inset 0 0 0 2px rgba(255,255,255,.28);
+}
+.length-btn.is-picked .len-word{opacity:1}
+
 /* ---------- start button ---------- */
 .start-btn{
   width:100%; margin-top:14px;
@@ -336,10 +362,33 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
 }
 .cp-check{display:none; width:62%; height:62%}
 .cp-post{width:3px; height:clamp(7px,1.8vw,11px); background:var(--ink); opacity:.55; border-radius:0 0 2px 2px}
+/* 10-question race: compact dots (no numbers) */
+.checkpoint.is-dot{bottom:57%}
+.checkpoint.is-dot .cp-badge{
+  width:clamp(12px,3.4vw,16px); height:clamp(12px,3.4vw,16px);
+  border-width:2px; background:#fff;
+  box-shadow:0 2px 0 rgba(30,41,59,.22);
+}
+.checkpoint.is-dot .cp-num{display:none}
+.checkpoint.is-dot .cp-check{width:66%; height:66%}
+.checkpoint.is-dot .cp-post{width:2px; height:clamp(4px,1.2vw,7px)}
+
+/* 15-question race: slim ticks */
+.checkpoint.is-tick{bottom:57%}
+.checkpoint.is-tick .cp-badge{
+  width:clamp(5px,1.5vw,7px); height:clamp(11px,3vw,15px);
+  border-width:1.5px; border-radius:999px; background:#fff;
+  box-shadow:0 1.5px 0 rgba(30,41,59,.22);
+}
+.checkpoint.is-tick .cp-post{display:none}
+
 .checkpoint.is-passed .cp-badge{background:var(--mint); color:#fff}
 .checkpoint.is-passed .cp-num{display:none}
 .checkpoint.is-passed .cp-check{display:block}
 .checkpoint.is-passed .cp-post{background:var(--mint-deep); opacity:.85}
+.checkpoint.is-tick .cp-num, .checkpoint.is-tick .cp-check,
+.checkpoint.is-tick.is-passed .cp-check{display:none}
+.checkpoint.is-tick.is-passed .cp-badge{border-color:var(--mint-deep); box-shadow:0 1.5px 0 var(--mint-deep)}
 .checkpoint.is-passed{animation:cp-pop .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes cp-pop{
   0%{transform:translateX(-50%) scale(1)}
@@ -612,6 +661,10 @@ button:focus-visible, a:focus-visible{outline:3px solid var(--ink); outline-offs
   width:32px; height:32px; display:block;
   animation:star-pop .5s cubic-bezier(.2,1.6,.4,1) both;
 }
+.celeb-stars.many{gap:3px}
+.celeb-stars.many svg{width:clamp(18px,6vw,24px); height:clamp(18px,6vw,24px)}
+.celeb-stars.lots{gap:2px}
+.celeb-stars.lots svg{width:clamp(12px,4.2vw,18px); height:clamp(12px,4.2vw,18px)}
 @keyframes star-pop{
   0%{opacity:0; transform:scale(.2) rotate(-30deg)}
   100%{opacity:1; transform:none}

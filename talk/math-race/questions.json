@@ -2,7 +2,8 @@
   "schemaVersion": "1.0",
   "title": "Math Race",
   "description": "Reusable EGGMONG Math Race question pack. 200 questions across 4 age bands: Team Lead Hana's numeric question bank (verified in Python) plus the original sample questions where unique. Optional per-question 'audio' paths let Aoede MP3 clips drop in later without touching the engine.",
-  "raceLength": 5,
+  "raceLengths": [5, 10, 15],
+  "defaultRaceLength": 10,
   "defaultLevel": "kids_4_6",
   "levels": [
     {

@@ -17,7 +17,8 @@
 
   /* ---------- engine configuration ---------- */
   var DATA_URL = 'questions.json';
-  var MAX_RACE_LENGTH = 5;
+  var RACE_LENGTHS = [5, 10, 15];
+  var DEFAULT_RACE_LENGTH = 10;
   var SPEECH_RATE = 0.9;
   var TRACK = { start: 12, cpStart: 24, cpEnd: 78, finish: 85 };
 
@@ -85,7 +86,9 @@
     buddy: null,
     levelId: null,
     race: [],
-    total: 5,
+    raceLength: DEFAULT_RACE_LENGTH,
+    lengthChosen: false,
+    total: DEFAULT_RACE_LENGTH,
     index: 0,
     stars: 0,
     locked: false,
@@ -152,10 +155,23 @@
     }
     return { level: list[0], wraps: true };
   }
+  function allowedLengths() {
+    var list = (state.data && Array.isArray(state.data.raceLengths)) ? state.data.raceLengths : RACE_LENGTHS;
+    var out = [];
+    list.forEach(function (v) {
+      v = Number(v);
+      if (v > 0 && Math.floor(v) === v && out.indexOf(v) === -1) out.push(v);
+    });
+    return out.length ? out : RACE_LENGTHS.slice();
+  }
+  function defaultLength() {
+    var d = Number(state.data && state.data.defaultRaceLength);
+    return allowedLengths().indexOf(d) !== -1 ? d : DEFAULT_RACE_LENGTH;
+  }
   function raceLengthFor(level) {
-    var wanted = (state.data && state.data.raceLength) || MAX_RACE_LENGTH;
-    wanted = Math.max(1, Math.min(Number(wanted) || MAX_RACE_LENGTH, MAX_RACE_LENGTH));
-    return Math.min(wanted, level.questions.length);
+    var n = Number(state.raceLength);
+    if (allowedLengths().indexOf(n) === -1) n = defaultLength();
+    return Math.min(n, level.questions.length);
   }
   function validateData(data) {
     if (!data || !Array.isArray(data.levels)) return false;
@@ -300,12 +316,34 @@
       sub.textContent = b.name + ' is ready — pick a level!';
       btn.classList.remove('is-ready');
     } else if (lv) {
-      sub.textContent = lv.label + ' — pick a buddy!';
+      sub.textContent = lv.label + ' · ' + raceLengthFor(lv) + ' questions — pick a buddy!';
       btn.classList.remove('is-ready');
     } else {
       sub.textContent = 'Pick a buddy and a level first';
       btn.classList.remove('is-ready');
     }
+  }
+  function syncLengthButtons() {
+    var n = Number(state.raceLength);
+    Array.prototype.forEach.call(document.querySelectorAll('.length-btn[data-length]'), function (btn) {
+      var on = Number(btn.getAttribute('data-length')) === n;
+      btn.classList.toggle('is-picked', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function selectLength(value, opts) {
+    opts = opts || {};
+    var n = Number(value);
+    if (allowedLengths().indexOf(n) === -1) return false;
+    state.raceLength = n;
+    state.lengthChosen = true;
+    syncLengthButtons();
+    updateStartButton();
+    if (state.phase === 'pick' && !opts.silent) {
+      playFx('tick');
+      updatePickSay('action');
+    }
+    return true;
   }
   function updatePickSay(mode) {
     if (state.phase !== 'pick') return;
@@ -433,14 +471,18 @@
   }
   function buildTrack(n) {
     var wrap = $('trackCheckpoints');
+    var track = $('raceTrack');
     wrap.innerHTML = '';
     state.cpEls = [];
     state.stops = [TRACK.start];
+    /* 5 → numbered circles, 10 → compact dots, 15 → slim ticks (zero overlap on 390px) */
+    var mode = n > 10 ? 'tick' : (n > 5 ? 'dot' : 'badge');
+    if (track) track.setAttribute('data-len', String(n));
     for (var i = 0; i < n; i++) {
       var x = n === 1 ? (TRACK.cpStart + TRACK.cpEnd) / 2
         : TRACK.cpStart + (TRACK.cpEnd - TRACK.cpStart) * i / (n - 1);
       if (i < n - 1) state.stops.push(x);
-      var cp = el('span', 'checkpoint');
+      var cp = el('span', 'checkpoint' + (mode === 'badge' ? '' : ' is-' + mode));
       cp.style.left = x + '%';
       cp.setAttribute('data-cp', String(i + 1));
       var badge = el('span', 'cp-badge');
@@ -503,6 +545,8 @@
     buildTrack(n);
     resetCar();
     $('levelPill').textContent = level.label;
+    var sub = $('raceSub');
+    if (sub) sub.textContent = n + ' Questions \u00B7 No timers \u00B7 Take your time!';
     $('hintBox').hidden = true;
     $('hintBox').classList.remove('bump');
     renderScore();
@@ -682,6 +726,8 @@
     $('celebText').textContent = 'You zoomed through all ' + state.total + ' questions!';
     var starsRow = $('celebStars');
     starsRow.innerHTML = '';
+    starsRow.classList.toggle('many', state.total > 5 && state.total <= 10);
+    starsRow.classList.toggle('lots', state.total > 10);
     for (var i = 0; i < state.total; i++) {
       var s = svgUse('ic-star', null, '0 0 48 48');
       s.style.animationDelay = (0.12 + i * 0.09).toFixed(2) + 's';
@@ -782,6 +828,8 @@
         if (!validateData(data)) throw new Error('Invalid question data');
         state.data = data;
         state.levels = data.levels;
+        if (!state.lengthChosen || allowedLengths().indexOf(Number(state.raceLength)) === -1) state.raceLength = defaultLength();
+        syncLengthButtons();
         ensureLevelCards();
         syncLevelCards();
         var want = presetLevelId && getLevel(presetLevelId) ? presetLevelId
@@ -804,6 +852,9 @@
     Array.prototype.forEach.call(document.querySelectorAll('.level-card[data-level]'), function (btn) {
       btn.addEventListener('click', function () { onLevelCardClick(btn.getAttribute('data-level')); });
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.length-btn[data-length]'), function (btn) {
+      btn.addEventListener('click', function () { selectLength(btn.getAttribute('data-length')); });
+    });
     $('startBtn').addEventListener('click', onStart);
     $('muteBtn').addEventListener('click', onMuteToggle);
     $('changeLevelBtn').addEventListener('click', onChangeLevel);
@@ -819,11 +870,15 @@
       if (document.hidden) { cancelSpeech(); stopClip(); }
     });
 
-    /* deep links: ?buddy=raramong  (and optional &level=kids_4_6) */
+    /* deep links: ?buddy=raramong  (and optional &level=kids_4_6 &len=5|10|15) */
     var params = null;
     try { params = new URLSearchParams(window.location.search || ''); } catch (e) {}
     var qBuddy = params ? (params.get('buddy') || '').toLowerCase() : '';
     var qLevel = params ? (params.get('level') || '').toLowerCase() : '';
+    var qLen = params ? Number(params.get('len')) : NaN;
+    if (RACE_LENGTHS.indexOf(qLen) !== -1) { state.raceLength = qLen; state.lengthChosen = true; }
+    syncLengthButtons();
+    updateStartButton();
     if (qBuddy && BUDDIES[qBuddy]) selectBuddy(qBuddy, { silent: true });
     if (state.buddy) updatePickSay('init');
     loadData(qLevel || null);
@@ -831,11 +886,12 @@
 
   /* small read-only API for QA tools and future worlds */
   window.MathRaceEngine = {
-    version: '1.0',
+    version: '1.1',
     getState: function () {
       return {
         phase: state.phase, buddy: state.buddy, levelId: state.levelId,
-        index: state.index, stars: state.stars, total: state.total, muted: state.muted
+        index: state.index, stars: state.stars, raceLength: state.raceLength,
+        total: state.total, muted: state.muted
       };
     },
     getLevels: function () {

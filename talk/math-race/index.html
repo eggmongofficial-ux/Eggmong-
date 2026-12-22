@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Math Race · EGGMONG Free Interactive Preview</title>
-<meta name="description" content="Free interactive preview: pick a buddy and a math level, answer 5 playful questions, and zoom your race car to the checkered flag — no timers, no ads, play at your own pace.">
+<meta name="description" content="Free interactive preview: pick a buddy, a math level and a 5, 10 or 15 question race, then zoom your race car to the checkered flag — no timers, no ads, play at your own pace.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F0508C">
 <link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
@@ -204,6 +204,19 @@
         </button>
       </div>
 
+      <h3 class="pick-label pick-label-length" id="lengthLabel">Choose race length</h3>
+      <div class="length-seg" id="lengthSeg" role="group" aria-labelledby="lengthLabel">
+        <button class="length-btn" type="button" data-length="5" aria-pressed="false" aria-label="5 Questions">
+          <span class="len-num">5</span><span class="len-word">Questions</span>
+        </button>
+        <button class="length-btn is-picked" type="button" data-length="10" aria-pressed="true" aria-label="10 Questions">
+          <span class="len-num">10</span><span class="len-word">Questions</span>
+        </button>
+        <button class="length-btn" type="button" data-length="15" aria-pressed="false" aria-label="15 Questions">
+          <span class="len-num">15</span><span class="len-word">Questions</span>
+        </button>
+      </div>
+
       <button class="start-btn" id="startBtn" type="button">
         <span class="start-icon" aria-hidden="true">
           <svg viewBox="0 0 64 40"><use href="#ic-car"/></svg>
@@ -216,18 +229,18 @@
       </button>
     </section>
 
-    <!-- ============ Step 2 · Race Track (5 Questions) ============ -->
+    <!-- ============ Step 2 · Race Track (5 · 10 · 15 Questions) ============ -->
     <section class="race-sec" id="race" hidden aria-labelledby="race-title">
       <div class="section-head">
         <h2 class="step-title" id="race-title"><span class="step-num" aria-hidden="true">2</span> Race Track</h2>
         <div class="race-hud">
           <span class="level-pill" id="levelPill">KIDS 4–6</span>
-          <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 5</span>
+          <span class="score" id="score"><span class="score-star" aria-hidden="true">&#9733;</span> 0 / 10</span>
         </div>
       </div>
-      <p class="race-sub">5 Questions &middot; No timers &middot; Take your time!</p>
+      <p class="race-sub" id="raceSub">10 Questions &middot; No timers &middot; Take your time!</p>
 
-      <div class="race-track" id="raceTrack" data-progress="0" role="img" aria-label="Race track: 0 of 5 checkpoints">
+      <div class="race-track" id="raceTrack" data-progress="0" data-len="10" role="img" aria-label="Race track: 0 of 10 checkpoints">
         <svg class="track-scene" viewBox="0 0 500 200" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="mrSky" x1="0" y1="0" x2="0" y2="1">
@@ -323,7 +336,7 @@
 
       <div class="q-card" id="qCard">
         <div class="q-top">
-          <span class="q-count" id="qCount">Question 1 of 5</span>
+          <span class="q-count" id="qCount">Question 1 of 10</span>
           <button class="hear-btn" id="hearBtn" type="button" aria-label="Hear the question again">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
             <span>Hear it</span>
@@ -385,8 +398,8 @@
     <p class="celeb-kicker">Finish Line!</p>
     <h2 class="celeb-title" id="celebTitle">Math Racer!</h2>
     <div class="celeb-stars" id="celebStars" aria-hidden="true"></div>
-    <p class="celeb-stars-text" id="celebStarsText">5 / 5 stars</p>
-    <p class="celeb-text" id="celebText">You zoomed through all 5 questions!</p>
+    <p class="celeb-stars-text" id="celebStarsText">10 / 10 stars</p>
+    <p class="celeb-text" id="celebText">You zoomed through all 10 questions!</p>
     <p class="celeb-buddy-line"><span class="notranslate" id="celebBuddyName">Your buddy</span> is so proud of you!</p>
     <div class="celeb-actions">
       <button class="celeb-btn primary" id="raceAgainBtn" type="button">Race Again</button>

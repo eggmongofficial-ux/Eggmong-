@@ -2,19 +2,24 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://eggmong.net/talk/math-race/questions.schema.json",
   "title": "EGGMONG Math Race question pack",
-  "description": "Reusable JSON schema for the EGGMONG Math Race engine. Swap questions.json to plug in a new question pack. The engine plays 5 questions per race (top-level raceLength, capped at 5) and rotates through the level's pool so every question gets a turn.",
+  "description": "Reusable JSON schema for the EGGMONG Math Race engine. Swap questions.json to plug in a new question pack. The engine plays 5, 10 or 15 questions per race (raceLengths, defaultRaceLength) and rotates through the level's pool so every question gets a turn.",
   "type": "object",
   "required": ["schemaVersion", "levels"],
   "properties": {
     "schemaVersion": { "type": "string", "examples": ["1.0"] },
     "title": { "type": "string", "examples": ["Math Race"] },
     "description": { "type": "string" },
-    "raceLength": {
+    "raceLengths": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1, "maximum": 15 },
+      "default": [5, 10, 15],
+      "description": "Selectable race lengths offered in the Step 1 picker. The engine renders numbered circle checkpoints for 5, compact dots for 10 and slim ticks for 15, and caps each length at the level's question count."
+    },
+    "defaultRaceLength": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 5,
-      "default": 5,
-      "description": "Questions per race. The engine supports up to 5 (one per milestone checkpoint)."
+      "enum": [5, 10, 15],
+      "default": 10,
+      "description": "Race length pre-selected on page load (must be one of raceLengths)."
     },
     "defaultLevel": {
       "type": "string",

@@ -12,7 +12,7 @@ All game content lives in **`questions.json`**. The page (`index.html`), styles 
 | `style.css` | Warm EGGMONG palette, mobile-first 520px layout, animations |
 | `questions.json` | **Question pack** — 4 age bands, 200 questions total (edit this) |
 | `questions.schema.json` | Machine-readable JSON Schema (draft 2020-12) for validation |
-| `engine.js` | Loads `questions.json`, runs the 5-question race, TTS/sound effects |
+| `engine.js` | Loads `questions.json`, runs the 5 / 10 / 15-question race, TTS/sound effects |
 
 ## Quick start for 하나팀장 (plug in questions)
 
@@ -40,7 +40,7 @@ Email the question set to `eggmong.official@gmail.com`, not a chat message. Put 
 }
 ```
 
-Current bands: `baby_2_4` (`BABY 2–4`) 42, `kids_4_6` (`KIDS 4–6`) 56, `junior_6_8` (`JUNIOR 6–8`) 51, `explorer_8_12` (`EXPLORER 8–12`) 51 — **200 questions total**, combining Team Lead Hana's numeric question bank with the original sample questions where unique. (Hana's 14 text-choice comparison/shape items that cannot be numeric choices are omitted; 6 shape items were cleanly reframed as count-the-sides/corners/points questions.) Each race plays **5 questions** (`raceLength` at the top of the JSON, max 5). The engine rotates through the pool: the next race starts on the next unused question, so every question gets a turn. `defaultLevel` is the card pre-selected on page load.
+Current bands: `baby_2_4` (`BABY 2–4`) 42, `kids_4_6` (`KIDS 4–6`) 56, `junior_6_8` (`JUNIOR 6–8`) 51, `explorer_8_12` (`EXPLORER 8–12`) 51 — **200 questions total**, combining Team Lead Hana's numeric question bank with the original sample questions where unique. (Hana's 14 text-choice comparison/shape items that cannot be numeric choices are omitted; 6 shape items were cleanly reframed as count-the-sides/corners/points questions.) Each race plays **5, 10 or 15 questions** (`raceLengths: [5, 10, 15]`, `defaultRaceLength: 10` at the top of the JSON). The child picks the length in the **Choose race length** segmented row under the level cards (default **10 Questions**). The engine rotates through the pool: the next race starts on the next unused question, so every question gets a turn. `defaultLevel` is the card pre-selected on page load.
 
 ### Full question example
 
@@ -64,12 +64,13 @@ Sound effects (correct chime, gentle retry boop, victory fanfare) are generated 
 
 - `?buddy=raramong` — pre-select one of the 9 buddies (`eggmong`, `bemong`, `qumong`, `raramong`, `shumong`, `jjamong`, `byeolsarang`, `tamong`, `rocco`).
 - `?level=kids_4_6` — pre-select an age band (`baby_2_4`, `kids_4_6`, `junior_6_8`, `explorer_8_12`).
+- `?len=15` — pre-select the race length (`5`, `10` or `15`; default `10`).
 
 ## How the engine works
 
-1. **Step 1 · Pick Buddy & Level** — pick one of 9 EGGMONG buddies and one of the 4 age band cards, then **Start Race!**
-2. **Step 2 · Race Track** — 5 questions, 5 milestone checkpoints and a checkered finish flag. A correct answer zooms the buddy's race car one stop forward (chime + star). A wrong answer never ends the game: the gentle `hint` pops in, is read aloud, and the child tries again (no red buzzer, no timer).
-3. **Step 3 · Math Racer! Finish Modal** — confetti, waving buddy, stars earned (`5 / 5`), **Race Again**, **Try Next Level** (cycles to the next band, wrapping from EXPLORER 8–12 back to BABY 2–4), **Free Worksheets** (`https://eggmong.net/#sample`), and one **age-matched Recommended Workbook card** (`https://eggmong.net/#math`, `Coming soon on Etsy` — honest status, no live checkout):
+1. **Step 1 · Pick Buddy & Level** — pick one of 9 EGGMONG buddies, one of the 4 age band cards, and a race length (5 / 10 / 15 Questions, default 10), then **Start Race!** The Start button sublabel updates live (e.g. `Raramong · KIDS 4–6 · 10 questions`).
+2. **Step 2 · Race Track** — 5, 10 or 15 questions with matching milestone checkpoints (numbered circles for 5, compact dots for 10, slim ticks for 15 — zero overlap at 390px) and a checkered finish flag. A correct answer zooms the buddy's race car one stop forward (chime + star). A wrong answer never ends the game: the gentle `hint` pops in, is read aloud, and the child tries again (no red buzzer, no timer).
+3. **Step 3 · Math Racer! Finish Modal** — confetti, waving buddy, stars earned (`5 / 5`, `10 / 10` or `15 / 15`), **Race Again**, **Try Next Level** (cycles to the next band, wrapping from EXPLORER 8–12 back to BABY 2–4), **Free Worksheets** (`https://eggmong.net/#sample`), and one **age-matched Recommended Workbook card** (`https://eggmong.net/#math`, `Coming soon on Etsy` — honest status, no live checkout):
    - `BABY 2–4` → My First Numbers & Shapes
    - `KIDS 4–6` → My First Math Adventure — Book 01 & 02
    - `JUNIOR 6–8` → My First Math Adventure — Addition, Subtraction & Practice
@@ -79,4 +80,4 @@ Sound toggle (`#muteBtn`, `aria-pressed`) and **Change Level** live under the an
 
 ## Reuse in a future world
 
-Copy `engine.js` + `style.css` + the page shell, then swap in a new `questions.json` (levels, labels, blurbs, questions, visuals, hints). Missing level cards are generated automatically from `levels[]` (up to 4 colour themes), and the track checkpoints/score rebuild from `raceLength`. Nine EGGMONG buddies stay shared via `../../img/char-*.jpg`.
+Copy `engine.js` + `style.css` + the page shell, then swap in a new `questions.json` (levels, labels, blurbs, questions, visuals, hints). Missing level cards are generated automatically from `levels[]` (up to 4 colour themes), and the track checkpoints/score rebuild from the chosen race length (`raceLengths` / `defaultRaceLength`). Nine EGGMONG buddies stay shared via `../../img/char-*.jpg`.
