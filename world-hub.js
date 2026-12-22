@@ -1,10 +1,10 @@
 /* ============================================================
-   EGGMONG World hub — buddy picker for the homepage #sample section
+   EGGMONG World hub — buddy picker for the homepage #worlds hub
    ------------------------------------------------------------
-   Tapping a buddy highlights it and passes ?buddy=<id> to the
-   Ocean World, City & Vehicles, Princess Room and Ice Cream & Color Land
-   links so the chosen buddy is already picked on the next page. Kept in memory and the
-   URL only — nothing is stored on the device.
+   Tapping a buddy highlights it and passes ?buddy=<id> to every
+   playable world card (a[data-buddy-link]) so the chosen buddy is
+   already picked on the next page. Kept in memory and the URL only
+   — nothing is stored on the device.
    ============================================================ */
 (function () {
   'use strict';
@@ -14,18 +14,7 @@
 
   var chips = Array.prototype.slice.call(hub.querySelectorAll('.buddy-chip[data-buddy]'));
   var note = document.getElementById('buddyPickNote');
-  var links = {
-    ocean: hub.querySelector('[data-world-link="ocean"]'),
-    vehicles: hub.querySelector('[data-world-link="vehicles"]'),
-    princess: hub.querySelector('[data-world-link="princess"]'),
-    icecream: hub.querySelector('[data-world-link="icecream"]')
-  };
-  var BASES = {
-    ocean: './talk/ocean/',
-    vehicles: './talk/vehicles/',
-    princess: './talk/princess/',
-    icecream: './talk/icecream/'
-  };
+  var links = Array.prototype.slice.call(document.querySelectorAll('a[data-buddy-link]'));
   var names = {};
 
   chips.forEach(function (chip) {
@@ -35,16 +24,23 @@
 
   var picked = null;
 
+  /* remember each link's clean base once, so picking / un-picking a buddy
+     never stacks query strings */
+  links.forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    a.setAttribute('data-buddy-base', href.split('#')[0].split('?')[0]);
+  });
+
   function render() {
     chips.forEach(function (chip) {
       chip.setAttribute('aria-pressed', chip.getAttribute('data-buddy') === picked ? 'true' : 'false');
     });
 
-    var world;
-    for (world in BASES) {
-      if (!Object.prototype.hasOwnProperty.call(BASES, world) || !links[world]) continue;
-      links[world].setAttribute('href', BASES[world] + (picked ? '?buddy=' + encodeURIComponent(picked) : ''));
-    }
+    links.forEach(function (a) {
+      var base = a.getAttribute('data-buddy-base');
+      if (!base) return;
+      a.setAttribute('href', base + (picked ? '?buddy=' + encodeURIComponent(picked) : ''));
+    });
 
     if (note) {
       if (picked) {

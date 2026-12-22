@@ -326,6 +326,46 @@ if (bookGrid && bookDialog && bdContent) {
   bookDialog.addEventListener('close', () => { if (lastHit) lastHit.focus(); });
 }
 
+/* ---------- 6-world filter pills (kid zone) ---------- */
+(function worldFilter() {
+  const list = document.getElementById('worldList');
+  const pills = $$('.hfilter[data-world-filter]');
+  const count = document.getElementById('hubCount');
+  if (!list || !pills.length) return;
+  const cards = $$('.wcard', list);
+  const total = cards.length;
+  const NAMES = { all: 'all', english: 'English', math: 'Math', art: 'Art', talk: 'Talk', music: 'Music', future: 'Future Lab' };
+
+  function apply(key) {
+    let shown = 0;
+    cards.forEach(c => {
+      const on = key === 'all' || c.dataset.world === key;
+      c.hidden = !on;
+      if (on) shown++;
+    });
+    pills.forEach(p => {
+      const on = p.dataset.worldFilter === key;
+      p.classList.toggle('is-on', on);
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (count) {
+      count.textContent = key === 'all'
+        ? 'Showing all ' + total + ' worlds'
+        : 'Showing ' + shown + ' of ' + total + ' worlds · ' + NAMES[key];
+    }
+  }
+  pills.forEach(p => p.addEventListener('click', () => apply(p.dataset.worldFilter)));
+
+  /* a header world link (#english-world …) shows that world even if a filter hides it */
+  $$('a[href^="#"]').forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (target && target.classList.contains('wcard')) {
+      a.addEventListener('click', () => apply('all'));
+    }
+  });
+})();
+
 /* ---------- free downloads ---------- */
 /* downloads.js carries the two PDFs as base64 for the mini-app, which cannot
    serve PDF files. It is loaded only when a download is actually asked for, so
