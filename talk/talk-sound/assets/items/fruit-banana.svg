@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute yellow banana">
+  <title>Banana</title>
+  <defs>
+    <linearGradient id="bBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3A3"/>
+      <stop offset="0.5" stop-color="#FFE066"/>
+      <stop offset="1" stop-color="#F5B700"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="126" r="98" fill="#FFF6CC"/>
+  <circle cx="188" cy="78" r="7" fill="#FFE8A3"/>
+  <circle cx="54" cy="150" r="5" fill="#FFE8A3"/>
+  <ellipse cx="120" cy="206" rx="64" ry="10" fill="#7A5B00" opacity="0.12"/>
+  <!-- stem -->
+  <path d="M62 88 L 58 68" fill="none" stroke="#7A5230" stroke-width="11" stroke-linecap="round"/>
+  <!-- banana body -->
+  <path d="M44 104 C 46 154 86 196 148 194 C 176 193 198 180 198 162 C 198 150 184 144 172 150 C 132 170 92 152 78 108 C 74 94 60 86 50 92 C 45 95 44 99 44 104 Z"
+        fill="url(#bBody)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- inner curve -->
+  <path d="M66 108 C 80 148 118 166 156 158" fill="none" stroke="#E6A700" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <!-- tip -->
+  <path d="M190 152 C 199 154 201 165 195 172 C 190 166 186 158 190 152 Z" fill="#7A5230" stroke="#223047" stroke-width="5" stroke-linejoin="round"/>
+  <!-- shine -->
+  <path d="M58 116 C 63 138 76 155 94 168" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+  <!-- face -->
+  <ellipse cx="112" cy="146" rx="9" ry="5.5" fill="#FF9C9C" opacity="0.8"/>
+  <ellipse cx="160" cy="150" rx="9" ry="5.5" fill="#FF9C9C" opacity="0.8"/>
+  <circle cx="124" cy="134" r="7.5" fill="#223047"/>
+  <circle cx="121.5" cy="131.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="152" cy="140" r="7.5" fill="#223047"/>
+  <circle cx="149.5" cy="137.5" r="2.8" fill="#FFFFFF"/>
+  <path d="M128 152 Q 139 162 150 154" fill="none" stroke="#223047" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- sparkles -->
+  <path d="M40 56 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#FFD43B"/>
+  <path d="M202 104 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFD43B"/>
+</svg>

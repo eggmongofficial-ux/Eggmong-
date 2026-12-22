@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute purple grapes">
+  <title>Grape</title>
+  <defs>
+    <radialGradient id="gBody" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#B197FC"/>
+      <stop offset="0.55" stop-color="#845EF7"/>
+      <stop offset="1" stop-color="#5F3DC4"/>
+    </radialGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8CE99A"/>
+      <stop offset="1" stop-color="#2F9E44"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="128" r="98" fill="#EFE3FF"/>
+  <circle cx="58" cy="80" r="7" fill="#D8C7FF" opacity="0.9"/>
+  <circle cx="188" cy="148" r="5" fill="#D8C7FF" opacity="0.9"/>
+  <!-- stem & leaf -->
+  <path d="M120 74 L 120 46" fill="none" stroke="#7A5230" stroke-width="9" stroke-linecap="round"/>
+  <path d="M120 58 C 136 38 162 34 182 44 C 172 66 146 74 124 64 Z" fill="url(#gLeaf)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- grape cluster -->
+  <g fill="url(#gBody)" stroke="#223047" stroke-width="6">
+    <circle cx="82" cy="104" r="26"/>
+    <circle cx="120" cy="94" r="27"/>
+    <circle cx="158" cy="104" r="26"/>
+    <circle cx="100" cy="136" r="27"/>
+    <circle cx="140" cy="136" r="27"/>
+    <circle cx="120" cy="170" r="26"/>
+  </g>
+  <!-- highlights -->
+  <g fill="#FFFFFF" opacity="0.45">
+    <ellipse cx="108" cy="86" rx="7" ry="4" transform="rotate(-30 108 86)"/>
+    <ellipse cx="70" cy="96" rx="6" ry="3.5" transform="rotate(-30 70 96)"/>
+    <ellipse cx="88" cy="128" rx="6" ry="3.5" transform="rotate(-30 88 128)"/>
+    <ellipse cx="128" cy="128" rx="6" ry="3.5" transform="rotate(-30 128 128)"/>
+  </g>
+  <!-- face on middle grapes -->
+  <ellipse cx="80" cy="150" rx="9" ry="5" fill="#FF9C9C" opacity="0.8"/>
+  <ellipse cx="160" cy="150" rx="9" ry="5" fill="#FF9C9C" opacity="0.8"/>
+  <circle cx="108" cy="138" r="7" fill="#223047"/>
+  <circle cx="105.5" cy="135.5" r="2.6" fill="#FFFFFF"/>
+  <circle cx="132" cy="138" r="7" fill="#223047"/>
+  <circle cx="129.5" cy="135.5" r="2.6" fill="#FFFFFF"/>
+  <path d="M113 152 Q 120 161 127 152" fill="none" stroke="#223047" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- sparkles -->
+  <path d="M40 142 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#FFD43B"/>
+  <path d="M200 88 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFD43B"/>
+</svg>

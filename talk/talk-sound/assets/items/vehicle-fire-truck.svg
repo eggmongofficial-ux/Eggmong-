@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute red fire truck with ladder">
+  <title>Fire truck</title>
+  <defs>
+    <linearGradient id="ftRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF6B6B"/>
+      <stop offset="1" stop-color="#D62828"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="128" r="98" fill="#FFE3DE"/>
+  <circle cx="54" cy="78" r="7" fill="#FFD0C7"/>
+  <circle cx="190" cy="88" r="5" fill="#FFD0C7"/>
+  <ellipse cx="120" cy="200" rx="86" ry="10" fill="#5A1414" opacity="0.14"/>
+  <!-- ladder -->
+  <g stroke="#223047" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M40 66 L 158 66"/>
+    <path d="M44 54 L 154 54"/>
+  </g>
+  <g stroke="#ADB5BD" stroke-width="5" stroke-linecap="round">
+    <path d="M52 54 L 52 66 M74 54 L 74 66 M96 54 L 96 66 M118 54 L 118 66 M140 54 L 140 66"/>
+  </g>
+  <!-- rear box -->
+  <rect x="30" y="84" width="126" height="90" rx="16" fill="url(#ftRed)" stroke="#223047" stroke-width="6"/>
+  <rect x="44" y="100" width="42" height="30" rx="7" fill="#FFE066" stroke="#223047" stroke-width="4.5"/>
+  <rect x="96" y="100" width="42" height="30" rx="7" fill="#FFE066" stroke="#223047" stroke-width="4.5"/>
+  <path d="M52 100 L 62 130 M64 100 L 74 130" stroke="#E6A700" stroke-width="4" opacity="0.6"/>
+  <!-- hose coil -->
+  <circle cx="64" cy="154" r="14" fill="#F8F9FA" stroke="#223047" stroke-width="4.5"/>
+  <circle cx="64" cy="154" r="6" fill="#FFD43B" stroke="#223047" stroke-width="3.5"/>
+  <!-- cab -->
+  <path d="M150 76 Q 162 76 168 88 L 186 122 L 210 124 Q 218 126 218 136 L 218 158 Q 218 174 202 174 L 150 174 Z"
+        fill="url(#ftRed)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M168 92 L 184 120 L 168 120 Z" fill="#74C0FC" stroke="#223047" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="172" y="128" width="34" height="40" rx="8" fill="#FF8787" stroke="#223047" stroke-width="4.5"/>
+  <!-- beacon -->
+  <rect x="176" y="62" width="22" height="16" rx="6" fill="#FFD43B" stroke="#223047" stroke-width="4.5"/>
+  <g stroke="#FFD43B" stroke-width="5" stroke-linecap="round">
+    <path d="M172 54 L 166 46 M187 52 L 187 42 M202 54 L 208 46"/>
+  </g>
+  <!-- face on cab -->
+  <circle cx="184" cy="142" r="5.5" fill="#223047"/>
+  <circle cx="182.3" cy="140.3" r="2" fill="#FFFFFF"/>
+  <circle cx="200" cy="142" r="5.5" fill="#223047"/>
+  <circle cx="198.3" cy="140.3" r="2" fill="#FFFFFF"/>
+  <path d="M188 152 Q 192 158 197 152" fill="none" stroke="#223047" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- wheels -->
+  <circle cx="76" cy="178" r="22" fill="#343A40" stroke="#223047" stroke-width="6"/>
+  <circle cx="76" cy="178" r="9" fill="#CED4DA"/>
+  <circle cx="182" cy="178" r="22" fill="#343A40" stroke="#223047" stroke-width="6"/>
+  <circle cx="182" cy="178" r="9" fill="#CED4DA"/>
+  <!-- sparkles -->
+  <path d="M32 122 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFD43B"/>
+</svg>

@@ -1,0 +1,368 @@
+{
+  "meta": {
+    "title": "EGGMONG TALK & SOUND",
+    "version": "1.0.0-mvp",
+    "status": "private-prototype",
+    "noindex": true,
+    "voiceRecognitionEnabled": false,
+    "voiceRecognitionPolicy": "locked_pending_guardian_consent_and_privacy_review",
+    "voicePrivacyNote": "Microphone recognition is locked off in this prototype. No microphone capture, recording, upload, or storage happens. Listen & Repeat practice uses no microphone.",
+    "defaultAge": "kids",
+    "defaultVolume": 70,
+    "ageLevels": [
+      { "id": "baby", "label": "BABY", "range": "2–4", "hint": "Word only", "rate": 0.78 },
+      { "id": "kids", "label": "KIDS", "range": "4–6", "hint": "Short sentence", "rate": 0.86 },
+      { "id": "junior", "label": "JUNIOR", "range": "6–8", "hint": "Question & answer", "rate": 0.9 },
+      { "id": "explorer", "label": "EXPLORER", "range": "8–12", "hint": "Description & quiz", "rate": 0.95 }
+    ],
+    "characters": {
+      "eggmong": { "name": "Eggmong", "role": "Friendly leader", "image": "assets/chars/char-eggmong.jpg" },
+      "bemong": { "name": "Bemong", "role": "Rainbow scarf", "image": "assets/chars/char-bemong.jpg" },
+      "qumong": { "name": "Qumong", "role": "Pink bow", "image": "assets/chars/char-qumong.jpg" },
+      "raramong": { "name": "Raramong", "role": "Music fairy", "image": "assets/chars/char-raramong.jpg" },
+      "shumong": { "name": "Shumong", "role": "Flying robot", "image": "assets/chars/char-shumong.jpg" },
+      "jjamong": { "name": "Jjamong", "role": "Curious builder", "image": "assets/chars/char-jjamong.jpg" },
+      "byeolsarang": { "name": "Byeolsarang", "role": "Star friend", "image": "assets/chars/char-byeolsarang.jpg" },
+      "tamong": { "name": "Tamong", "role": "Flying bus", "image": "assets/chars/char-tamong.jpg" },
+      "rocco": { "name": "Rocco", "role": "Smiley robot", "image": "assets/chars/char-rocco.jpg" }
+    }
+  },
+  "topics": [
+    {
+      "id": "fruits",
+      "order": 1,
+      "status": "live",
+      "name": "Fruits",
+      "nameKo": "과일",
+      "emoji": "🍎",
+      "kicker": "EGGMONG · YUMMY FRUITS!",
+      "color": "#EF4B4B",
+      "soft": "#FFE3E3",
+      "buddy": "qumong",
+      "hostLine": "Hi! I'm Eggmong! Tap a fruit to hear it, then say it with me!",
+      "intro": "Tap a fruit to hear its name, sound, and a line for your age!",
+      "effect": "droplets",
+      "items": [
+        {
+          "id": "apple", "word": "Apple", "article": "an",
+          "image": "assets/items/fruit-apple.svg", "sound": "apple", "sfxLabel": "Crunch crunch!",
+          "tile": "#FFE3E3", "accent": "#FF4D4F", "effect": "droplets",
+          "lines": {
+            "baby": "Apple! Apple!",
+            "kids": "It's a red apple. Crunch, crunch!",
+            "junior": "What color is an apple? An apple is red. Do you like apples?",
+            "explorer": "An apple is a crunchy fruit that grows on a tree. Apples can be red, green, or yellow. Can you say apple?"
+          }
+        },
+        {
+          "id": "banana", "word": "Banana", "article": "a",
+          "image": "assets/items/fruit-banana.svg", "sound": "banana", "sfxLabel": "Peel & boing!",
+          "tile": "#FFF6CC", "accent": "#F5B700", "effect": "sparkles",
+          "lines": {
+            "baby": "Banana! Banana!",
+            "kids": "It's a yellow banana. Peel, peel, yum!",
+            "junior": "Where does a banana grow? Bananas grow on tropical trees. Do you like bananas?",
+            "explorer": "A banana is a long yellow fruit with a soft, sweet inside. Monkeys love bananas! Can you say banana?"
+          }
+        },
+        {
+          "id": "strawberry", "word": "Strawberry", "article": "a",
+          "image": "assets/items/fruit-strawberry.svg", "sound": "strawberry", "sfxLabel": "Ta-da!",
+          "tile": "#FFE0E5", "accent": "#FF4D6D", "effect": "sparkles",
+          "lines": {
+            "baby": "Strawberry! Strawberry!",
+            "kids": "It's a red strawberry. Sweet and juicy!",
+            "junior": "What is a strawberry? A strawberry is a small red fruit with tiny seeds. Can you find the seeds?",
+            "explorer": "A strawberry is a sweet red fruit with seeds on the outside. It is full of vitamin C and tastes great in summer. Can you say strawberry?"
+          }
+        },
+        {
+          "id": "orange", "word": "Orange", "article": "an",
+          "image": "assets/items/fruit-orange.svg", "sound": "orange", "sfxLabel": "Squish squelch!",
+          "tile": "#FFE8C7", "accent": "#FF922B", "effect": "droplets",
+          "lines": {
+            "baby": "Orange! Orange!",
+            "kids": "It's a round orange. Squeeze, squeeze, juicy!",
+            "junior": "What color is an orange? An orange is orange! What does an orange taste like?",
+            "explorer": "An orange is a round citrus fruit with a juicy, sweet inside. You can peel it, squeeze it into juice, or eat the slices. Can you say orange?"
+          }
+        },
+        {
+          "id": "watermelon", "word": "Watermelon", "article": "a",
+          "image": "assets/items/fruit-watermelon.svg", "sound": "watermelon", "sfxLabel": "Splash crunch!",
+          "tile": "#E6FCEB", "accent": "#37B24D", "effect": "droplets",
+          "lines": {
+            "baby": "Watermelon! Watermelon!",
+            "kids": "It's a big watermelon. Red and juicy!",
+            "junior": "What color is the inside of a watermelon? It is red with black seeds. Do you like watermelon?",
+            "explorer": "A watermelon is a big green fruit with sweet red flesh and lots of seeds. It is mostly water, which makes it a perfect summer snack. Can you say watermelon?"
+          }
+        },
+        {
+          "id": "grape", "word": "Grape", "article": "a",
+          "image": "assets/items/fruit-grape.svg", "sound": "grape", "sfxLabel": "Bloop bloop!",
+          "tile": "#EFE3FF", "accent": "#845EF7", "effect": "droplets",
+          "lines": {
+            "baby": "Grape! Grape!",
+            "kids": "It's a purple grape. Pop, pop, pop!",
+            "junior": "How do grapes grow? Grapes grow in bunches on a vine. What color are these grapes?",
+            "explorer": "Grapes are small, round, juicy fruits that grow in bunches. They can be purple, green, or red, and they can be dried to make raisins. Can you say grape?"
+          }
+        },
+        {
+          "id": "mango", "word": "Mango", "article": "a",
+          "image": "assets/items/fruit-mango.svg", "sound": "mango", "sfxLabel": "Marimba!",
+          "tile": "#FFF3CC", "accent": "#FFB020", "effect": "sparkles",
+          "lines": {
+            "baby": "Mango! Mango!",
+            "kids": "It's a sweet mango. Yellow and juicy!",
+            "junior": "Where do mangoes grow? Mangoes grow on trees in warm places. What does a mango taste like?",
+            "explorer": "A mango is a sweet tropical fruit with soft, golden-orange flesh. It has a big flat seed in the middle. Can you say mango?"
+          }
+        },
+        {
+          "id": "peach", "word": "Peach", "article": "a",
+          "image": "assets/items/fruit-peach.svg", "sound": "peach", "sfxLabel": "Twinkle!",
+          "tile": "#FFE8EF", "accent": "#F0658A", "effect": "sparkles",
+          "lines": {
+            "baby": "Peach! Peach!",
+            "kids": "It's a soft peach. Soft and sweet!",
+            "junior": "What does a peach feel like? A peach is soft and fuzzy. What color is it?",
+            "explorer": "A peach is a soft, sweet fruit with fuzzy skin and a big pit inside. It turns pink and yellow when it is ripe. Can you say peach?"
+          }
+        }
+      ],
+      "quiz": {
+        "id": "fruits-listen-find",
+        "title": "Listen & Find: Fruits",
+        "promptPrefix": "Find the",
+        "rounds": [
+          { "answer": "apple", "prompt": "Find the apple!", "options": ["apple", "banana", "grape", "watermelon"] },
+          { "answer": "banana", "prompt": "Find the banana!", "options": ["banana", "orange", "strawberry", "peach"] },
+          { "answer": "strawberry", "prompt": "Find the strawberry!", "options": ["strawberry", "apple", "mango", "grape"] },
+          { "answer": "watermelon", "prompt": "Find the watermelon!", "options": ["watermelon", "orange", "peach", "banana"] }
+        ],
+        "completeTitle": "Hooray! You found all 4 fruits!",
+        "completeLine": "You listened so well! Qumong is so proud of you!",
+        "praise": [
+          "Yes! That's the apple!",
+          "Yummy! You found the banana!",
+          "Sweet! That's the strawberry!",
+          "Splash! You found the watermelon!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": { "label": "Free EGGMONG worksheet sampler", "url": "https://eggmong.net/#sample" },
+        "guardianNote": "For grown-ups: matching EGGMONG workbooks are in the library. You don't need to buy anything to enjoy this game."
+      }
+    },
+    {
+      "id": "vehicles",
+      "order": 2,
+      "status": "live",
+      "name": "Vehicles",
+      "nameKo": "탈것",
+      "emoji": "🚗",
+      "kicker": "EGGMONG · ON THE GO!",
+      "color": "#1565C0",
+      "soft": "#DCEBFF",
+      "buddy": "tamong",
+      "hostLine": "Vroom vroom! Tap a vehicle to hear its sound and say its name!",
+      "intro": "Tap a vehicle to hear its name, sound, and a line for your age!",
+      "effect": "sparkles",
+      "items": [
+        {
+          "id": "police-car", "word": "Police car", "article": "a",
+          "image": "assets/items/vehicle-police-car.svg", "sound": "police-car", "sfxLabel": "Wee-oo wee-oo!",
+          "tile": "#DCEBFF", "accent": "#1C7ED6", "effect": "siren-police",
+          "lines": {
+            "baby": "Police car! Police car!",
+            "kids": "It's a police car. Wee-oo, wee-oo!",
+            "junior": "What do the lights on a police car do? They flash red and blue. What sound does it make?",
+            "explorer": "A police car helps keep people safe on the road. Its siren goes wee-oo, wee-oo, and its red and blue lights flash. Can you say police car?"
+          }
+        },
+        {
+          "id": "fire-truck", "word": "Fire truck", "article": "a",
+          "image": "assets/items/vehicle-fire-truck.svg", "sound": "fire-truck", "sfxLabel": "Ding ding, wee-oo!",
+          "tile": "#FFE3DE", "accent": "#E03131", "effect": "siren-fire",
+          "lines": {
+            "baby": "Fire truck! Fire truck!",
+            "kids": "It's a big red fire truck. Ding ding, ring ring!",
+            "junior": "What does a fire truck carry? It carries water, a long ladder, and a hose. Why does it have a bell?",
+            "explorer": "A fire truck rushes to fires with its siren and bell ringing. Firefighters use the long ladder, the hose, and lots of water to put out flames. Can you say fire truck?"
+          }
+        },
+        {
+          "id": "ambulance", "word": "Ambulance", "article": "an",
+          "image": "assets/items/vehicle-ambulance.svg", "sound": "ambulance", "sfxLabel": "Nee-naw nee-naw!",
+          "tile": "#E3F4FF", "accent": "#FF4D4F", "effect": "siren-ambulance",
+          "lines": {
+            "baby": "Ambulance! Ambulance!",
+            "kids": "It's an ambulance. Nee-naw, nee-naw!",
+            "junior": "What is the red cross on an ambulance for? It shows this car helps sick people get to the hospital. What sound does it make?",
+            "explorer": "An ambulance is a white van with a red cross that takes sick or hurt people to the hospital. It has flashing lights and a fast nee-naw siren. Can you say ambulance?"
+          }
+        },
+        {
+          "id": "school-bus", "word": "School bus", "article": "a",
+          "image": "assets/items/vehicle-school-bus.svg", "sound": "school-bus", "sfxLabel": "Honk honk!",
+          "tile": "#FFF6CC", "accent": "#F5B700", "effect": "honk",
+          "lines": {
+            "baby": "School bus! School bus!",
+            "kids": "It's a yellow school bus. Honk, honk!",
+            "junior": "What color is a school bus? It is yellow. Who rides the school bus?",
+            "explorer": "A school bus takes children to school every day. It is bright yellow so everyone can see it clearly, and it has a red STOP sign on the side. Can you say school bus?"
+          }
+        },
+        {
+          "id": "train", "word": "Train", "article": "a",
+          "image": "assets/items/vehicle-train.svg", "sound": "train", "sfxLabel": "Choo-choo!",
+          "tile": "#E3F4FF", "accent": "#1971C2", "effect": "puffs",
+          "lines": {
+            "baby": "Train! Train!",
+            "kids": "It's a fast train. Choo-choo, chug-chug!",
+            "junior": "Where does a train travel? Trains travel on tracks. What sound does a train make?",
+            "explorer": "A train runs on metal tracks and can carry many people or heavy loads. Its whistle goes choo-choo, and its wheels go chug-chug. Can you say train?"
+          }
+        },
+        {
+          "id": "airplane", "word": "Airplane", "article": "an",
+          "image": "assets/items/vehicle-airplane.svg", "sound": "airplane", "sfxLabel": "Whoosh!",
+          "tile": "#E0F2FF", "accent": "#339AF0", "effect": "whoosh",
+          "lines": {
+            "baby": "Airplane! Airplane!",
+            "kids": "It's a big airplane. Whoosh, up in the sky!",
+            "junior": "Where does an airplane fly? Airplanes fly high in the sky, above the clouds. Have you ever flown in one?",
+            "explorer": "An airplane is a flying machine with wings and engines. It takes people high above the clouds to faraway places. Can you say airplane?"
+          }
+        },
+        {
+          "id": "boat", "word": "Boat", "article": "a",
+          "image": "assets/items/vehicle-boat.svg", "sound": "boat", "sfxLabel": "Hooonk!",
+          "tile": "#DFF4FF", "accent": "#1C7ED6", "effect": "splash",
+          "lines": {
+            "baby": "Boat! Boat!",
+            "kids": "It's a little boat. Toot toot, splash splash!",
+            "junior": "Where does a boat go? Boats float on water: on a river, a lake, or the sea. What sound does a boat horn make?",
+            "explorer": "A boat is a vehicle that floats and travels on water. Big boats have engines or sails, and their deep horn goes hooonk! Can you say boat?"
+          }
+        },
+        {
+          "id": "rocket", "word": "Rocket", "article": "a",
+          "image": "assets/items/vehicle-rocket.svg", "sound": "rocket", "sfxLabel": "Blast off!",
+          "tile": "#E9E3FF", "accent": "#845EF7", "effect": "liftoff",
+          "lines": {
+            "baby": "Rocket! Rocket!",
+            "kids": "It's a shiny rocket. Three, two, one, blast off!",
+            "junior": "Where does a rocket go? It flies up into space. What do you want to see in space?",
+            "explorer": "A rocket blasts off with fire and smoke to travel into space. Astronauts ride rockets to visit space stations and the Moon. Can you say rocket?"
+          }
+        }
+      ],
+      "quiz": {
+        "id": "vehicles-listen-find",
+        "title": "Listen & Find: Vehicles",
+        "promptPrefix": "Find the",
+        "rounds": [
+          { "answer": "police-car", "prompt": "Find the police car!", "options": ["police-car", "fire-truck", "train", "boat"] },
+          { "answer": "fire-truck", "prompt": "Find the fire truck!", "options": ["fire-truck", "ambulance", "airplane", "school-bus"] },
+          { "answer": "train", "prompt": "Find the train!", "options": ["train", "rocket", "school-bus", "boat"] },
+          { "answer": "airplane", "prompt": "Find the airplane!", "options": ["airplane", "rocket", "ambulance", "police-car"] }
+        ],
+        "completeTitle": "Hooray! You found all 4 vehicles!",
+        "completeLine": "Beep beep! Tamong is so proud of you!",
+        "praise": [
+          "Wee-oo! You found the police car!",
+          "Ding ding! That's the fire truck!",
+          "Choo-choo! You found the train!",
+          "Whoosh! That's the airplane!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": { "label": "Free EGGMONG worksheet sampler", "url": "https://eggmong.net/#sample" },
+        "guardianNote": "For grown-ups: matching EGGMONG workbooks are in the library. You don't need to buy anything to enjoy this game."
+      }
+    },
+    {
+      "id": "animals",
+      "order": 3,
+      "status": "coming-soon",
+      "name": "Animals",
+      "nameKo": "동물",
+      "emoji": "🐻",
+      "kicker": "EGGMONG · ANIMAL FRIENDS!",
+      "color": "#2F9E44",
+      "soft": "#E6FCEB",
+      "summary": "Animal names and cheerful synthesized animal sounds — roar, meow, woof and more!",
+      "plannedItems": ["Bear", "Cat", "Dog", "Elephant", "Lion", "Monkey", "Rabbit", "Sheep"]
+    },
+    {
+      "id": "instruments",
+      "order": 4,
+      "status": "coming-soon",
+      "name": "Instruments",
+      "nameKo": "악기",
+      "emoji": "🎵",
+      "kicker": "EGGMONG · MUSIC TIME!",
+      "color": "#845EF7",
+      "soft": "#EFE3FF",
+      "summary": "Musical instrument names with bright Web Audio instrument sounds — pluck, drum, toot and ring!",
+      "plannedItems": ["Piano", "Guitar", "Drum", "Violin", "Trumpet", "Xylophone", "Flute", "Tambourine"]
+    },
+    {
+      "id": "numbers",
+      "order": 5,
+      "status": "coming-soon",
+      "name": "Numbers",
+      "nameKo": "숫자",
+      "emoji": "🔢",
+      "kicker": "EGGMONG · COUNT WITH ME!",
+      "color": "#F76707",
+      "soft": "#FFE8C7",
+      "summary": "Counting words from One to Eight with gentle bell tones and a counting quiz.",
+      "plannedItems": ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]
+    },
+    {
+      "id": "alphabet",
+      "order": 6,
+      "status": "coming-soon",
+      "name": "Alphabet",
+      "nameKo": "알파벳",
+      "emoji": "🔤",
+      "kicker": "EGGMONG · A TO Z!",
+      "color": "#E64980",
+      "soft": "#FFE0EC",
+      "summary": "The 26 English letters with letter sounds, example words, and a Listen & Find letter hunt.",
+      "plannedItems": ["A–D", "E–H", "I–L", "M–P", "Q–T", "U–W", "X–Z", "Letter Sounds Quiz"]
+    },
+    {
+      "id": "daily-english",
+      "order": 7,
+      "status": "coming-soon",
+      "name": "Daily English",
+      "nameKo": "생활영어",
+      "emoji": "💬",
+      "kicker": "EGGMONG · EVERYDAY WORDS!",
+      "color": "#0C8599",
+      "soft": "#D8F5FA",
+      "summary": "Friendly everyday phrases like Hello, Thank you, and Good night with polite mini-dialogues.",
+      "plannedItems": ["Hello", "Thank you", "Good morning", "Good night", "Sorry", "Please", "Bye-bye", "I love you"]
+    },
+    {
+      "id": "emotions",
+      "order": 8,
+      "status": "coming-soon",
+      "name": "Emotions",
+      "nameKo": "감정",
+      "emoji": "😊",
+      "kicker": "EGGMONG · HOW DO YOU FEEL?",
+      "color": "#F08C00",
+      "soft": "#FFF3BF",
+      "summary": "Feeling words with gentle sound cues and kind, comforting EGGMONG friend reactions.",
+      "plannedItems": ["Happy", "Sad", "Angry", "Surprised", "Scared", "Calm", "Proud", "Sleepy"]
+    }
+  ]
+}
