@@ -122,6 +122,24 @@
   /* ---------------- tiny helpers ---------------- */
 
   function $(id) { return document.getElementById(id); }
+  // Write text/HTML only when the raw value actually changes. Assigning textContent
+  // replaces the text node even with the same string, which makes browser auto-translate
+  // re-translate the node every time and flickers the layout. The cache keeps the raw
+  // value in JS (el.textContent may hold translated text instead).
+  function setText(el, text) {
+    if (!el) return;
+    text = String(text);
+    if (el.__egLastText === text) return;
+    el.__egLastText = text;
+    el.textContent = text;
+  }
+  function setHTML(el, html) {
+    if (!el) return;
+    html = String(html);
+    if (el.__egLastHTML === html) return;
+    el.__egLastHTML = html;
+    el.innerHTML = html;
+  }
   function pad2(n) { return String(n).padStart(2, '0'); }
   function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function parseKey(k) { var p = String(k).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
@@ -1050,29 +1068,48 @@
 
   /* ---------------- parent dashboard ---------------- */
 
-  function formatPlayTime(ms) {
+  function formatPlayTimeParts(ms) {
     var sec = Math.floor((ms || 0) / 1000);
-    if (sec < 60) return sec + ' sec';
+    if (sec < 60) return { val: String(sec), unit: 'sec' };
     var min = Math.floor(sec / 60);
-    if (min < 60) return min + ' min';
-    return Math.floor(min / 60) + ' hr ' + (min % 60) + ' min';
+    if (min < 60) return { val: String(min), unit: 'min' };
+    return { val: Math.floor(min / 60) + ' hr ' + (min % 60), unit: 'min' };
+  }
+
+  function formatPlayTime(ms) {
+    var p = formatPlayTimeParts(ms);
+    return p.val + ' ' + p.unit;
+  }
+
+  // Only the number / unit nodes are touched, and only when their value really changes.
+  // The unit stays in its own span so browser auto-translate keeps its translation intact.
+  function updatePlayTimeDisplay() {
+    var parts = formatPlayTimeParts(state.stats.playMs);
+    var valEl = $('statTimeVal');
+    var unitEl = $('statTimeUnit');
+    if (valEl && unitEl) {
+      setText(valEl, parts.val);
+      setText(unitEl, parts.unit);
+    } else {
+      setText($('statTime'), parts.val + ' ' + parts.unit);
+    }
   }
 
   function renderParent() {
     var st = state.stats;
     var total = st.enTotal + st.mathTotal;
-    $('statTotal').textContent = total;
-    $('statBreakdown').textContent = 'English ' + st.enTotal + ' · Math ' + st.mathTotal;
-    $('statEn').textContent = st.enTotal ? Math.round(st.enCorrect / st.enTotal * 100) + '% (' + st.enCorrect + '/' + st.enTotal + ')' : '—';
-    $('statMath').textContent = st.mathTotal ? Math.round(st.mathCorrect / st.mathTotal * 100) + '% (' + st.mathCorrect + '/' + st.mathTotal + ')' : '—';
-    $('statTime').textContent = formatPlayTime(st.playMs);
-    $('statStreak').textContent = (state.streaks.count || 0) + (state.streaks.count === 1 ? ' day' : ' days');
-    $('statStreakNote').textContent = 'Best: ' + (state.streaks.best || 0) + (state.streaks.best === 1 ? ' day' : ' days');
-    $('statMissions').textContent = st.missionsCompleted || 0;
-    $('statBadges').textContent = 'Badges ' + Object.keys(state.badges).length + ' of 9';
+    setText($('statTotal'), total);
+    setText($('statBreakdown'), 'English ' + st.enTotal + ' · Math ' + st.mathTotal);
+    setText($('statEn'), st.enTotal ? Math.round(st.enCorrect / st.enTotal * 100) + '% (' + st.enCorrect + '/' + st.enTotal + ')' : '—');
+    setText($('statMath'), st.mathTotal ? Math.round(st.mathCorrect / st.mathTotal * 100) + '% (' + st.mathCorrect + '/' + st.mathTotal + ')' : '—');
+    updatePlayTimeDisplay();
+    setText($('statStreak'), (state.streaks.count || 0) + (state.streaks.count === 1 ? ' day' : ' days'));
+    setText($('statStreakNote'), 'Best: ' + (state.streaks.best || 0) + (state.streaks.best === 1 ? ' day' : ' days'));
+    setText($('statMissions'), st.missionsCompleted || 0);
+    setText($('statBadges'), 'Badges ' + Object.keys(state.badges).length + ' of 9');
     var reviewCount = Object.keys(state.review).length;
-    $('statReview').textContent = reviewCount;
-    $('statReviewNote').textContent = 'Spaced 1 → 3 → 7 days';
+    setText($('statReview'), reviewCount);
+    setText($('statReviewNote'), 'Spaced 1 → 3 → 7 days');
 
     var accs = [
       { key: 'en', label: 'English', area: 'letters, sounds & words', total: st.enTotal, correct: st.enCorrect },
@@ -1094,7 +1131,7 @@
         return '<li><b>' + a.label + ' — ' + a.pct + '%</b> <span>(' + a.correct + ' of ' + a.total + ') · ' + a.area + '</span></li>';
       }).join('');
     }
-    $('strengthsList').innerHTML = sHtml;
+    setHTML($('strengthsList'), sHtml);
 
     // Practice next
     var needs = accs.filter(function (a) { return a.total >= 2 && a.pct < 70; });
@@ -1112,7 +1149,7 @@
     if (!pHtml.length) {
       pHtml.push('<li class="none">' + (total === 0 ? 'No practice spots yet — start Today\'s Mission to see them here.' : 'Nothing tricky right now — keep shining!') + '</li>');
     }
-    $('practiceList').innerHTML = pHtml.join('');
+    setHTML($('practiceList'), pHtml.join(''));
 
     // Weekly chart
     var now = new Date();
@@ -1137,9 +1174,10 @@
         '<span class="bar-day">' + label + '</span>' +
         '</div>';
     }).join('');
-    $('weeklyChart').innerHTML = bars;
-    $('weeklyChart').setAttribute('aria-label', 'Weekly activity: ' + weekTotal + ' questions answered in the last 7 days');
-    $('chartNote').textContent = weekTotal + ' question' + (weekTotal === 1 ? '' : 's') + ' answered in the last 7 days.';
+    setHTML($('weeklyChart'), bars);
+    var chartLabel = 'Weekly activity: ' + weekTotal + ' questions answered in the last 7 days';
+    if ($('weeklyChart').getAttribute('aria-label') !== chartLabel) $('weeklyChart').setAttribute('aria-label', chartLabel);
+    setText($('chartNote'), weekTotal + ' question' + (weekTotal === 1 ? '' : 's') + ' answered in the last 7 days.');
   }
 
   /* ---------------- quiz engine ---------------- */
@@ -1698,10 +1736,7 @@
       if (document.visibilityState !== 'visible') return;
       addPlayTime();
       save();
-      if (activeTab === 'parent' && !quiz) {
-        var el = $('statTime');
-        if (el) el.textContent = formatPlayTime(state.stats.playMs);
-      }
+      if (activeTab === 'parent' && !quiz) updatePlayTimeDisplay();
     }, 1000);
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') lastActiveAt = Date.now();
