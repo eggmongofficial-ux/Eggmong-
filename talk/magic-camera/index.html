@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Magic Camera · EGGMONG Why World (Preview)</title>
+<meta name="description" content="EGGMONG Magic Camera preview: pick a sample picture or your own photo, observe the clues, think and ask, read an age-band explanation, hear it aloud, and play a quick quiz. Scripted on-device demo guide — no upload, no external AI.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFB800">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Inline SVG scenes (no external images, no network) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="g-leaf-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8FAE4"/><stop offset="1" stop-color="#FFF4CE"/></linearGradient>
+    <radialGradient id="g-leaf" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#93DB8E"/><stop offset="1" stop-color="#3F9E55"/></radialGradient>
+    <linearGradient id="g-apple-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9E2"/><stop offset="1" stop-color="#FFF6D8"/></linearGradient>
+    <radialGradient id="g-apple" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#FF7B72"/><stop offset="1" stop-color="#D6323C"/></radialGradient>
+    <linearGradient id="g-car-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEEFF"/><stop offset="1" stop-color="#F1F8FF"/></linearGradient>
+    <linearGradient id="g-car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset="1" stop-color="#E84A3F"/></linearGradient>
+    <linearGradient id="g-rainbow-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6ECFF"/><stop offset="1" stop-color="#EFF9FF"/></linearGradient>
+    <linearGradient id="g-drop-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBF1FF"/><stop offset="1" stop-color="#EAFBF7"/></linearGradient>
+    <linearGradient id="g-drop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#2F8FE0"/></linearGradient>
+    <linearGradient id="g-ant-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF9DC"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient>
+  </defs>
+
+  <!-- 1 · Leaf -->
+  <symbol id="sc-leaf" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="url(#g-leaf-bg)"/>
+    <circle cx="270" cy="40" r="30" fill="#FFE08A" opacity=".85"/>
+    <g stroke="#FFC93C" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <path d="M270 0v8"/><path d="M310 40h-8"/><path d="M298 12l-6 6"/>
+    </g>
+    <ellipse cx="160" cy="200" rx="88" ry="11" fill="#1E293B" opacity=".1"/>
+    <g transform="rotate(-20 160 110)">
+      <path d="M160 20 C 224 46 246 112 160 194 C 74 112 96 46 160 20 Z" fill="url(#g-leaf)" stroke="#2F7D4A" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M160 30 C 160 80 160 130 160 186" fill="none" stroke="#2F7D4A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <g fill="none" stroke="#5FB274" stroke-width="3" stroke-linecap="round" opacity=".9">
+        <path d="M160 62 C 142 58 130 54 114 62"/>
+        <path d="M160 62 C 178 58 190 54 206 62"/>
+        <path d="M160 92 C 138 88 124 88 104 98"/>
+        <path d="M160 92 C 182 88 196 88 216 98"/>
+        <path d="M160 122 C 142 120 128 122 114 132"/>
+        <path d="M160 122 C 178 120 192 122 206 132"/>
+        <path d="M160 152 C 148 150 138 152 128 160"/>
+        <path d="M160 152 C 172 150 182 152 192 160"/>
+      </g>
+      <path d="M140 50 C 122 68 116 94 124 116" fill="none" stroke="#D4F5D8" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+      <circle cx="196" cy="104" r="7" fill="#BDEBFF" stroke="#5BB8E8" stroke-width="2.5"/>
+      <circle cx="193.5" cy="101.5" r="2" fill="#fff"/>
+      <circle cx="130" cy="140" r="5" fill="#BDEBFF" stroke="#5BB8E8" stroke-width="2.2"/>
+    </g>
+    <path d="M66 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFC93C"/>
+    <circle cx="292" cy="176" r="5" fill="#FF9C93"/>
+  </symbol>
+
+  <!-- 2 · Apple -->
+  <symbol id="sc-apple" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="url(#g-apple-bg)"/>
+    <circle cx="52" cy="44" r="26" fill="#FFE08A" opacity=".75"/>
+    <circle cx="284" cy="52" r="7" fill="#FFC93C" opacity=".8"/>
+    <ellipse cx="160" cy="202" rx="84" ry="11" fill="#1E293B" opacity=".1"/>
+    <path d="M176 46 C 200 22 232 26 238 34 C 228 58 196 66 176 54 Z" fill="#63BB6E" stroke="#2F7D4A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M182 48 C 200 42 214 38 228 36" fill="none" stroke="#2F7D4A" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M160 62 C 160 46 166 36 178 32" fill="none" stroke="#7A4A21" stroke-width="9" stroke-linecap="round"/>
+    <path d="M160 72 C 132 52 84 64 80 116 C 76 164 116 198 142 198 C 151 198 156 193 160 193 C 164 193 169 198 178 198 C 204 198 244 164 240 116 C 236 64 188 52 160 72 Z" fill="url(#g-apple)" stroke="#A9262F" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M106 106 C 108 88 122 78 136 78" fill="none" stroke="#FFD3CF" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+    <ellipse cx="198" cy="122" rx="12" ry="18" fill="#FF8A80" opacity=".45"/>
+    <path d="M60 150l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFC93C" opacity=".9"/>
+  </symbol>
+
+  <!-- 3 · Toy Car -->
+  <symbol id="sc-car" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="url(#g-car-bg)"/>
+    <circle cx="276" cy="36" r="26" fill="#FFE08A" opacity=".9"/>
+    <path d="M22 54 C 22 38 40 30 54 36 C 62 22 86 22 94 36 C 106 32 118 40 118 54 C 118 62 112 66 104 66 L 32 66 C 24 66 22 60 22 54 Z" fill="#FFFFFF" opacity=".9"/>
+    <path d="M196 44 C 196 32 210 26 220 31 C 226 20 246 20 252 31 C 262 28 272 34 272 44 C 272 51 267 54 260 54 L 204 54 C 198 54 196 50 196 44 Z" fill="#FFFFFF" opacity=".75"/>
+    <rect y="166" width="320" height="54" fill="#5B6B85"/>
+    <rect y="166" width="320" height="6" fill="#8A97AD"/>
+    <path d="M18 198h44 M92 198h44 M166 198h44 M240 198h44" stroke="#FFF3C4" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="164" cy="176" rx="120" ry="8" fill="#1E293B" opacity=".28"/>
+    <path d="M44 148 C 42 126 56 114 82 112 L 110 84 C 118 74 130 70 144 70 L 196 70 C 212 70 224 76 234 90 L 250 112 C 272 114 284 126 284 146 L 284 156 C 284 164 278 168 268 168 L 60 168 C 50 168 44 160 44 148 Z" fill="url(#g-car)" stroke="#1D4E89" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M118 110 L 138 83 C 142 78 148 77 154 77 L 168 77 L 168 110 Z" fill="#BDEBFF" stroke="#1D4E89" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M180 77 L 196 77 C 206 77 214 82 220 92 L 230 110 L 180 110 Z" fill="#BDEBFF" stroke="#1D4E89" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="272" cy="134" r="8" fill="#FFE08A" stroke="#1D4E89" stroke-width="3"/>
+    <path d="M174 112 V 162" stroke="#1D4E89" stroke-width="3" opacity=".5"/>
+    <circle cx="190" cy="138" r="5" fill="#FFE08A" stroke="#1D4E89" stroke-width="2.5"/>
+    <rect x="264" y="148" width="20" height="12" rx="5" fill="#8A97AD" stroke="#1D4E89" stroke-width="3"/>
+    <circle cx="104" cy="170" r="29" fill="#1E293B"/>
+    <circle cx="104" cy="170" r="13" fill="#D7DEE9" stroke="#1E293B" stroke-width="4"/>
+    <circle cx="104" cy="170" r="4" fill="#1E293B"/>
+    <circle cx="232" cy="170" r="29" fill="#1E293B"/>
+    <circle cx="232" cy="170" r="13" fill="#D7DEE9" stroke="#1E293B" stroke-width="4"/>
+    <circle cx="232" cy="170" r="4" fill="#1E293B"/>
+    <path d="M12 106h22 M4 122h20 M14 138h14" stroke="#1D4E89" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+  </symbol>
+
+  <!-- 4 · Rainbow -->
+  <symbol id="sc-rainbow" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="url(#g-rainbow-bg)"/>
+    <circle cx="236" cy="40" r="27" fill="#FFE08A" stroke="#FFC93C" stroke-width="4"/>
+    <path d="M0 190 C 70 176 250 176 320 190 L320 220 L0 220 Z" fill="#BFE9A2"/>
+    <g fill="none" stroke-linecap="round" stroke-width="12">
+      <path d="M58 178 A 102 102 0 0 1 262 178" stroke="#FF6B6B"/>
+      <path d="M70 178 A 90 90 0 0 1 250 178" stroke="#FFA94D"/>
+      <path d="M82 178 A 78 78 0 0 1 238 178" stroke="#FFD43B"/>
+      <path d="M94 178 A 66 66 0 0 1 226 178" stroke="#69DB7C"/>
+      <path d="M106 178 A 54 54 0 0 1 214 178" stroke="#4DABF7"/>
+      <path d="M118 178 A 42 42 0 0 1 202 178" stroke="#9775FA"/>
+    </g>
+    <path d="M26 192 C 26 174 42 164 58 166 C 62 146 84 138 100 150 C 110 140 130 144 134 162 C 148 162 156 174 156 192 Z" fill="#FFFFFF" stroke="#C9D6E8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M294 192 C 294 174 278 164 262 166 C 258 146 236 138 220 150 C 210 140 190 144 186 162 C 172 162 164 174 164 192 Z" fill="#FFFFFF" stroke="#C9D6E8" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#7FC8FF">
+      <path d="M40 22 q6 10 0 16 t-6 -4 q0 -5 6 -12z"/>
+      <path d="M70 50 q5 8 0 13 t-5 -3 q0 -4 5 -10z"/>
+      <path d="M292 70 q5 8 0 13 t-5 -3 q0 -4 5 -10z"/>
+    </g>
+    <path d="M160 26l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFC93C"/>
+  </symbol>
+
+  <!-- 5 · Raindrop -->
+  <symbol id="sc-drop" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="url(#g-drop-bg)"/>
+    <path d="M78 44 C 78 24 98 14 114 20 C 122 4 150 2 162 18 C 178 10 198 20 198 40 C 212 42 220 52 218 64 L 82 64 C 74 58 74 50 78 44 Z" fill="#D9EEFF" stroke="#7FB8E6" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#4FA9F5">
+      <path d="M118 74 q10 16 0 26 t-10 -6 q0 -8 10 -20z"/>
+      <path d="M158 82 q8 13 0 21 t-8 -5 q0 -6 8 -16z"/>
+      <path d="M194 72 q11 17 0 28 t-11 -6 q0 -8 11 -22z"/>
+    </g>
+    <ellipse cx="160" cy="212" rx="70" ry="7" fill="#7FC8FF" opacity=".55"/>
+    <ellipse cx="160" cy="211" rx="46" ry="5" fill="none" stroke="#4FA9F5" stroke-width="3" opacity=".7"/>
+    <path d="M160 74 C 160 74 102 142 102 166 C 102 196 128 210 160 210 C 192 210 218 196 218 166 C 218 142 160 74 160 74 Z" fill="url(#g-drop)" stroke="#1D6FC0" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M130 164 C 130 150 138 138 148 130" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="188" cy="186" rx="11" ry="6" fill="#FFFFFF" opacity=".3"/>
+    <path d="M42 122l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFC93C" opacity=".85"/>
+    <circle cx="272" cy="120" r="5" fill="#4FD6C8"/>
+  </symbol>
+
+  <!-- 6 · Ant -->
+  <symbol id="sc-ant" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="url(#g-ant-bg)"/>
+    <circle cx="272" cy="40" r="26" fill="#FFE08A" opacity=".9"/>
+    <path d="M0 194 C 60 178 120 182 160 190 C 210 198 260 186 320 190 L320 220 L0 220 Z" fill="#9BD98A"/>
+    <g stroke="#6BB85F" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M34 196 C 34 180 38 170 46 162"/>
+      <path d="M50 196 C 52 182 56 174 64 168"/>
+      <path d="M268 194 C 268 178 274 168 282 160"/>
+      <path d="M286 194 C 288 180 292 172 300 166"/>
+    </g>
+    <g stroke="#1E293B" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M128 128 C 112 118 102 112 92 114"/>
+      <path d="M126 142 C 112 144 102 150 96 158"/>
+      <path d="M132 154 C 122 164 116 172 114 180"/>
+      <path d="M172 128 C 188 118 198 114 210 116"/>
+      <path d="M174 142 C 190 146 200 152 206 160"/>
+      <path d="M168 154 C 176 166 180 174 182 182"/>
+    </g>
+    <g stroke="#1E293B" stroke-width="4">
+      <ellipse cx="156" cy="150" rx="40" ry="29" fill="#3B4C66"/>
+      <ellipse cx="120" cy="140" rx="23" ry="19" fill="#4B5F7E"/>
+      <circle cx="98" cy="132" r="18" fill="#5C7396"/>
+    </g>
+    <path d="M136 132 C 142 138 146 148 146 158 M160 124 C 166 138 166 156 162 172" fill="none" stroke="#8FA3C0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M88 119 C 80 102 74 96 64 92 M98 117 C 98 102 102 94 110 88" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="64" cy="92" r="4.5" fill="#1E293B"/><circle cx="110" cy="88" r="4.5" fill="#1E293B"/>
+    <circle cx="90" cy="128" r="4.5" fill="#FFFFFF"/><circle cx="90" cy="128" r="2" fill="#1E293B"/>
+    <circle cx="104" cy="128" r="4.5" fill="#FFFFFF"/><circle cx="104" cy="128" r="2" fill="#1E293B"/>
+    <path d="M90 141 q7 6 14 0" fill="none" stroke="#F6C7C7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M232 176 C 238 156 262 152 270 168 C 284 170 284 186 272 188 L 232 188 Z" fill="#7FCF7A" stroke="#2F7D4A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M236 176 C 250 170 262 170 274 174" fill="none" stroke="#2F7D4A" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M36 62l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFC93C" opacity=".9"/>
+    <circle cx="292" cy="112" r="5" fill="#FF9C93"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="EGGMONG home">
+      <img src="../../img/favicon-64.png" width="32" height="32" alt="">
+      <span>EGGMONG</span>
+    </a>
+    <span class="mode-badge" id="modeBadge">Preview · On-Device Demo Guide</span>
+  </header>
+
+  <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main">
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="homeView" aria-labelledby="page-title">
+
+      <div class="hero">
+        <p class="hero-kicker">Why World · Look closer. Wonder more.</p>
+        <h1 id="page-title">Magic Camera</h1>
+        <p class="hero-sub">Pick a picture, spot the clues, ask a big question, and discover the science — all on this device.</p>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 320 110">
+            <rect x="92" y="26" width="136" height="72" rx="18" fill="#FFC93C" stroke="#1E293B" stroke-width="5"/>
+            <path d="M126 26l10-12h48l10 12" fill="#FFC93C" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="160" cy="62" r="24" fill="#FFF9EC" stroke="#1E293B" stroke-width="5"/>
+            <circle cx="160" cy="62" r="12" fill="#4FD6C8" stroke="#1E293B" stroke-width="4"/>
+            <circle cx="154" cy="56" r="4" fill="#FFFFFF"/>
+            <circle cx="208" cy="42" r="5" fill="#FF9C93" stroke="#1E293B" stroke-width="3"/>
+            <path d="M58 38l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#FFC93C"/>
+            <path d="M258 66l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#4FD6C8"/>
+            <circle cx="74" cy="82" r="5" fill="#FF9C93"/>
+            <circle cx="250" cy="28" r="4" fill="#9775FA"/>
+          </svg>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="ageTitle">
+        <h2 class="section-title" id="ageTitle"><span class="step-badge" aria-hidden="true">1</span> Pick your age band</h2>
+        <div class="age-grid" data-age-role="home" role="group" aria-label="Age band"></div>
+        <p class="hint">Explanations and words adjust to your age band. You can change it any time.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="pickTitle">
+        <h2 class="section-title" id="pickTitle"><span class="step-badge" aria-hidden="true">2</span> Pick a picture to explore</h2>
+        <div class="scene-grid" id="sceneGrid"></div>
+      </section>
+
+      <section class="panel photo-panel" aria-labelledby="ownTitle">
+        <h2 class="section-title" id="ownTitle"><span class="step-badge" aria-hidden="true">3</span> Or use your own photo</h2>
+        <p class="hint">Take a photo or choose one from your device. It stays on this phone — nothing is uploaded or saved.</p>
+        <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+        <button class="btn btn-amber big" id="photoBtn" type="button">📷 Use my own photo</button>
+
+        <div id="photoPreviewWrap" class="photo-preview" hidden>
+          <div class="photo-frame"><img id="photoImg" alt="Your photo preview — shown only on this device"></div>
+          <div class="photo-tools">
+            <p class="privacy-pill" id="photoPrivacyPill">🔒 Your photo stays only on this phone</p>
+            <button class="btn btn-ghost" id="clearPhotoBtn" type="button">✕ Clear photo</button>
+          </div>
+          <h3 class="photo-q" id="photoQ">What kind of thing is in your photo?</h3>
+          <div class="cat-grid" id="catGrid" role="group" aria-label="What kind of thing is in your photo?"></div>
+          <p class="hint">Pick the closest kind. The guide will start a curiosity journey made for it.</p>
+        </div>
+      </section>
+
+      <section class="note-card" aria-label="How this preview works">
+        <h2>🧭 How this preview works</h2>
+        <p><strong>Scripted on-device learning guide.</strong> This preview is not live AI vision. It is a hand-written interactive guide: each sample picture (or the kind you pick for your own photo) opens a ready-made curiosity journey. No upload, no external AI, and no photo storage.</p>
+      </section>
+
+      <footer class="fine">EGGMONG · Magic Camera Preview · On-device scripted guide · No upload · No external AI · No photo storage</footer>
+    </section>
+
+    <!-- ================= JOURNEY VIEW ================= -->
+    <section id="journeyView" hidden aria-labelledby="journeyTitle">
+
+      <button class="btn btn-ghost back-btn" id="backHomeBtn" type="button">← Back to pictures</button>
+
+      <div class="journey-head">
+        <div class="journey-art" id="journeyArt"></div>
+        <div class="journey-meta">
+          <span class="chip" id="journeyChip">Sample picture</span>
+          <h1 class="journey-title" id="journeyTitle">Leaf</h1>
+          <p class="journey-sub" id="journeySub"></p>
+          <p class="photo-note" id="journeyPhotoNote" hidden>🔒 Your photo stays only on this phone</p>
+        </div>
+      </div>
+
+      <ol class="stepper" id="stepper" aria-label="Curiosity steps"></ol>
+
+      <!-- Step 1: Observe -->
+      <section class="panel step-panel" id="stepObserve" aria-labelledby="obsTitle">
+        <p class="step-kicker">Step 1 of 5 · Observe</p>
+        <h2 class="section-title" id="obsTitle">🔍 Look closely — what do you notice?</h2>
+        <div class="observe-list" id="observeList"></div>
+        <button class="btn btn-amber big" id="toThinkBtn" type="button">Next: Think &amp; ask →</button>
+      </section>
+
+      <!-- Step 2: Think & Question -->
+      <section class="panel step-panel" id="stepThink" hidden aria-labelledby="thinkTitle">
+        <p class="step-kicker">Step 2 of 5 · Your turn first!</p>
+        <h2 class="section-title" id="thinkTitle">🤔 What do you think?</h2>
+        <p class="think-q" id="thinkQ"></p>
+        <div class="choice-list" id="thinkOptions" role="group" aria-labelledby="thinkQ"></div>
+        <div class="reply-card" id="thinkReplyWrap" hidden>
+          <p class="reply" id="thinkReply"></p>
+          <button class="btn btn-amber big" id="toLearnBtn" type="button">Let&rsquo;s find out! →</button>
+        </div>
+        <p class="hint" id="thinkHint">There is no wrong guess — wonder first, then check!</p>
+      </section>
+
+      <!-- Step 3: Age-Band Explanation -->
+      <section class="panel step-panel" id="stepLearn" hidden aria-labelledby="learnTitle">
+        <p class="step-kicker">Step 3 of 5 · Age-band explanation</p>
+        <h2 class="section-title" id="learnTitle">💡 The science story</h2>
+        <div class="age-grid" data-age-role="learn" role="group" aria-label="Age band"></div>
+        <div class="explain-card">
+          <span class="band-chip" id="learnBandChip">KIDS 4–6</span>
+          <p class="explain-text" id="learnText"></p>
+          <p class="word-chip" id="learnWord"></p>
+        </div>
+        <button class="btn btn-amber big" id="toHearBtn" type="button">Next: Hear it →</button>
+      </section>
+
+      <!-- Step 4: Hear it -->
+      <section class="panel step-panel" id="stepHear" hidden aria-labelledby="hearTitle">
+        <p class="step-kicker">Step 4 of 5 · Listen</p>
+        <h2 class="section-title" id="hearTitle">🔊 Hear it</h2>
+        <div class="age-grid" data-age-role="hear" role="group" aria-label="Age band"></div>
+        <div class="hear-card">
+          <span class="band-chip" id="hearBandChip">KIDS 4–6</span>
+          <p class="explain-text" id="hearText"></p>
+          <button class="btn btn-white big" id="hearBtn" type="button" aria-pressed="false">🔊 Hear it</button>
+          <p class="voice-note" id="voiceNote" role="status" aria-live="polite">Uses your device&rsquo;s built-in voice — nothing is recorded or sent.</p>
+        </div>
+        <button class="btn btn-amber big" id="toQuizBtn" type="button">Next: Quick quiz →</button>
+      </section>
+
+      <!-- Step 5: Quick Quiz -->
+      <section class="panel step-panel" id="stepQuiz" hidden aria-labelledby="quizTitle">
+        <p class="step-kicker" id="quizKicker">Step 5 of 5 · Quick quiz</p>
+        <h2 class="section-title" id="quizTitle">⭐ Quick quiz</h2>
+        <div class="quiz-top">
+          <span class="quiz-count" id="quizCount">Question 1 of 3</span>
+          <span class="quiz-stars" id="quizStars" aria-label="Quiz stars">0 / 3 ⭐</span>
+        </div>
+        <div class="quiz-progress" id="quizProgress" aria-hidden="true"></div>
+        <p class="quiz-q" id="quizQ"></p>
+        <div class="choice-list quiz-options" id="quizOptions" role="group" aria-labelledby="quizQ"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+        <button class="btn btn-amber big" id="quizNextBtn" type="button" hidden>Next question →</button>
+      </section>
+    </section>
+  </main>
+</div>
+
+<!-- Celebration modal -->
+<dialog class="celebrate-dialog" id="celebrateDialog" aria-labelledby="celebrateTitle">
+  <div class="celebrate-inner">
+    <button class="dialog-x" id="celebrateClose" type="button" aria-label="Close celebration">✕</button>
+    <div class="celebrate-buddy">
+      <img src="../../img/char-eggmong.jpg" width="480" height="526" alt="Eggmong, EGGMONG's friendly leader, celebrating">
+    </div>
+    <p class="celebrate-kicker">Curiosity star!</p>
+    <h2 id="celebrateTitle">You did it!</h2>
+    <div class="celebrate-stars" id="celebrateStars" aria-hidden="true">⭐⭐⭐</div>
+    <p class="celebrate-line" id="celebrateLine"></p>
+    <button class="btn btn-amber big" id="anotherBtn" type="button">Add another curiosity!</button>
+    <button class="btn btn-ghost" id="celebrateBackBtn" type="button">Back to pictures</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
