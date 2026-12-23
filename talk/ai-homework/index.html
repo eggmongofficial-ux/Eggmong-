@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI Homework · EGGMONG Step-by-Step Hint Buddy (Preview)</title>
+<meta name="description" content="EGGMONG AI Homework preview: a step-by-step hint buddy. Pick a sample problem or type your own, share your first idea, unlock hints one at a time, use a hands-on visual helper, explain how you solved it, and see a parent review preview. Scripted on-device guide — no upload, no external AI, no photo storage.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFB800">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Inline SVG icons (no external images, no network) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="hp-apple" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#FFEAE6"/>
+    <ellipse cx="60" cy="101" rx="30" ry="6" fill="#1E293B" opacity=".1"/>
+    <path d="M64 40 C 74 28 88 30 92 34 C 86 46 74 50 64 45 Z" fill="#63BB6E" stroke="#2F7D4A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 44 C 60 36 62 32 67 29" fill="none" stroke="#7A4A21" stroke-width="6" stroke-linecap="round"/>
+    <path d="M60 46 C 46 36 24 42 22 66 C 20 88 38 102 50 102 C 55 102 58 100 60 100 C 62 100 65 102 70 102 C 82 102 100 88 98 66 C 96 42 74 36 60 46 Z" fill="#FF6B6B" stroke="#B5323B" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M36 62 C 38 54 44 50 50 50" fill="none" stroke="#FFC9C4" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="hp-blocks" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#FFF3D6"/>
+    <rect x="18" y="62" width="24" height="24" rx="6" fill="#FF8A7A" stroke="#B5323B" stroke-width="3.5"/>
+    <rect x="46" y="62" width="24" height="24" rx="6" fill="#FF8A7A" stroke="#B5323B" stroke-width="3.5"/>
+    <rect x="74" y="62" width="24" height="24" rx="6" fill="#FF8A7A" stroke="#B5323B" stroke-width="3.5"/>
+    <rect x="18" y="32" width="24" height="24" rx="6" fill="#FF8A7A" stroke="#B5323B" stroke-width="3.5"/>
+    <rect x="46" y="32" width="24" height="24" rx="6" fill="#6BA8FF" stroke="#1D4E89" stroke-width="3.5"/>
+    <rect x="74" y="32" width="24" height="24" rx="6" fill="#6BA8FF" stroke="#1D4E89" stroke-width="3.5"/>
+    <path d="M100 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFC93C"/>
+  </symbol>
+  <symbol id="hp-letters" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#EAF6FF"/>
+    <rect x="12" y="40" width="28" height="40" rx="8" fill="#FFFFFF" stroke="#5B85D6" stroke-width="4"/>
+    <rect x="46" y="30" width="28" height="40" rx="8" fill="#FFF3C4" stroke="#C48800" stroke-width="4.5"/>
+    <rect x="80" y="40" width="28" height="40" rx="8" fill="#FFFFFF" stroke="#5B85D6" stroke-width="4"/>
+    <path d="M24 54v12l7-4 5 7 M56 44v12l7-4 5 7 M90 54v12l7-4 5 7" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M60 82 q8 8 16 0 M84 82 q5 5 10 0" fill="none" stroke="#FF9C93" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="hp-numberline" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#E6FBF5"/>
+    <path d="M14 66 H 106" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#1E293B" stroke-width="3.5" stroke-linecap="round">
+      <path d="M22 58v16 M38 58v16 M54 58v16 M70 58v16 M86 58v16 M102 58v16"/>
+    </g>
+    <path d="M40 40 C 52 24 66 24 78 40" fill="none" stroke="#FFB800" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
+    <path d="M78 34l5 9-10 1z" fill="#FFB800"/>
+    <circle cx="38" cy="66" r="6" fill="#4FD6C8" stroke="#0F6B5C" stroke-width="3"/>
+    <circle cx="86" cy="66" r="7" fill="#FF9C93" stroke="#B5323B" stroke-width="3"/>
+  </symbol>
+  <symbol id="hp-plant" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#EAFBE4"/>
+    <circle cx="92" cy="28" r="16" fill="#FFD966" stroke="#FFB800" stroke-width="4"/>
+    <path d="M92 4v6 M92 46v6 M68 28h6 M110 28h6 M75 11l4 4 M105 41l4 4 M109 11l-4 4 M79 41l-4 4" stroke="#FFB800" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 100 V 56" stroke="#2F7D4A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M60 72 C 46 72 34 66 30 54 C 44 52 56 58 60 68 Z" fill="#69DB7C" stroke="#2F7D4A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 62 C 74 62 86 56 90 44 C 76 42 64 48 60 58 Z" fill="#69DB7C" stroke="#2F7D4A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M40 100 C 40 90 50 86 60 86 C 70 86 80 90 80 100 Z" fill="#C98B5A" stroke="#8A5A2B" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="hp-fraction" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#F1ECFF"/>
+    <rect x="16" y="30" width="88" height="26" rx="8" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="4"/>
+    <path d="M60 30v26" stroke="#6C5CE7" stroke-width="4"/>
+    <rect x="16" y="72" width="88" height="26" rx="8" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="4"/>
+    <path d="M45 72v26 M74 72v26" stroke="#6C5CE7" stroke-width="4"/>
+    <path d="M18 32h40v22H18z" fill="#B9AEFF" opacity=".85"/>
+    <path d="M18 74h28v22H18z" fill="#B9AEFF" opacity=".85"/>
+    <path d="M40 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFC93C"/>
+  </symbol>
+  <symbol id="hp-pencil" viewBox="0 0 320 110">
+    <rect x="20" y="30" width="92" height="62" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
+    <path d="M36 56h34 M36 72h48" stroke="#FFC93C" stroke-width="7" stroke-linecap="round"/>
+    <path d="M120 76 L 226 26 L 252 66 L 146 96 Z" fill="#FFC93C" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M120 76 L 104 100 L 146 96 Z" fill="#FFE8A2" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M214 34 L 240 70" stroke="#1E293B" stroke-width="4" opacity=".35"/>
+    <circle cx="280" cy="34" r="14" fill="#4FD6C8" stroke="#1E293B" stroke-width="4"/>
+    <path d="M62 16l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FF9C93"/>
+    <path d="M282 74l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#9775FA"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="EGGMONG home">
+      <img src="../../img/favicon-64.png" width="32" height="32" alt="">
+      <span>EGGMONG</span>
+    </a>
+    <span class="mode-badge" id="modeBadge">Preview · On-Device Step-Hint Guide</span>
+  </header>
+
+  <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main">
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="homeView" aria-labelledby="page-title">
+
+      <div class="hero">
+        <p class="hero-kicker">Study Buddy · Think first. Hint next.</p>
+        <h1 id="page-title">AI Homework</h1>
+        <p class="hero-sub">A step-by-step hint buddy: share your first idea, unlock hints one at a time, play with a hands-on helper, and explain how you solved it — never just the answer.</p>
+        <div class="hero-art">
+          <svg viewBox="0 0 320 110" aria-hidden="true"><use href="#hp-pencil"/></svg>
+          <span class="hero-buddy"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="Eggmong, your EGGMONG study buddy" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="ageTitle">
+        <h2 class="section-title" id="ageTitle"><span class="step-badge" aria-hidden="true">1</span> Pick your age band</h2>
+        <div class="age-grid" data-age-role="home" role="group" aria-label="Age band"></div>
+        <p class="hint">Hints and helpers adjust to your age band. You can change it any time.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="pickTitle">
+        <h2 class="section-title" id="pickTitle"><span class="step-badge" aria-hidden="true">2</span> Pick a sample problem</h2>
+        <div class="problem-grid" id="problemGrid"></div>
+        <p class="hint">Every problem starts by asking what you think — the buddy never just gives the answer.</p>
+      </section>
+
+      <section class="panel own-panel" aria-labelledby="ownTitle">
+        <h2 class="section-title" id="ownTitle"><span class="step-badge" aria-hidden="true">3</span> Or bring your own problem</h2>
+
+        <label class="field-label" for="ownProblem">Type a short problem</label>
+        <textarea id="ownProblem" class="text-input" rows="2" maxlength="160" placeholder="For example: 6 + 5, or a short question"></textarea>
+        <button class="btn btn-amber big" id="ownProblemBtn" type="button">Start my problem →</button>
+        <p class="hint">Simple number sentences like 4 + 3, 9 − 2, 3 × 4, or 8 ÷ 2 get a matching hint path. Other questions get gentle thinking steps.</p>
+
+        <div class="or-divider" aria-hidden="true"><span>or</span></div>
+
+        <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+        <button class="btn btn-white big" id="photoBtn" type="button">📷 Add a homework photo (stays on this device)</button>
+        <p class="hint">A photo preview is shown only on this phone. Nothing is uploaded, read, or saved.</p>
+
+        <div id="photoPreviewWrap" class="photo-preview" hidden>
+          <div class="photo-frame"><img id="photoImg" alt="Your homework photo preview — shown only on this device"></div>
+          <div class="photo-tools">
+            <p class="privacy-pill" id="photoPrivacyPill">🔒 Your photo stays only on this phone</p>
+            <button class="btn btn-ghost" id="clearPhotoBtn" type="button">✕ Clear photo</button>
+          </div>
+          <h3 class="photo-q" id="photoQ">What kind of homework is it?</h3>
+          <div class="kind-grid" id="kindGrid" role="group" aria-label="What kind of homework is it?"></div>
+          <p class="hint">This preview does not read photos yet. Pick the closest kind and a matching hint helper will start.</p>
+        </div>
+      </section>
+
+      <section class="note-card" aria-label="How this preview works">
+        <h2>🧭 How this preview works</h2>
+        <p><strong>Scripted on-device hint guide.</strong> This preview is not live AI and it does not read photos (no OCR). It is a hand-written helper: it asks what you think first, unlocks hints one at a time, opens a hands-on visual helper, and shows a parent review card. The buddy never just gives the answer. No upload, no external AI, and no photo or homework storage.</p>
+      </section>
+
+      <footer class="fine">EGGMONG · AI Homework Preview · On-device scripted hint guide · No upload · No external AI · No photo storage</footer>
+    </section>
+
+    <!-- ================= JOURNEY VIEW ================= -->
+    <section id="journeyView" hidden aria-labelledby="journeyTitle">
+
+      <button class="btn btn-ghost back-btn" id="backHomeBtn" type="button">← Back to problems</button>
+
+      <div class="problem-head">
+        <div class="problem-head-art" id="journeyArt" aria-hidden="true"></div>
+        <div class="problem-meta">
+          <span class="chip" id="journeyChip">Sample problem</span>
+          <h1 class="journey-title" id="journeyTitle">Counting Blocks</h1>
+          <p class="journey-sub" id="journeySub">Math · KIDS 4–6</p>
+          <p class="photo-note" id="journeyPhotoNote" hidden>🔒 Your photo stays only on this phone</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="step-kicker">The problem</p>
+        <p class="question-text" id="problemText"></p>
+        <div class="question-actions">
+          <button class="btn btn-white" id="hearProblemBtn" type="button" aria-pressed="false">🔊 Hear it</button>
+          <span class="voice-note" id="problemVoiceNote" role="status" aria-live="polite">Reads the problem aloud with your device voice.</span>
+        </div>
+      </div>
+
+      <ol class="stepper" id="stepper" aria-label="Homework helper steps"></ol>
+
+      <!-- Step 1: What do you think? -->
+      <section class="panel step-panel" id="stepThink" aria-labelledby="thinkTitle">
+        <p class="step-kicker">Step 1 of 4 · Your first idea</p>
+        <h2 class="section-title" id="thinkTitle">🤔 What do you think?</h2>
+        <p class="step-info">Take a guess before any hints! There is no wrong first idea — thinking first helps your brain grow.</p>
+        <label class="field-label" for="guessInput">My first idea</label>
+        <input id="guessInput" class="text-input" type="text" autocomplete="off" inputmode="text" maxlength="80" placeholder="Type what you think...">
+        <div class="btn-row">
+          <button class="btn btn-amber big" id="guessBtn" type="button">Share my idea</button>
+          <button class="btn btn-white big" id="notSureBtn" type="button">I&rsquo;m not sure yet</button>
+        </div>
+        <div class="reply-card" id="guessReplyWrap" hidden>
+          <p class="reply" id="guessReply"></p>
+          <button class="btn btn-amber big" id="toHintsBtn" type="button">Next: Step-by-step hints →</button>
+        </div>
+        <p class="hint">Your first idea is kept for the parent review preview. Nothing is sent anywhere.</p>
+      </section>
+
+      <!-- Step 2: Step-by-step hints -->
+      <section class="panel step-panel" id="stepHints" hidden aria-labelledby="hintsTitle">
+        <p class="step-kicker">Step 2 of 4 · One hint at a time</p>
+        <h2 class="section-title" id="hintsTitle">💡 Step-by-step hints</h2>
+        <p class="step-info">Try one hint, think again, then open the next. The helper opens after Hint 2.</p>
+
+        <div class="hint-card is-locked" id="hint1Card">
+          <div class="hint-head"><span class="hint-num">Hint 1</span><span class="hint-lock" id="hint1Lock">🔒 Locked</span></div>
+          <p class="hint-text" id="hint1Text" hidden></p>
+          <button class="btn btn-amber big" id="hint1Btn" type="button">🔓 Unlock Hint 1</button>
+        </div>
+
+        <div class="hint-card is-locked" id="hint2Card" hidden>
+          <div class="hint-head"><span class="hint-num">Hint 2</span><span class="hint-lock" id="hint2Lock">🔒 Locked</span></div>
+          <p class="hint-text" id="hint2Text" hidden></p>
+          <button class="btn btn-amber big" id="hint2Btn" type="button">🔓 Unlock Hint 2</button>
+        </div>
+
+        <div class="helper-panel" id="helperPanel" hidden>
+          <p class="step-kicker">Hands-on helper</p>
+          <h3 class="helper-title" id="helperTitle">🧩 Try it with your hands</h3>
+          <p class="helper-intro" id="helperIntro"></p>
+          <div class="helper-stage" id="helperStage"></div>
+          <p class="helper-status" id="helperStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <button class="btn btn-amber big" id="toSolutionBtn" type="button" hidden>Next: My solution &amp; explain →</button>
+      </section>
+
+      <!-- Step 3: Your solution and explain -->
+      <section class="panel step-panel" id="stepSolution" hidden aria-labelledby="solutionTitle">
+        <p class="step-kicker">Step 3 of 4 · Your turn to solve</p>
+        <h2 class="section-title" id="solutionTitle">✏️ Your solution &amp; explain</h2>
+        <p class="solution-reminder" id="solutionReminder"></p>
+
+        <div id="answerArea">
+          <label class="field-label" id="answerLabel" for="answerInput">Your answer</label>
+          <input id="answerInput" class="text-input" type="text" autocomplete="off" inputmode="text" maxlength="80" placeholder="Type your answer...">
+          <div class="choice-list" id="answerChoices" role="group" aria-labelledby="answerLabel" hidden></div>
+        </div>
+
+        <h3 class="field-label" id="chipsLabel">How I solved it</h3>
+        <div class="chip-list" id="solveChips" role="group" aria-labelledby="chipsLabel"></div>
+
+        <button class="btn btn-amber big" id="checkAnswerBtn" type="button" disabled>Check my answer</button>
+        <div class="reply-card" id="answerFeedbackWrap" hidden>
+          <p class="reply" id="answerFeedback"></p>
+          <p class="explain-text" id="answerExplain" hidden></p>
+          <div class="btn-row">
+            <button class="btn btn-white big" id="reopenHelperBtn" type="button" hidden>🧩 Open the helper again</button>
+            <button class="btn btn-amber big" id="toReviewBtn" type="button" hidden>Next: Parent review preview →</button>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="backToHintsBtn" type="button">← Look at the hints again</button>
+      </section>
+
+      <!-- Step 4: Parent review preview -->
+      <section class="panel step-panel" id="stepReview" hidden aria-labelledby="reviewTitle">
+        <p class="step-kicker">Step 4 of 4 · For a grown-up to preview</p>
+        <h2 class="section-title" id="reviewTitle">👀 Parent review preview</h2>
+        <div class="preview-banner" id="previewBanner">
+          <strong>Preview only — nothing is sent.</strong>
+          <p>This card shows what a parent review summary would look like. There is no send button, no email, and no server. Everything stays on this device and is not stored.</p>
+        </div>
+        <div class="review-card" id="reviewCard"></div>
+        <div class="btn-row">
+          <button class="btn btn-amber big" id="anotherBtn" type="button">Practice another problem</button>
+          <button class="btn btn-ghost" id="backHomeBtn2" type="button">Back to problems</button>
+        </div>
+        <p class="hint">No real sending, no email, no account, no storage.</p>
+      </section>
+
+      <footer class="fine">EGGMONG · AI Homework Preview · On-device scripted hint guide · Never just the answer</footer>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

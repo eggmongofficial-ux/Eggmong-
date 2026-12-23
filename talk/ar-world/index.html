@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AR World · EGGMONG Interactive 3D Explorer (Preview)</title>
+<meta name="description" content="EGGMONG AR World preview: an interactive 3D explorer for Ocean, Space, Human Body, and Science. Drag to rotate, zoom, tap hotspots, hear age-band facts, and take a quick explorer check. Interactive 3D on this device — real AR capability is checked honestly and never faked.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFB800">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Inline SVG world icons (no external images, no network) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="aw-ocean" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#DDF6FF"/>
+    <path d="M0 78 C 18 66 34 66 48 78 C 62 90 78 90 92 78 C 102 70 112 70 120 76 V 120 H 0 Z" fill="#4FB8E8"/>
+    <path d="M0 92 C 18 82 34 82 48 92 C 62 102 78 102 92 92 C 102 86 112 86 120 90 V 120 H 0 Z" fill="#1D7FBF"/>
+    <path d="M46 52 C 56 40 76 40 84 52 C 76 64 56 64 46 52 Z" fill="#FF8A5B" stroke="#B5323B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M46 52 L 34 42 V 62 Z" fill="#FFC93C" stroke="#B5323B" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="70" cy="48" r="3.5" fill="#1E293B"/>
+    <path d="M86 46 q4 6 0 12 M92 42 q7 10 0 20" fill="none" stroke="#4FD6C8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24 104 C 22 88 28 80 34 80 C 30 88 34 94 32 104 Z" fill="#FF9C93" stroke="#B5323B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M96 104 C 94 88 100 80 106 80 C 102 88 106 94 104 104 Z" fill="#B9A6FF" stroke="#6C5CE7" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="84" cy="24" r="6" fill="#FFFFFF" opacity=".9"/>
+    <circle cx="96" cy="18" r="4" fill="#FFFFFF" opacity=".8"/>
+  </symbol>
+  <symbol id="aw-space" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#131B4A"/>
+    <circle cx="26" cy="26" r="2.5" fill="#FFF3C4"/>
+    <circle cx="98" cy="30" r="2.5" fill="#FFF3C4"/>
+    <circle cx="34" cy="92" r="2" fill="#BDEBFF"/>
+    <circle cx="90" cy="102" r="2.5" fill="#FFF3C4"/>
+    <path d="M14 66 C 40 46 80 46 108 62" fill="none" stroke="#6C7BD9" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+    <circle cx="60" cy="58" r="20" fill="#FF9C6B" stroke="#C2512A" stroke-width="4"/>
+    <path d="M42 56 C 52 62 72 50 80 58" fill="none" stroke="#FFD3A8" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="60" cy="58" rx="34" ry="10" fill="none" stroke="#FFE08A" stroke-width="4" transform="rotate(-18 60 58)"/>
+    <circle cx="98" cy="84" r="8" fill="#6BA8FF" stroke="#2E5EAA" stroke-width="3.5"/>
+    <path d="M96 76 q4 -4 8 0" fill="none" stroke="#BDEBFF" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="aw-body" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#FFEFF2"/>
+    <path d="M60 98 C 36 82 22 66 22 48 C 22 34 32 26 44 26 C 52 26 57 30 60 36 C 63 30 68 26 76 26 C 88 26 98 34 98 48 C 98 66 84 82 60 98 Z" fill="#FF7B7B" stroke="#B5323B" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M42 44 C 42 38 46 34 52 34" fill="none" stroke="#FFD3CF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M60 52 V 74 M60 60 L 50 54 M60 66 L 70 60" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M12 30 q6 -6 12 0 M96 30 q6 -6 12 0" fill="none" stroke="#4FD6C8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18 84 q6 10 14 0 M88 84 q6 10 14 0" fill="none" stroke="#6BA8FF" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="aw-science" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="#E9FBE4"/>
+    <circle cx="94" cy="26" r="14" fill="#FFD966" stroke="#FFB800" stroke-width="4"/>
+    <path d="M94 4v6 M94 42v6 M72 26h6 M110 26h6" stroke="#FFB800" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 44 C 22 30 38 24 48 30 C 54 20 70 20 76 30 C 88 26 98 34 96 46 C 98 54 90 58 82 56 H 32 C 24 56 20 50 22 44 Z" fill="#FFFFFF" stroke="#8FB8D6" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M38 64 l-4 10 M54 64 l-4 10 M70 64 l-4 10" stroke="#4DABF7" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M62 104 V 76" stroke="#2F7D4A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M62 90 C 50 90 40 84 38 74 C 50 72 60 78 62 86 Z" fill="#69DB7C" stroke="#2F7D4A" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M62 82 C 74 82 84 76 86 66 C 74 64 64 70 62 78 Z" fill="#69DB7C" stroke="#2F7D4A" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M40 104 C 40 96 50 92 62 92 C 74 92 84 96 84 104 Z" fill="#C98B5A" stroke="#8A5A2B" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="aw-hero" viewBox="0 0 320 110">
+    <ellipse cx="160" cy="58" rx="120" ry="30" fill="none" stroke="#FFC93C" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" opacity=".8"/>
+    <circle cx="160" cy="58" r="30" fill="#6BA8FF" stroke="#1E293B" stroke-width="5"/>
+    <path d="M138 48 C 150 58 174 58 184 46 M140 68 C 154 62 172 66 182 72" fill="none" stroke="#BDEBFF" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="160" cy="58" rx="48" ry="13" fill="none" stroke="#FFC93C" stroke-width="5" transform="rotate(-20 160 58)"/>
+    <circle cx="70" cy="42" r="13" fill="#FF9C93" stroke="#1E293B" stroke-width="4.5"/>
+    <circle cx="250" cy="72" r="16" fill="#4FD6C8" stroke="#1E293B" stroke-width="4.5"/>
+    <path d="M38 80l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFC93C"/>
+    <path d="M284 28l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#9775FA"/>
+    <circle cx="264" cy="30" r="4" fill="#FF9C93"/>
+    <circle cx="46" cy="26" r="4" fill="#4FD6C8"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="EGGMONG home">
+      <img src="../../img/favicon-64.png" width="32" height="32" alt="">
+      <span>EGGMONG</span>
+    </a>
+    <span class="mode-badge" id="modeBadge">Interactive 3D View · Device AR Preview</span>
+  </header>
+
+  <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main">
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="homeView" aria-labelledby="page-title">
+
+      <div class="hero">
+        <p class="hero-kicker">3D Explorer · Rotate. Tap. Discover.</p>
+        <h1 id="page-title">AR World</h1>
+        <p class="hero-sub">Four interactive 3D worlds to spin, zoom, and explore: the coral reef, the solar system, your beating heart and lungs, and the water cycle.</p>
+        <div class="hero-art">
+          <svg viewBox="0 0 320 110" aria-hidden="true"><use href="#aw-hero"/></svg>
+          <span class="hero-buddy"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="Eggmong, your EGGMONG explorer guide" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="ageTitle">
+        <h2 class="section-title" id="ageTitle"><span class="step-badge" aria-hidden="true">1</span> Pick your age band</h2>
+        <div class="age-grid" data-age-role="home" role="group" aria-label="Age band"></div>
+        <p class="hint">Facts and words adjust to your age band. You can change it any time.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="worldsTitle">
+        <h2 class="section-title" id="worldsTitle"><span class="step-badge" aria-hidden="true">2</span> Pick a 3D world</h2>
+        <div class="theme-grid" id="themeGrid"></div>
+        <p class="hint">Every world is drawn live in 3D on this device. Drag to look around, tap glowing dots, and finish with a 2-question explorer check.</p>
+      </section>
+
+      <section class="panel ar-panel" aria-labelledby="arTitle">
+        <h2 class="section-title" id="arTitle"><span class="step-badge" aria-hidden="true">3</span> Interactive 3D vs. real AR</h2>
+        <p class="step-info">This page is an <strong>interactive 3D explorer</strong> that works on every device. Real room-scale AR needs your device's AR engine (WebXR / ARCore on Android, ARKit / QuickLook on iPhone and iPad) plus 3D models in GLB or USDZ format. This preview does not bundle AR models and never fakes a camera overlay.</p>
+        <button class="btn btn-white big" id="arCheckBtn" type="button">📱 Check Real AR Support</button>
+        <div class="ar-result" id="arResult" role="status" aria-live="polite" hidden></div>
+        <p class="hint">No camera is opened by this page.</p>
+      </section>
+
+      <section class="note-card" aria-label="How this preview works">
+        <h2>🧭 How this preview works</h2>
+        <p><strong>Hand-built interactive 3D, on this device.</strong> Each world is drawn with a small built-in 3D renderer: drag to rotate, use the zoom buttons, and tap a glowing dot to read or hear an age-band fact. There is no external AI, no upload, no account, and no camera. Real AR support is checked honestly, and this preview stays in Interactive 3D Mode.</p>
+      </section>
+
+      <footer class="fine">EGGMONG · AR World Preview · Interactive 3D · Device AR preview only · No camera · No external AI</footer>
+    </section>
+
+    <!-- ================= EXPLORE VIEW ================= -->
+    <section id="exploreView" hidden aria-labelledby="themeTitle">
+
+      <button class="btn btn-ghost back-btn" id="backHomeBtn" type="button">← All worlds</button>
+
+      <div class="theme-head">
+        <span class="chip" id="themeChip">Ocean</span>
+        <h1 class="journey-title" id="themeTitle">Coral Reef &amp; Sea Friends</h1>
+        <p class="journey-sub" id="themeSub"></p>
+      </div>
+
+      <section class="panel stage-panel" aria-label="Interactive 3D scene">
+        <div class="level-row">
+          <span class="level-label">Facts level</span>
+          <div class="age-grid" data-age-role="explore" role="group" aria-label="Age band for facts"></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <canvas id="scene" aria-label="Interactive 3D scene. Drag to rotate, use the zoom buttons, and tap a glowing dot to inspect it."></canvas>
+          <div id="hotspots" class="hotspots"></div>
+        </div>
+
+        <div class="stage-toolbar">
+          <button class="btn btn-white tool-btn" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+          <button class="btn btn-white tool-btn" id="resetViewBtn" type="button">↺ Reset view</button>
+          <button class="btn btn-white tool-btn" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+        </div>
+        <p class="drag-hint">Drag the scene to look around. Tap a glowing dot (or a name below) to inspect it.</p>
+        <div class="hotspot-list" id="hotspotList" role="group" aria-label="Inspect a hotspot"></div>
+        <p class="stage-note">Interactive 3D on this device · Not a live camera view</p>
+      </section>
+
+      <section class="panel inspect-panel" id="inspectPanel" aria-labelledby="inspectTitle" hidden>
+        <p class="step-kicker">Tap-to-inspect</p>
+        <div class="inspect-head">
+          <span class="inspect-icon" id="inspectIcon" aria-hidden="true">🪸</span>
+          <h2 class="section-title" id="inspectTitle">Coral</h2>
+        </div>
+        <div class="fact-card">
+          <span class="band-chip" id="inspectBandChip">KIDS 4–6</span>
+          <p class="explain-text" id="inspectFact"></p>
+          <button class="btn btn-white" id="inspectHearBtn" type="button" aria-pressed="false">🔊 Hear it</button>
+          <p class="voice-note" id="voiceNote" role="status" aria-live="polite">Uses your device&rsquo;s built-in voice — nothing is recorded or sent.</p>
+          <p class="health-note" id="healthNote" hidden>Learning only — this is not medical advice or a diagnosis.</p>
+        </div>
+      </section>
+
+      <section class="panel check-panel" aria-labelledby="checkTitle">
+        <p class="step-kicker">Quick explorer check</p>
+        <h2 class="section-title" id="checkTitle">⭐ Explorer Check</h2>
+        <div class="quiz-top">
+          <span class="quiz-count" id="quizCount">Question 1 of 2</span>
+          <span class="quiz-stars" id="quizStars" aria-label="Quiz stars">0 / 2 ⭐</span>
+        </div>
+        <div class="quiz-progress" id="quizProgress" aria-hidden="true"></div>
+        <p class="quiz-q" id="quizQ"></p>
+        <div class="choice-list quiz-options" id="quizOptions" role="group" aria-labelledby="quizQ"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+        <button class="btn btn-amber big" id="quizNextBtn" type="button" hidden>Next question →</button>
+      </section>
+
+      <footer class="fine">EGGMONG · AR World Preview · Interactive 3D · Device AR preview only · No camera · No external AI</footer>
+    </section>
+  </main>
+</div>
+
+<!-- Celebration modal -->
+<dialog class="celebrate-dialog" id="celebrateDialog" aria-labelledby="celebrateTitle">
+  <div class="celebrate-inner">
+    <button class="dialog-x" id="celebrateClose" type="button" aria-label="Close celebration">✕</button>
+    <div class="celebrate-buddy">
+      <img src="../../img/char-eggmong.jpg" width="480" height="526" alt="Eggmong, EGGMONG's friendly leader, celebrating">
+    </div>
+    <p class="celebrate-kicker">Explorer star!</p>
+    <h2 id="celebrateTitle">You did it!</h2>
+    <div class="celebrate-stars" id="celebrateStars" aria-hidden="true">⭐⭐</div>
+    <p class="celebrate-line" id="celebrateLine"></p>
+    <button class="btn btn-amber big" id="anotherBtn" type="button">Explore another world!</button>
+    <button class="btn btn-ghost" id="celebrateCloseBtn" type="button">Keep exploring</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
