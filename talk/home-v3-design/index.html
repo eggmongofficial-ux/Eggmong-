@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>EGGMONG WORLD · Design Preview 1.0</title>
+<meta name="description" content="EGGMONG WORLD design preview 1.0 — six soft play worlds for little explorers: English World, Math World, Art Studio, Talk &amp; Sound, Music &amp; Rhythm World and Future Lab, plus My World.">
+<meta name="theme-color" content="#F8FBFF">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#worlds">Skip to worlds</a>
+
+<!-- ============ INLINE SVG SPRITE (local only, no network) ============ -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- worlds -->
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2.4-1 2.4-2.3 0-.6-.2-1.1-.6-1.6-.3-.4-.5-.9-.5-1.4 0-1.2 1-2.1 2.2-2.1H17a4 4 0 0 0 4-4c0-3.6-4-6.6-9-6.6z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.4" cy="11" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path d="M15 9a4 4 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2 5 5.5 5 9 0 2-.7 4-2 5.5H9C7.7 16 7 14 7 12c0-3.5 2-7 5-9z"/><circle cx="12" cy="10" r="1.7"/><path d="M9 17.5L7 21l3-1.5M15 17.5L17 21l-3-1.5"/></symbol>
+    <!-- games -->
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3.5L17 12H6"/></symbol>
+    <symbol id="i-basketball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="8" r="1.8"/><circle cx="12" cy="5.6" r="1.8"/><circle cx="17" cy="8" r="1.8"/><path d="M12 11c-3.2 0-5.5 2.4-5.5 5 0 1.9 1.5 3 3.2 3h4.6c1.7 0 3.2-1.1 3.2-3 0-2.6-2.3-5-5.5-5z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 14l1.8-4.6A2 2 0 0 1 7.7 8h8.6a2 2 0 0 1 1.9 1.4L20 14"/><rect x="3" y="13" width="18" height="5" rx="2"/><circle cx="7.5" cy="18" r="1.7"/><circle cx="16.5" cy="18" r="1.7"/></symbol>
+    <symbol id="i-icecream" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M7.8 11.5h8.4L12 21z"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><path d="M16.5 13v7M13 16.5h7"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M4 18L3 8l5 4 4-6 4 6 5-4-1 10z"/></symbol>
+    <symbol id="i-treat" viewBox="0 0 24 24"><path d="M8.3 10.3a3.7 3.7 0 0 1 7.4 0"/><path d="M8 10.5h8L12 20z"/><path d="M10.4 10.5l3.8 6.5M13.6 10.5l-3.8 6.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M18 4l2 2-8 8-2-2z"/><path d="M10 12c-2 0-3.5 1.5-3.5 3.5 0 1-.5 2-1.5 2.5 2.5.5 7-.5 7-4"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9"/><path d="M17 4v3M15.5 5.5h3M20 10v2M19 11h2M5 4v2M4 5h2"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5.5" y="8" width="13" height="9.5" rx="2.8"/><path d="M12 5V8"/><circle cx="12" cy="3.8" r="1"/><path d="M9.2 12.2v1.6M14.8 12.2v1.6M9.5 20v-2.5M14.5 20v-2.5"/></symbol>
+    <symbol id="i-metronome" viewBox="0 0 24 24"><path d="M6.5 4h11l-3 16h-5z"/><path d="M12 20l5.5-12"/></symbol>
+    <symbol id="i-piano" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M8 6v6.5M12 6v6.5M16 6v6.5"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v6c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/><path d="M5 3l4 5M19 3l-4 5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 9a6 6 0 0 1 10.5-4L17 7"/><path d="M17 3v4h-4"/><path d="M20 15a6 6 0 0 1-10.5 4L7 17"/><path d="M7 21v-4h4"/></symbol>
+    <symbol id="i-divide" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="1.4"/><path d="M5 12h14"/><circle cx="12" cy="17.5" r="1.4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M15 4v10.5"/><path d="M15 4l4-1v3l-4 1"/><circle cx="11.5" cy="15.5" r="3.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.9 4.6L17.5 9.5l-4.6 1.9L11 16l-1.9-4.6L4.5 9.5l4.6-1.9z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-2.5h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 16a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></symbol>
+    <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c4 0 7 5 7 10a7 7 0 0 1-14 0c0-5 3-10 7-10z"/><path d="M8 12l2 2 2-2 2 2 2-2"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="1.6"/><rect x="17" y="13" width="4" height="7" rx="1.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4.5"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></symbol>
+    <!-- next 8 -->
+    <symbol id="i-shapes" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M12 4l4 6H8z"/></symbol>
+    <symbol id="i-bubble" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><circle cx="8.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/><path d="M12 4l4 6H8z"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></symbol>
+    <symbol id="i-says" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 11c1.2 1.6 2.5 2.4 4 2.4s2.8-.8 4-2.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+    <symbol id="i-weather" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M8 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 19z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.7"/><circle cx="16" cy="8" r="2.7"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M12.5 20c0-2.8 1.6-4.6 3.5-4.6 2.3 0 4 1.8 4 4.6"/></symbol>
+    <!-- ui -->
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="EGGMONG WORLD home">
+      <img class="brand-ico" src="assets/chars/char-eggmong.jpg" alt="" width="48" height="48">
+      <span class="brand-name">EGGMONG</span>
+    </a>
+    <nav class="subnav" aria-label="More links">
+      <a href="/#books">Book Shop</a>
+      <a href="/talk/pass/">World Pass</a>
+      <a href="/#parents">Parents</a>
+    </nav>
+    <details class="navmenu">
+      <summary aria-label="Open menu">Menu</summary>
+      <nav class="navmenu-list" aria-label="More links (mobile)">
+        <a href="/#books">Book Shop</a>
+        <a href="/talk/pass/">World Pass</a>
+        <a href="/#parents">Parents</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="cloud cloud-a" aria-hidden="true"></span>
+    <span class="cloud cloud-b" aria-hidden="true"></span>
+    <div class="hero-copy">
+      <p class="hero-kicker">Play worlds for little explorers</p>
+      <h1 id="hero-title">EGGMONG <em>WORLD</em></h1>
+      <p class="tagline">Play · Learn · Speak · Create</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#worlds">▶ Start Playing</a>
+        <a class="btn btn-white" href="/talk/my-world/">★ My World</a>
+      </div>
+      <a class="btn-pass" href="/talk/pass/">
+        <span class="btn-pass-title">Join World Pass</span>
+        <span class="btn-pass-sub">Monthly $4.99 · Annual $39.99 · Billing OFF</span>
+      </a>
+      <p class="hero-note">Monthly $4.99 / Annual $39.99 Planned · Billing OFF — no payment is taken</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb orb-left"><img src="assets/chars/char-qumong.jpg" alt="" width="480" height="644"></div>
+      <div class="orb orb-right"><img src="assets/chars/char-rocco.jpg" alt="" width="480" height="656"></div>
+      <div class="orb orb-main"><img src="assets/chars/char-eggmong.jpg" alt="" width="480" height="526"></div>
+      <span class="bub bub-a">ABC</span>
+      <span class="bub bub-b">123</span>
+      <span class="bub bub-c">Art</span>
+    </div>
+  </section>
+
+  <!-- ============ 6 MAIN WORLDS ============ -->
+  <section class="worlds section" id="worlds" aria-labelledby="worlds-title">
+    <div class="sec-head">
+      <h2 id="worlds-title">Pick a World</h2>
+      <p class="sec-sub">Tap a card to open the games.</p>
+    </div>
+
+    <div class="world-grid" role="group" aria-label="Six play worlds">
+
+      <!-- 1. English World -->
+      <button class="world-card world-english" type="button" id="card-english-world" data-world="english-world" aria-expanded="false" aria-controls="panel-english-world">
+        <span class="wc-top">
+          <span class="ico ico-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span>
+        </span>
+        <span class="wc-kicker">World 1 · 9 games</span>
+        <span class="wc-title">English World</span>
+        <span class="wc-sub">Hear it, say it, play it.</span>
+      </button>
+
+      <!-- 2. Math World -->
+      <button class="world-card world-math" type="button" id="card-math-world" data-world="math-world" aria-expanded="false" aria-controls="panel-math-world">
+        <span class="wc-top">
+          <span class="ico ico-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span>
+        </span>
+        <span class="wc-kicker">World 2 · 2 games</span>
+        <span class="wc-title">Math World</span>
+        <span class="wc-sub">Count, compare &amp; race.</span>
+      </button>
+
+      <!-- 3. Art Studio -->
+      <button class="world-card world-art" type="button" id="card-art-world" data-world="art-world" aria-expanded="false" aria-controls="panel-art-world">
+        <span class="wc-top">
+          <span class="ico ico-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg></span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span>
+        </span>
+        <span class="wc-kicker">World 3 · 2 games</span>
+        <span class="wc-title">Art Studio</span>
+        <span class="wc-sub">Draw, color &amp; make it move.</span>
+      </button>
+
+      <!-- 4. Talk & Sound -->
+      <button class="world-card world-talk" type="button" id="card-talk-world" data-world="talk-world" aria-expanded="false" aria-controls="panel-talk-world">
+        <span class="wc-top">
+          <span class="ico ico-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg></span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span>
+        </span>
+        <span class="wc-kicker">World 4 · 2 games</span>
+        <span class="wc-title">Talk &amp; Sound</span>
+        <span class="wc-sub">Listen, repeat &amp; speak.</span>
+      </button>
+
+      <!-- 5. Music & Rhythm World -->
+      <button class="world-card world-music" type="button" id="card-music-world" data-world="music-world" aria-expanded="false" aria-controls="panel-music-world">
+        <span class="wc-top">
+          <span class="ico ico-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-music"/></svg></span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span>
+        </span>
+        <span class="wc-kicker">World 5 · 8 music games planned</span>
+        <span class="wc-title">Music &amp; Rhythm World</span>
+        <span class="wc-sub">Tap, clap, sing &amp; compose.</span>
+      </button>
+
+      <!-- 6. Future Lab -->
+      <button class="world-card world-future" type="button" id="card-future-world" data-world="future-world" aria-expanded="false" aria-controls="panel-future-world">
+        <span class="wc-top">
+          <span class="ico ico-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rocket"/></svg></span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span>
+        </span>
+        <span class="wc-kicker">World 6 · 5 open · 2 locked</span>
+        <span class="wc-title">Future Lab</span>
+        <span class="wc-sub">Tomorrow's play, open today.</span>
+      </button>
+
+    </div>
+
+    <!-- ============ WORLD PANELS (one opens below the grid) ============ -->
+    <div class="world-panels">
+
+      <!-- Panel: English World -->
+      <section class="world-panel world-english" id="panel-english-world" role="region" aria-labelledby="panel-title-english-world" hidden>
+        <div class="panel-head">
+          <span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span>
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">World 1 · 9 games</p>
+            <h3 class="panel-title" id="panel-title-english-world">English World</h3>
+          </div>
+          <button class="panel-close" type="button" aria-label="Close English World games"><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul class="items">
+          <li><a class="item" href="/talk/abc-race/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-flag"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">ABC Race</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Theme 01 · letters, phonics &amp; words</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/basketball-numbers/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-basketball"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Basketball Numbers</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Theme 03 · count the basketballs &amp; shoot</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/animal/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-paw"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Animal World</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Theme 06 · 8 safari animals &amp; their sounds</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/vehicles/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">City &amp; Vehicles</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Theme 07 · 6 city vehicles</span></span><span class="item-side"><span class="chip chip-free">FREE</span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span></a></li>
+          <li><a class="item" href="/talk/ice-cream-shop/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-icecream"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Ice Cream Shop</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Theme 10 · take an order and serve</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/words/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-blocks"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Word Builder</span><span class="chip chip-lang">EN</span></span><span class="item-sub">48 picture words &amp; flashcards</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/ocean/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wave"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Ocean World</span><span class="chip chip-lang">EN</span></span><span class="item-sub">6 sea animals &amp; a mini quiz</span></span><span class="item-side"><span class="chip chip-free">FREE</span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span></a></li>
+          <li><a class="item" href="/talk/princess/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-crown"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Princess Room</span><span class="chip chip-lang">EN</span></span><span class="item-sub">8 princess treasures &amp; a quiz</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/icecream/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-treat"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Ice Cream &amp; Color Land</span><span class="chip chip-lang">EN</span></span><span class="item-sub">8 sweet treats &amp; a quiz</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+        <a class="afterplay" href="/#books"><span class="ico ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></span><span class="ap-txt"><b>After Play</b> · English books</span><span class="ap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+      </section>
+
+      <!-- Panel: Math World -->
+      <section class="world-panel world-math" id="panel-math-world" role="region" aria-labelledby="panel-title-math-world" hidden>
+        <div class="panel-head">
+          <span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">World 2 · 2 games</p>
+            <h3 class="panel-title" id="panel-title-math-world">Math World</h3>
+          </div>
+          <button class="panel-close" type="button" aria-label="Close Math World games"><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul class="items">
+          <li><a class="item" href="/talk/math-race/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Math Race</span><span class="chip chip-lang">EN</span></span><span class="item-sub">200 questions across 4 levels</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/basketball-numbers/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-basketball"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Basketball Numbers</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Count &amp; shoot · shared with English World</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+        <a class="afterplay" href="/#math"><span class="ico ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></span><span class="ap-txt"><b>After Play</b> · Math workbooks</span><span class="ap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+      </section>
+
+      <!-- Panel: Art Studio -->
+      <section class="world-panel world-art" id="panel-art-world" role="region" aria-labelledby="panel-title-art-world" hidden>
+        <div class="panel-head">
+          <span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-palette"/></svg></span>
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">World 3 · 2 games</p>
+            <h3 class="panel-title" id="panel-title-art-world">Art Studio</h3>
+          </div>
+          <button class="panel-close" type="button" aria-label="Close Art Studio games"><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul class="items">
+          <li><a class="item" href="/talk/art-studio/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-brush"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Art Studio</span><span class="chip chip-lang chip-lang-mix">EN + KR hints</span></span><span class="item-sub">Coloring, tracing &amp; art talk</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/future-wave1a/magic-drawing/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wand"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Magic Drawing</span><span class="chip chip-lang chip-lang-kr">KR preview · EN pending</span></span><span class="item-sub">Make your drawing move · Korean UI for now</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+        <a class="afterplay" href="/#books"><span class="ico ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-palette"/></svg></span><span class="ap-txt"><b>After Play</b> · Colors &amp; Shapes workbook</span><span class="ap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+      </section>
+
+      <!-- Panel: Talk & Sound -->
+      <section class="world-panel world-talk" id="panel-talk-world" role="region" aria-labelledby="panel-title-talk-world" hidden>
+        <div class="panel-head">
+          <span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-speaker"/></svg></span>
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">World 4 · 2 games</p>
+            <h3 class="panel-title" id="panel-title-talk-world">Talk &amp; Sound</h3>
+          </div>
+          <button class="panel-close" type="button" aria-label="Close Talk &amp; Sound games"><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul class="items">
+          <li><a class="item" href="/talk/talk-sound/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-speaker"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Talk &amp; Sound</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Fruits &amp; vehicles · say it out loud</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/rocco/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-robot"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Rocco Talk</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Chat with Rocco the robot</span></span><span class="item-side"><span class="chip chip-soft">Preview</span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span></a></li>
+        </ul>
+      </section>
+
+      <!-- Panel: Music & Rhythm World -->
+      <section class="world-panel world-music" id="panel-music-world" role="region" aria-labelledby="panel-title-music-world" hidden>
+        <div class="panel-head">
+          <span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-music"/></svg></span>
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">World 5 · 8 music games planned</p>
+            <h3 class="panel-title" id="panel-title-music-world">Music &amp; Rhythm World</h3>
+          </div>
+          <button class="panel-close" type="button" aria-label="Close Music &amp; Rhythm World games"><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <p class="panel-note">Play-along music games are in production. The 8 slots below are placeholders — nothing here is playable yet.</p>
+        <ul class="items items-soon">
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-metronome"/></svg></span><span class="item-txt"><span class="item-title">Rhythm Challenge</span><span class="item-sub">Tap the beat</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-piano"/></svg></span><span class="item-txt"><span class="item-title">Magic Piano</span><span class="item-sub">Play the notes</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-drum"/></svg></span><span class="item-txt"><span class="item-title">Drum Party</span><span class="item-sub">Percussion party</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></span><span class="item-txt"><span class="item-title">Sound Detective</span><span class="item-sub">Guess the instrument</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-repeat"/></svg></span><span class="item-txt"><span class="item-title">Melody Memory</span><span class="item-sub">Repeat the melody</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-divide"/></svg></span><span class="item-txt"><span class="item-title">Music Math</span><span class="item-sub">Note lengths &amp; fractions</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg></span><span class="item-txt"><span class="item-title">My First Composer</span><span class="item-sub">Compose your own tune</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+          <li><div class="item is-soon" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></span><span class="item-txt"><span class="item-title">AI Music Studio</span><span class="item-sub">Turn ideas into music</span></span><span class="item-side"><span class="chip chip-soon">Coming Soon</span></span></div></li>
+        </ul>
+        <p class="more-label">More listening</p>
+        <ul class="items">
+          <li><a class="item" href="/#audio"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-headphones"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Audio Hub</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Theme 1 song samples · audio only, not a game</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li class="ext-li"><a class="ext-link" href="https://www.youtube.com/@Eggmongmusic" target="_blank" rel="noopener noreferrer" data-toast="Opening YouTube (external)…"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">EGGMONG on YouTube</span></span><span class="item-sub">Songs, sing-alongs &amp; quiz shorts</span><span class="chip chip-ext">↗ External · YouTube Channel</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+      </section>
+
+      <!-- Panel: Future Lab -->
+      <section class="world-panel world-future" id="panel-future-world" role="region" aria-labelledby="panel-title-future-world" hidden>
+        <div class="panel-head">
+          <span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-rocket"/></svg></span>
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">World 6 · 5 open · 2 locked</p>
+            <h3 class="panel-title" id="panel-title-future-world">Future Lab</h3>
+          </div>
+          <button class="panel-close" type="button" aria-label="Close Future Lab games"><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul class="items">
+          <li><a class="item" href="/talk/future-wave1a/magic-camera/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Magic Camera</span><span class="chip chip-lang chip-lang-kr">KR preview · EN pending</span></span><span class="item-sub">Observe, guess &amp; explain · Korean UI for now</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/ar-world/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-cube"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">AR World</span><span class="chip chip-lang">EN</span></span><span class="item-sub">3D ocean, space &amp; body explorer</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><div class="item is-locked" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">AI Homework</span><span class="chip chip-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>V2 · Private Review</span></span><span class="item-sub">Step-by-step hint buddy · private review · no link</span></span></div></li>
+          <li><div class="item is-locked" aria-disabled="true"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprout"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Life Coach</span><span class="chip chip-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Expert Review · Locked</span></span><span class="item-sub">Happy daily habits · expert review · no link</span></span></div></li>
+        </ul>
+        <p class="more-label">More previews</p>
+        <ul class="items">
+          <li><a class="item" href="/talk/robot-coding/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-robot"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Robot Coding</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Code the helper robot with arrows</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/space-race/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-rocket"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Space Race</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Answer space questions to the Moon</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="item" href="/talk/dinosaur/"><span class="ico ico-item" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-egg"/></svg></span><span class="item-txt"><span class="item-head"><span class="item-title">Dinosaur World</span><span class="chip chip-lang">EN</span></span><span class="item-sub">Explore Dino Island &amp; hatch 4 eggs</span></span><span class="item-go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+        <p class="panel-note">Locked previews have no link until their review is complete.</p>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ============ NEXT GAMES (13-20) ============ -->
+  <section class="next section" id="next-games" aria-labelledby="next-title">
+    <div class="sec-head">
+      <h2 id="next-title">Coming Soon · Next 8 Games</h2>
+      <p class="sec-sub">In development — not playable yet. No links are active until each game passes review.</p>
+    </div>
+    <ul class="next-grid">
+      <li><div class="next-card"><span class="ico ico-sm tint-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shapes"/></svg></span><span class="next-num" aria-hidden="true">13</span><span class="next-name">Shape &amp; Color Match</span><span class="chip chip-soon">Coming Soon</span></div></li>
+      <li><div class="next-card"><span class="ico ico-sm tint-pink" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-bubble"/></svg></span><span class="next-num" aria-hidden="true">14</span><span class="next-name">Phonics Pop</span><span class="chip chip-soon">Coming Soon</span></div></li>
+      <li><div class="next-card"><span class="ico ico-sm tint-mint" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-stack"/></svg></span><span class="next-num" aria-hidden="true">15</span><span class="next-name">Shape Factory</span><span class="chip chip-soon">Coming Soon</span></div></li>
+      <li><div class="next-card"><span class="ico ico-sm tint-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></span><span class="next-num" aria-hidden="true">16</span><span class="next-name">My Happy House</span><span class="chip chip-soon">Coming Soon</span></div></li>
+      <li><div class="next-card"><span class="ico ico-sm tint-peach" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-says"/></svg></span><span class="next-num" aria-hidden="true">17</span><span class="next-name">Eggmong Says</span><span class="chip chip-soon">Coming Soon</span></div></li>
+      <li><div class="next-card is-locked"><span class="ico ico-sm tint-pink" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><span class="next-num" aria-hidden="true">18</span><span class="next-name">Emotion Detective</span><span class="chip chip-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Locked · Expert Review</span></div></li>
+      <li><div class="next-card"><span class="ico ico-sm tint-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-weather"/></svg></span><span class="next-num" aria-hidden="true">19</span><span class="next-name">Weather World</span><span class="chip chip-soon">Coming Soon</span></div></li>
+      <li><div class="next-card"><span class="ico ico-sm tint-yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-people"/></svg></span><span class="next-num" aria-hidden="true">20</span><span class="next-name">Community World</span><span class="chip chip-soon">Coming Soon</span></div></li>
+    </ul>
+  </section>
+
+  <!-- ============ MY WORLD ============ -->
+  <section class="myworld section" id="my-world" aria-labelledby="myworld-title">
+    <div class="mw-card">
+      <div class="mw-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></div>
+      <div class="mw-txt">
+        <p class="mw-kicker">MY WORLD</p>
+        <h2 id="myworld-title">Your own little learning space.</h2>
+        <p class="mw-sub">Pick today's mission, collect stars and follow your own path.</p>
+      </div>
+      <a class="btn btn-gold mw-btn" href="/talk/my-world/">★ Open My World</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <nav class="foot-links" aria-label="Book shop, pass, parents and page navigation">
+    <a href="/#books">Book Shop</a>
+    <a href="/#math">Math Books</a>
+    <a href="/talk/pass/">World Pass</a>
+    <a href="/#parents">Parents</a>
+    <a href="/">Live Home</a>
+    <a href="#top">↑ Back to Top</a>
+  </nav>
+  <p class="foot-note">World Pass: Monthly $4.99 / Annual $39.99 Planned · Billing OFF — no payment is taken</p>
+  <p class="foot-fine">Design preview 1.0 · Free worlds open · No payment is taken · No ads · No accounts for kids.</p>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-top"/></svg><span>Top</span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
