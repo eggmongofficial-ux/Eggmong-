@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="초록 나뭇잎">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8F8FF"/><stop offset="1" stop-color="#FFF5DC"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7BDB8F"/><stop offset="1" stop-color="#2BB673"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="36" fill="url(#bg)"/>
+  <circle cx="330" cy="72" r="34" fill="#FFC93C" opacity=".75"/>
+  <circle cx="66" cy="330" r="26" fill="#FFFFFF" opacity=".7"/>
+  <g stroke="#1E293B" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M196 352 C 196 300 196 280 204 246" fill="none" stroke-width="13"/>
+    <path d="M204 262 C 118 250 78 170 92 84 C 176 82 268 136 280 226 C 284 262 252 286 204 262 Z" fill="url(#leaf)"/>
+    <path d="M200 258 C 196 198 176 142 128 106" fill="none" stroke-width="8" stroke="#1F8F58"/>
+    <path d="M198 244 C 168 236 140 238 118 252" fill="none" stroke-width="7" stroke="#1F8F58"/>
+    <path d="M199 206 C 228 190 252 188 272 200" fill="none" stroke-width="7" stroke="#1F8F58"/>
+    <path d="M198 168 C 176 156 156 142 142 124" fill="none" stroke-width="7" stroke="#1F8F58"/>
+  </g>
+  <circle cx="236" cy="140" r="12" fill="#FFFFFF" opacity=".55"/>
+  <text x="200" y="384" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="#1E293B">🍃 LOOK CLOSELY</text>
+</svg>

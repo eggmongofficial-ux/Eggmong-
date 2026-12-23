@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>EGGMONG AI LIFE COACH · 생활습관 6종 (Internal Test Prototype)</title>
+<meta name="description" content="EGGMONG AI LIFE COACH internal test prototype — 6 script-based habit plays with the official EGGMONG friends. Noindex, not for public release (EMO-GATE-01).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<link rel="icon" type="image/png" href="../assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="gateBadge" class="gate-badge" role="note" aria-label="Internal test status">
+  INTERNAL TEST ONLY · BLOCKED_PENDING_EXPERT_REVIEW (EMO-GATE-01) · Script-based (NOT Medical Advice / NOT Generative AI)
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Back to Wave 1B launcher">
+    <img class="brand-logo" src="../assets/chars/char-eggmong.jpg" alt="" width="44" height="44">
+    <span class="brand-text">
+      <span class="brand-name">EGGMONG</span>
+      <span class="brand-sub">AI LIFE COACH</span>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true" title="효과음 켜기 / 끄기">🔊 소리 켜짐</button>
+    <label class="vol-wrap" for="volRange">
+      <span class="vol-ico" aria-hidden="true">🔈</span>
+      <input id="volRange" type="range" min="0" max="100" value="70" step="5" aria-label="효과음 볼륨">
+    </label>
+    <button id="homeBtn" class="chip-btn" type="button" title="습관 목록으로">🏠 목록</button>
+  </div>
+</header>
+
+<main id="app" class="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">6 LITTLE HABIT PLAYS WITH THE EGGMONG FRIENDS</p>
+        <h1 class="hero-title">오늘의 <span class="hl">작은 습관</span> 한 가지</h1>
+        <p class="hero-desc">에그몽 친구와 이야기하고, 직접 눌러 보고, 오늘의 작은 약속을 하나 골라 봐요. 잘하고 못하고는 없어요. 어떤 선택도 괜찮아요.</p>
+        <div class="hero-chips">
+          <span class="hero-chip">🧩 스크립트 기반</span>
+          <span class="hero-chip">📴 서버 전송 0</span>
+          <span class="hero-chip">💾 이 기기 안에만 기록</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="splash s1"></span><span class="splash s2"></span><span class="splash s3"></span>
+        <img src="../assets/chars/char-eggmong.jpg" alt="" width="480" height="526">
+      </div>
+    </div>
+
+    <div class="home-tools">
+      <span id="todayNote" class="today-note">오늘의 실천 기록을 불러오는 중…</span>
+      <button id="resetBtn" class="reset-btn" type="button">🧹 내 기록 지우기</button>
+    </div>
+
+    <div id="habitGrid" class="habit-grid" role="group" aria-label="생활습관 6종"></div>
+
+    <section class="disclaimer" aria-label="안내">
+      <h2>안내 · Note</h2>
+      <p>이 화면은 <strong>의학적 진단·치료가 아닙니다</strong>. 아이 건강이 걱정될 때는 보호자가 소아과·소아치과·영양·소아 체육 전문가와 상담해 주세요.</p>
+      <p>모든 문장은 미리 준비된 <strong>스크립트</strong>이며 생성형 AI가 아닙니다. 기록은 이 기기 브라우저 안에 <strong>오늘 완료한 횟수만</strong> 저장되고 서버로 보내지 않습니다.</p>
+      <p>전문가 검수 전에는 공개하지 않습니다. <strong>EMO-GATE-01 · BLOCKED_PENDING_EXPERT_REVIEW</strong></p>
+    </section>
+  </section>
+
+  <!-- ============ HABIT PLAY ============ -->
+  <section id="screen-habit" class="screen" hidden>
+    <div class="habit-top">
+      <button id="backToListBtn" class="chip-btn" type="button">← 습관 목록</button>
+      <ol id="stepTrail" class="step-trail" aria-label="진행 단계">
+        <li data-step="0">이야기</li>
+        <li data-step="1">놀이</li>
+        <li data-step="2">내 선택</li>
+        <li data-step="3">오늘 미션</li>
+      </ol>
+    </div>
+    <div id="habitStage" class="habit-stage" aria-live="polite"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>EGGMONG AI LIFE COACH · Wave 1B internal test prototype · noindex · no external requests</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

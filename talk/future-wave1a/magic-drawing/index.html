@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>MAGIC DRAWING · 그림이 살아 움직여요 | EGGMONG FUTURE Wave 1A</title>
+<meta name="description" content="EGGMONG MAGIC DRAWING — on-device Canvas 2D puppet prototype. Choose a picture, pick a part and motion, and watch it move. No generative AI, photos stay on this device. Private preview (noindex).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<link rel="icon" type="image/png" href="../assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="back-link" href="../index.html" aria-label="런처로 돌아가기">← 런처</a>
+      <span class="brand">EGGMONG</span>
+      <span class="brand-sub">MAGIC DRAWING</span>
+    </div>
+    <div class="top-actions">
+      <span class="proto-pill">내부 비공개 시제품 · noindex</span>
+      <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true" aria-label="효과음 켜기/끄기">🔊 소리 켜짐</button>
+    </div>
+  </header>
+
+  <div class="badge-honest" role="note" data-testid="honest-badge">
+    <span class="dot" aria-hidden="true"></span>
+    <span>On-device 2D Puppet Prototype · No Generative AI · Photos stay on this device</span>
+  </div>
+
+  <section class="hero">
+    <h1>MAGIC <span class="hl">DRAWING</span></h1>
+    <p class="hero-kicker">그림을 고르고 → 움직일 부위를 누르면 → 캔버스 위에서 진짜로 움직여요! · <span class="ko">아이 손끝으로 만드는 2D 인형극</span></p>
+  </section>
+
+  <div class="buddy-row hero-buddy">
+    <div class="buddy-avatar"><img id="buddyImg" src="../assets/chars/char-eggmong.jpg" alt="에그몽" width="480" height="526"></div>
+    <div class="bubble" id="cheerText" role="status" aria-live="polite">안녕! 나는 에그몽이야. 어떤 그림을 움직여 볼까? 🪄</div>
+  </div>
+
+  <main>
+    <!-- STEP 1 : PICTURE -->
+    <h2 class="step-title"><span class="step-num" aria-hidden="true">1</span> 그림 고르기 <span class="step-ko">Choose a picture</span></h2>
+    <div class="puppet-grid" id="puppetGrid" role="group" aria-label="그림 고르기">
+      <button class="puppet-card" type="button" data-puppet="rocket" aria-pressed="false">
+        <canvas class="thumb" data-thumb="rocket" width="240" height="240" aria-hidden="true"></canvas>
+        <span class="pc-name">로켓</span><span class="pc-en">Rocket</span>
+      </button>
+      <button class="puppet-card" type="button" data-puppet="dino" aria-pressed="false">
+        <canvas class="thumb" data-thumb="dino" width="240" height="240" aria-hidden="true"></canvas>
+        <span class="pc-name">공룡</span><span class="pc-en">Dinosaur</span>
+      </button>
+      <button class="puppet-card" type="button" data-puppet="car" aria-pressed="false">
+        <canvas class="thumb" data-thumb="car" width="240" height="240" aria-hidden="true"></canvas>
+        <span class="pc-name">자동차</span><span class="pc-en">Car</span>
+      </button>
+      <button class="puppet-card" type="button" data-puppet="cat" aria-pressed="false">
+        <canvas class="thumb" data-thumb="cat" width="240" height="240" aria-hidden="true"></canvas>
+        <span class="pc-name">고양이</span><span class="pc-en">Cat</span>
+      </button>
+      <button class="puppet-card card-draw" type="button" data-puppet="draw" aria-pressed="false">
+        <span class="thumb-emoji" aria-hidden="true">🖍️</span>
+        <span class="pc-name">직접 그리기</span><span class="pc-en">Free Draw</span>
+      </button>
+      <button class="puppet-card card-photo" type="button" data-puppet="photo" aria-pressed="false">
+        <span class="thumb-emoji" aria-hidden="true">🖼️</span>
+        <span class="pc-name">내 사진 불러오기</span><span class="pc-en">Local Photo</span>
+      </button>
+    </div>
+    <input id="photoInput" type="file" accept="image/*" hidden>
+    <div class="photo-note" id="photoNote">
+      <span>🔒 보호자 안내: 고른 사진은 <b>이 기기 브라우저 메모리에서만</b> 쓰이고 어디에도 업로드·저장되지 않아요. 파일 이름·위치 정보(EXIF)는 읽지 않아요.</span>
+      <button id="photoRemoveBtn" class="chip-btn danger-chip" type="button" hidden>🗑️ 사진 지우기</button>
+    </div>
+
+    <!-- STAGE -->
+    <section class="stage-card card" aria-label="무대">
+      <div class="stage-head">
+        <div class="stage-title"><span id="stageEmoji" aria-hidden="true">🚀</span> <span id="stageName">로켓</span> <span class="stage-sub" id="stageMotionName">가만히 있어요</span></div>
+        <div class="stage-tools">
+          <button id="editDrawBtn" class="chip-btn" type="button" hidden>✏️ 다시 그리기</button>
+          <button id="playBtn" class="chip-btn" type="button" aria-pressed="true">⏸ 일시정지</button>
+          <button id="resetBtn" class="chip-btn" type="button">↺ 초기화</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage" width="900" height="900" aria-label="움직이는 그림 무대"></canvas>
+        <div class="stage-hint" id="stageHint">그림 속 부위를 누르면 움직여요!</div>
+      </div>
+
+      <div class="draw-board" id="drawBoardWrap" hidden>
+        <div class="draw-head">
+          <span class="draw-title">🖍️ 여기에 직접 그려 보세요!</span>
+          <div class="draw-tools">
+            <button id="drawUndoBtn" class="chip-btn" type="button">↶ 지우기</button>
+            <button id="drawClearBtn" class="chip-btn" type="button">🧽 전체 지우기</button>
+          </div>
+        </div>
+        <div class="draw-canvas-wrap"><canvas id="drawCanvas" width="900" height="900" aria-label="직접 그리는 캔버스"></canvas></div>
+        <div class="draw-palette" id="drawPalette" role="group" aria-label="색 고르기">
+          <button class="color-dot selected" type="button" data-color="#1E293B" style="--c:#1E293B" aria-label="검정"></button>
+          <button class="color-dot" type="button" data-color="#E5484D" style="--c:#E5484D" aria-label="빨강"></button>
+          <button class="color-dot" type="button" data-color="#FF8A00" style="--c:#FF8A00" aria-label="주황"></button>
+          <button class="color-dot" type="button" data-color="#FFC93C" style="--c:#FFC93C" aria-label="노랑"></button>
+          <button class="color-dot" type="button" data-color="#2BB673" style="--c:#2BB673" aria-label="초록"></button>
+          <button class="color-dot" type="button" data-color="#4A90E2" style="--c:#4A90E2" aria-label="파랑"></button>
+          <button class="color-dot" type="button" data-color="#8B5CF6" style="--c:#8B5CF6" aria-label="보라"></button>
+          <button class="color-dot" type="button" data-color="#F0508C" style="--c:#F0508C" aria-label="분홍"></button>
+        </div>
+        <div class="draw-size-row" id="drawSizeRow" role="group" aria-label="붓 굵기">
+          <button class="size-btn" type="button" data-size="10">가는 붓</button>
+          <button class="size-btn selected" type="button" data-size="22">보통 붓</button>
+          <button class="size-btn" type="button" data-size="42">굵은 붓</button>
+        </div>
+        <button id="drawDoneBtn" class="big-btn primary draw-done" type="button">✨ 이 그림 움직이기!</button>
+      </div>
+
+      <div class="control-bar">
+        <label class="ctrl speed-ctrl" for="speedRange">
+          <span class="ctrl-label">⏩ 속도 <b id="speedVal">1.0×</b></span>
+          <input id="speedRange" type="range" min="0.5" max="2" step="0.1" value="1">
+        </label>
+        <label class="ctrl vol-ctrl" for="volRange">
+          <span class="ctrl-label">🔉 효과음 볼륨 <b id="volVal">60%</b></span>
+          <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.6">
+        </label>
+        <button id="langBtn" class="big-btn sky lang-btn" type="button" aria-label="칭찬 언어 바꾸기">🌐 칭찬 언어: <span id="langLabel">한국어</span></button>
+        <button id="speakBtn" class="big-btn mint speak-btn" type="button">🔊 격려 읽어 주기</button>
+      </div>
+      <p class="speech-note" id="speechNote" hidden></p>
+    </section>
+
+    <!-- STEP 2 : PART + MOTION -->
+    <h2 class="step-title"><span class="step-num step-num-2" aria-hidden="true">2</span> 움직일 부위 고르기 <span class="step-ko">Tap a big button — part &amp; motion</span></h2>
+    <div class="motion-grid" id="motionGrid" role="group" aria-label="움직일 부위와 모드"></div>
+
+    <!-- STEP 3 : EFFECT / STICKER -->
+    <h2 class="step-title"><span class="step-num step-num-3" aria-hidden="true">3</span> 이펙트 스티커 <span class="step-ko">Stars · Clouds · Fire · Notes</span></h2>
+    <div class="effect-grid" id="effectGrid" role="group" aria-label="이펙트 스티커">
+      <button class="big-btn effect-btn selected" type="button" data-effect="none" aria-pressed="true">🚫 없음</button>
+      <button class="big-btn effect-btn" type="button" data-effect="stars" aria-pressed="false">⭐ 별</button>
+      <button class="big-btn effect-btn" type="button" data-effect="clouds" aria-pressed="false">☁️ 구름</button>
+      <button class="big-btn effect-btn" type="button" data-effect="fire" aria-pressed="false">🔥 불꽃</button>
+      <button class="big-btn effect-btn" type="button" data-effect="notes" aria-pressed="false">🎵 음표</button>
+    </div>
+
+    <p class="foot-note">
+      정직 표기 — 이 화면은 기기 안에서 도는 <b>Canvas 2D 퍼펫(스크립트·규칙 기반)</b> 시제품이에요. 사진을 다시 그려 주는 생성형 AI가 아니고, 사진을 외부로 보내지 않아요(업로드 0·저장 0·메모리 미리보기만).
+      공식 에그몽 캐릭터 9종 이미지는 기존 <code>eggmong-art-studio</code> 자산을 그대로 복사해 사용했어요.
+    </p>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

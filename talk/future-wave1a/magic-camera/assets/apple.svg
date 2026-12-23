@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="빨간 사과">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8F8FF"/><stop offset="1" stop-color="#FFF5DC"/>
+    </linearGradient>
+    <radialGradient id="apple" cx=".38" cy=".32" r=".8">
+      <stop offset="0" stop-color="#FF8E7E"/><stop offset="1" stop-color="#E23B3B"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="36" fill="url(#bg3)"/>
+  <circle cx="326" cy="78" r="30" fill="#FFC93C" opacity=".7"/>
+  <ellipse cx="200" cy="338" rx="118" ry="16" fill="#1E293B" opacity=".1"/>
+  <g stroke="#1E293B" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M202 112 C 200 84 206 66 218 52" fill="none" stroke-width="13" stroke="#8A5A2B"/>
+    <path d="M216 88 C 246 56 292 62 306 84 C 282 112 240 116 216 88 Z" fill="#57C785" stroke-width="9"/>
+    <path d="M116 178 C 120 124 156 98 200 100 C 212 116 188 122 200 100 C 244 98 282 124 286 178 C 292 248 252 310 200 312 C 148 310 110 248 116 178 Z" fill="url(#apple)"/>
+    <path d="M144 178 C 148 152 164 136 184 128" fill="none" stroke="#FFFFFF" stroke-width="10" opacity=".7"/>
+  </g>
+  <text x="200" y="374" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="#1E293B">🍎 APPLE</text>
+</svg>

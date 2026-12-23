@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>EGGMONG FUTURE · Wave 1A 비공개 시제품 런처</title>
+<meta name="description" content="EGGMONG Future Education 2040 — Wave 1A internal prototype launcher (MAGIC DRAWING, MAGIC CAMERA). Private, noindex, on-device only.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<link rel="icon" type="image/png" href="assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  .hero { text-align: center; padding: 10px 4px 2px; }
+  .hero h1 { font-size: clamp(30px, 7vw, 52px); line-height: 1.05; }
+  .hero .hl { color: var(--pink); }
+  .hero p { margin: 8px 0 0; color: var(--ink-soft); font-weight: 700; font-size: 14px; }
+  .hero .splash-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; font-size: 22px; }
+  .launch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  @media (max-width: 760px) { .launch-grid { grid-template-columns: minmax(0, 1fr); } }
+  .launch-card {
+    display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink);
+    background: #fff; border: 3px solid var(--ink); border-radius: 26px; padding: 18px;
+    box-shadow: 0 6px 0 var(--ink); transition: transform .1s ease;
+  }
+  .launch-card:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
+  .launch-card .lc-top { display: flex; align-items: center; gap: 12px; }
+  .launch-card .lc-ico {
+    width: 76px; height: 76px; flex: none; border-radius: 22px; border: 3px solid var(--ink);
+    display: flex; align-items: center; justify-content: center; font-size: 38px; box-shadow: 0 3px 0 var(--ink);
+  }
+  .lc-gold { background: var(--gold); }
+  .lc-mint { background: var(--mint); }
+  .launch-card h2 { font-size: 26px; line-height: 1.05; }
+  .launch-card .lc-sub { font-family: var(--body); font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-top: 2px; }
+  .launch-card p { margin: 0; font-size: 14.5px; font-weight: 600; color: #334155; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .tag { font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 2px solid var(--ink); background: #FFF9EC; }
+  .tag.warn { background: #FFE4E4; }
+  .tag.ok { background: #DCFCE7; }
+  .lc-go { margin-top: auto; font-family: var(--display); font-size: 19px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; }
+  .lc-go span.arrow { font-family: var(--body); font-weight: 900; }
+  .launch-card.draw .lc-go { color: #A35A00; }
+  .launch-card.cam .lc-go { color: #0E7C72; }
+
+  .roadmap { margin-top: 22px; }
+  .roadmap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .roadmap-grid { grid-template-columns: minmax(0, 1fr); } }
+  .rm {
+    border: 3px solid var(--ink); border-radius: 20px; padding: 12px 14px; background: #fff; box-shadow: 0 4px 0 var(--ink);
+  }
+  .rm.now { background: #FFF3D6; }
+  .rm .rm-k { font-size: 11.5px; font-weight: 900; letter-spacing: .06em; color: var(--ink-soft); }
+  .rm .rm-t { font-family: var(--display); font-size: 18px; margin: 2px 0; }
+  .rm .rm-d { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+  .rm .rm-s { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; border: 2px solid var(--ink); }
+  .rm.now .rm-s { background: var(--green); color: #fff; }
+  .rm.next .rm-s { background: var(--gold); }
+  .rm.later .rm-s { background: #E2E8F0; }
+  .notice {
+    margin-top: 16px; background: #1E293B; color: #FFF6DC; border-radius: 18px; padding: 14px 16px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.6;
+  }
+  .notice b { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand">EGGMONG</span>
+      <span class="brand-sub">FUTURE · WAVE 1A</span>
+    </div>
+    <div class="top-actions">
+      <span class="proto-pill">내부 비공개 시제품 · noindex</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="splash-row" aria-hidden="true">🥚✨🎨📷🌟</div>
+    <h1>EGGMONG <span class="hl">FUTURE</span> LAB</h1>
+    <p>아이가 직접 보고 · 말하고 · 움직이며 배우는 온디바이스 놀이 연구소 · Wave 1A</p>
+  </section>
+
+  <div class="badge-honest" role="note">
+    <span class="dot"></span>
+    <span>Internal prototype · On-device only · No Generative AI · No external API · No uploads · noindex/nofollow</span>
+  </div>
+
+  <main>
+    <div class="launch-grid">
+      <a class="launch-card draw" href="magic-drawing/index.html" data-testid="launch-drawing">
+        <div class="lc-top">
+          <div class="lc-ico lc-gold" aria-hidden="true">🪄</div>
+          <div>
+            <h2>MAGIC DRAWING</h2>
+            <div class="lc-sub">그림이 살아 움직여요 · 2D 퍼펫 놀이</div>
+          </div>
+        </div>
+        <p>로켓·공룡·자동차·고양이 샘플 그림을 고르고, 움직일 부위와 모드를 눌러 캔버스 위에서 실제로 움직여요. 직접 그리기와 기기 안 사진 불러오기도 있어요.</p>
+        <div class="tag-row">
+          <span class="tag ok">Canvas 2D 실제 작동</span>
+          <span class="tag">Web Audio 효과음</span>
+          <span class="tag">영어·한국어 칭찬 음성</span>
+          <span class="tag">사진 업로드 0</span>
+        </div>
+        <div class="lc-go">놀이 시작 <span class="arrow">→</span></div>
+      </a>
+
+      <a class="launch-card cam" href="magic-camera/index.html" data-testid="launch-camera">
+        <div class="lc-top">
+          <div class="lc-ico lc-mint" aria-hidden="true">🔍</div>
+          <div>
+            <h2>MAGIC CAMERA</h2>
+            <div class="lc-sub">호기심 관찰 탐구 · 6단계 질문 놀이</div>
+          </div>
+        </div>
+        <p>나뭇잎·장난감 자동차·사과·구름 관찰 카드로 Observe → Guess → Explain → Quiz → Imagine → Share 6단계를 아이 연령에 맞춰 탐구해요.</p>
+        <div class="tag-row">
+          <span class="tag ok">6단계 대화형 흐름</span>
+          <span class="tag">4연령 난이도</span>
+          <span class="tag warn">스크립트 기반 · 생성형 AI 아님</span>
+          <span class="tag">사진 업로드 0</span>
+        </div>
+        <div class="lc-go">관찰 시작 <span class="arrow">→</span></div>
+      </a>
+    </div>
+
+    <section class="roadmap" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title" class="step-title"><span class="step-num">🗺️</span> 우선순위 일정 <span class="step-ko">Wave 로드맵</span></h2>
+      <div class="roadmap-grid">
+        <div class="rm now">
+          <div class="rm-k">WAVE 1A · NOW</div>
+          <div class="rm-t">MAGIC DRAWING + MAGIC CAMERA</div>
+          <div class="rm-d">비공개 웹 시제품 · 실제 작동 · 모바일/데스크톱 자동 QA 완료</div>
+          <span class="rm-s">이번 단계 완료</span>
+        </div>
+        <div class="rm next">
+          <div class="rm-k">WAVE 1B · NEXT</div>
+          <div class="rm-t">AI LIFE COACH + AI HOMEWORK</div>
+          <div class="rm-d">생활습관 6종(내부 테스트 전용 · EMO-GATE-01) · 숙제 7단계 힌트·조작형 시각화</div>
+          <span class="rm-s">다음 진행</span>
+        </div>
+        <div class="rm later">
+          <div class="rm-k">WAVE 2 · LATER</div>
+          <div class="rm-t">AR WORLD (2D) + English / Math TUTOR</div>
+          <div class="rm-d">2D 체험과 실제 AR을 구분 표기 · Tutor 대본 상호작용 화면 연결</div>
+          <span class="rm-s">예정</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <b>정직 표기 안내</b> — 이 폴더의 시제품은 실제 생성형 AI가 아니라 기기 안에서 도는 <b>Canvas 2D / Web Audio / speechSynthesis / 스크립트 기반</b> 놀이입니다.
+      외부 이미지·사진·음성 업로드와 외부 API 호출은 0건이며, 사진은 브라우저 메모리에서만 미리보기로 쓰이고 저장되지 않습니다.
+      실제 사물 자동 인식, 생성형 AI, 실제 AR은 별도 검토·승인 전에는 구현하지 않았습니다.
+    </div>
+  </main>
+
+  <p class="foot-note">EGGMONG Future Education 2040 · Wave 1A internal prototype launcher · 2026-12-22 · 기존 eggmong-art-studio 자산은 읽기만 하고 복사해 재사용했습니다 (원본 무수정).</p>
+</div>
+</body>
+</html>

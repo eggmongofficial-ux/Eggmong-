@@ -1,0 +1,101 @@
+/* MAGIC DRAWING — page styles (tokens live in ../assets/tokens.css) */
+.hero { text-align: center; padding: 4px 4px 8px; }
+.hero h1 { font-size: clamp(34px, 8vw, 58px); line-height: 1; }
+.hero .hl { color: var(--pink); }
+.hero-kicker { margin: 8px 0 0; color: var(--ink-soft); font-weight: 800; font-size: 14px; }
+.hero-kicker .ko { font-weight: 700; }
+
+.hero-buddy { margin: 12px 0 4px; }
+
+.puppet-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+}
+@media (max-width: 900px) { .puppet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.puppet-card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 6px 10px; min-height: 120px;
+  background: #fff; border: 3px solid var(--ink); border-radius: 20px;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform .08s ease, background .12s ease;
+}
+.puppet-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.puppet-card[aria-pressed="true"] { background: #FFF3C9; box-shadow: 0 4px 0 var(--ink), inset 0 0 0 3px var(--gold); }
+.puppet-card .thumb { width: 100%; max-width: 112px; aspect-ratio: 1 / 1; border-radius: 14px; background: #FFF8E6; border: 2px solid var(--line); }
+.puppet-card .thumb-emoji {
+  width: 100%; max-width: 112px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+  font-size: 52px; border-radius: 14px; border: 2px solid var(--line);
+}
+.card-draw .thumb-emoji { background: #FFE7C2; }
+.card-photo .thumb-emoji { background: #D8F6F1; }
+.pc-name { font-family: var(--display); font-size: 15px; line-height: 1.15; margin-top: 3px; }
+.pc-en { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+
+.photo-note {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin: 10px 0 0; padding: 9px 12px; border-radius: 14px;
+  background: #EAF8FF; border: 2px dashed #7CC7E8; font-size: 12.5px; font-weight: 700; color: #1E3A5F;
+}
+.danger-chip { border-color: var(--danger); color: var(--danger); box-shadow: 0 3px 0 var(--danger); min-height: 44px; }
+
+.stage-card { margin-top: 14px; padding: 12px; }
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.stage-title { font-family: var(--display); font-size: 20px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.stage-sub { font-family: var(--body); font-size: 12.5px; font-weight: 800; color: var(--ink-soft); background: #F1F5F9; border-radius: 999px; padding: 4px 10px; }
+.stage-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.stage-wrap { position: relative; width: 100%; border-radius: 20px; overflow: hidden; border: 3px solid var(--ink); background: #FFF8E6; }
+#stage { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: manipulation; }
+.stage-hint {
+  position: absolute; left: 10px; bottom: 10px; max-width: 70%;
+  background: rgba(30, 41, 59, .82); color: #FFF6DC; font-size: 12px; font-weight: 800;
+  padding: 6px 10px; border-radius: 999px; pointer-events: none;
+}
+.stage-wrap.photo-mode .stage-hint { background: rgba(14, 124, 114, .9); }
+
+.draw-board { border-radius: 20px; border: 3px solid var(--ink); padding: 10px; background: #FFFDF7; }
+.draw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.draw-title { font-family: var(--display); font-size: 18px; }
+.draw-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.draw-canvas-wrap { width: 100%; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: #fff; }
+#drawCanvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: none; cursor: crosshair; }
+.draw-palette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; justify-content: center; }
+.color-dot {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--c);
+  border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+}
+.color-dot.selected { outline: 4px solid var(--gold); outline-offset: 2px; transform: scale(1.06); }
+.draw-size-row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.size-btn {
+  min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--ink);
+  background: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 var(--ink);
+}
+.size-btn.selected { background: var(--gold); }
+.draw-done { width: 100%; margin-top: 10px; }
+
+.control-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px;
+}
+.ctrl { display: flex; flex-direction: column; gap: 2px; min-width: 150px; flex: 1 1 150px; }
+.ctrl-label { font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+.ctrl-label b { color: var(--ink); }
+input[type="range"] { width: 100%; accent-color: var(--gold-deep); height: 32px; }
+.lang-btn, .speak-btn { min-height: 52px; font-size: 15px; padding: 8px 14px; }
+.speech-note { margin: 8px 2px 0; font-size: 12.5px; font-weight: 800; color: #92400E; background: #FEF3C7; border-radius: 12px; padding: 8px 10px; }
+
+.motion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .motion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.motion-btn {
+  flex-direction: column; gap: 2px; min-height: 72px; padding: 10px 8px;
+  font-size: 17px; line-height: 1.15;
+}
+.motion-btn .mb-en { font-family: var(--body); font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }
+.motion-btn .mb-ico { font-size: 24px; line-height: 1; }
+.motion-btn small { font-family: var(--body); font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }
+.motion-btn.selected { background: var(--gold); }
+
+.effect-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .effect-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.effect-btn { min-height: 60px; font-size: 16px; padding: 8px 6px; }
+.effect-btn[aria-pressed="true"] { background: var(--mint); }
+
+.foot-note code { background: #F1F5F9; border-radius: 6px; padding: 1px 5px; font-size: 11.5px; }

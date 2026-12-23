@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>MAGIC CAMERA · 호기심 관찰 탐구 | EGGMONG FUTURE Wave 1A</title>
+<meta name="description" content="EGGMONG MAGIC CAMERA — guided observation prototype. 4 sample observation cards, 4 age bands, 6-step Observe→Guess→Explain→Quiz→Imagine→Share inquiry. Script-based, NOT generative AI. No photos uploaded. Private preview (noindex).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<link rel="icon" type="image/png" href="../assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="back-link" href="../index.html" aria-label="런처로 돌아가기">← 런처</a>
+      <span class="brand">EGGMONG</span>
+      <span class="brand-sub mint">MAGIC CAMERA</span>
+    </div>
+    <div class="top-actions">
+      <span class="proto-pill">내부 비공개 시제품 · noindex</span>
+      <span class="chip-btn star-chip" title="모은 별">⭐ <b id="starCount">0</b></span>
+      <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true" aria-label="효과음 켜기/끄기">🔊 소리 켜짐</button>
+    </div>
+  </header>
+
+  <div class="badge-honest" role="note" data-testid="honest-badge">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Guided Observation Prototype (Script-based, NOT Generative AI) · No photos uploaded</span>
+  </div>
+
+  <section class="hero">
+    <h1>MAGIC <span class="hl">CAMERA</span></h1>
+    <p class="hero-kicker">보고 → 생각하고 → 말하고 → 확인해요! · <span class="ko">6단계 질문형 호기심 탐구 (정답은 아이 생각 뒤에!)</span></p>
+  </section>
+
+  <main>
+    <!-- STEP 1 : AGE -->
+    <h2 class="step-title"><span class="step-num mint" aria-hidden="true">1</span> 아이 연령 고르기 <span class="step-ko">Choose one age band — questions &amp; words change</span></h2>
+    <div id="bandRow" class="band-grid" role="radiogroup" aria-label="연령 선택"></div>
+
+    <!-- STEP 2 : OBJECT -->
+    <h2 class="step-title"><span class="step-num" aria-hidden="true">2</span> 관찰할 것 고르기 <span class="step-ko">Tap an observation card — instant start</span></h2>
+    <div id="objectGrid" class="object-grid" role="group" aria-label="샘플 관찰 카드"></div>
+
+    <!-- OPTIONAL ON-DEVICE CAMERA -->
+    <div class="camera-area card">
+      <div class="cam-head">
+        <button id="openCameraBtn" class="big-btn mint cam-open" type="button">📷 기기 카메라 열기 <small>(선택)</small></button>
+        <p class="cam-privacy">🔒 사진은 이 기기 안에서만 보여요. 업로드 0 · 저장 0 · 메모리 미리보기만 — 아래 <b>사진 지우기</b>로 바로 지울 수 있어요. 사람 얼굴·이름표·집 주소는 찍지 않아요.</p>
+      </div>
+      <p id="cameraMsg" class="camera-msg" role="status" hidden></p>
+      <div id="cameraLive" class="camera-live" hidden>
+        <video id="camVideo" playsinline muted autoplay></video>
+        <div class="cam-btns">
+          <button id="shutterBtn" class="big-btn primary" type="button">📸 촬영하기</button>
+          <button id="closeCamBtn" class="big-btn" type="button">✖ 카메라 닫기</button>
+        </div>
+      </div>
+      <div id="photoBox" class="photo-box" hidden>
+        <img id="photoPreview" alt="기기에서 찍은 사진 미리보기">
+        <div class="photo-meta">
+          <span>📷 찍은 사진 — 이 기기 메모리에만 있어요 · 업로드 0</span>
+          <button id="deletePhotoBtn" class="chip-btn danger-chip" type="button">🗑️ 사진 지우기</button>
+        </div>
+      </div>
+      <div id="kindPicker" class="kind-picker" hidden>
+        <p class="kind-title">사진 속에 무엇이 있나요? 하나를 골라 주세요! <small>(자동 인식이 아니라 아이가 고르는 거예요)</small></p>
+        <div id="kindGrid" class="kind-grid" role="group" aria-label="사진 속 사물 종류 고르기"></div>
+      </div>
+    </div>
+
+    <!-- FLOW -->
+    <section id="flowCard" class="flow-card card" hidden aria-label="6단계 관찰 탐구">
+      <div class="flow-head">
+        <div class="flow-thumb"><img id="flowImg" alt="관찰 대상 그림" width="400" height="400"></div>
+        <div class="flow-meta">
+          <div class="flow-title-row">
+            <span id="flowObjName" class="flow-obj">나뭇잎</span>
+            <span id="flowBandPill" class="band-pill">KIDS · 만 4–5세</span>
+          </div>
+          <div class="flow-start" id="flowStart">이 나뭇잎, 왜 초록색일까?</div>
+          <div class="buddy-row flow-buddy">
+            <div class="buddy-avatar small"><img id="buddyImg" src="../assets/chars/char-eggmong.jpg" alt="에그몽" width="480" height="526"></div>
+            <div class="bubble" id="cheerText" role="status" aria-live="polite">같이 관찰해 볼까? 🔍</div>
+          </div>
+        </div>
+      </div>
+
+      <ol id="stepTrail" class="step-trail" aria-label="6단계 진행"></ol>
+
+      <div id="rewardCard" class="reward-card" hidden>
+        <div class="reward-stars" aria-hidden="true">⭐⭐⭐</div>
+        <h3 id="rewardTitle">참 잘했어요!</h3>
+        <div class="reward-buddy"><img id="rewardBuddyImg" src="../assets/chars/char-eggmong.jpg" alt="에그몽" width="480" height="526"></div>
+        <div id="rewardSummary" class="reward-summary"></div>
+        <div class="reward-actions">
+          <button id="tryAnotherBtn" class="big-btn primary" type="button">🔁 Try another object</button>
+          <button id="againBtn" class="big-btn" type="button">↺ 이 사물 다시 관찰</button>
+        </div>
+      </div>
+
+      <div id="stepPanel">
+        <div class="step-kicker" id="stepKicker"></div>
+        <h3 class="question" id="questionText"></h3>
+        <div id="stepBody" class="step-body"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div class="read-row">
+          <button id="readBtn" class="chip-btn read-btn" type="button">🔊 읽어 주기</button>
+          <span class="read-note" id="speechNote" hidden></span>
+        </div>
+        <div class="flow-nav">
+          <button id="backBtn" class="big-btn" type="button">← 이전</button>
+          <button id="nextBtn" class="big-btn primary" type="button" disabled>다음 →</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot-note">
+      정직 표기 — 이 화면은 검수된 <b>스크립트·규칙 기반(L0) 관찰 놀이</b> 시제품이에요. 사진을 자동으로 인식하거나 설명을 생성하는 <b>생성형 AI가 아니며</b>, 외부 API 호출·사진 업로드·저장이 0건이에요.
+      각 단계 질문·설명은 <code>future_experience_scenarios.md</code>의 MAGIC CAMERA 6단계·4연령 대본을 화면용으로 다듬어 사용했어요. 실제 사물 자동 인식은 별도 검토·승인 전에는 구현하지 않았어요.
+    </p>
+  </main>
+</div>
+<div id="confettiLayer" aria-hidden="true"></div>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
