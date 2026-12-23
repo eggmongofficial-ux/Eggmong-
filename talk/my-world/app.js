@@ -1,17 +1,20 @@
 /* ============================================================
-   EGGMONG · My World — Phase 1 private preview engine
-   - Today's Mission (deterministic date-seeded: 5 English + 5 Math + 1 Creative)
+   EGGMONG · My World — Today's Mission v2 engine (free preview)
+   - Today's Mission: 30 days × 4 age bands × 11 slots (5 English + 5 Math + 1 Creative)
+     * Loads only ONE age-band JSON file at a time (data/todays_mission_v2_<band>.json)
+     * Every slot runs on slot.freeTrack.refId → free users can finish 100% of every day
+     * tier === "world_pass" is a suggestion label only (PASS Preview) — no locks, no paywalls
    - My Rewards (stars, 9 buddy badges, printable/downloadable SVG certificate)
-   - Smart Learning (spaced-repetition review queue 1 → 3 → 7 days + adaptive band)
+   - Smart Learning (spaced-repetition review queue 1 → 3 → 7 days + gentle Just-Right Level)
    - Parent Dashboard (local-only summary, weekly chart, reset)
    100% static · localStorage only · zero accounts · zero server calls
-   Question banks reused from /talk/abc-race/questions.json and
-   /talk/math-race/questions.json (same origin, read-only).
+   Question content reused read-only from /talk/abc-race/questions.json and
+   /talk/math-race/questions.json (same origin).
    ============================================================ */
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'eggmong.myworld.v1';
+  var STORAGE_KEY = 'eggmong.myworld.v2';
   var MAX_HISTORY = 600;
   var READY_FLAG = 'ready';
 
@@ -34,22 +37,16 @@
     { id: 'rocco', name: 'Rocco' }
   ];
 
-  var CREATIVE_IDEAS = [
-    'Draw a happy monster with three eyes!',
-    'Draw your favorite fruit with a silly face!',
-    'Draw a rocket flying to a candy planet!',
-    'Draw a rainbow over your dream house!',
-    'Draw a kind robot giving a flower!',
-    'Draw your favorite animal wearing a party hat!',
-    'Draw an underwater castle for a little fish!',
-    'Draw a big cookie with your favorite toppings!',
-    'Draw a smiling cloud and a sleepy sun!',
-    'Draw a garden with three different flowers!',
-    'Draw a dinosaur eating a giant ice cream!',
-    'Draw a treasure map with a star where the treasure is!'
-  ];
-
   var SWATCH_COLORS = ['#1E293B', '#FF6B6B', '#FFB800', '#2EC4B6', '#3F9BFF', '#B92D65'];
+
+  var CREATIVE_KIND = {
+    coloring: 'Coloring Page',
+    trace: 'Trace It',
+    magic_bg: 'Magic Background',
+    play: 'Fun Activity'
+  };
+
+  var DAYS_TOTAL = 30;
 
   var BADGES = [
     {
@@ -79,20 +76,12 @@
     {
       id: 'shumong', name: 'Shumong', title: 'English Ace',
       desc: 'Get all 5 English questions right in one daily mission.',
-      test: function () {
-        return anyMission(function (m) {
-          return m.en && m.en.qids && m.en.qids.length >= 5 && m.en.qids.every(function (id) { return m.en.answers[id] === true; });
-        });
-      }
+      test: function () { return anyDay(function (rec) { return dayAllRight(rec, 'en'); }); }
     },
     {
       id: 'jjamong', name: 'Jjamong', title: 'Math Ace',
       desc: 'Get all 5 Math questions right in one daily mission.',
-      test: function () {
-        return anyMission(function (m) {
-          return m.math && m.math.qids && m.math.qids.length >= 5 && m.math.qids.every(function (id) { return m.math.answers[id] === true; });
-        });
-      }
+      test: function () { return anyDay(function (rec) { return dayAllRight(rec, 'math'); }); }
     },
     {
       id: 'byeolsarang', name: 'Byeolsarang', title: 'Review Star',
@@ -102,9 +91,7 @@
     {
       id: 'tamong', name: 'Tamong', title: 'Creative Spark',
       desc: 'Finish a Creative Activity.',
-      test: function () {
-        return anyMission(function (m) { return m.creative && m.creative.done; });
-      }
+      test: function () { return anyDay(function (rec) { return !!(rec.creative && rec.creative.done); }); }
     },
     {
       id: 'rocco', name: 'Rocco', title: 'Band Explorer',
@@ -116,10 +103,13 @@
 
   var BANKS = { en: null, math: null };
   var banksLoaded = false;
+  var BAND_FILES = {};        // bandId -> parsed band JSON
+  var bandLoading = {};       // bandId -> Promise
+  var dayCache = {};          // bandId|Dxx -> resolved day
 
   var state = defaultState();
   var activeTab = 'mission';
-  var quiz = null;          // { mode, subject, bandId, dateKey, items, idx, phase, correct, starsEarned, answers, graduated, returnTab }
+  var quiz = null;            // { mode, subject, bandId, dayNum, items, idx, phase, correct, starsEarned, answers, graduated, returnTab }
   var flashTimer = null;
 
   var brushColor = SWATCH_COLORS[0];
@@ -151,6 +141,18 @@
   function bandOf(id) { return BANDS.find(function (b) { return b.id === id; }) || BANDS[1]; }
   function bandLabel(id) { return bandOf(id).full; }
   function buddyOf(id) { return BUDDIES.find(function (b) { return b.id === id; }) || BUDDIES[0]; }
+  function normPrompt(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function dayKeyFor(bandId, dayNum) { return bandId + '|D' + pad2(dayNum); }
+
+  function dayOfYear(d) {
+    var start = new Date(d.getFullYear(), 0, 0);
+    return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - start) / 86400000);
+  }
+  function autoDay() { return ((dayOfYear(new Date()) - 1) % DAYS_TOTAL) + 1; }
+  function currentDay() {
+    var d = Number(state.day);
+    return (d >= 1 && d <= DAYS_TOTAL) ? Math.floor(d) : autoDay();
+  }
 
   /* ---------------- state & storage ---------------- */
 
@@ -164,17 +166,18 @@
 
   function defaultState() {
     return {
-      v: 1,
+      v: 2,
       nickname: '',
       buddy: 'eggmong',
       band: 'kids_4_6',
+      day: null,          // null = automatic day from today's date
       stars: 0,
       streaks: { count: 0, best: 0, lastDate: null },
       stats: defaultStats(),
-      missions: {},   // dateKey -> bandId -> mission
-      review: {},     // key -> { key, subject, band, qid, due, interval, misses, addedAt }
-      history: [],    // { d, ts, s, b, q, ok, m }
-      badges: {},     // badgeId -> dateKey unlocked
+      days: {},           // "bandId|Dxx" -> { slots: { "1": {answered, ok, qid, subject} }, creative: {done, doneAt}, completed, completedAt }
+      review: {},         // key -> { key, subject, band, qid, due, interval, misses, addedAt }
+      history: [],        // { d, ts, s, b, q, ok, m }
+      badges: {},         // badgeId -> dateKey unlocked
       suggestionDismissedAt: 0
     };
   }
@@ -182,10 +185,13 @@
   function mergeState(saved) {
     var base = defaultState();
     if (!saved || typeof saved !== 'object') return base;
+    if (Number(saved.v) !== 2) return base;   // v1 data resets cleanly into v2
     var s = base;
     s.nickname = typeof saved.nickname === 'string' ? saved.nickname.slice(0, 16) : '';
     s.buddy = BUDDIES.some(function (b) { return b.id === saved.buddy; }) ? saved.buddy : 'eggmong';
     s.band = BANDS.some(function (b) { return b.id === saved.band; }) ? saved.band : 'kids_4_6';
+    var sd = Number(saved.day);
+    s.day = (sd >= 1 && sd <= DAYS_TOTAL) ? Math.floor(sd) : null;
     s.stars = Math.max(0, Number(saved.stars) || 0);
     if (saved.streaks && typeof saved.streaks === 'object') {
       s.streaks = {
@@ -202,7 +208,25 @@
         else s.stats[k] = Math.max(0, Number(saved.stats[k]) || 0);
       });
     }
-    s.missions = (saved.missions && typeof saved.missions === 'object') ? saved.missions : {};
+    if (saved.days && typeof saved.days === 'object') {
+      Object.keys(saved.days).forEach(function (k) {
+        var rec = saved.days[k];
+        if (!rec || typeof rec !== 'object') return;
+        var clean = {
+          slots: {}, creative: { done: !!(rec.creative && rec.creative.done), doneAt: rec.creative && rec.creative.doneAt ? Number(rec.creative.doneAt) : null },
+          completed: !!rec.completed, completedAt: rec.completedAt ? Number(rec.completedAt) : null
+        };
+        if (rec.slots && typeof rec.slots === 'object') {
+          Object.keys(rec.slots).forEach(function (sk) {
+            var a = rec.slots[sk];
+            if (a && typeof a === 'object' && a.answered) {
+              clean.slots[sk] = { answered: true, ok: !!a.ok, qid: typeof a.qid === 'string' ? a.qid : '', subject: a.subject === 'math' ? 'math' : 'en' };
+            }
+          });
+        }
+        s.days[k] = clean;
+      });
+    }
     s.review = (saved.review && typeof saved.review === 'object') ? saved.review : {};
     s.history = Array.isArray(saved.history) ? saved.history.filter(function (h) { return h && typeof h === 'object'; }) : [];
     s.badges = (saved.badges && typeof saved.badges === 'object') ? saved.badges : {};
@@ -224,16 +248,7 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private mode etc. */ }
   }
 
-  function pruneOldMissions() {
-    var keys = Object.keys(state.missions || {}).sort();
-    if (keys.length > 30) {
-      var fresh = {};
-      keys.slice(-30).forEach(function (k) { fresh[k] = state.missions[k]; });
-      state.missions = fresh;
-    }
-  }
-
-  /* ---------------- seeded picks (deterministic per date + band) ---------------- */
+  /* ---------------- hash & question banks ---------------- */
 
   function hashStr(str) {
     var h = 2166136261 >>> 0;
@@ -243,27 +258,6 @@
     }
     return h >>> 0;
   }
-
-  function mulberry32(a) {
-    return function () {
-      var t = a += 0x6D2B79F5;
-      t = Math.imul(t ^ t >>> 15, t | 1);
-      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-
-  function seededShuffle(arr, seed) {
-    var rnd = mulberry32(hashStr(seed));
-    var a = arr.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(rnd() * (i + 1));
-      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-    }
-    return a;
-  }
-
-  /* ---------------- question banks ---------------- */
 
   function bankList(subject, bandId) {
     var bank = BANKS[subject];
@@ -284,7 +278,22 @@
     });
   }
 
-  function loadBanks() {
+  function ensureBandFile(bandId) {
+    if (BAND_FILES[bandId]) return Promise.resolve(BAND_FILES[bandId]);
+    if (bandLoading[bandId]) return bandLoading[bandId];
+    bandLoading[bandId] = fetchJson('data/todays_mission_v2_' + bandId + '.json').then(function (bf) {
+      if (!bf || !Array.isArray(bf.days) || bf.days.length !== DAYS_TOTAL) throw new Error('Bad band file');
+      BAND_FILES[bandId] = bf;
+      delete bandLoading[bandId];
+      return bf;
+    }).catch(function (err) {
+      delete bandLoading[bandId];
+      throw err;
+    });
+    return bandLoading[bandId];
+  }
+
+  function loadAll() {
     banksLoaded = false;
     document.body.dataset[READY_FLAG] = 'loading';
     $('loadError').hidden = true;
@@ -297,12 +306,13 @@
       if (!en || !Array.isArray(en.levels) || !math || !Array.isArray(math.levels)) throw new Error('Bad question bank');
       BANKS.en = en; BANKS.math = math;
       banksLoaded = true;
+      return ensureBandFile(state.band);
+    }).then(function () {
       document.body.dataset[READY_FLAG] = '1';
-      getMission(dateKey(new Date()), state.band);
       save();
       renderAll();
       if (!quiz) showTab(activeTab, { updateHash: false });
-    }).catch(function (err) {
+    }).catch(function () {
       banksLoaded = false;
       document.body.dataset[READY_FLAG] = 'error';
       $('loadError').hidden = false;
@@ -311,53 +321,159 @@
     });
   }
 
-  /* ---------------- daily mission ---------------- */
+  /* ---------------- Today's Mission v2: resolve the 11 free-path slots ---------------- */
 
-  function getMission(dKey, bandId) {
-    if (!banksLoaded) return null;
-    if (!state.missions[dKey]) state.missions[dKey] = {};
-    if (!state.missions[dKey][bandId]) {
-      var enList = bankList('en', bandId);
-      var mathList = bankList('math', bandId);
-      if (enList.length < 5 || mathList.length < 5) return null;
-      var enIds = seededShuffle(enList, dKey + '|' + bandId + '|en').slice(0, 5).map(function (q) { return q.id; });
-      var mathIds = seededShuffle(mathList, dKey + '|' + bandId + '|math').slice(0, 5).map(function (q) { return q.id; });
-      var cIdx = hashStr(dKey + '|' + bandId + '|creative') % CREATIVE_IDEAS.length;
-      state.missions[dKey][bandId] = {
-        en: { qids: enIds, answers: {} },
-        math: { qids: mathIds, answers: {} },
-        creative: { idx: cIdx, done: false, doneAt: null },
-        completed: false,
-        completedAt: null
-      };
-      save();
-    }
-    return state.missions[dKey][bandId];
-  }
-
-  function missionCounts(m) {
-    var enDone = m.en.qids.filter(function (id) { return id in m.en.answers; });
-    var mathDone = m.math.qids.filter(function (id) { return id in m.math.answers; });
-    var enRight = enDone.filter(function (id) { return m.en.answers[id] === true; }).length;
-    var mathRight = mathDone.filter(function (id) { return m.math.answers[id] === true; }).length;
-    var cDone = m.creative.done ? 1 : 0;
+  function resolveCreative(slot) {
+    var ft = slot.freeTrack || slot;
+    var category = slot.category || '';
+    var inArtStudio = (category === 'coloring' || category === 'trace' || category === 'magic_bg');
     return {
-      enDone: enDone.length, enRight: enRight,
-      mathDone: mathDone.length, mathRight: mathRight,
-      creativeDone: !!m.creative.done,
-      doneCount: enDone.length + mathDone.length + cDone
+      slotNum: slot.slot,
+      slotId: slot.slotId,
+      refType: ft.refType || slot.refType,
+      refId: ft.refId || slot.refId,
+      category: category,
+      artTheme: slot.artTheme || '',
+      kindLabel: CREATIVE_KIND[category] || 'Creative Activity',
+      prompt: slot.refLabel || slot.refId || 'Creative Activity',
+      inArtStudio: inArtStudio,
+      tier: slot.tier
     };
   }
 
-  function checkMissionComplete(dKey, bandId) {
-    var m = getMission(dKey, bandId);
-    if (!m || m.completed) return 0;
-    var enDone = m.en.qids.every(function (id) { return id in m.en.answers; });
-    var mathDone = m.math.qids.every(function (id) { return id in m.math.answers; });
-    if (!(enDone && mathDone && m.creative.done)) return 0;
-    m.completed = true;
-    m.completedAt = Date.now();
+  /**
+   * Resolve one band-day from the band's JSON file:
+   *  - every slot uses its free-path ref (slot.freeTrack.refId)
+   *  - English: repo abc-race bank has no tNN-band-NN ids → deterministic same-band map
+   *  - Math: exact prompt match in the same-band math-race bank first, else deterministic same-band map
+   *  - Creative: art-studio page/theme id (all exist) or in-page Fun Activity
+   * Never mixes bands: every pool is looked up by the selected bandId.
+   */
+  function resolveDay(bandId, dayNum) {
+    var key = dayKeyFor(bandId, dayNum);
+    if (dayCache[key]) return dayCache[key];
+    var bf = BAND_FILES[bandId];
+    if (!bf || !banksLoaded) return null;
+    var dayObj = bf.days[dayNum - 1];
+    if (!dayObj) return null;
+    var enPool = bankList('en', bandId);
+    var mathPool = bankList('math', bandId);
+    if (enPool.length < 5 || mathPool.length < 5) return null;
+
+    var usedEn = {}, usedMath = {};
+    var out = {
+      day: dayObj, bandId: bandId, dayNum: dayNum,
+      en: [], math: [], creative: null,
+      passMath: 0, passTotal: 0
+    };
+
+    dayObj.slots.slice().sort(function (a, b) { return a.slot - b.slot; }).forEach(function (slot) {
+      var ft = slot.freeTrack || slot;      // free-path ref for every slot
+      if (slot.kind === 'english' || slot.kind === 'math') {
+        var subject = slot.kind === 'english' ? 'en' : 'math';
+        var pool = subject === 'en' ? enPool : mathPool;
+        var used = subject === 'en' ? usedEn : usedMath;
+        var rid = ft.refId || slot.refId;
+        var q = null, match = 'mapped';
+
+        var exact = pool.find(function (x) { return x.id === rid; }) || null;
+        if (exact) {
+          q = exact; match = 'exact_id';
+        } else if (subject === 'math') {
+          var lbl = normPrompt(ft.refLabel || slot.refLabel);
+          if (lbl) {
+            var cands = pool.filter(function (x) { return normPrompt(x.prompt) === lbl; });
+            q = cands.find(function (x) { return !used[x.id]; }) || null;
+            if (q) match = 'exact_prompt';
+          }
+        }
+        if (!q) {
+          var i = hashStr(rid + '|' + bandId) % pool.length;
+          var guard = 0;
+          while (used[pool[i].id] && guard < pool.length) { i = (i + 1) % pool.length; guard++; }
+          q = pool[i]; match = 'mapped';
+        }
+        used[q.id] = true;
+
+        var item = {
+          slotNum: slot.slot, slotId: slot.slotId, subject: subject, bandId: bandId,
+          q: q, match: match,
+          refId: slot.refId, freeRefId: rid,
+          tier: slot.tier, role: slot.role, minutes: slot.minutes,
+          themeNo: slot.themeNo || dayObj.themeNo, themeTitle: slot.themeTitle || dayObj.themeTitle || '',
+          game: slot.game || dayObj.game || '',
+          bookNo: slot.book || dayObj.bookNo, bookTitle: slot.bookTitle || dayObj.bookTitle || '',
+          unit: slot.unit || '', skill: slot.skill || '',
+          refLabel: slot.refLabel || '',
+          spaced: slot.spacedReview || null
+        };
+        out[subject].push(item);
+        if (slot.tier === 'world_pass') {
+          out.passTotal++;
+          if (subject === 'math') out.passMath++;
+        }
+      } else if (slot.kind === 'creative') {
+        out.creative = resolveCreative(slot);
+        if (slot.tier === 'world_pass') out.passTotal++;
+      }
+    });
+
+    out.en.sort(function (a, b) { return a.slotNum - b.slotNum; });
+    out.math.sort(function (a, b) { return a.slotNum - b.slotNum; });
+    dayCache[key] = out;
+    return out;
+  }
+
+  /* ---------------- day progress ---------------- */
+
+  function getDayRec(bandId, dayNum) {
+    var k = dayKeyFor(bandId, dayNum);
+    if (!state.days[k]) state.days[k] = { slots: {}, creative: { done: false, doneAt: null }, completed: false, completedAt: null };
+    var rec = state.days[k];
+    if (!rec.slots) rec.slots = {};
+    if (!rec.creative) rec.creative = { done: false, doneAt: null };
+    return rec;
+  }
+
+  // Read-only view: never creates/keeps an empty day record just for rendering.
+  function peekDayRec(bandId, dayNum) {
+    return state.days[dayKeyFor(bandId, dayNum)] || { slots: {}, creative: { done: false, doneAt: null }, completed: false, completedAt: null };
+  }
+
+  function slotEntry(rec, slotNum) {
+    return rec.slots[String(slotNum)] || null;
+  }
+
+  function missionCounts(resolved, rec) {
+    var enDone = 0, enRight = 0, mathDone = 0, mathRight = 0;
+    resolved.en.forEach(function (it) {
+      var a = slotEntry(rec, it.slotNum);
+      if (a && a.answered) { enDone++; if (a.ok) enRight++; }
+    });
+    resolved.math.forEach(function (it) {
+      var a = slotEntry(rec, it.slotNum);
+      if (a && a.answered) { mathDone++; if (a.ok) mathRight++; }
+    });
+    var creativeDone = !!(rec.creative && rec.creative.done);
+    return {
+      enDone: enDone, enRight: enRight,
+      mathDone: mathDone, mathRight: mathRight,
+      creativeDone: creativeDone,
+      doneCount: enDone + mathDone + (creativeDone ? 1 : 0)
+    };
+  }
+
+  function checkDayComplete(bandId, dayNum) {
+    var resolved = resolveDay(bandId, dayNum);
+    var rec = getDayRec(bandId, dayNum);
+    if (!resolved || rec.completed) return 0;
+    var enAll = resolved.en.length === 5 && resolved.en.every(function (it) { var a = slotEntry(rec, it.slotNum); return a && a.answered; });
+    var mathAll = resolved.math.length === 5 && resolved.math.every(function (it) { var a = slotEntry(rec, it.slotNum); return a && a.answered; });
+    if (!(enAll && mathAll && rec.creative && rec.creative.done)) return 0;
+    rec.completed = true;
+    rec.completedAt = Date.now();
     state.stats.missionsCompleted = (state.stats.missionsCompleted || 0) + 1;
+    var dKey = dateKey(new Date());     // calendar day the mission was finished (for streak)
     var st = state.streaks;
     if (st.lastDate === dKey) {
       /* already counted today */
@@ -404,16 +520,19 @@
     if (state.stats.bandsAnswered.indexOf(bandId) === -1) state.stats.bandsAnswered.push(bandId);
   }
 
-  function anyMission(fn) {
-    var dates = Object.keys(state.missions || {});
-    for (var i = 0; i < dates.length; i++) {
-      var byBand = state.missions[dates[i]] || {};
-      var bands = Object.keys(byBand);
-      for (var j = 0; j < bands.length; j++) {
-        if (byBand[bands[j]] && fn(byBand[bands[j]])) return true;
-      }
+  function anyDay(fn) {
+    var keys = Object.keys(state.days || {});
+    for (var i = 0; i < keys.length; i++) {
+      if (state.days[keys[i]] && fn(state.days[keys[i]], keys[i])) return true;
     }
     return false;
+  }
+
+  function dayAllRight(rec, subject) {
+    var slots = rec.slots || {};
+    var keys = Object.keys(slots).filter(function (k) { return slots[k] && slots[k].subject === subject; });
+    if (keys.length < 5) return false;
+    return keys.every(function (k) { return slots[k].ok === true; });
   }
 
   function checkBadges() {
@@ -484,6 +603,20 @@
     $('heroHi').textContent = nick ? 'Hi, ' + nick + '!' : 'Hi, friend!';
   }
 
+  function syncDaySelect() {
+    var sel = $('daySelect');
+    if (!sel) return;
+    if (sel.options.length !== DAYS_TOTAL) {
+      var html = '';
+      for (var i = 1; i <= DAYS_TOTAL; i++) html += '<option value="' + i + '">Day ' + pad2(i) + '</option>';
+      sel.innerHTML = html;
+    }
+    var cur = currentDay();
+    if (String(sel.value) !== String(cur)) sel.value = String(cur);
+    $('dayPrev').disabled = cur <= 1;
+    $('dayNext').disabled = cur >= DAYS_TOTAL;
+  }
+
   function renderMission() {
     var buddy = buddyOf(state.buddy);
     $('buddyPhoto').src = budImg(state.buddy);
@@ -503,67 +636,101 @@
     var now = new Date();
     $('todayLabel').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     $('streakCount').textContent = state.streaks.count || 0;
+    syncDaySelect();
 
-    var m = banksLoaded ? getMission(dateKey(now), state.band) : null;
-    $('missionLoading').hidden = !!m;
+    var dayNum = currentDay();
+    var resolved = banksLoaded ? resolveDay(state.band, dayNum) : null;
+    var rec = resolved ? peekDayRec(state.band, dayNum) : null;
+    $('missionLoading').hidden = !!resolved;
 
     var startEn = $('startEn'), startMath = $('startMath'), startCreative = $('startCreative');
-    if (!m) {
+    if (!resolved) {
       startEn.disabled = true; startMath.disabled = true; startCreative.disabled = true;
       $('missionProgressText').textContent = '0 / 11 done';
       $('missionFill').style.width = '0%';
       $('missionBar').setAttribute('aria-valuenow', '0');
       $('missionComplete').hidden = true;
+      $('dayMeta').textContent = banksLoaded ? 'Loading day ' + pad2(dayNum) + '…' : '';
+      $('mathPassNote').hidden = true;
+      $('creativePreview').textContent = 'Today’s creative idea will appear here.';
       return;
     }
 
-    var c = missionCounts(m);
+    var dayObj = resolved.day;
+    var c = missionCounts(resolved, rec);
 
+    // Day meta line
+    var metaParts = [
+      'Day ' + pad2(dayNum) + ' of 30',
+      (dayNum === autoDay() ? 'today’s pick' : 'free preview day'),
+      'Theme ' + dayObj.themeNo + ' · ' + dayObj.themeTitle + (dayObj.game ? ' (' + dayObj.game + ')' : ''),
+      'Book ' + dayObj.bookNo + ' · ' + dayObj.bookTitle,
+      '≈ ' + Math.round(dayObj.estimatedMinutes || 14) + ' min'
+    ];
+    $('dayMeta').textContent = metaParts.join(' · ');
+
+    // Progress
     $('missionProgressText').textContent = c.doneCount + ' / 11 done';
     $('missionFill').style.width = (c.doneCount / 11 * 100).toFixed(1) + '%';
     $('missionBar').setAttribute('aria-valuenow', String(c.doneCount));
 
-    function dotsHtml(sec) {
-      return sec.qids.map(function (id) {
-        if (!(id in sec.answers)) return '<span></span>';
-        return sec.answers[id] ? '<span class="ok"></span>' : '<span class="oops"></span>';
+    function dotsHtml(items) {
+      return items.map(function (it) {
+        var a = slotEntry(rec, it.slotNum);
+        if (!a || !a.answered) return '<span></span>';
+        return a.ok ? '<span class="ok"></span>' : '<span class="oops"></span>';
       }).join('');
     }
 
-    // English
+    // English (slots 1–5)
     $('enMeta').textContent = c.enDone + ' / 5 done · ' + c.enRight + ' right';
-    $('enDots').innerHTML = dotsHtml(m.en);
+    $('enDots').innerHTML = dotsHtml(resolved.en);
     var enStatus = $('enStatus');
     enStatus.textContent = c.enDone >= 5 ? 'Done ✓' : c.enDone > 0 ? 'In progress' : 'To do';
     enStatus.className = 'mc-status' + (c.enDone >= 5 ? ' done' : c.enDone > 0 ? ' progress' : '');
     startEn.disabled = c.enDone >= 5;
     startEn.textContent = c.enDone >= 5 ? 'English complete ✓' : c.enDone > 0 ? 'Continue English' : 'Start English';
 
-    // Math
+    // Math (slots 6–10)
     $('mathMeta').textContent = c.mathDone + ' / 5 done · ' + c.mathRight + ' right';
-    $('mathDots').innerHTML = dotsHtml(m.math);
+    $('mathDots').innerHTML = dotsHtml(resolved.math);
     var mathStatus = $('mathStatus');
     mathStatus.textContent = c.mathDone >= 5 ? 'Done ✓' : c.mathDone > 0 ? 'In progress' : 'To do';
     mathStatus.className = 'mc-status' + (c.mathDone >= 5 ? ' done' : c.mathDone > 0 ? ' progress' : '');
     startMath.disabled = c.mathDone >= 5;
     startMath.textContent = c.mathDone >= 5 ? 'Math complete ✓' : c.mathDone > 0 ? 'Continue Math' : 'Start Math';
+    var passNote = $('mathPassNote');
+    if (resolved.passMath > 0) {
+      passNote.hidden = false;
+      passNote.dataset.passCount = String(resolved.passMath);
+      passNote.textContent = '✨ PASS Preview: ' + resolved.passMath + (resolved.passMath === 1 ? ' activity' : ' activities') +
+        ' today ' + (resolved.passMath === 1 ? 'is' : 'are') + ' a peek at a future WORLD PASS — still 100% free to play today.';
+    } else {
+      passNote.hidden = true;
+      passNote.textContent = '';
+      passNote.dataset.passCount = '0';
+    }
 
-    // Creative
-    var idea = CREATIVE_IDEAS[m.creative.idx] || CREATIVE_IDEAS[0];
-    $('creativePreview').textContent = idea;
-    $('creativePrompt').textContent = idea;
+    // Creative (slot 11)
+    var cr = resolved.creative;
+    $('creativePreview').textContent = cr ? cr.prompt : 'Today’s creative idea will appear here.';
+    $('creativePrompt').textContent = cr ? cr.prompt : '';
+    $('creativeKindNote').textContent = cr
+      ? (cr.kindLabel + ' · ' + (cr.inArtStudio ? 'Open it in Art Studio or draw it right here.' : 'Try it right here — draw your answer on the pad!'))
+      : '';
     var cStatus = $('creativeStatus');
     cStatus.textContent = c.creativeDone ? 'Done ✓' : 'To do';
     cStatus.className = 'mc-status' + (c.creativeDone ? ' done' : '');
-    $('creativeMeta').textContent = c.creativeDone ? 'Finished! 🎉' : '1 fun idea';
+    $('creativeMeta').textContent = c.creativeDone ? 'Finished! 🎉' : (cr ? cr.kindLabel : '1 fun idea');
     startCreative.textContent = c.creativeDone ? 'View Creative Activity' : 'Open Creative Activity';
     startCreative.disabled = false;
+    $('creativeDone').disabled = !!c.creativeDone;
 
     // Celebration banner
     var banner = $('missionComplete');
-    if (m.completed) {
+    if (rec.completed) {
       banner.hidden = false;
-      $('missionCompleteText').textContent = 'You finished all 11 today! +5 bonus stars. You are on a ' +
+      $('missionCompleteText').textContent = 'You finished all 11 items of Day ' + pad2(dayNum) + '! +5 bonus stars. You are on a ' +
         (state.streaks.count || 1) + '-day streak — come back tomorrow for a brand-new mission!';
       $('completeBuddyImg').src = budImg(state.buddy);
       if (!banner.dataset.confetti) {
@@ -583,6 +750,10 @@
     } else {
       banner.hidden = true;
     }
+
+    // Reflect day/band in the document title for debugging convenience
+    document.body.dataset.band = state.band;
+    document.body.dataset.day = String(dayNum);
   }
 
   /* ---------------- rewards & certificate ---------------- */
@@ -599,7 +770,7 @@
       var pct = prog ? Math.min(100, Math.round(prog[0] / prog[1] * 100)) : 0;
       var stateHtml = isUn
         ? '✓ Unlocked ' + esc(formatShortDate(state.badges[b.id]))
-        : '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg>Locked';
+        : '✨ Next goal';
       var progHtml = prog
         ? '<div class="badge-prog"><i style="width:' + pct + '%"></i></div><span class="badge-prog-text">' + Math.min(prog[0], prog[1]) + ' / ' + prog[1] + '</span>'
         : '';
@@ -772,7 +943,7 @@
     if (a.status === 'waiting') {
       box.innerHTML = '<div class="adaptive-card">' +
         '<p class="adaptive-title">Your band: ' + esc(a.band.full) + '</p>' +
-        '<p class="muted">Answer 5 or more questions and we will check whether ' + esc(a.band.full) + ' still feels just right. (0 of 5 so far)</p>' +
+        '<p class="muted">Answer 5 or more questions and we will check whether ' + esc(a.band.full) + ' still feels just right. (' + a.n + ' of 5 so far)</p>' +
         '</div>';
       return;
     }
@@ -975,19 +1146,24 @@
 
   function startMissionSection(subject) {
     if (!banksLoaded) return;
-    var dKey = dateKey(new Date());
-    var m = getMission(dKey, state.band);
-    if (!m) return;
-    var sec = m[subject];
+    var dayNum = currentDay();
+    var resolved = resolveDay(state.band, dayNum);
+    if (!resolved) return;
+    var rec = peekDayRec(state.band, dayNum);
     var items = [];
-    sec.qids.forEach(function (qid) {
-      if (qid in sec.answers) return;
-      var q = findQuestion(subject, state.band, qid);
-      if (q) items.push({ subject: subject, bandId: state.band, q: q, reviewKey: null });
+    (resolved[subject] || []).forEach(function (it) {
+      var a = slotEntry(rec, it.slotNum);
+      if (a && a.answered) return;
+      var q = (a && a.qid) ? (findQuestion(subject, state.band, a.qid) || it.q) : it.q;
+      items.push({
+        subject: subject, bandId: state.band, q: q, reviewKey: null,
+        slotNum: it.slotNum, slotId: it.slotId, tier: it.tier, role: it.role,
+        themeTitle: it.themeTitle, bookTitle: it.bookTitle, refLabel: it.refLabel
+      });
     });
     if (!items.length) return;
     quiz = {
-      mode: 'mission', subject: subject, bandId: state.band, dateKey: dKey,
+      mode: 'mission', subject: subject, bandId: state.band, dayNum: dayNum,
       items: items, idx: 0, phase: 'question', correct: 0, starsEarned: 0,
       answers: [], graduated: 0, returnTab: 'mission'
     };
@@ -1004,7 +1180,7 @@
     items.sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); });
     if (!items.length) return;
     quiz = {
-      mode: 'practice', subject: 'mixed', bandId: state.band, dateKey: dateKey(new Date()),
+      mode: 'practice', subject: 'mixed', bandId: state.band, dayNum: currentDay(),
       items: items, idx: 0, phase: 'question', correct: 0, starsEarned: 0,
       answers: [], graduated: 0, returnTab: 'smart'
     };
@@ -1055,10 +1231,21 @@
     var subj = $('quizSubject');
     subj.textContent = item.subject === 'en' ? 'English' : 'Math';
     subj.className = 'chip ' + (item.subject === 'en' ? 'chip-en' : 'chip-math');
+    var passChip = $('quizPassChip');
+    if (item.tier === 'world_pass') {
+      passChip.hidden = false;
+      passChip.title = 'A sneak peek at a future WORLD PASS activity — free to play today.';
+    } else {
+      passChip.hidden = true;
+    }
     $('quizCount').textContent = 'Question ' + (quiz.idx + 1) + ' of ' + quiz.items.length;
-    $('quizKicker').textContent = quiz.mode === 'practice'
-      ? 'Review practice · ' + bandLabel(item.bandId)
-      : bandLabel(item.bandId) + ' · Today’s Mission';
+    if (quiz.mode === 'practice') {
+      $('quizKicker').textContent = 'Review practice · ' + bandLabel(item.bandId);
+    } else {
+      var ctx = item.subject === 'en' ? (item.themeTitle || '') : (item.bookTitle || '');
+      $('quizKicker').textContent = bandLabel(item.bandId) + ' · Day ' + pad2(quiz.dayNum) +
+        (item.role === 'review' ? ' · Review' : '') + (ctx ? ' · ' + ctx : '');
+    }
     $('quizPrompt').textContent = q.prompt;
 
     // visual
@@ -1165,37 +1352,37 @@
     var starsDelta = 0;
 
     if (quiz.mode === 'mission') {
-      var m = getMission(quiz.dateKey, quiz.bandId);
-      if (m) {
-        var sec = item.subject === 'en' ? m.en : m.math;
-        if (!(q.id in sec.answers)) {
-          sec.answers[q.id] = ok;
-          if (ok) starsDelta += 1;
-          if (!ok) addMiss(item.subject, quiz.bandId, q.id);
-          var doneN = sec.qids.filter(function (id) { return id in sec.answers; }).length;
-          if (doneN === sec.qids.length) starsDelta += 2; // section complete bonus
-          starsDelta += checkMissionComplete(quiz.dateKey, quiz.bandId); // +5 for full mission
-        }
+      var rec = getDayRec(quiz.bandId, quiz.dayNum);
+      var key = String(item.slotNum);
+      if (!rec.slots[key] || !rec.slots[key].answered) {
+        rec.slots[key] = { answered: true, ok: ok, qid: q.id, subject: item.subject };
+        if (ok) starsDelta += 1;
+        if (!ok) addMiss(item.subject, quiz.bandId, q.id);
+        var resolved = resolveDay(quiz.bandId, quiz.dayNum);
+        var secItems = item.subject === 'en' ? resolved.en : resolved.math;
+        var doneN = secItems.filter(function (it) { var a = slotEntry(rec, it.slotNum); return a && a.answered; }).length;
+        if (doneN === secItems.length) starsDelta += 2; // section complete bonus
+        starsDelta += checkDayComplete(quiz.bandId, quiz.dayNum); // +5 for full mission
       }
     } else {
-      var rec = state.review[item.reviewKey];
-      if (rec) {
+      var rv = state.review[item.reviewKey];
+      if (rv) {
         if (ok) {
           starsDelta += 1;
           state.stats.reviewEverCorrect = true;
-          if (rec.interval >= 7) {
+          if (rv.interval >= 7) {
             delete state.review[item.reviewKey];
             state.stats.reviewCleared = (state.stats.reviewCleared || 0) + 1;
             quiz.graduated++;
           } else {
-            rec.interval = rec.interval === 1 ? 3 : 7;
-            rec.due = addDays(dateKey(new Date()), rec.interval);
-            rec.lastCorrectAt = Date.now();
+            rv.interval = rv.interval === 1 ? 3 : 7;
+            rv.due = addDays(dateKey(new Date()), rv.interval);
+            rv.lastCorrectAt = Date.now();
           }
         } else {
-          rec.interval = 1;
-          rec.due = addDays(dateKey(new Date()), 1);
-          rec.misses = (rec.misses || 1) + 1;
+          rv.interval = 1;
+          rv.due = addDays(dateKey(new Date()), 1);
+          rv.misses = (rv.misses || 1) + 1;
         }
       }
     }
@@ -1224,13 +1411,13 @@
     var emoji = '🎉', title = '', text = '', btn = '';
     if (quiz.mode === 'mission') {
       var subj = quiz.subject === 'en' ? 'English' : 'Math';
-      var m = getMission(quiz.dateKey, quiz.bandId);
+      var rec = getDayRec(quiz.bandId, quiz.dayNum);
       title = subj + ' done!';
       text = 'You got ' + quiz.correct + ' of ' + total + ' right in this round and earned ' + quiz.starsEarned + ' stars.';
-      if (m && m.completed) {
+      if (rec.completed) {
         emoji = '🏆';
         title = subj + ' done — Mission Complete!';
-        text += ' 🎉 You finished all 11 of today’s mission items! +5 bonus stars are in!';
+        text += ' 🎉 You finished all 11 of Day ' + pad2(quiz.dayNum) + '’s mission items! +5 bonus stars are in!';
       }
       btn = 'Back to Today’s Mission';
     } else {
@@ -1261,7 +1448,7 @@
     } catch (e) { /* voices may be unavailable */ }
   }
 
-  /* ---------------- buddy, band, nickname ---------------- */
+  /* ---------------- buddy, band, day, nickname ---------------- */
 
   function buildBuddyGrid() {
     var grid = $('buddyGrid');
@@ -1306,14 +1493,34 @@
     if (state.band === id) return;
     if (quiz) cancelQuizForTab();
     state.band = id;
-    if (banksLoaded) getMission(dateKey(new Date()), state.band);
     save();
+    if (BAND_FILES[id]) {
+      renderAll();
+      flash('Age band set to ' + bandLabel(id) + '. Today’s mission was picked just for this band!');
+      return;
+    }
     renderHeader();
     renderMission();
-    renderRewards();
+    ensureBandFile(id).then(function () {
+      document.body.dataset[READY_FLAG] = '1';
+      renderAll();
+      flash('Age band set to ' + bandLabel(id) + '. Today’s mission was picked just for this band!');
+    }).catch(function () {
+      document.body.dataset[READY_FLAG] = 'error';
+      $('loadError').hidden = false;
+      renderMission();
+    });
+  }
+
+  function setDay(n) {
+    n = Math.max(1, Math.min(DAYS_TOTAL, Math.floor(Number(n) || 1)));
+    if (quiz) cancelQuizForTab();
+    state.day = n;
+    save();
+    renderMission();
     renderSmart();
     renderParent();
-    flash('Age band set to ' + bandLabel(id) + '. Today’s mission was picked just for this band!');
+    flash('Day ' + pad2(n) + ' of 30 is ready' + (n === autoDay() ? ' — that’s today’s pick!' : ' (preview day).'));
   }
 
   function applySuggestion(targetBand) {
@@ -1321,16 +1528,24 @@
     if (quiz) cancelQuizForTab();
     state.band = targetBand;
     state.suggestionDismissedAt = state.history.length;
-    if (banksLoaded) getMission(dateKey(new Date()), state.band);
     save();
-    renderHeader();
-    renderMission();
-    renderRewards();
-    renderSmart();
-    renderParent();
-    showTab('mission', { updateHash: true });
-    flash('Welcome to ' + bandLabel(targetBand) + '! Your new mission is ready below.');
-    try { $('missionGrid').scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ }
+    var done = function () {
+      document.body.dataset[READY_FLAG] = '1';
+      renderHeader();
+      renderMission();
+      renderRewards();
+      renderSmart();
+      renderParent();
+      showTab('mission', { updateHash: true });
+      flash('Welcome to ' + bandLabel(targetBand) + '! Your new mission is ready below.');
+      try { $('missionGrid').scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ }
+    };
+    if (BAND_FILES[targetBand]) done();
+    else ensureBandFile(targetBand).then(done).catch(function () {
+      document.body.dataset[READY_FLAG] = 'error';
+      $('loadError').hidden = false;
+      renderMission();
+    });
   }
 
   function dismissSuggestion() {
@@ -1411,16 +1626,17 @@
 
   function finishCreative() {
     if (!banksLoaded) return;
-    var dKey = dateKey(new Date());
-    var m = getMission(dKey, state.band);
-    if (!m) return;
-    if (m.creative.done) { flash('This creative idea is already done for today — nice work!'); return; }
+    var dayNum = currentDay();
+    var resolved = resolveDay(state.band, dayNum);
+    if (!resolved) return;
+    var rec = getDayRec(state.band, dayNum);
+    if (rec.creative.done) { flash('This creative activity is already done for today — nice work!'); return; }
     if (strokeCount < 1) { flash('Draw something first, then tap “I did it!”'); return; }
-    m.creative.done = true;
-    m.creative.doneAt = Date.now();
+    rec.creative.done = true;
+    rec.creative.doneAt = Date.now();
     var delta = 3;
     state.stars += 3;
-    var bonus = checkMissionComplete(dKey, state.band);
+    var bonus = checkDayComplete(state.band, dayNum);
     if (bonus) { state.stars += bonus; delta += bonus; }
     var newly = checkBadges();
     save();
@@ -1456,7 +1672,6 @@
     } catch (e) { /* ignore */ }
     strokeCount = 0;
     $('creativeCard').hidden = true;
-    if (banksLoaded) getMission(dateKey(new Date()), state.band);
     save();
     renderHeader();
     renderMission();
@@ -1536,10 +1751,15 @@
       renderRewards();
     });
 
+    // day navigation
+    $('dayPrev').addEventListener('click', function () { setDay(currentDay() - 1); });
+    $('dayNext').addEventListener('click', function () { setDay(currentDay() + 1); });
+    $('daySelect').addEventListener('change', function (e) { setDay(e.target.value); });
+
     // mission buttons
     $('startEn').addEventListener('click', function () { startMissionSection('en'); });
     $('startMath').addEventListener('click', function () { startMissionSection('math'); });
-    $('retryLoad').addEventListener('click', function () { loadBanks(); });
+    $('retryLoad').addEventListener('click', function () { loadAll(); });
 
     // quiz controls
     $('quizClose').addEventListener('click', closeQuiz);
@@ -1591,7 +1811,6 @@
 
   function init() {
     state = loadState();
-    pruneOldMissions();
     buildBuddyGrid();
     buildBandGrid();
     buildSwatches();
@@ -1605,7 +1824,7 @@
     showTab(['mission', 'rewards', 'smart', 'parent'].indexOf(hash) !== -1 ? hash : 'mission', { updateHash: false });
 
     startPlayClock();
-    loadBanks();
+    loadAll();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

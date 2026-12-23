@@ -67,7 +67,7 @@
       <img src="../../img/favicon-64.png" width="34" height="34" alt="">
       <span>EGGMONG</span>
     </a>
-    <span class="proto-pill">My World · Free Preview</span>
+    <span class="proto-pill">My World · v2 Free Preview</span>
   </header>
 
   <!-- ===== Hero ===== -->
@@ -115,6 +115,7 @@
         <div id="quizQuestionView">
           <div class="quiz-top">
             <span class="chip chip-en" id="quizSubject">English</span>
+            <span class="chip chip-pass" id="quizPassChip" hidden>PASS Preview</span>
             <span class="quiz-count" id="quizCount">Question 1 of 5</span>
             <button class="btn-ghost small" id="quizClose" type="button">✕ Close</button>
           </div>
@@ -191,7 +192,16 @@
               <span><b id="streakCount">0</b>-day streak</span>
             </div>
           </div>
-          <p class="muted">5 English + 5 Math + 1 Creative Activity, picked fresh each day for your age band. Same questions all day — take breaks whenever you like!</p>
+          <p class="muted">5 English + 5 Math + 1 Creative Activity for your age band — every day, 100% free. Take breaks whenever you like!</p>
+          <div class="day-nav" aria-label="Mission day">
+            <button class="btn-ghost day-btn" id="dayPrev" type="button" aria-label="Previous day">◀</button>
+            <label class="day-pick" for="daySelect">
+              <span class="day-pick-label">Day</span>
+              <select id="daySelect" class="day-select" aria-label="Choose a mission day from 1 to 30"></select>
+            </label>
+            <button class="btn-ghost day-btn" id="dayNext" type="button" aria-label="Next day">▶</button>
+          </div>
+          <p class="day-meta" id="dayMeta"></p>
           <div class="progress-row">
             <div class="progress-track" id="missionBar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0">
               <span class="progress-fill" id="missionFill"></span>
@@ -236,6 +246,7 @@
               <span class="mc-status" id="mathStatus">To do</span>
             </div>
             <div class="mc-dots" id="mathDots" aria-hidden="true"></div>
+            <p class="pass-note small" id="mathPassNote" hidden></p>
             <button class="btn-primary big" id="startMath" type="button">Start Math</button>
           </article>
 
@@ -264,6 +275,7 @@
             <button class="btn-ghost small" id="creativeClose" type="button">Hide</button>
           </div>
           <p class="creative-prompt" id="creativePrompt"></p>
+          <p class="muted small" id="creativeKindNote"></p>
           <div class="creative-tools">
             <div class="swatches" id="swatches" role="group" aria-label="Brush color"></div>
             <button class="btn-ghost small" id="creativeClear" type="button">🧽 Clear</button>
@@ -417,7 +429,7 @@
   </main>
 
   <footer class="foot">
-    <p><b>EGGMONG · My World</b> — Phase 1 private preview. 100% free, no accounts, no ads. Everything stays in this browser on this device.</p>
+    <p><b>EGGMONG · My World</b> — Today's Mission v2 private preview: 30 days × 4 age bands × 11 slots. 100% free, no accounts, no ads. Everything stays in this browser on this device.</p>
   </footer>
 
 </div>

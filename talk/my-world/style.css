@@ -238,6 +238,25 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid var
 
 /* ===== Mission head ===== */
 .mission-head-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:6px}
+.day-nav{display:flex; align-items:stretch; gap:8px; margin-top:10px}
+.day-btn{min-width:56px; min-height:50px; padding:6px 10px; font-size:18px; flex:none}
+.day-pick{
+  flex:1; display:flex; align-items:center; gap:8px; min-width:0;
+  background:#FFF9EC; border:2px solid var(--line); border-radius:16px; padding:4px 10px 4px 12px;
+}
+.day-pick-label{font-family:var(--display); font-size:15px; color:var(--berry); flex:none}
+.day-select{
+  flex:1; min-width:0; min-height:44px; border:0; background:transparent;
+  font-family:var(--display); font-size:18px; color:var(--navy); cursor:pointer;
+}
+.day-select:focus-visible{outline:3px solid var(--sky); outline-offset:2px; border-radius:8px}
+.day-meta{margin-top:8px; font-size:13.5px; color:var(--ink-soft); overflow-wrap:anywhere}
+.pass-note{margin:0; color:#7A5600; background:#FFF7DB; border:1.5px dashed #E7C46A; border-radius:12px; padding:6px 10px}
+.chip-pass{background:#F1ECFF; border-color:#B49BE8; color:#54368C}
+.pass-chip{
+  display:inline-flex; align-items:center; font-family:var(--display); font-size:12px;
+  padding:3px 8px; border-radius:999px; background:#F1ECFF; border:1.5px solid #B49BE8; color:#54368C;
+}
 .streak-chip{
   display:inline-flex; align-items:center; gap:6px; flex:none;
   background:#FFF1E2; border:2px solid #F0B37E; border-radius:999px; padding:5px 12px 5px 8px;
