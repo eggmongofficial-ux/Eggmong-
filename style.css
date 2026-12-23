@@ -1532,3 +1532,61 @@ p,.lede,.sub,.bk-sub,.series-lead{text-wrap:pretty}
 @media (max-width:380px){
   .game-grid{grid-template-columns:1fr}
 }
+
+/* ============================================================
+   2026-12-23 — CEO design tweak
+   "검은색 테두리만 파스텔 계열로" — pastel borders for the legacy
+   #parents zone (and the "Look inside" book dialog it opens).
+   Only the colour of the dark borders and of the hard bottom
+   shadows changes; widths, radii, layout, backgrounds, text
+   colours, links, prices and behaviour stay exactly as they are.
+   Scoped with #parents / #bookDialog so /talk/* pages that also
+   load this file are not affected (the homepage DS1 top uses
+   ds1.css and is untouched).
+   ============================================================ */
+
+/* buttons (was 2px ink border + 4px ink bottom shadow) */
+#parents .btn{border-color:#CBD5E1; box-shadow:0 4px 0 #D6E2F0}
+#parents .btn:hover{box-shadow:0 5px 0 #D6E2F0}
+#parents .btn:active{box-shadow:0 1px 0 #D6E2F0}
+#parents .btn-mint{border-color:#7CC8BA; box-shadow:0 4px 0 #8DD4BC}
+#parents .btn-mint:hover{box-shadow:0 5px 0 #8DD4BC}
+#parents .btn-mint:active{box-shadow:0 1px 0 #8DD4BC}
+#parents .btn-gold{border-color:#F2C96B; box-shadow:0 4px 0 #F2C96B}
+#parents .btn-gold:hover{box-shadow:0 5px 0 #F2C96B}
+#parents .btn-gold:active{box-shadow:0 1px 0 #F2C96B}
+#parents .btn-ghost{border-color:#CBD5E1; box-shadow:0 4px 0 #D6E2F0}
+#parents .btn-ghost:hover{box-shadow:0 5px 0 #D6E2F0}
+#parents .btn-ghost:active{box-shadow:0 1px 0 #D6E2F0}
+#parents .btn-white{border-color:#CBD5E1; box-shadow:0 4px 0 #D6E2F0}
+#parents .btn-white:hover{box-shadow:0 5px 0 #D6E2F0}
+#parents .btn-white:active{box-shadow:0 1px 0 #D6E2F0}
+
+/* buy pills — Etsy mint, Amazon gold */
+#parents .bk-buy, #parents .pr-buy, #bookDialog .pr-buy{border-color:#7CC8BA; box-shadow:0 2px 0 #8DD4BC}
+#parents .bk-buy:hover, #parents .pr-buy:hover, #bookDialog .pr-buy:hover{box-shadow:0 3px 0 #8DD4BC}
+#parents .bk-buy:active, #parents .pr-buy:active, #bookDialog .pr-buy:active{box-shadow:0 1px 0 #8DD4BC}
+#parents .bk-buy.bk-buy-amz{border-color:#F2C96B; box-shadow:0 2px 0 #F2C96B}
+#parents .bk-buy.bk-buy-amz:hover{box-shadow:0 3px 0 #F2C96B}
+#parents .bk-buy.bk-buy-amz:active{box-shadow:0 1px 0 #F2C96B}
+
+/* BEST tag, track play buttons (gold) */
+#parents .bk-best-tag, #bookDialog .bk-best-tag{border-color:#F2C96B}
+#parents .tp{border-color:#F2C96B}
+
+/* bundle boxes — warm starter bundle, mint math bundle */
+#parents .set{border-color:#F2C96B}
+#parents .set.set-math{border-color:#8DD4BC}
+
+/* books filter chips + parents jump pills (hover / selected) */
+#parents .fchip:hover{border-color:#90CAF9}
+#parents .fchip.is-on{border-color:#90CAF9}
+#parents .parents-jump a:hover{border-color:#7CC8BA}
+
+/* "Look inside" book dialog frame + close button */
+#bookDialog{border-color:#CBD5E1}
+#bookDialog .bd-close{border-color:#CBD5E1; box-shadow:0 3px 0 #D6E2F0}
+
+/* soft photo shadows inside the free-club card (was black) */
+#parents .sticker-stack img{box-shadow:0 22px 36px -18px rgba(124,200,186,.55)}
+#parents .sample-thumb img{box-shadow:0 8px 16px -10px rgba(124,200,186,.75)}
