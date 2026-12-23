@@ -1,4 +1,15 @@
 User-agent: *
 Allow: /
 
+# Archived copy of the previous homepage — never index
+Disallow: /backup/
+
+# Private previews, prototypes and not-yet-reviewed pages — never index
+Disallow: /talk/home-v2/
+Disallow: /talk/ai-homework/
+Disallow: /talk/life-coach/
+Disallow: /talk/future-wave1b/
+Disallow: /talk/future-wave1a/
+Disallow: /talk/rocco-ai/
+
 Sitemap: https://eggmong.net/sitemap.xml

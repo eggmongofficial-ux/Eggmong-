@@ -536,8 +536,11 @@ function toast(msg) {
 /* ---------- restore saved state ---------- */
 unlockUI(store.get(KEY_UNLOCKED) === '1');
 
-/* ---------- reveal on scroll ---------- */
-const targets = $$('.sec-head, .livebook, .series, .audio-grid, .sample-grid, .club-card, .roadmap li, .friends li, .shop-card, .contact-grid, .school-list');
+/* ---------- reveal on scroll ----------
+   Only the legacy #parents zone (books / math / audio / shop …).
+   The home-v2 area at the top (.hv2) must never be hidden or faded. */
+const revealScope = document.getElementById('parents') || document;
+const targets = $$('.sec-head, .livebook, .series, .audio-grid, .sample-grid, .club-card, .roadmap li, .friends li, .shop-card, .contact-grid, .school-list', revealScope);
 targets.forEach(el => el.classList.add('rv'));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => {
