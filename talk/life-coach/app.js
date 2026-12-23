@@ -315,6 +315,15 @@ const STEP_SECTIONS = ['stepStory', 'stepChoose', 'stepTip', 'stepMission'];
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 
+function shuffleIdx(n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
 const state = {
   age: 'kids',
   habit: null,
@@ -322,7 +331,8 @@ const state = {
   maxStep: 0,
   choiceDone: false,
   stars: new Set(),
-  speakingBtn: null
+  speakingBtn: null,
+  choiceOrder: []
 };
 
 let missionTimers = [];
@@ -525,10 +535,11 @@ function renderStory() {
 /* ---------- choose ---------- */
 function renderChoice() {
   const h = state.habit;
+  state.choiceOrder = shuffleIdx(h.choice.options.length);
   choiceQ.textContent = h.choice.q;
-  choiceOptions.innerHTML = h.choice.options.map((o, i) =>
-    '<button class="choice-btn" type="button" data-idx="' + i + '">' +
-    '<span class="choice-letter" aria-hidden="true">' + 'ABC'[i] + '</span><span>' + o.text + '</span></button>'
+  choiceOptions.innerHTML = state.choiceOrder.map((orig, pos) =>
+    '<button class="choice-btn" type="button" data-idx="' + orig + '">' +
+    '<span class="choice-letter" aria-hidden="true">' + 'ABC'[pos] + '</span><span>' + h.choice.options[orig].text + '</span></button>'
   ).join('');
   choiceReplyWrap.hidden = true;
   choiceReply.textContent = '';

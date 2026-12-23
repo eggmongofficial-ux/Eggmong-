@@ -410,6 +410,15 @@ const STEP_SECTIONS = ['stepObserve', 'stepThink', 'stepLearn', 'stepHear', 'ste
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 
+function shuffleIdx(n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
 const state = {
   age: 'kids',
   journey: null,
@@ -420,7 +429,9 @@ const state = {
   quizIndex: 0,
   quizStars: 0,
   quizLocked: false,
-  speaking: false
+  speaking: false,
+  thinkOrder: [],
+  quizOrders: []
 };
 
 /* ---------- element refs ---------- */
@@ -565,6 +576,8 @@ function openJourney(j, opts) {
   state.quizIndex = 0;
   state.quizStars = 0;
   state.quizLocked = false;
+  state.thinkOrder = shuffleIdx(j.think.options.length);
+  state.quizOrders = j.quiz.map((q) => shuffleIdx(q.options.length));
 
   if (state.photoMode && state.photoURL) {
     journeyArt.innerHTML = '<img class="journey-photo" src="' + state.photoURL + '" alt="Your photo — shown only on this device">';
@@ -612,10 +625,13 @@ function renderObserve() {
 /* ---------- think ---------- */
 function renderThink() {
   const j = state.journey;
+  if (!state.thinkOrder || state.thinkOrder.length !== j.think.options.length) {
+    state.thinkOrder = shuffleIdx(j.think.options.length);
+  }
   thinkQ.textContent = j.think.q;
-  thinkOptions.innerHTML = j.think.options.map((o, i) =>
-    '<button class="choice-btn" type="button" data-idx="' + i + '">' +
-    '<span class="choice-letter" aria-hidden="true">' + 'ABC'[i] + '</span><span>' + o.text + '</span></button>'
+  thinkOptions.innerHTML = state.thinkOrder.map((orig, pos) =>
+    '<button class="choice-btn" type="button" data-idx="' + orig + '">' +
+    '<span class="choice-letter" aria-hidden="true">' + 'ABCDEF'[pos] + '</span><span>' + j.think.options[orig].text + '</span></button>'
   ).join('');
   thinkReplyWrap.hidden = true;
   thinkReply.textContent = '';
@@ -712,9 +728,10 @@ function renderQuizQuestion() {
     return '<span class="qp-dot ' + cls + '"></span>';
   }).join('');
   quizQ.textContent = q.q;
-  quizOptions.innerHTML = q.options.map((opt, i) =>
-    '<button class="choice-btn" type="button" data-idx="' + i + '">' +
-    '<span class="choice-letter" aria-hidden="true">' + 'ABC'[i] + '</span><span>' + opt + '</span></button>'
+  const order = state.quizOrders[state.quizIndex] || shuffleIdx(q.options.length);
+  quizOptions.innerHTML = order.map((orig, pos) =>
+    '<button class="choice-btn" type="button" data-idx="' + orig + '">' +
+    '<span class="choice-letter" aria-hidden="true">' + 'ABC'[pos] + '</span><span>' + q.options[orig] + '</span></button>'
   ).join('');
   quizFeedback.textContent = '';
   quizFeedback.classList.remove('is-wrong');
