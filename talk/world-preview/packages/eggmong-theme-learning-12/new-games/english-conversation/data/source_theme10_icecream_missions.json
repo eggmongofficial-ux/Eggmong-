@@ -1,0 +1,4814 @@
+{
+ "schemaVersion": "1.0",
+ "packId": "theme10_icecream_missions",
+ "game": "ice-cream-shop",
+ "gameVersion": "개선안 (v3 mission pack for 김실장 Ice Cream Shop v2)",
+ "title": "EGGMONG Theme 10 — Food & Daily Life · Ice Cream Shop missions (4 bands × 16 = 64)",
+ "theme": {
+  "number": 10,
+  "title": "Food & Daily Life",
+  "bookTitle": "My First Food & Daily Life"
+ },
+ "createdAt": "2026-12-22",
+ "author": "하나 팀장",
+ "sourceThread": "1a29eef24d21aa9b",
+ "sourceBook": {
+  "file": "Theme10_Food_and_Daily_Life_80p_v2.pdf",
+  "location": "Google Drive (eggmong.official@gmail.com)",
+  "driveFileId": "1kqeA4ry5FjamKErmvf5kd8EfoOuyQEtd",
+  "pages": 80,
+  "age": "3–7",
+  "verified": "2026-12-22 직접 열어 80쪽 전체 텍스트 추출(pymupdf)로 쪽수·단원·단어·표현 확인. QA 리포트(qa_report_theme10_v2.txt)와 대조: 자동 QA PASS, 73개 정답, A1–A10 10곡.",
+  "parts": [
+   {
+    "part": "Part 1 · Welcome",
+    "pages": "1–4"
+   },
+   {
+    "part": "Part 2 · Food Words",
+    "pages": "5–16",
+    "words": [
+     "APPLE",
+     "BANANA",
+     "BREAD",
+     "MILK"
+    ]
+   },
+   {
+    "part": "Part 3 · More Food Words",
+    "pages": "17–28",
+    "words": [
+     "RICE",
+     "EGG",
+     "WATER",
+     "SOUP"
+    ]
+   },
+   {
+    "part": "Part 4 · Meals & Routine",
+    "pages": "29–40",
+    "words": [
+     "BREAKFAST",
+     "LUNCH",
+     "DINNER"
+    ]
+   },
+   {
+    "part": "Part 5 · Healthy Food",
+    "pages": "41–52",
+    "words": [
+     "FRUIT",
+     "VEGETABLES"
+    ]
+   },
+   {
+    "part": "Part 6 · Food Around Us",
+    "pages": "53–62",
+    "words": [
+     "CUP",
+     "PLATE",
+     "SPOON",
+     "FORK"
+    ]
+   },
+   {
+    "part": "Part 7 · Sing & Listen",
+    "pages": "63–70",
+    "tracks": "A1–A10"
+   },
+   {
+    "part": "Part 8 · Character Games",
+    "pages": "71–76"
+   },
+   {
+    "part": "Part 9 · Review, Answers & Certificate",
+    "pages": "77–80"
+   }
+  ],
+  "coreWords": [
+   "APPLE",
+   "BANANA",
+   "BREAD",
+   "MILK",
+   "RICE",
+   "EGG",
+   "WATER",
+   "SOUP",
+   "BREAKFAST",
+   "LUNCH",
+   "DINNER",
+   "FRUIT",
+   "VEGETABLES",
+   "CUP",
+   "PLATE",
+   "SPOON",
+   "FORK"
+  ],
+  "keyPhrases": [
+   "I eat an apple.",
+   "I peel a banana.",
+   "I eat bread.",
+   "I drink milk.",
+   "I eat an egg.",
+   "I drink water.",
+   "I eat hot soup with a spoon.",
+   "I eat breakfast.",
+   "I drink milk.",
+   "I eat ___ for breakfast.",
+   "The ___ is big.",
+   "I drink from a cup.",
+   "I put my food on a plate.",
+   "I stir my soup with a spoon.",
+   "I eat salad with a fork.",
+   "Please.",
+   "Thank you.",
+   "Sorry.",
+   "May I be excused?",
+   "Let's eat!",
+   "Yum! I can eat well!"
+  ],
+  "pageRefsUsed": [
+   "p.7 APPLE",
+   "p.10 MILK",
+   "p.14 What Do You Eat? Listen and Point",
+   "p.20 WATER",
+   "p.26 Where Does It Come From? Draw a Line",
+   "p.29 My Day: Morning, Noon, Night",
+   "p.30 BREAKFAST",
+   "p.32 DINNER",
+   "p.34 Match Food to Meal",
+   "p.35 I Eat Breakfast",
+   "p.36 I Drink Milk",
+   "p.39 Match Meal to Time",
+   "p.42 FRUIT",
+   "p.43 VEGETABLES",
+   "p.44 Healthy or Sometimes? Tick",
+   "p.45 Circle Healthy Food",
+   "p.53 Food Around You · Table Words",
+   "p.54 CUP",
+   "p.55 PLATE",
+   "p.59 Please and Thank You",
+   "p.63–70 Songs",
+   "p.75 Roll, Say and Point"
+  ]
+ },
+ "common": {
+  "playNowLabel": "▶ Play Now (KIDS · 5)",
+  "playNowLabelRule": "기본 진입 버튼: 지난 판의 난이도·분량을 기억했다면 그 값으로 (예: KIDS · 5). 처음이면 KIDS · 5.",
+  "changeButton": "Change",
+  "changeButtonRule": "작은 보조 버튼. 누르면 난이도(4연령)와 분량(5/10/15)을 독립적으로 선택. 다음 판에도 같은 기기에서 유지(기기 로컬 저장만, 계정·아동 정보 저장 없음).",
+  "ageIsReferenceOnly": true,
+  "noBirthDate": true,
+  "ageFreeSwitch": "나이는 참고용이며 생년월일 입력 없이 자유롭게 바꿉니다.",
+  "lengths": [
+   5,
+   10,
+   15
+  ],
+  "lengthLabels": {
+   "5": "Short · 5",
+   "10": "Medium · 10",
+   "15": "Long · 15"
+  },
+  "lengthUnit": "order",
+  "lengthUnitPlural": "orders",
+  "lengthMeaning": "가게 게임은 '주문(orders)' — 5/10/15 주문.",
+  "defaultLevel": "kids_4_6",
+  "defaultLength": 5,
+  "lengthRule": "한 판 5/10/15 중복 없음. 레벨마다 16개 보유 → 15개 라운드도 중복 0. 다음 판은 이어서 회전.",
+  "noTimer": true,
+  "timerPressure": false,
+  "noGameOver": true,
+  "replay": true,
+  "hint": true,
+  "easierLevel": true,
+  "easierLevelPath": {
+   "explorer_8_12": "junior_6_8",
+   "junior_6_8": "kids_4_6",
+   "kids_4_6": "baby_2_4",
+   "baby_2_4": null
+  },
+  "firstMoveIsCharacterDemo": true,
+  "oneTapResponse": true,
+  "mic": {
+   "required": false,
+   "affectsProgress": false,
+   "affectsStars": false,
+   "label": "🎤 Say it! (optional)",
+   "ifUnsupported": "Say it! 버튼을 숨기고 🔊 Hear it! + 터치 버튼만 표시. 진행·별·완료에 영향 없음.",
+   "altPath": "touch_only",
+   "noAudioStored": true,
+   "noTranscriptStored": true,
+   "fieldIssue": "현장 피드백: Ice Cream Shop 마이크 미작동. 김실장이 기기·브라우저별 권한→듣기 시작→인식 결과→주문 반영을 구분해 재현하기 전까지 마이크는 보조 기능으로만 둡니다."
+  },
+  "touchOnlyComplete": true,
+  "touchOnlyRule": "모든 미션은 터치만으로 100% 완료 가능합니다. 미션마다 touchPath(터치 동선)가 들어 있습니다.",
+  "extensionLabel": "확장",
+  "extensionRule": "교재 수준(3–7세)을 넘어서는 활동은 mission.extension=true 로 표시하고 카드에 '확장' 라벨을 붙입니다.",
+  "songUse": "테마 앨범 트랙은 배경음·챈트 후보로만 매칭. 실제 음원 파일과 트랙명은 교재·MP3 ZIP의 SONG-LIST.txt에서 확인.",
+  "qrPlaceholder": "QR 목적지 검수 대기",
+  "salesLinkRule": "미확인 판매 링크·QR 목적지는 추측하지 않고 '미확인·보류'로 표시."
+ },
+ "levels": [
+  {
+   "id": "baby_2_4",
+   "label": "BABY 2–4",
+   "age": "2–4",
+   "design": "함께 듣고 그림 2개 중 하나를 터치. 화면 글자 없음 — 캐릭터 시범 먼저.",
+   "rules": {
+    "scoops": [
+     1,
+     1
+    ],
+    "container": false,
+    "topping": false,
+    "orderMatters": false,
+    "choices": 2,
+    "screenText": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t10-baby-01",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the pink.",
+     "screenText": false,
+     "speech": "Pink scoop, please!",
+     "say": "Pink scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "pink",
+      "chocolate"
+     ],
+     "choiceLabels": [
+      "Strawberry Pink",
+      "Chocolate Brown"
+     ],
+     "answer": "pink",
+     "answerLabel": "Strawberry Pink",
+     "hint": "Listen again: pink. Tap the pink scoop.",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Tap pink.",
+      "steps": [
+       "tap:scoop:pink"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the pink picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT · Fruit Song A4"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-baby-02",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the vanilla.",
+     "screenText": false,
+     "speech": "Vanilla scoop, please!",
+     "say": "Vanilla scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "chocolate",
+      "vanilla"
+     ],
+     "choiceLabels": [
+      "Chocolate Brown",
+      "Vanilla Cream"
+     ],
+     "answer": "vanilla",
+     "answerLabel": "Vanilla Cream",
+     "hint": "Listen again: vanilla. Tap the vanilla scoop.",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! Tap vanilla.",
+      "steps": [
+       "tap:scoop:vanilla"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the vanilla picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    },
+    {
+     "id": "t10-baby-03",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the chocolate.",
+     "screenText": false,
+     "speech": "Chocolate scoop, please!",
+     "say": "Chocolate scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "chocolate",
+      "blueberry"
+     ],
+     "choiceLabels": [
+      "Chocolate Brown",
+      "Blueberry Blue"
+     ],
+     "answer": "chocolate",
+     "answerLabel": "Chocolate Brown",
+     "hint": "Listen again: chocolate. Tap the chocolate scoop.",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Tap chocolate.",
+      "steps": [
+       "tap:scoop:chocolate"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the chocolate picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.44 Healthy or Sometimes? Tick"
+     ],
+     "bookWordLinks": [
+      "MILK"
+     ],
+     "songMatch": "A7 Food Game Song"
+    },
+    {
+     "id": "t10-baby-04",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the blueberry.",
+     "screenText": false,
+     "speech": "Blueberry scoop, please!",
+     "say": "Blueberry scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "lemon",
+      "blueberry"
+     ],
+     "choiceLabels": [
+      "Lemon Yellow",
+      "Blueberry Blue"
+     ],
+     "answer": "blueberry",
+     "answerLabel": "Blueberry Blue",
+     "hint": "Listen again: blueberry. Tap the blueberry scoop.",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Tap blueberry.",
+      "steps": [
+       "tap:scoop:blueberry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry"
+     ],
+     "sayTarget": "blueberry",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the blueberry picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-baby-05",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the lemon.",
+     "screenText": false,
+     "speech": "Lemon scoop, please!",
+     "say": "Lemon scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "lemon",
+      "mint"
+     ],
+     "choiceLabels": [
+      "Lemon Yellow",
+      "Mint Green"
+     ],
+     "answer": "lemon",
+     "answerLabel": "Lemon Yellow",
+     "hint": "Listen again: lemon. Tap the lemon scoop.",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Tap lemon.",
+      "steps": [
+       "tap:scoop:lemon"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the lemon picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-baby-06",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the mint.",
+     "screenText": false,
+     "speech": "Mint scoop, please!",
+     "say": "Mint scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "rainbow",
+      "mint"
+     ],
+     "choiceLabels": [
+      "Rainbow Swirl",
+      "Mint Green"
+     ],
+     "answer": "mint",
+     "answerLabel": "Mint Green",
+     "hint": "Listen again: mint. Tap the mint scoop.",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Tap mint.",
+      "steps": [
+       "tap:scoop:mint"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "mint"
+     ],
+     "sayTarget": "mint",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the mint picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-baby-07",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the rainbow.",
+     "screenText": false,
+     "speech": "Rainbow scoop, please!",
+     "say": "Rainbow scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "rainbow",
+      "pink"
+     ],
+     "choiceLabels": [
+      "Rainbow Swirl",
+      "Strawberry Pink"
+     ],
+     "answer": "rainbow",
+     "answerLabel": "Rainbow Swirl",
+     "hint": "Listen again: rainbow. Tap the rainbow scoop.",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Tap rainbow.",
+      "steps": [
+       "tap:scoop:rainbow"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "rainbow"
+     ],
+     "sayTarget": "rainbow",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo: it taps the right picture (no reading needed)",
+      "Tap the rainbow picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-baby-08",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the pink.",
+     "screenText": false,
+     "speech": "Can I have a pink scoop?",
+     "say": "Can I have a pink scoop?",
+     "choiceType": "scoop",
+     "choices": [
+      "vanilla",
+      "pink"
+     ],
+     "choiceLabels": [
+      "Vanilla Cream",
+      "Strawberry Pink"
+     ],
+     "answer": "pink",
+     "answerLabel": "Strawberry Pink",
+     "hint": "Listen again: pink. Tap the pink scoop.",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Tap pink.",
+      "steps": [
+       "tap:scoop:pink"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo: it taps the right picture (no reading needed)",
+      "Tap the pink picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.7 APPLE · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "APPLE"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-baby-09",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the vanilla.",
+     "screenText": false,
+     "speech": "I want vanilla, please.",
+     "say": "I want vanilla, please.",
+     "choiceType": "scoop",
+     "choices": [
+      "vanilla",
+      "lemon"
+     ],
+     "choiceLabels": [
+      "Vanilla Cream",
+      "Lemon Yellow"
+     ],
+     "answer": "vanilla",
+     "answerLabel": "Vanilla Cream",
+     "hint": "Listen again: vanilla. Tap the vanilla scoop.",
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! Tap vanilla.",
+      "steps": [
+       "tap:scoop:vanilla"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the vanilla picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    },
+    {
+     "id": "t10-baby-10",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the chocolate.",
+     "screenText": false,
+     "speech": "Chocolate, please!",
+     "say": "Chocolate, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "mint",
+      "chocolate"
+     ],
+     "choiceLabels": [
+      "Mint Green",
+      "Chocolate Brown"
+     ],
+     "answer": "chocolate",
+     "answerLabel": "Chocolate Brown",
+     "hint": "Listen again: chocolate. Tap the chocolate scoop.",
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Tap chocolate.",
+      "steps": [
+       "tap:scoop:chocolate"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the chocolate picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A7 Food Game Song"
+    },
+    {
+     "id": "t10-baby-11",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the blueberry.",
+     "screenText": false,
+     "speech": "Blueberry for me, please!",
+     "say": "Blueberry for me, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "blueberry",
+      "vanilla"
+     ],
+     "choiceLabels": [
+      "Blueberry Blue",
+      "Vanilla Cream"
+     ],
+     "answer": "blueberry",
+     "answerLabel": "Blueberry Blue",
+     "hint": "Listen again: blueberry. Tap the blueberry scoop.",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! Tap blueberry.",
+      "steps": [
+       "tap:scoop:blueberry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry"
+     ],
+     "sayTarget": "blueberry",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the blueberry picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-baby-12",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the lemon.",
+     "screenText": false,
+     "speech": "Lemon, please!",
+     "say": "Lemon, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "chocolate",
+      "lemon"
+     ],
+     "choiceLabels": [
+      "Chocolate Brown",
+      "Lemon Yellow"
+     ],
+     "answer": "lemon",
+     "answerLabel": "Lemon Yellow",
+     "hint": "Listen again: lemon. Tap the lemon scoop.",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Tap lemon.",
+      "steps": [
+       "tap:scoop:lemon"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the lemon picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-baby-13",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the mint.",
+     "screenText": false,
+     "speech": "I like mint. Mint scoop, please!",
+     "say": "I like mint. Mint scoop, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "mint",
+      "blueberry"
+     ],
+     "choiceLabels": [
+      "Mint Green",
+      "Blueberry Blue"
+     ],
+     "answer": "mint",
+     "answerLabel": "Mint Green",
+     "hint": "Listen again: mint. Tap the mint scoop.",
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Tap mint.",
+      "steps": [
+       "tap:scoop:mint"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "mint"
+     ],
+     "sayTarget": "mint",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the mint picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-baby-14",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the rainbow.",
+     "screenText": false,
+     "speech": "Rainbow, please!",
+     "say": "Rainbow, please!",
+     "choiceType": "scoop",
+     "choices": [
+      "lemon",
+      "rainbow"
+     ],
+     "choiceLabels": [
+      "Lemon Yellow",
+      "Rainbow Swirl"
+     ],
+     "answer": "rainbow",
+     "answerLabel": "Rainbow Swirl",
+     "hint": "Listen again: rainbow. Tap the rainbow scoop.",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Tap rainbow.",
+      "steps": [
+       "tap:scoop:rainbow"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "rainbow"
+     ],
+     "sayTarget": "rainbow",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the rainbow picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-baby-15",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the cone.",
+     "screenText": false,
+     "speech": "A cone, please!",
+     "say": "A cone, please!",
+     "choiceType": "container",
+     "choices": [
+      "cone",
+      "cup"
+     ],
+     "choiceLabels": [
+      "Cone",
+      "Cup"
+     ],
+     "answer": "cone",
+     "answerLabel": "Cone",
+     "hint": "Listen again: a cone. Tap the cone.",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Tap cone.",
+      "steps": [
+       "tap:container:cone"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "cone"
+     ],
+     "sayTarget": "cone",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the cone picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP · p.55 PLATE"
+     ],
+     "bookWordLinks": [
+      "CUP",
+      "PLATE"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    },
+    {
+     "id": "t10-baby-16",
+     "level": "baby_2_4",
+     "kind": "tap_picture",
+     "prompt": "",
+     "ariaLabel": "Tap the cup.",
+     "screenText": false,
+     "speech": "A cup, please!",
+     "say": "A cup, please!",
+     "choiceType": "container",
+     "choices": [
+      "cup",
+      "cone"
+     ],
+     "choiceLabels": [
+      "Cup",
+      "Cone"
+     ],
+     "answer": "cup",
+     "answerLabel": "Cup",
+     "hint": "Listen again: a cup. Tap the cup.",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Tap cup.",
+      "steps": [
+       "tap:container:cup"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "cup"
+     ],
+     "sayTarget": "cup",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo: it taps the right picture (no reading needed)",
+      "Tap the cup picture",
+      "Next order → (Hear it! replays the spoken order)"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "CUP"
+     ],
+     "songMatch": "A10 Goodbye Food Song"
+    }
+   ]
+  },
+  {
+   "id": "kids_4_6",
+   "label": "KIDS 4–6",
+   "age": "4–6",
+   "design": "짧은 영어 한 문장 + 그림 2~3개로 한 가지 지시 수행. 단계마다 보기 2~3개(choicePool).",
+   "rules": {
+    "scoops": [
+     2,
+     2
+    ],
+    "container": true,
+    "topping": true,
+    "orderMatters": false,
+    "choicesPerStep": "2–3",
+    "screenText": true
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t10-kids-01",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Pink and vanilla in a cone with a cherry, please!",
+     "speech": "Pink and vanilla in a cone with a cherry, please!",
+     "say": "Pink and vanilla in a cone with a cherry, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "pink",
+       "vanilla"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "pink",
+       "vanilla"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "pink",
+       "vanilla",
+       "chocolate"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: pink and vanilla. Topping: cherry. Tap Cone, then Pink, Vanilla, then Cherry!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are pink and vanilla. Tap Pink then Vanilla!",
+      "topping": "Now the topping: cherry!"
+     },
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Cone, Pink, Vanilla, Cherry. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:pink",
+       "tap:scoop:vanilla",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink",
+      "vanilla",
+      "cone",
+      "cherry"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch LARAMONG's demo (auto)",
+      "Tap Cone → Pink → Vanilla → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.7 APPLE",
+      "p.35 I Eat Breakfast",
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    },
+    {
+     "id": "t10-kids-02",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Vanilla and chocolate in a cup with sprinkles, please!",
+     "speech": "Vanilla and chocolate in a cup with sprinkles, please!",
+     "say": "Vanilla and chocolate in a cup with sprinkles, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "chocolate"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "chocolate"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "vanilla",
+       "chocolate",
+       "lemon"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: vanilla and chocolate. Topping: sprinkles. Tap Cup, then Vanilla, Chocolate, then Sprinkles!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are vanilla and chocolate. Tap Vanilla then Chocolate!",
+      "topping": "Now the topping: sprinkles!"
+     },
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Cup, Vanilla, Chocolate, Sprinkles. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:vanilla",
+       "tap:scoop:chocolate",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "chocolate",
+      "cup",
+      "sprinkles"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch QUMONG's demo (auto)",
+      "Tap Cup → Vanilla → Chocolate → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.10 MILK",
+      "p.54 CUP"
+     ],
+     "bookWordLinks": [
+      "CUP",
+      "MILK"
+     ],
+     "songMatch": "A2 Breakfast Song"
+    },
+    {
+     "id": "t10-kids-03",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Blueberry and lemon in a cone with a star on top, please!",
+     "speech": "Blueberry and lemon in a cone with a star on top, please!",
+     "say": "Blueberry and lemon in a cone with a star on top, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "blueberry",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "blueberry",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "blueberry",
+       "lemon",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: blueberry and lemon. Topping: star. Tap Cone, then Blueberry, Lemon, then Star!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are blueberry and lemon. Tap Blueberry then Lemon!",
+      "topping": "Now the topping: star!"
+     },
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Cone, Blueberry, Lemon, Star. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:blueberry",
+       "tap:scoop:lemon",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry",
+      "lemon",
+      "cone",
+      "star"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch JJAMONG's demo (auto)",
+      "Tap Cone → Blueberry → Lemon → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-kids-04",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Mint and rainbow in a cup with a cherry, please!",
+     "speech": "Mint and rainbow in a cup with a cherry, please!",
+     "say": "Mint and rainbow in a cup with a cherry, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "mint",
+       "rainbow"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "mint",
+       "rainbow"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "mint",
+       "rainbow",
+       "pink"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: mint and rainbow. Topping: cherry. Tap Cup, then Mint, Rainbow, then Cherry!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are mint and rainbow. Tap Mint then Rainbow!",
+      "topping": "Now the topping: cherry!"
+     },
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Cup, Mint, Rainbow, Cherry. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:mint",
+       "tap:scoop:rainbow",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "mint",
+      "rainbow",
+      "cup",
+      "cherry"
+     ],
+     "sayTarget": "rainbow",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch SHUMONG's demo (auto)",
+      "Tap Cup → Mint → Rainbow → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP"
+     ],
+     "bookWordLinks": [
+      "CUP"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-kids-05",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Pink and chocolate in a cup with sprinkles, please!",
+     "speech": "Pink and chocolate in a cup with sprinkles, please!",
+     "say": "Pink and chocolate in a cup with sprinkles, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "pink",
+       "chocolate"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "pink",
+       "chocolate"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "pink",
+       "chocolate",
+       "blueberry"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: pink and chocolate. Topping: sprinkles. Tap Cup, then Pink, Chocolate, then Sprinkles!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are pink and chocolate. Tap Pink then Chocolate!",
+      "topping": "Now the topping: sprinkles!"
+     },
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! Cup, Pink, Chocolate, Sprinkles. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:pink",
+       "tap:scoop:chocolate",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink",
+      "chocolate",
+      "cup",
+      "sprinkles"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BEMONG's demo (auto)",
+      "Tap Cup → Pink → Chocolate → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP",
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "CUP",
+      "PLEASE"
+     ],
+     "songMatch": "A7 Food Game Song"
+    },
+    {
+     "id": "t10-kids-06",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Vanilla and lemon in a cone with a star, please!",
+     "speech": "Vanilla and lemon in a cone with a star, please!",
+     "say": "Vanilla and lemon in a cone with a star, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "vanilla",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "vanilla",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "vanilla",
+       "lemon",
+       "rainbow"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: vanilla and lemon. Topping: star. Tap Cone, then Vanilla, Lemon, then Star!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are vanilla and lemon. Tap Vanilla then Lemon!",
+      "topping": "Now the topping: star!"
+     },
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Cone, Vanilla, Lemon, Star. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:vanilla",
+       "tap:scoop:lemon",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "lemon",
+      "cone",
+      "star"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch ROCCO's demo (auto)",
+      "Tap Cone → Vanilla → Lemon → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-kids-07",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Blueberry and mint in a cone with a cherry, please!",
+     "speech": "Blueberry and mint in a cone with a cherry, please!",
+     "say": "Blueberry and mint in a cone with a cherry, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "blueberry",
+       "mint"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "blueberry",
+       "mint"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "blueberry",
+       "mint",
+       "chocolate"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: blueberry and mint. Topping: cherry. Tap Cone, then Blueberry, Mint, then Cherry!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are blueberry and mint. Tap Blueberry then Mint!",
+      "topping": "Now the topping: cherry!"
+     },
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Cone, Blueberry, Mint, Cherry. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:blueberry",
+       "tap:scoop:mint",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry",
+      "mint",
+      "cone",
+      "cherry"
+     ],
+     "sayTarget": "mint",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap Cone → Blueberry → Mint → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-kids-08",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Rainbow and pink in a cup, no topping, please!",
+     "speech": "Rainbow and pink in a cup, no topping, please!",
+     "say": "Rainbow and pink in a cup, no topping, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "rainbow",
+       "pink"
+      ],
+      "topping": "none",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "rainbow",
+       "pink"
+      ],
+      "topping": "none",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "rainbow",
+       "pink",
+       "vanilla"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: rainbow and pink. Topping: none. Tap Cup, then Rainbow, Pink, then None!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are rainbow and pink. Tap Rainbow then Pink!",
+      "topping": "Now the topping: none — tap None!"
+     },
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! Cup, Rainbow, Pink, None. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:rainbow",
+       "tap:scoop:pink",
+       "tap:topping:none",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "rainbow",
+      "pink",
+      "cup",
+      "none"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch TAMONG's demo (auto)",
+      "Tap Cup → Rainbow → Pink → None",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP"
+     ],
+     "bookWordLinks": [
+      "CUP"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-kids-09",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Chocolate and blueberry in a cone with sprinkles, please!",
+     "speech": "Chocolate and blueberry in a cone with sprinkles, please!",
+     "say": "Chocolate and blueberry in a cone with sprinkles, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "chocolate",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "chocolate",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "chocolate",
+       "blueberry",
+       "lemon"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: chocolate and blueberry. Topping: sprinkles. Tap Cone, then Chocolate, Blueberry, then Sprinkles!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are chocolate and blueberry. Tap Chocolate then Blueberry!",
+      "topping": "Now the topping: sprinkles!"
+     },
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! Cone, Chocolate, Blueberry, Sprinkles. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:chocolate",
+       "tap:scoop:blueberry",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate",
+      "blueberry",
+      "cone",
+      "sprinkles"
+     ],
+     "sayTarget": "blueberry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch EGGMONG's demo (auto)",
+      "Tap Cone → Chocolate → Blueberry → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.44 Healthy or Sometimes? Tick"
+     ],
+     "bookWordLinks": [
+      "MILK"
+     ],
+     "songMatch": "A7 Food Game Song"
+    },
+    {
+     "id": "t10-kids-10",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Lemon and mint in a cup with a star, please!",
+     "speech": "Lemon and mint in a cup with a star, please!",
+     "say": "Lemon and mint in a cup with a star, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "lemon",
+       "mint"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "lemon",
+       "mint"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "lemon",
+       "mint",
+       "pink"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: lemon and mint. Topping: star. Tap Cup, then Lemon, Mint, then Star!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are lemon and mint. Tap Lemon then Mint!",
+      "topping": "Now the topping: star!"
+     },
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! Cup, Lemon, Mint, Star. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:lemon",
+       "tap:scoop:mint",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon",
+      "mint",
+      "cup",
+      "star"
+     ],
+     "sayTarget": "mint",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BEMONG's demo (auto)",
+      "Tap Cup → Lemon → Mint → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP"
+     ],
+     "bookWordLinks": [
+      "CUP"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-kids-11",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Pink and lemon in a cone with a cherry, please!",
+     "speech": "Pink and lemon in a cone with a cherry, please!",
+     "say": "Pink and lemon in a cone with a cherry, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "pink",
+       "lemon"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "pink",
+       "lemon"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "pink",
+       "lemon",
+       "chocolate"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: pink and lemon. Topping: cherry. Tap Cone, then Pink, Lemon, then Cherry!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are pink and lemon. Tap Pink then Lemon!",
+      "topping": "Now the topping: cherry!"
+     },
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! Cone, Pink, Lemon, Cherry. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:pink",
+       "tap:scoop:lemon",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink",
+      "lemon",
+      "cone",
+      "cherry"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch QUMONG's demo (auto)",
+      "Tap Cone → Pink → Lemon → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.7 APPLE",
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "APPLE",
+      "PLEASE"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    },
+    {
+     "id": "t10-kids-12",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Vanilla and blueberry in a cup with sprinkles, please!",
+     "speech": "Vanilla and blueberry in a cup with sprinkles, please!",
+     "say": "Vanilla and blueberry in a cup with sprinkles, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "vanilla",
+       "blueberry",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: vanilla and blueberry. Topping: sprinkles. Tap Cup, then Vanilla, Blueberry, then Sprinkles!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are vanilla and blueberry. Tap Vanilla then Blueberry!",
+      "topping": "Now the topping: sprinkles!"
+     },
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! Cup, Vanilla, Blueberry, Sprinkles. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:vanilla",
+       "tap:scoop:blueberry",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "blueberry",
+      "cup",
+      "sprinkles"
+     ],
+     "sayTarget": "blueberry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch JJAMONG's demo (auto)",
+      "Tap Cup → Vanilla → Blueberry → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP",
+      "p.36 I Drink Milk"
+     ],
+     "bookWordLinks": [
+      "CUP",
+      "MILK"
+     ],
+     "songMatch": "A2 Breakfast Song"
+    },
+    {
+     "id": "t10-kids-13",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Chocolate and mint in a cup with a star, please!",
+     "speech": "Chocolate and mint in a cup with a star, please!",
+     "say": "Chocolate and mint in a cup with a star, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "chocolate",
+       "mint"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "chocolate",
+       "mint"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "chocolate",
+       "mint",
+       "rainbow"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: chocolate and mint. Topping: star. Tap Cup, then Chocolate, Mint, then Star!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are chocolate and mint. Tap Chocolate then Mint!",
+      "topping": "Now the topping: star!"
+     },
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! Cup, Chocolate, Mint, Star. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:chocolate",
+       "tap:scoop:mint",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate",
+      "mint",
+      "cup",
+      "star"
+     ],
+     "sayTarget": "mint",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch SHUMONG's demo (auto)",
+      "Tap Cup → Chocolate → Mint → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP"
+     ],
+     "bookWordLinks": [
+      "CUP"
+     ],
+     "songMatch": "A7 Food Game Song"
+    },
+    {
+     "id": "t10-kids-14",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Rainbow and vanilla in a cone with a cherry, please!",
+     "speech": "Rainbow and vanilla in a cone with a cherry, please!",
+     "say": "Rainbow and vanilla in a cone with a cherry, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "rainbow",
+       "vanilla"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "rainbow",
+       "vanilla"
+      ],
+      "topping": "cherry",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "rainbow",
+       "vanilla",
+       "blueberry"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: rainbow and vanilla. Topping: cherry. Tap Cone, then Rainbow, Vanilla, then Cherry!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are rainbow and vanilla. Tap Rainbow then Vanilla!",
+      "topping": "Now the topping: cherry!"
+     },
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! Cone, Rainbow, Vanilla, Cherry. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:rainbow",
+       "tap:scoop:vanilla",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "rainbow",
+      "vanilla",
+      "cone",
+      "cherry"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch LARAMONG's demo (auto)",
+      "Tap Cone → Rainbow → Vanilla → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-kids-15",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Blueberry and pink in a cup with a star, please!",
+     "speech": "Blueberry and pink in a cup with a star, please!",
+     "say": "Blueberry and pink in a cup with a star, please!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "blueberry",
+       "pink"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "blueberry",
+       "pink"
+      ],
+      "topping": "star",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "blueberry",
+       "pink",
+       "lemon"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cup. Scoops: blueberry and pink. Topping: star. Tap Cup, then Blueberry, Pink, then Star!",
+     "hintSteps": {
+      "container": "Look at the container: a cup!",
+      "scoops": "The scoops are blueberry and pink. Tap Blueberry then Pink!",
+      "topping": "Now the topping: star!"
+     },
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! Cup, Blueberry, Pink, Star. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:blueberry",
+       "tap:scoop:pink",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry",
+      "pink",
+      "cup",
+      "star"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch ROCCO's demo (auto)",
+      "Tap Cup → Blueberry → Pink → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 CUP"
+     ],
+     "bookWordLinks": [
+      "CUP"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-kids-16",
+     "level": "kids_4_6",
+     "kind": "order",
+     "prompt": "Lemon and chocolate in a cone, no topping, please!",
+     "speech": "Lemon and chocolate in a cone, no topping, please!",
+     "say": "Lemon and chocolate in a cone, no topping, please!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "lemon",
+       "chocolate"
+      ],
+      "topping": "none",
+      "orderMatters": false
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "lemon",
+       "chocolate"
+      ],
+      "topping": "none",
+      "orderMatters": false
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "lemon",
+       "chocolate",
+       "vanilla"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Check it one at a time. Container: cone. Scoops: lemon and chocolate. Topping: none. Tap Cone, then Lemon, Chocolate, then None!",
+     "hintSteps": {
+      "container": "Look at the container: a cone!",
+      "scoops": "The scoops are lemon and chocolate. Tap Lemon then Chocolate!",
+      "topping": "Now the topping: none — tap None!"
+     },
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! Cone, Lemon, Chocolate, None. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:lemon",
+       "tap:scoop:chocolate",
+       "tap:topping:none",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon",
+      "chocolate",
+      "cone",
+      "none"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap Cone → Lemon → Chocolate → None",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT",
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "FRUIT",
+      "PLEASE"
+     ],
+     "songMatch": "A4 Fruit Song"
+    }
+   ]
+  },
+  {
+   "id": "junior_6_8",
+   "label": "JUNIOR 6–8",
+   "age": "6–8",
+   "design": "두 가지 조건을 기억하고 순서대로 수행(주문)하거나 문장을 완성(교재 p.59 표현). 3단서 주문은 확장 라벨.",
+   "rules": {
+    "scoops": [
+     2,
+     3
+    ],
+    "container": false,
+    "topping": true,
+    "orderMatters": true,
+    "sentenceMissions": 4,
+    "screenText": true
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t10-junior-01",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First pink, then vanilla, with a cherry, please!",
+     "speech": "First pink, then vanilla, with a cherry, please!",
+     "say": "First pink, then vanilla, with a cherry, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "pink",
+       "vanilla"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "pink",
+       "vanilla"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "pink",
+       "vanilla",
+       "chocolate"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first pink, then vanilla) and the topping (cherry). Tap Pink then Vanilla in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first pink, then vanilla!",
+      "topping": "The topping is cherry!"
+     },
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! First pink, then vanilla. Serve!",
+      "steps": [
+       "tap:scoop:pink",
+       "tap:scoop:vanilla",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink",
+      "vanilla",
+      "cherry"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch QUMONG's demo (auto)",
+      "Tap Pink → Vanilla → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.35 I Eat Breakfast",
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A2 Breakfast Song"
+    },
+    {
+     "id": "t10-junior-02",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First vanilla, then chocolate, then blueberry, with sprinkles, please!",
+     "speech": "First vanilla, then chocolate, then blueberry, with sprinkles, please!",
+     "say": "First vanilla, then chocolate, then blueberry, with sprinkles, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "vanilla",
+       "chocolate",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "vanilla",
+       "chocolate",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "vanilla",
+       "chocolate",
+       "blueberry",
+       "lemon"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first vanilla, then chocolate, and last blueberry) and the topping (sprinkles). Tap Vanilla then Chocolate then Blueberry in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first vanilla, then chocolate, and last blueberry!",
+      "topping": "The topping is sprinkles!"
+     },
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! First vanilla, then chocolate, and last blueberry. Serve!",
+      "steps": [
+       "tap:scoop:vanilla",
+       "tap:scoop:chocolate",
+       "tap:scoop:blueberry",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "chocolate",
+      "blueberry",
+      "sprinkles"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch LARAMONG's demo (auto)",
+      "Tap Vanilla → Chocolate → Blueberry → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-junior-03",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First mint, then lemon, with a star on top, please!",
+     "speech": "First mint, then lemon, with a star on top, please!",
+     "say": "First mint, then lemon, with a star on top, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "mint",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "mint",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "mint",
+       "lemon",
+       "pink"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first mint, then lemon) and the topping (star). Tap Mint then Lemon in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first mint, then lemon!",
+      "topping": "The topping is star!"
+     },
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! First mint, then lemon. Serve!",
+      "steps": [
+       "tap:scoop:mint",
+       "tap:scoop:lemon",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "mint",
+      "lemon",
+      "star"
+     ],
+     "sayTarget": "mint",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch JJAMONG's demo (auto)",
+      "Tap Mint → Lemon → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-junior-04",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First blueberry, then rainbow, then pink, with a cherry, please!",
+     "speech": "First blueberry, then rainbow, then pink, with a cherry, please!",
+     "say": "First blueberry, then rainbow, then pink, with a cherry, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "blueberry",
+       "rainbow",
+       "pink"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "blueberry",
+       "rainbow",
+       "pink"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "blueberry",
+       "rainbow",
+       "pink",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first blueberry, then rainbow, and last pink) and the topping (cherry). Tap Blueberry then Rainbow then Pink in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first blueberry, then rainbow, and last pink!",
+      "topping": "The topping is cherry!"
+     },
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! First blueberry, then rainbow, and last pink. Serve!",
+      "steps": [
+       "tap:scoop:blueberry",
+       "tap:scoop:rainbow",
+       "tap:scoop:pink",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry",
+      "rainbow",
+      "pink",
+      "cherry"
+     ],
+     "sayTarget": "blueberry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch SHUMONG's demo (auto)",
+      "Tap Blueberry → Rainbow → Pink → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-junior-05",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First chocolate, then mint, with no topping, please!",
+     "speech": "First chocolate, then mint, with no topping, please!",
+     "say": "First chocolate, then mint, with no topping, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "chocolate",
+       "mint"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "chocolate",
+       "mint"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "chocolate",
+       "mint",
+       "vanilla"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first chocolate, then mint) and the topping (none). Tap Chocolate then Mint in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first chocolate, then mint!",
+      "topping": "The topping is none — tap None!"
+     },
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! First chocolate, then mint. Serve!",
+      "steps": [
+       "tap:scoop:chocolate",
+       "tap:scoop:mint",
+       "tap:topping:none",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate",
+      "mint",
+      "none"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BEMONG's demo (auto)",
+      "Tap Chocolate → Mint → None",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-junior-06",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First lemon, then pink, then vanilla, with sprinkles, please!",
+     "speech": "First lemon, then pink, then vanilla, with sprinkles, please!",
+     "say": "First lemon, then pink, then vanilla, with sprinkles, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "lemon",
+       "pink",
+       "vanilla"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "lemon",
+       "pink",
+       "vanilla"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "lemon",
+       "pink",
+       "vanilla",
+       "chocolate"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first lemon, then pink, and last vanilla) and the topping (sprinkles). Tap Lemon then Pink then Vanilla in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first lemon, then pink, and last vanilla!",
+      "topping": "The topping is sprinkles!"
+     },
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! First lemon, then pink, and last vanilla. Serve!",
+      "steps": [
+       "tap:scoop:lemon",
+       "tap:scoop:pink",
+       "tap:scoop:vanilla",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon",
+      "pink",
+      "vanilla",
+      "sprinkles"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch ROCCO's demo (auto)",
+      "Tap Lemon → Pink → Vanilla → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-junior-07",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First rainbow, then blueberry, with a star, please!",
+     "speech": "First rainbow, then blueberry, with a star, please!",
+     "say": "First rainbow, then blueberry, with a star, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "rainbow",
+       "blueberry"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "rainbow",
+       "blueberry"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "rainbow",
+       "blueberry",
+       "lemon"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first rainbow, then blueberry) and the topping (star). Tap Rainbow then Blueberry in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first rainbow, then blueberry!",
+      "topping": "The topping is star!"
+     },
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! First rainbow, then blueberry. Serve!",
+      "steps": [
+       "tap:scoop:rainbow",
+       "tap:scoop:blueberry",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "rainbow",
+      "blueberry",
+      "star"
+     ],
+     "sayTarget": "rainbow",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap Rainbow → Blueberry → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t10-junior-08",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First vanilla, then mint, then chocolate, with a cherry, please!",
+     "speech": "First vanilla, then mint, then chocolate, with a cherry, please!",
+     "say": "First vanilla, then mint, then chocolate, with a cherry, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "vanilla",
+       "mint",
+       "chocolate"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "vanilla",
+       "mint",
+       "chocolate"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "vanilla",
+       "mint",
+       "chocolate",
+       "pink"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first vanilla, then mint, and last chocolate) and the topping (cherry). Tap Vanilla then Mint then Chocolate in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first vanilla, then mint, and last chocolate!",
+      "topping": "The topping is cherry!"
+     },
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! First vanilla, then mint, and last chocolate. Serve!",
+      "steps": [
+       "tap:scoop:vanilla",
+       "tap:scoop:mint",
+       "tap:scoop:chocolate",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "mint",
+      "chocolate",
+      "cherry"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch TAMONG's demo (auto)",
+      "Tap Vanilla → Mint → Chocolate → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    },
+    {
+     "id": "t10-junior-09",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First pink, then rainbow, with sprinkles, please!",
+     "speech": "First pink, then rainbow, with sprinkles, please!",
+     "say": "First pink, then rainbow, with sprinkles, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "pink",
+       "rainbow"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "pink",
+       "rainbow"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "pink",
+       "rainbow",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first pink, then rainbow) and the topping (sprinkles). Tap Pink then Rainbow in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first pink, then rainbow!",
+      "topping": "The topping is sprinkles!"
+     },
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! First pink, then rainbow. Serve!",
+      "steps": [
+       "tap:scoop:pink",
+       "tap:scoop:rainbow",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink",
+      "rainbow",
+      "sprinkles"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch EGGMONG's demo (auto)",
+      "Tap Pink → Rainbow → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A7 Food Game Song"
+    },
+    {
+     "id": "t10-junior-10",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First lemon, then chocolate, with no topping, please!",
+     "speech": "First lemon, then chocolate, with no topping, please!",
+     "say": "First lemon, then chocolate, with no topping, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "lemon",
+       "chocolate"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "lemon",
+       "chocolate"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "lemon",
+       "chocolate",
+       "blueberry"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first lemon, then chocolate) and the topping (none). Tap Lemon then Chocolate in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first lemon, then chocolate!",
+      "topping": "The topping is none — tap None!"
+     },
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! First lemon, then chocolate. Serve!",
+      "steps": [
+       "tap:scoop:lemon",
+       "tap:scoop:chocolate",
+       "tap:topping:none",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon",
+      "chocolate",
+      "none"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BEMONG's demo (auto)",
+      "Tap Lemon → Chocolate → None",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A2 Breakfast Song"
+    },
+    {
+     "id": "t10-junior-11",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First blueberry, then vanilla, then lemon, with a star, please!",
+     "speech": "First blueberry, then vanilla, then lemon, with a star, please!",
+     "say": "First blueberry, then vanilla, then lemon, with a star, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "blueberry",
+       "vanilla",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "blueberry",
+       "vanilla",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "blueberry",
+       "vanilla",
+       "lemon",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first blueberry, then vanilla, and last lemon) and the topping (star). Tap Blueberry then Vanilla then Lemon in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first blueberry, then vanilla, and last lemon!",
+      "topping": "The topping is star!"
+     },
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! First blueberry, then vanilla, and last lemon. Serve!",
+      "steps": [
+       "tap:scoop:blueberry",
+       "tap:scoop:vanilla",
+       "tap:scoop:lemon",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry",
+      "vanilla",
+      "lemon",
+      "star"
+     ],
+     "sayTarget": "blueberry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch QUMONG's demo (auto)",
+      "Tap Blueberry → Vanilla → Lemon → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 FRUIT"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-junior-12",
+     "level": "junior_6_8",
+     "kind": "order",
+     "prompt": "First chocolate, then pink, then mint, with sprinkles, please!",
+     "speech": "First chocolate, then pink, then mint, with sprinkles, please!",
+     "say": "First chocolate, then pink, then mint, with sprinkles, please!",
+     "order": {
+      "container": null,
+      "scoops": [
+       "chocolate",
+       "pink",
+       "mint"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": null,
+      "scoops": [
+       "chocolate",
+       "pink",
+       "mint"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [],
+      "scoops": [
+       "chocolate",
+       "pink",
+       "mint",
+       "rainbow"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Remember the two parts: the order (first chocolate, then pink, and last mint) and the topping (sprinkles). Tap Chocolate then Pink then Mint in that order!",
+     "hintSteps": {
+      "scoops": "The order is: first chocolate, then pink, and last mint!",
+      "topping": "The topping is sprinkles!"
+     },
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! First chocolate, then pink, and last mint. Serve!",
+      "steps": [
+       "tap:scoop:chocolate",
+       "tap:scoop:pink",
+       "tap:scoop:mint",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate",
+      "pink",
+      "mint",
+      "sprinkles"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch JJAMONG's demo (auto)",
+      "Tap Chocolate → Pink → Mint → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 FRUIT",
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "FRUIT",
+      "PLEASE"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    },
+    {
+     "id": "t10-junior-13",
+     "level": "junior_6_8",
+     "kind": "sentence",
+     "prompt": "You want more rice. What do you say?",
+     "speech": "You want more rice. What do you say?",
+     "say": "You want more rice. What do you say?",
+     "choices": [
+      "Please",
+      "Thank you",
+      "Sorry"
+     ],
+     "answer": "Please",
+     "hint": "Be kind: when you want more, you say Please!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I say: Please",
+      "steps": [
+       "tap:Please"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Please"
+     ],
+     "sayTarget": "Please",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch LARAMONG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A3 Lunch Dinner Song"
+    },
+    {
+     "id": "t10-junior-14",
+     "level": "junior_6_8",
+     "kind": "sentence",
+     "prompt": "Grandma cooks dinner. What do you say?",
+     "speech": "Grandma cooks dinner. What do you say?",
+     "say": "Grandma cooks dinner. What do you say?",
+     "choices": [
+      "Sorry",
+      "Thank you",
+      "Please"
+     ],
+     "answer": "Thank you",
+     "hint": "Grandma helped you. Say Thank you!",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I say: Thank you",
+      "steps": [
+       "tap:Thank you"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Thank you"
+     ],
+     "sayTarget": "Thank you",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch LARAMONG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "THANK YOU"
+     ],
+     "songMatch": "A3 Lunch Dinner Song"
+    },
+    {
+     "id": "t10-junior-15",
+     "level": "junior_6_8",
+     "kind": "sentence",
+     "prompt": "You spill your milk. What do you say?",
+     "speech": "You spill your milk. What do you say?",
+     "say": "You spill your milk. What do you say?",
+     "choices": [
+      "Please",
+      "Thank you",
+      "Sorry"
+     ],
+     "answer": "Sorry",
+     "hint": "Oops! When something spills, say Sorry.",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! I say: Sorry",
+      "steps": [
+       "tap:Sorry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Sorry"
+     ],
+     "sayTarget": "Sorry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch BEMONG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You",
+      "p.36 I Drink Milk"
+     ],
+     "bookWordLinks": [
+      "SORRY",
+      "MILK"
+     ],
+     "songMatch": "A2 Breakfast Song"
+    },
+    {
+     "id": "t10-junior-16",
+     "level": "junior_6_8",
+     "kind": "sentence",
+     "prompt": "You want to leave the table. What do you say?",
+     "speech": "You want to leave the table. What do you say?",
+     "say": "You want to leave the table. What do you say?",
+     "choices": [
+      "May I be excused?",
+      "Give me more",
+      "No"
+     ],
+     "answer": "May I be excused?",
+     "hint": "The kind way to leave the table: May I be excused?",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! I say: May I be excused?",
+      "steps": [
+       "tap:May I be excused?"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "May I be excused"
+     ],
+     "sayTarget": "May I be excused?",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch ROCCO say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "MAY I BE EXCUSED?"
+     ],
+     "songMatch": "A10 Goodbye Food Song"
+    }
+   ]
+  },
+  {
+   "id": "explorer_8_12",
+   "label": "EXPLORER 8–12",
+   "age": "8–12",
+   "design": "주제 어휘로 상황 단서를 듣고 추론(단서형 주문)하거나 직접 문장을 구성. 전 미션 확장 라벨.",
+   "rules": {
+    "scoops": [
+     2,
+     3
+    ],
+    "container": true,
+    "topping": true,
+    "orderMatters": true,
+    "clueOrders": 10,
+    "sentenceMissions": 6,
+    "screenText": true
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t10-explorer-01",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "It is a hot summer day. I want a cone with three scoops, no chocolate, and a star on top. First lemon, then mint, and last vanilla. Thank you!",
+     "speech": "It is a hot summer day. I want a cone with three scoops, no chocolate, and a star on top. First lemon, then mint, and last vanilla. Thank you!",
+     "say": "It is a hot summer day. I want a cone with three scoops, no chocolate, and a star on top. First lemon, then mint, and last vanilla. Thank you!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "lemon",
+       "mint",
+       "vanilla"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "lemon",
+       "mint",
+       "vanilla"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "lemon",
+       "mint",
+       "vanilla",
+       "rainbow"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star",
+       "none"
+      ]
+     },
+     "hint": "Listen to the clues again: a cone, three scoops, first lemon, then mint, and last vanilla, with a star. The container is a cone; the order is first lemon, then mint, and last vanilla; the topping is star. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cone!",
+      "scoops": "The clue gives the order: first lemon, then mint, and last vanilla!",
+      "topping": "The clue says: star!"
+     },
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! I listen for the clues. Cone, first lemon, then mint, and last vanilla. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:lemon",
+       "tap:scoop:mint",
+       "tap:scoop:vanilla",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon",
+      "mint",
+      "vanilla",
+      "cone",
+      "star"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch QUMONG's demo (auto)",
+      "Tap Cone → Lemon → Mint → Vanilla → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.63 Hello Food Song · p.67 Healthy Food Song · p.75 Roll, Say and Point"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A5 Healthy Food Song",
+     "clues": "a cone, three scoops, first lemon, then mint, and last vanilla, with a star",
+     "clueCard": "A hot summer day means a cone."
+    },
+    {
+     "id": "t10-explorer-02",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "Grandma is coming for a picnic. Could I please have three scoops in a cup, nothing pink, with a cherry on top? First vanilla, then lemon, and last mint. Thank you!",
+     "speech": "Grandma is coming for a picnic. Could I please have three scoops in a cup, nothing pink, with a cherry on top? First vanilla, then lemon, and last mint. Thank you!",
+     "say": "Grandma is coming for a picnic. Could I please have three scoops in a cup, nothing pink, with a cherry on top? First vanilla, then lemon, and last mint. Thank you!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "lemon",
+       "mint"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "lemon",
+       "mint"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "vanilla",
+       "lemon",
+       "mint",
+       "pink"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Listen to the clues again: a cup, three scoops, nothing pink, first vanilla, then lemon, and last mint, with a cherry. The container is a cup; the order is first vanilla, then lemon, and last mint; the topping is cherry. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cup!",
+      "scoops": "The clue gives the order: first vanilla, then lemon, and last mint!",
+      "topping": "The clue says: cherry!"
+     },
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I listen for the clues. Cup, first vanilla, then lemon, and last mint. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:vanilla",
+       "tap:scoop:lemon",
+       "tap:scoop:mint",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "lemon",
+      "mint",
+      "cup",
+      "cherry"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch LARAMONG's demo (auto)",
+      "Tap Cup → Vanilla → Lemon → Mint → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE",
+      "THANK YOU"
+     ],
+     "songMatch": "A8 We Love Food",
+     "clues": "a cup, three scoops, nothing pink, first vanilla, then lemon, and last mint, with a cherry",
+     "clueCard": "Grandma asked for a cup, not a cone."
+    },
+    {
+     "id": "t10-explorer-03",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "I ate all my vegetables. Now I want a treat! Three scoops, please: first chocolate, then vanilla, and last blueberry, in a cone, with sprinkles. Thank you!",
+     "speech": "I ate all my vegetables. Now I want a treat! Three scoops, please: first chocolate, then vanilla, and last blueberry, in a cone, with sprinkles. Thank you!",
+     "say": "I ate all my vegetables. Now I want a treat! Three scoops, please: first chocolate, then vanilla, and last blueberry, in a cone, with sprinkles. Thank you!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "chocolate",
+       "vanilla",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "chocolate",
+       "vanilla",
+       "blueberry"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "chocolate",
+       "vanilla",
+       "blueberry",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Listen to the clues again: in a cone, first chocolate, then vanilla, and last blueberry, with sprinkles. The container is a cone; the order is first chocolate, then vanilla, and last blueberry; the topping is sprinkles. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cone!",
+      "scoops": "The clue gives the order: first chocolate, then vanilla, and last blueberry!",
+      "topping": "The clue says: sprinkles!"
+     },
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! I listen for the clues. Cone, first chocolate, then vanilla, and last blueberry. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:chocolate",
+       "tap:scoop:vanilla",
+       "tap:scoop:blueberry",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate",
+      "vanilla",
+      "blueberry",
+      "cone",
+      "sprinkles"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch JJAMONG's demo (auto)",
+      "Tap Cone → Chocolate → Vanilla → Blueberry → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.43 VEGETABLES",
+      "p.44 Healthy or Sometimes? Tick"
+     ],
+     "bookWordLinks": [
+      "VEGETABLES"
+     ],
+     "songMatch": "A5 Healthy Food Song",
+     "clues": "in a cone, first chocolate, then vanilla, and last blueberry, with sprinkles",
+     "clueCard": "A treat after vegetables comes in a cone."
+    },
+    {
+     "id": "t10-explorer-04",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "My friend does not like mint. Please give us a cup with three scoops: first rainbow, then pink, and last lemon, with a star on top. Thank you!",
+     "speech": "My friend does not like mint. Please give us a cup with three scoops: first rainbow, then pink, and last lemon, with a star on top. Thank you!",
+     "say": "My friend does not like mint. Please give us a cup with three scoops: first rainbow, then pink, and last lemon, with a star on top. Thank you!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "rainbow",
+       "pink",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "rainbow",
+       "pink",
+       "lemon"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "rainbow",
+       "pink",
+       "lemon",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Listen to the clues again: a cup, first rainbow, then pink, and last lemon, with a star, and no mint. The container is a cup; the order is first rainbow, then pink, and last lemon; the topping is star. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cup!",
+      "scoops": "The clue gives the order: first rainbow, then pink, and last lemon!",
+      "topping": "The clue says: star!"
+     },
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! I listen for the clues. Cup, first rainbow, then pink, and last lemon. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:rainbow",
+       "tap:scoop:pink",
+       "tap:scoop:lemon",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "rainbow",
+      "pink",
+      "lemon",
+      "cup",
+      "star"
+     ],
+     "sayTarget": "rainbow",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch SHUMONG's demo (auto)",
+      "Tap Cup → Rainbow → Pink → Lemon → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.75 Roll, Say and Point"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A9 Say with Eggmong",
+     "clues": "a cup, first rainbow, then pink, and last lemon, with a star, and no mint",
+     "clueCard": "No mint for my friend — so the cup has rainbow, pink, and lemon."
+    },
+    {
+     "id": "t10-explorer-05",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "I want the healthiest choice in the shop. Three scoops in a cup: first blueberry, then lemon, and last mint, with no topping, please.",
+     "speech": "I want the healthiest choice in the shop. Three scoops in a cup: first blueberry, then lemon, and last mint, with no topping, please.",
+     "say": "I want the healthiest choice in the shop. Three scoops in a cup: first blueberry, then lemon, and last mint, with no topping, please.",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "blueberry",
+       "lemon",
+       "mint"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "blueberry",
+       "lemon",
+       "mint"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "blueberry",
+       "lemon",
+       "mint",
+       "chocolate"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star",
+       "none"
+      ]
+     },
+     "hint": "Listen to the clues again: a cup, first blueberry, then lemon, and last mint, with no topping. The container is a cup; the order is first blueberry, then lemon, and last mint; the topping is none. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cup!",
+      "scoops": "The clue gives the order: first blueberry, then lemon, and last mint!",
+      "topping": "The clue says: no topping — tap None!"
+     },
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! I listen for the clues. Cup, first blueberry, then lemon, and last mint. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:blueberry",
+       "tap:scoop:lemon",
+       "tap:scoop:mint",
+       "tap:topping:none",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "blueberry",
+      "lemon",
+      "mint",
+      "cup",
+      "none"
+     ],
+     "sayTarget": "blueberry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BEMONG's demo (auto)",
+      "Tap Cup → Blueberry → Lemon → Mint → None",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.45 Circle Healthy Food"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A5 Healthy Food Song",
+     "clues": "a cup, first blueberry, then lemon, and last mint, with no topping",
+     "clueCard": "The healthiest choice has fruit flavors and no toppings."
+    },
+    {
+     "id": "t10-explorer-06",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "It is breakfast time and I want something cold. One cone with three scoops: first vanilla, then lemon, and last blueberry, with a cherry. Thank you!",
+     "speech": "It is breakfast time and I want something cold. One cone with three scoops: first vanilla, then lemon, and last blueberry, with a cherry. Thank you!",
+     "say": "It is breakfast time and I want something cold. One cone with three scoops: first vanilla, then lemon, and last blueberry, with a cherry. Thank you!",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "vanilla",
+       "lemon",
+       "blueberry"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "vanilla",
+       "lemon",
+       "blueberry"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "vanilla",
+       "lemon",
+       "blueberry",
+       "pink"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Listen to the clues again: a cone, first vanilla, then lemon, and last blueberry, with a cherry. The container is a cone; the order is first vanilla, then lemon, and last blueberry; the topping is cherry. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cone!",
+      "scoops": "The clue gives the order: first vanilla, then lemon, and last blueberry!",
+      "topping": "The clue says: cherry!"
+     },
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! I listen for the clues. Cone, first vanilla, then lemon, and last blueberry. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:vanilla",
+       "tap:scoop:lemon",
+       "tap:scoop:blueberry",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "lemon",
+      "blueberry",
+      "cone",
+      "cherry"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch ROCCO's demo (auto)",
+      "Tap Cone → Vanilla → Lemon → Blueberry → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.30 BREAKFAST",
+      "p.35 I Eat Breakfast"
+     ],
+     "bookWordLinks": [
+      "BREAKFAST"
+     ],
+     "songMatch": "A2 Breakfast Song",
+     "clues": "a cone, first vanilla, then lemon, and last blueberry, with a cherry",
+     "clueCard": "Breakfast time — a cone with vanilla, lemon, blueberry."
+    },
+    {
+     "id": "t10-explorer-07",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "We are sharing. Please give us a cone with three scoops: first pink, then chocolate, and last mint, with sprinkles on top.",
+     "speech": "We are sharing. Please give us a cone with three scoops: first pink, then chocolate, and last mint, with sprinkles on top.",
+     "say": "We are sharing. Please give us a cone with three scoops: first pink, then chocolate, and last mint, with sprinkles on top.",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "pink",
+       "chocolate",
+       "mint"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "pink",
+       "chocolate",
+       "mint"
+      ],
+      "topping": "sprinkles",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "pink",
+       "chocolate",
+       "mint",
+       "vanilla"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Listen to the clues again: a cone, first pink, then chocolate, and last mint, with sprinkles. The container is a cone; the order is first pink, then chocolate, and last mint; the topping is sprinkles. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cone!",
+      "scoops": "The clue gives the order: first pink, then chocolate, and last mint!",
+      "topping": "The clue says: sprinkles!"
+     },
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! I listen for the clues. Cone, first pink, then chocolate, and last mint. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:pink",
+       "tap:scoop:chocolate",
+       "tap:scoop:mint",
+       "tap:topping:sprinkles",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "pink",
+      "chocolate",
+      "mint",
+      "cone",
+      "sprinkles"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap Cone → Pink → Chocolate → Mint → Sprinkles",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.34 Match Food to Meal"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A9 Say with Eggmong",
+     "clues": "a cone, first pink, then chocolate, and last mint, with sprinkles",
+     "clueCard": "Sharing means one cone with three scoops."
+    },
+    {
+     "id": "t10-explorer-08",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "The shop is out of chocolate today. I will have a cup with three scoops: first vanilla, then mint, and last rainbow, with a star. Thank you!",
+     "speech": "The shop is out of chocolate today. I will have a cup with three scoops: first vanilla, then mint, and last rainbow, with a star. Thank you!",
+     "say": "The shop is out of chocolate today. I will have a cup with three scoops: first vanilla, then mint, and last rainbow, with a star. Thank you!",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "mint",
+       "rainbow"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "vanilla",
+       "mint",
+       "rainbow"
+      ],
+      "topping": "star",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "vanilla",
+       "mint",
+       "rainbow",
+       "chocolate"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star"
+      ]
+     },
+     "hint": "Listen to the clues again: a cup, first vanilla, then mint, and last rainbow, with a star, and no chocolate. The container is a cup; the order is first vanilla, then mint, and last rainbow; the topping is star. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cup!",
+      "scoops": "The clue gives the order: first vanilla, then mint, and last rainbow!",
+      "topping": "The clue says: star!"
+     },
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! I listen for the clues. Cup, first vanilla, then mint, and last rainbow. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:vanilla",
+       "tap:scoop:mint",
+       "tap:scoop:rainbow",
+       "tap:topping:star",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "vanilla",
+      "mint",
+      "rainbow",
+      "cup",
+      "star"
+     ],
+     "sayTarget": "vanilla",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch TAMONG's demo (auto)",
+      "Tap Cup → Vanilla → Mint → Rainbow → Star",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.75 Roll, Say and Point"
+     ],
+     "bookWordLinks": [
+      "FRUIT"
+     ],
+     "songMatch": "A7 Food Game Song",
+     "clues": "a cup, first vanilla, then mint, and last rainbow, with a star, and no chocolate",
+     "clueCard": "No chocolate today — pick the other three flavors."
+    },
+    {
+     "id": "t10-explorer-09",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "For my little brother: a cup with three scoops, first lemon, then vanilla, and last pink, with a cherry on top, please.",
+     "speech": "For my little brother: a cup with three scoops, first lemon, then vanilla, and last pink, with a cherry on top, please.",
+     "say": "For my little brother: a cup with three scoops, first lemon, then vanilla, and last pink, with a cherry on top, please.",
+     "order": {
+      "container": "cup",
+      "scoops": [
+       "lemon",
+       "vanilla",
+       "pink"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cup",
+      "scoops": [
+       "lemon",
+       "vanilla",
+       "pink"
+      ],
+      "topping": "cherry",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "lemon",
+       "vanilla",
+       "pink",
+       "mint"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "none"
+      ]
+     },
+     "hint": "Listen to the clues again: a cup, first lemon, then vanilla, and last pink, with a cherry. The container is a cup; the order is first lemon, then vanilla, and last pink; the topping is cherry. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cup!",
+      "scoops": "The clue gives the order: first lemon, then vanilla, and last pink!",
+      "topping": "The clue says: cherry!"
+     },
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! I listen for the clues. Cup, first lemon, then vanilla, and last pink. Serve!",
+      "steps": [
+       "tap:container:cup",
+       "tap:scoop:lemon",
+       "tap:scoop:vanilla",
+       "tap:scoop:pink",
+       "tap:topping:cherry",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "lemon",
+      "vanilla",
+      "pink",
+      "cup",
+      "cherry"
+     ],
+     "sayTarget": "lemon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch EGGMONG's demo (auto)",
+      "Tap Cup → Lemon → Vanilla → Pink → Cherry",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.59 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "PLEASE"
+     ],
+     "songMatch": "A8 We Love Food",
+     "clues": "a cup, first lemon, then vanilla, and last pink, with a cherry",
+     "clueCard": "Little brother wants pink at the top — last is pink."
+    },
+    {
+     "id": "t10-explorer-10",
+     "level": "explorer_8_12",
+     "kind": "order",
+     "prompt": "A treat for after dinner: a cone with three scoops, first chocolate, then rainbow, and last blueberry, with no topping, please.",
+     "speech": "A treat for after dinner: a cone with three scoops, first chocolate, then rainbow, and last blueberry, with no topping, please.",
+     "say": "A treat for after dinner: a cone with three scoops, first chocolate, then rainbow, and last blueberry, with no topping, please.",
+     "order": {
+      "container": "cone",
+      "scoops": [
+       "chocolate",
+       "rainbow",
+       "blueberry"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "answer": {
+      "container": "cone",
+      "scoops": [
+       "chocolate",
+       "rainbow",
+       "blueberry"
+      ],
+      "topping": "none",
+      "orderMatters": true
+     },
+     "choicePool": {
+      "container": [
+       "cone",
+       "cup"
+      ],
+      "scoops": [
+       "chocolate",
+       "rainbow",
+       "blueberry",
+       "lemon"
+      ],
+      "topping": [
+       "cherry",
+       "sprinkles",
+       "star",
+       "none"
+      ]
+     },
+     "hint": "Listen to the clues again: a cone, first chocolate, then rainbow, and last blueberry, with no topping. The container is a cone; the order is first chocolate, then rainbow, and last blueberry; the topping is none. Tap them in order!",
+     "hintSteps": {
+      "container": "The clue says: a cone!",
+      "scoops": "The clue gives the order: first chocolate, then rainbow, and last blueberry!",
+      "topping": "The clue says: no topping — tap None!"
+     },
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! I listen for the clues. Cone, first chocolate, then rainbow, and last blueberry. Serve!",
+      "steps": [
+       "tap:container:cone",
+       "tap:scoop:chocolate",
+       "tap:scoop:rainbow",
+       "tap:scoop:blueberry",
+       "tap:topping:none",
+       "tap:serve"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "chocolate",
+      "rainbow",
+      "blueberry",
+      "cone",
+      "none"
+     ],
+     "sayTarget": "chocolate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change first if needed",
+      "Watch JJAMONG's demo (auto)",
+      "Tap Cone → Chocolate → Rainbow → Blueberry → None",
+      "Tap Serve!",
+      "Hear Order replays the sentence any time; HINT glows the next right button",
+      "No mic needed — every clue is also written on the clue card"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.32 DINNER"
+     ],
+     "bookWordLinks": [
+      "DINNER"
+     ],
+     "songMatch": "A3 Lunch Dinner Song",
+     "clues": "a cone, first chocolate, then rainbow, and last blueberry, with no topping",
+     "clueCard": "After dinner — a cone with no topping."
+    },
+    {
+     "id": "t10-explorer-11",
+     "level": "explorer_8_12",
+     "kind": "sentence",
+     "prompt": "You are thirsty after play. What do you drink?",
+     "speech": "You are thirsty after play. What do you drink?",
+     "say": "You are thirsty after play. What do you drink?",
+     "choices": [
+      "Water",
+      "Bread",
+      "Banana"
+     ],
+     "answer": "Water",
+     "hint": "A clear drink your body needs: water. Look at p.20 WATER.",
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! I say: Water",
+      "steps": [
+       "tap:Water"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Water"
+     ],
+     "sayTarget": "Water",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch BEMONG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.20 WATER",
+      "p.14 What Do You Eat? Listen and Point"
+     ],
+     "bookWordLinks": [
+      "WATER"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-explorer-12",
+     "level": "explorer_8_12",
+     "kind": "sentence",
+     "prompt": "It is the first meal of the day. What is it?",
+     "speech": "It is the first meal of the day. What is it?",
+     "say": "It is the first meal of the day. What is it?",
+     "choices": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+     ],
+     "answer": "Breakfast",
+     "hint": "The first meal of the day, in the morning, is breakfast.",
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I say: Breakfast",
+      "steps": [
+       "tap:Breakfast"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Breakfast"
+     ],
+     "sayTarget": "Breakfast",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch LARAMONG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.29 My Day: Morning, Noon, Night",
+      "p.30 BREAKFAST"
+     ],
+     "bookWordLinks": [
+      "BREAKFAST"
+     ],
+     "songMatch": "A2 Breakfast Song"
+    },
+    {
+     "id": "t10-explorer-13",
+     "level": "explorer_8_12",
+     "kind": "sentence",
+     "prompt": "An apple comes from a ___.",
+     "speech": "An apple comes from a what?",
+     "say": "An apple comes from a what?",
+     "choices": [
+      "tree",
+      "cow",
+      "hen"
+     ],
+     "answer": "tree",
+     "hint": "Apples grow on a tree. Look at p.26 Where Does It Come From?",
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! I say: tree",
+      "steps": [
+       "tap:tree"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "tree"
+     ],
+     "sayTarget": "tree",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch QUMONG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.26 Where Does It Come From? Draw a Line"
+     ],
+     "bookWordLinks": [
+      "APPLE"
+     ],
+     "songMatch": "A4 Fruit Song"
+    },
+    {
+     "id": "t10-explorer-14",
+     "level": "explorer_8_12",
+     "kind": "sentence",
+     "prompt": "Which one is a healthy food?",
+     "speech": "Which one is a healthy food?",
+     "say": "Which one is a healthy food?",
+     "choices": [
+      "Carrot",
+      "Candy",
+      "Cake"
+     ],
+     "answer": "Carrot",
+     "hint": "Carrots help your body grow. Candy and cake are sometimes foods.",
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! I say: Carrot",
+      "steps": [
+       "tap:Carrot"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Carrot"
+     ],
+     "sayTarget": "Carrot",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch SHUMONG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.44 Healthy or Sometimes? Tick",
+      "p.45 Circle Healthy Food"
+     ],
+     "bookWordLinks": [
+      "VEGETABLES"
+     ],
+     "songMatch": "A5 Healthy Food Song"
+    },
+    {
+     "id": "t10-explorer-15",
+     "level": "explorer_8_12",
+     "kind": "sentence",
+     "prompt": "The sun is high. Which meal do we eat?",
+     "speech": "The sun is high. Which meal do we eat?",
+     "say": "The sun is high. Which meal do we eat?",
+     "choices": [
+      "Lunch",
+      "Breakfast",
+      "Dinner"
+     ],
+     "answer": "Lunch",
+     "hint": "The sun is high in the middle of the day. That is lunch.",
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! I say: Lunch",
+      "steps": [
+       "tap:Lunch"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Lunch"
+     ],
+     "sayTarget": "Lunch",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch ROCCO say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.29 My Day: Morning, Noon, Night",
+      "p.39 Match Meal to Time"
+     ],
+     "bookWordLinks": [
+      "LUNCH"
+     ],
+     "songMatch": "A3 Lunch Dinner Song"
+    },
+    {
+     "id": "t10-explorer-16",
+     "level": "explorer_8_12",
+     "kind": "sentence",
+     "prompt": "What do you say before you eat?",
+     "speech": "What do you say before you eat?",
+     "say": "What do you say before you eat?",
+     "choices": [
+      "Let's eat!",
+      "Goodbye!",
+      "I'm sorry."
+     ],
+     "answer": "Let's eat!",
+     "hint": "Before a meal, the table is set and we say: Let's eat!",
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! I say: Let's eat!",
+      "steps": [
+       "tap:Let's eat!"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWords": [
+      "Lets eat"
+     ],
+     "sayTarget": "Let's eat!",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5)",
+      "Watch BYEOLSARANG say the answer in the demo",
+      "Tap the right sentence — or tap Hear it! again",
+      "Next order →"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.53 Food Around You · Table Words"
+     ],
+     "bookWordLinks": [
+      "PLATE",
+      "CUP"
+     ],
+     "songMatch": "A1 Hello Food Song"
+    }
+   ]
+  }
+ ],
+ "songCandidates": [
+  {
+   "code": "A1",
+   "title": "Hello Food Song",
+   "bookPage": 63,
+   "file": "EGGMONG_Theme10_A1_Hello_Food_Song.mp3",
+   "use": "게임 시작 배경·인사 챈트 (BABY 진입)",
+   "verifiedFrom": "Theme10 PDF p.63 + Theme10 A1-A5 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A2",
+   "title": "Breakfast Song",
+   "bookPage": 64,
+   "file": "EGGMONG_Theme10_A2_Breakfast_Song.mp3",
+   "use": "아침 주문 미션 배경 후보 (KIDS/JUNIOR)",
+   "verifiedFrom": "Theme10 PDF p.64 + Theme10 A1-A5 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A3",
+   "title": "Lunch Dinner Song",
+   "bookPage": 65,
+   "file": "EGGMONG_Theme10_A3_Lunch_Dinner_Song.mp3",
+   "use": "점심·저녁 주문 미션 배경 후보 (JUNIOR)",
+   "verifiedFrom": "Theme10 PDF p.65 + Theme10 A1-A5 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A4",
+   "title": "Fruit Song",
+   "bookPage": 66,
+   "file": "EGGMONG_Theme10_A4_Fruit_Song.mp3",
+   "use": "과일맛 스쿱(딸기·블루베리·레몬) 챈트 (KIDS 전체)",
+   "verifiedFrom": "Theme10 PDF p.66 + Theme10 A1-A5 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A5",
+   "title": "Healthy Food Song",
+   "bookPage": 67,
+   "file": "EGGMONG_Theme10_A5_Healthy_Food_Song.mp3",
+   "use": "건강 선택 추론 미션 배경 (EXPLORER)",
+   "verifiedFrom": "Theme10 PDF p.67 + Theme10 A1-A5 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A6",
+   "title": "What Do You Eat?",
+   "bookPage": 68,
+   "file": "EGGMONG_Theme10_A6_What_Do_You_Eat.mp3",
+   "use": "문장 완성/추론 미션 챈트",
+   "verifiedFrom": "Theme10 PDF p.68 + Theme10 A6-A10 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A7",
+   "title": "Food Game Song",
+   "bookPage": 68,
+   "file": "EGGMONG_Theme10_A7_Food_Game_Song.mp3",
+   "use": "게임 라운드 배경 후보 (KIDS)",
+   "verifiedFrom": "Theme10 PDF p.68 + Theme10 A6-A10 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A8",
+   "title": "We Love Food",
+   "bookPage": 69,
+   "file": "EGGMONG_Theme10_A8_We_Love_Food.mp3",
+   "use": "감사 인사(Thank you) 미션 배경 (EXPLORER)",
+   "verifiedFrom": "Theme10 PDF p.69 + Theme10 A6-A10 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A9",
+   "title": "Say with Eggmong",
+   "bookPage": 69,
+   "file": "EGGMONG_Theme10_A9_Say_with_Eggmong.mp3",
+   "use": "따라 말하기(듣고 따라 말하기) 활동 후보",
+   "verifiedFrom": "Theme10 PDF p.69 + Theme10 A6-A10 MP3 ZIP SONG-LIST.txt"
+  },
+  {
+   "code": "A10",
+   "title": "Goodbye Food Song",
+   "bookPage": 70,
+   "file": "EGGMONG_Theme10_A10_Goodbye_Food_Song.mp3",
+   "use": "라운드 종료·작별 챈트",
+   "verifiedFrom": "Theme10 PDF p.70 + Theme10 A6-A10 MP3 ZIP SONG-LIST.txt"
+  }
+ ],
+ "assetStatus": {
+  "salesLink": {
+   "status": "pending",
+   "note": "Theme 10은 v2 검수 확인 대기(Coming soon on Etsy) — 판매 링크 미확인·보류",
+   "url": null
+  },
+  "etsy": "미등록 · 제안 $4.99 (KDP $9.99) — 대표 PC 게시",
+  "homepage": "eggmong.net #books 카드 · Coming soon",
+  "audio": "Theme 10 MP3 ZIP 2개 확인 (A1–A5, A6–A10) — Drive에 실파일 존재. 게임 사용 전 사람 청취 미실시.",
+  "shorts": "Theme 10 기존 쇼츠 0편(Drive 목록에서 미확인) → 미디어 2편 모두 신규 제작 대상",
+  "qr": "QR 목적지 검수 대기 — 추측 금지"
+ }
+}

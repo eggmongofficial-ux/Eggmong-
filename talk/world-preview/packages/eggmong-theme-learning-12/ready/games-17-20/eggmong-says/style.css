@@ -1,0 +1,20 @@
+/* Eggmong Says — pastel mint & peach theme */
+:root {
+  --bg: #E9FFF2;
+  --bg-dot-1: #FFE3C2;
+  --bg-dot-2: #C8F1E0;
+  --accent: #5BD6A0;
+  --accent-ink: #103524;
+  --accent-soft: #D9F8E8;
+  --surface: #FFFFFF;
+  --surface-2: #F4FFF9;
+}
+body {
+  background:
+    radial-gradient(circle at 8% 10%, var(--bg-dot-1) 0 92px, transparent 93px),
+    radial-gradient(circle at 92% 20%, var(--bg-dot-2) 0 112px, transparent 113px),
+    radial-gradient(circle at 50% 100%, var(--bg-dot-2) 0 150px, transparent 151px),
+    var(--bg);
+  background-attachment: fixed;
+}
+.hero { border-top: 10px solid #5BD6A0; }

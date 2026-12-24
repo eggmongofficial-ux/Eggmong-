@@ -260,6 +260,10 @@ code {
 .world-future  { --wbg: #E8F6FF; --wacc: #64B5F6; --wdeep: #2E86C8; --wico: #FFFFFF; }
 .world-around  { --wbg: #FFF1E0; --wacc: #FFB477; --wdeep: #C96A1B; --wico: #263248; }
 
+/* Batch 2 · Theme Learning 12 + Rocco Talk v2 (pastel tints, deep-colour text) */
+.world-theme12 { --wbg: #FFF7DB; --wacc: #F5C542; --wdeep: #6E4E00; --wico: #263248; }
+.world-rocco   { --wbg: #DFF7F0; --wacc: #5BC9A9; --wdeep: #0F5F4C; --wico: #FFFFFF; }
+
 /* Direct game links inside a Batch 3 world card */
 .wc-games {
   list-style: none; margin: 8px 0 0; padding: 0; width: 100%;

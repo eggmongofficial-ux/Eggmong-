@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Eggmong Says · EGGMONG Game 17 (Internal Test Prototype)</title>
+<meta name="description" content="EGGMONG Game 17 — Eggmong Says: listen and tap body parts and movement words. Rule/script-based internal prototype. Noindex.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E9FFF2">
+<link rel="icon" type="image/jpeg" href="../assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="../assets/game-engine.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page" data-game="eggmong-says">
+<div id="gateBadge" class="gate-badge" role="note">INTERNAL TEST ONLY · Script/Rule-based Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Back to the Games 17–20 launcher">
+    <img class="brand-logo" src="../assets/chars/char-eggmong.jpg" alt="" width="46" height="46">
+    <span class="brand-text"><span class="brand-name">EGGMONG</span><span class="brand-sub">Game 17 · Eggmong Says</span></span>
+  </a>
+  <div class="top-actions">
+    <button id="soundBtn" class="top-btn" type="button" aria-pressed="true" title="Sound on / off">🔊 Sound on</button>
+    <label class="vol-wrap" for="volSlider">Volume <input id="volSlider" type="range" min="0" max="100" step="5" value="70"></label>
+    <button id="parentsTopBtn" class="top-btn" type="button">👨‍👩‍👧 Parents</button>
+  </div>
+</header>
+
+<main id="gameRoot"></main>
+<footer class="site-foot">EGGMONG Games 17–20 · internal test folder (work/eggmong-games-17-20) · noindex · no external requests</footer>
+<div id="confettiLayer" aria-hidden="true"></div>
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+
+<script src="../assets/icons.js"></script>
+<script src="missions.js"></script>
+<script src="../assets/game-engine.js"></script>
+<script>
+EGGMONG_GAME.boot({
+  id: 'eggmong-says',
+  number: 17,
+  title: 'Eggmong Says',
+  kicker: 'EGGMONG GAMES · GAME 17 · THEME 08 · BODY & MOVEMENT',
+  emoji: '🙌',
+  mascot: 'eggmong',
+  extras: ['bemong', 'qumong'],
+  description: 'Listen and move! Hear a body part or an action, then tap the right picture. Clap, jump, wave, touch your nose — Eggmong Says!',
+  bandBlurbs: {
+    baby_2_4: 'Listen and tap the picture · 2 choices',
+    kids_4_6: 'Body parts, what they do, and actions · 3 choices',
+    junior_6_8: 'Finish the sentence about your body · 3 choices',
+    explorer_8_12: 'Movement riddles and two-step orders · 3 choices'
+  },
+  emotionGate: false,
+  samplePdf: '../assets/samples/Theme08_EggmongSays_FreeSample_2p.pdf',
+  sampleLabel: 'Open the free 2-page sample (PDF)',
+  etsyLabel: 'EGGMONG Theme 8 — Body & Movement workbook (80 pages · Etsy)',
+  tips: [
+    'Do the action together first (clap, jump, touch your nose), then let your child tap the matching picture.',
+    'Ask your child to say the body part or action out loud after tapping — talking is optional and never scored.',
+    'If the device voice is hard to hear, press “🔊 Hear it!” to repeat, or read the sentence aloud to your child.',
+    'There is no timer: stop any time and try another level or round length.'
+  ]
+});
+</script>
+</body>
+</html>

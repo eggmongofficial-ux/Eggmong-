@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Rocco Talk · EGGMONG English Conversation Playground (Test)</title>
+<meta name="description" content="Internal test prototype: 10 everyday English conversation topics for 4 age groups with picture choices, listen &amp; say and rule-based replies. No live microphone recognition; not generative AI.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F8FBFF">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="internal-badge" id="internalBadge">INTERNAL TEST ONLY · Rule-Based Conversation Prototype (NOT Generative AI) · No Live Mic Recognition · No ads</div>
+
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand">EGGMONG</span>
+      <span class="brand-sub">Rocco Talk</span>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnSummaryTop" type="button">📋 Parent Summary</button>
+      <button class="chip-btn" id="btnHomeTop" type="button">🏠 Home</button>
+    </div>
+  </header>
+
+  <!-- ============================== HUB ============================== -->
+  <section class="view" id="hubView" aria-labelledby="hubTitle">
+
+    <div class="hero">
+      <div class="hero-text">
+        <p class="hero-kicker">EGGMONG · English Conversation Playground</p>
+        <h1 id="hubTitle">Rocco Talk</h1>
+        <p class="hero-sub">10 everyday topics · 4 age groups · 40 picture-choice conversations</p>
+        <div class="rule-badges" aria-label="How Rocco answers">
+          <span class="rule-badge" id="ruleBadge">Rule-Based Scripted Responses</span>
+          <span class="rule-badge alt" id="micBadge">No Live Mic Recognition</span>
+        </div>
+        <p class="hero-bubble" id="heroBubble" role="status" aria-live="polite">Hi! I'm Rocco! Pick a place and let's talk!</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="halo"></span>
+        <img id="heroRocco" src="assets/chars/char-rocco.jpg" width="480" height="656" alt="" decoding="async">
+      </div>
+    </div>
+
+    <section class="age-bar" aria-labelledby="ageTitle">
+      <div class="age-head">
+        <h2 id="ageTitle">1 · Choose your age group</h2>
+        <span class="age-picked" id="agePicked">KIDS 4–5</span>
+      </div>
+      <div class="age-row" id="ageRow" role="group" aria-label="Age group (choose one)"></div>
+      <p class="age-note" id="ageNote"></p>
+    </section>
+
+    <section class="topics" aria-labelledby="topicsTitle">
+      <div class="section-head">
+        <h2 id="topicsTitle">2 · Pick a place to talk</h2>
+        <span class="progress-chip" id="hubProgress">⭐ 0 / 10</span>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <section class="parents-strip" aria-labelledby="grownupTitle">
+      <div class="grownup-head">
+        <span class="g-emoji" aria-hidden="true">🧑‍🏫</span>
+        <div>
+          <h2 id="grownupTitle">For grown-ups</h2>
+          <p id="parentNote">Rocco follows a fixed script: every reply is a <strong>Rule-Based Scripted Response</strong>. There is <strong>no live microphone, no speech recognition and no generative AI</strong>. Rocco cannot hear or record your child. Progress is saved only in this browser (<code>localStorage</code> key <code>eggmong_rocco_talk_v2</code>).</p>
+        </div>
+      </div>
+      <ul class="grownup-points">
+        <li>Tap a picture to choose what to say. Rocco reads it aloud with the browser's built-in voice (speechSynthesis).</li>
+        <li>Listen &amp; Say: listen, slow it down, then say it out loud. Rocco does not listen — tap “I said it!” when your child is done.</li>
+        <li>Doctor &amp; Body topic practises simple English words only. It is not medical advice or a diagnosis.</li>
+      </ul>
+      <button class="big-btn soft" id="btnSummaryHub" type="button">📋 Open Parent Summary</button>
+    </section>
+  </section>
+
+  <!-- ============================== PLAY ============================== -->
+  <section class="view" id="playView" aria-labelledby="playTitle" hidden>
+    <div class="play-top">
+      <button class="chip-btn" id="btnBack" type="button">← All topics</button>
+      <div class="play-title-wrap">
+        <h1 id="playTitle">Topic</h1>
+        <p class="play-sub" id="playSub">Age · goal</p>
+      </div>
+      <span class="age-pill" id="playAgePill">KIDS 4–5</span>
+    </div>
+
+    <ol class="step-dots" id="stepDots" aria-label="Conversation steps"></ol>
+
+    <div class="stage">
+      <div class="rocco-row">
+        <div class="rocco-mini">
+          <img src="assets/chars/char-rocco.jpg" alt="Rocco" width="72" height="98" decoding="async">
+        </div>
+        <div class="bubble" id="roccoBubble">
+          <p class="bubble-name">Rocco <span class="bubble-tag">Rule-based</span></p>
+          <p class="bubble-say" id="roccoSay" role="status" aria-live="polite"></p>
+          <div class="bubble-tools">
+            <button class="listen-btn" id="btnListenRocco" type="button" aria-label="Listen to Rocco">🔊 Listen</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="ask" id="stepAsk">What do you say?</h2>
+
+      <div class="opt-grid" id="optGrid" role="group" aria-label="Picture choices"></div>
+
+      <div class="reply-wrap" id="replyWrap" hidden>
+        <div class="bubble reply" id="replyBubble" role="status" aria-live="polite">
+          <p class="bubble-name">Rocco says</p>
+          <p class="bubble-say" id="replyText"></p>
+          <div class="bubble-tools">
+            <button class="listen-btn" id="btnListenReply" type="button" aria-label="Listen to Rocco's reply">🔊 Listen again</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="practice" id="practiceCard" aria-labelledby="practiceTitle" hidden>
+        <div class="practice-head">
+          <h2 id="practiceTitle">🔊 Listen &amp; Say</h2>
+          <button class="speed-btn" id="btnSpeed" type="button" aria-pressed="false">🐢 Slow: Off</button>
+        </div>
+        <p class="practice-target" id="practiceTarget"></p>
+        <div class="practice-btns">
+          <button class="big-btn" id="btnSayListen" type="button">🔊 Listen</button>
+          <button class="big-btn" id="btnSayIt" type="button">🗣️ Say it!</button>
+        </div>
+        <div class="countdown" id="countdown" hidden aria-live="polite">
+          <p class="count-num" id="countNum">3</p>
+          <p class="count-msg" id="countMsg">Get ready…</p>
+          <button class="big-btn star" id="btnISaidIt" type="button" hidden>⭐ I said it!</button>
+        </div>
+        <p class="practice-note" id="practiceNote">No microphone: Rocco cannot hear you. Say the sentence out loud, then tap “I said it!”.</p>
+      </section>
+
+      <div class="next-wrap" id="nextWrap" hidden>
+        <button class="big-btn go" id="btnNext" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PARENT SUMMARY ============================== -->
+  <section class="view" id="summaryView" aria-labelledby="summaryTitle" hidden>
+    <div class="play-top">
+      <button class="chip-btn" id="btnSummaryBack" type="button">← Back</button>
+      <div class="play-title-wrap">
+        <h1 id="summaryTitle">Parent Summary</h1>
+        <p class="play-sub">Review what your child practised · saved on this device only</p>
+      </div>
+    </div>
+
+    <div class="age-row small" id="summaryAgeRow" role="group" aria-label="Age group for the summary"></div>
+
+    <div class="stat-grid" id="summaryStats"></div>
+
+    <section class="review-list" id="reviewList" aria-label="Topic review phrases"></section>
+
+    <section class="summary-foot">
+      <p class="summary-note" id="summaryNote">Storage: one <code>localStorage</code> key (<code>eggmong_rocco_talk_v2</code>) on this device. Nothing is uploaded. No microphone, no speech recognition, no generative AI. Answers are scripted rule-based replies.</p>
+      <div class="reset-row">
+        <button class="big-btn danger" id="btnReset" type="button">🗑 Reset local progress</button>
+        <span class="reset-confirm" id="resetConfirm" hidden>
+          <button class="big-btn danger" id="btnResetYes" type="button">Yes, reset</button>
+          <button class="big-btn soft" id="btnResetNo" type="button">Cancel</button>
+        </span>
+      </div>
+      <p class="reset-done" id="resetDone" hidden role="status">Local progress was reset. Rocco is ready for a fresh start!</p>
+    </section>
+  </section>
+
+  <footer class="foot">
+    <p>EGGMONG Rocco Talk v2 · Internal test prototype · Rule-Based Scripted Responses · No Live Mic Recognition · NOT Generative AI</p>
+    <p>Made with 💛 for little learners · No ads · No purchases · No child data uploaded</p>
+  </footer>
+</div>
+
+<!-- ============================== COMPLETE MODAL ============================== -->
+<div class="modal" id="completeModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+    <div class="modal-stars" id="completeStars" aria-hidden="true">⭐⭐⭐</div>
+    <p class="modal-kicker" id="completeKicker">Conversation complete!</p>
+    <h2 id="completeTitle">You did it!</h2>
+    <div class="modal-badge" id="completeBadge">🎖 Badge</div>
+    <p class="modal-line" id="completeLine">Great talking with you!</p>
+    <div class="modal-phrases" id="completePhrases"></div>
+    <div class="modal-btns">
+      <button class="big-btn" id="btnPlayAgain" type="button">🔁 Play again</button>
+      <button class="big-btn soft" id="btnModalHome" type="button">🏠 Back to Hub</button>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:16px;text-align:center">Please turn on JavaScript to play Rocco Talk.</p></noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>
