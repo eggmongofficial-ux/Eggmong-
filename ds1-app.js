@@ -91,10 +91,13 @@
     });
   });
 
-  /* Deep links: /talk/home-v3-design/#english-world opens that world's panel. */
+  /* Deep links: /talk/home-v3-design/#english-world opens that world's panel.
+     #music is a short alias for the Music & Rhythm World panel (#music-world). */
+  var HASH_ALIAS = { music: 'music-world' };
   function openFromHash() {
     var hash = (window.location.hash || '').replace('#', '');
     if (!hash) return;
+    if (HASH_ALIAS[hash]) hash = HASH_ALIAS[hash];
     if (!cardFor(hash) || !panelFor(hash)) return;
     openWorld(hash, false);
   }
