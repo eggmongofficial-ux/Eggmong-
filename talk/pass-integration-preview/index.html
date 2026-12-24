@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>EGGMONG WORLD PASS · Sign-up &amp; FREE / WORLD PASS Integration Preview (Private)</title>
+<meta name="description" content="Private integration preview of parent sign-up, FREE member and WORLD PASS entitlement states against the EGGMONG staging API contract. Not linked from eggmong.net. No real sign-up or payment.">
+<meta name="theme-color" content="#F8FBFF">
+<link rel="icon" type="image/png" sizes="64x64" href="../world-preview/assets/favicon-64.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-connection="boot" data-state="guest">
+<a class="skip-link" href="#states">Skip to the three states</a>
+
+<div class="top-badge" role="note">PRIVATE PREVIEW · NOINDEX, NOFOLLOW · NOT LINKED FROM EGGMONG.NET · SIGN-UP + FREE / WORLD PASS SEPARATION</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../../" aria-label="EGGMONG home">
+      <img class="brand-ico" src="../world-preview/assets/chars/char-eggmong.jpg" alt="" width="48" height="48">
+      <span class="brand-text"><span class="brand-name">EGGMONG</span><span class="brand-sub">Pass Integration Preview · Private</span></span>
+    </a>
+    <div class="top-right">
+      <span class="state-pill" id="statePill" data-state-pill="guest">Guest</span>
+      <div class="header-auth" id="headerAuth"></div>
+    </div>
+  </div>
+  <nav class="top-nav" aria-label="Page sections">
+    <a class="pill-link" href="#states">3 states</a>
+    <a class="pill-link" href="#free">FREE · 31</a>
+    <a class="pill-link" href="#pass">WORLD PASS</a>
+    <a class="pill-link" href="#myworld">My World</a>
+    <a class="pill-link" href="#account">Account</a>
+    <a class="pill-link" href="#safety">Safety locks · 3</a>
+    <a class="pill-link" href="#api">API</a>
+  </nav>
+</header>
+
+<div class="api-banner is-boot" id="apiBanner" role="status" aria-live="polite">
+  <span class="api-dot" aria-hidden="true"></span>
+  <div class="api-banner-text">
+    <strong id="apiBannerTitle">Checking staging API… (GET https://api-staging.eggmong.net/api/me)</strong>
+    <span id="apiBannerSub">If api-staging.eggmong.net is not deployed yet, this page switches to the local preview simulator automatically.</span>
+  </div>
+  <button class="btn btn-white btn-sm" id="btnRecheck" type="button">Re-check connection</button>
+</div>
+
+<main id="top">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="kicker">Private preview · Sign-up + FREE / WORLD PASS separation · Design System 1.0</p>
+      <h1 id="page-title">Free to explore.<br><em>WORLD PASS</em> to unlock more.</h1>
+      <p class="tagline">One parent email sign-in splits three states — <strong>Guest</strong>, <strong>Free Member</strong> and <strong>WORLD PASS Active</strong> — while three safety-review worlds stay locked for everyone.</p>
+      <p class="hero-note">Preview only · prices are review/test values ($4.99 / month · $39.99 / year) · no real sign-up, email or charge until the staging Worker is deployed and billing is switched on with owner approval.</p>
+      <div class="cta-row">
+        <button class="btn btn-pink" id="heroSignin" type="button" data-open-signin>Sign in / Join free</button>
+        <a class="btn btn-white" href="#states">See the 3 states</a>
+        <a class="btn btn-white" href="#safety">Safety locks</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview state simulator (hidden in live mode) -->
+  <section class="panel" id="previewControls" aria-labelledby="pc-title" hidden>
+    <div class="panel-head">
+      <h2 id="pc-title">Preview state simulator</h2>
+      <span class="chip chip-preview">Preview mode only</span>
+    </div>
+    <p class="panel-sub">The live page takes its state from <code>GET /api/me</code> (signedIn · entitled). Until the staging API answers, switch the simulated state below to see how each tier behaves. Nothing is sent or saved.</p>
+    <div class="seg" role="group" aria-label="Simulated preview state">
+      <button class="seg-btn is-on" type="button" data-set-state="guest" aria-pressed="true">① Guest</button>
+      <button class="seg-btn" type="button" data-set-state="free" aria-pressed="false">② Free Member</button>
+      <button class="seg-btn" type="button" data-set-state="active" aria-pressed="false">③ WORLD PASS Active</button>
+    </div>
+    <p class="panel-status" id="simStatus" aria-live="polite">Simulated state: Guest — FREE games open · My World shows a sign-in prompt · WORLD PASS locked.</p>
+  </section>
+
+  <!-- 3-STATE MATRIX -->
+  <section class="section" id="states" aria-labelledby="states-title">
+    <div class="sec-head">
+      <h2 id="states-title">The three states</h2>
+      <p class="sec-sub">Same page, three real states — driven by <code>GET /api/me</code> → <code>signedIn</code> + <code>entitled</code>. Safety locks never change.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="state-table" id="stateMatrix">
+        <thead>
+          <tr><th scope="col">State</th><th scope="col">Who</th><th scope="col">FREE · 31 games</th><th scope="col">My World sync</th><th scope="col">WORLD PASS</th><th scope="col">Safety locks · 3</th></tr>
+        </thead>
+        <tbody>
+          <tr data-state-row="guest">
+            <th scope="row">① Guest</th>
+            <td data-label="Who">Not signed in</td>
+            <td data-label="FREE"><span class="cell-ok">✓ Open</span></td>
+            <td data-label="My World">Sign-in prompt</td>
+            <td data-label="WORLD PASS"><span class="cell-lock">🔒 Locked</span></td>
+            <td data-label="Safety locks"><span class="cell-lock">🔒 Always locked</span></td>
+          </tr>
+          <tr data-state-row="free">
+            <th scope="row">② Free Member</th>
+            <td data-label="Who">Parent email sign-in · FREE</td>
+            <td data-label="FREE"><span class="cell-ok">✓ Open</span></td>
+            <td data-label="My World"><span class="cell-ok">✓ Synced</span></td>
+            <td data-label="WORLD PASS"><span class="cell-lock">🔒 Locked</span></td>
+            <td data-label="Safety locks"><span class="cell-lock">🔒 Always locked</span></td>
+          </tr>
+          <tr data-state-row="active">
+            <th scope="row">③ WORLD PASS Active</th>
+            <td data-label="Who">Entitled subscription</td>
+            <td data-label="FREE"><span class="cell-ok">✓ Open</span></td>
+            <td data-label="My World"><span class="cell-ok">✓ Synced</span></td>
+            <td data-label="WORLD PASS"><span class="cell-ok">✓ Unlocked</span></td>
+            <td data-label="Safety locks"><span class="cell-lock">🔒 Still locked (never opens)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FREE -->
+  <section class="section" id="free" aria-labelledby="free-title">
+    <div class="sec-head">
+      <h2 id="free-title">FREE · always open</h2>
+      <p class="sec-sub">26 live public games on eggmong.net (unchanged) + 5 new free-trial games, one per new field. Open to guests too — no sign-in needed.</p>
+    </div>
+    <div class="group-head">
+      <h3>Live public games · 26</h3>
+      <span class="chip chip-free">✓ FREE · Open · no sign-in</span>
+    </div>
+    <div class="game-grid" id="freeLiveGrid">
+      <a class="game-card is-free" href="../abc-race/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">ABC Race</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../basketball-numbers/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">Basketball Numbers</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../animal/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">Animal World</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../vehicles/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">City &amp; Vehicles</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../ice-cream-shop/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">Ice Cream Shop</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../words/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">Word Builder</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../ocean/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">Ocean World</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../princess/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">Princess Room</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../icecream/">
+        <span class="gc-world">World 1 · English</span>
+        <span class="gc-title">Ice Cream &amp; Color Land</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../math-race/">
+        <span class="gc-world">World 2 · Math</span>
+        <span class="gc-title">Math Race</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../art-studio/">
+        <span class="gc-world">World 3 · Art</span>
+        <span class="gc-title">EGGMONG ART STUDIO</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../future-wave1a/magic-drawing/">
+        <span class="gc-world">World 3 · Art</span>
+        <span class="gc-title">Magic Drawing</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../talk-sound/">
+        <span class="gc-world">World 4 · Talk &amp; Sound</span>
+        <span class="gc-title">Talk &amp; Sound</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../rocco/">
+        <span class="gc-world">World 4 · Talk &amp; Sound</span>
+        <span class="gc-title">Talk with Rocco</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../world-preview/packages/eggmong-music-games-1-4/rhythm-challenge/index.html">
+        <span class="gc-world">World 5 · Music</span>
+        <span class="gc-title">Rhythm Challenge</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../world-preview/packages/eggmong-music-games-1-4/magic-piano/index.html">
+        <span class="gc-world">World 5 · Music</span>
+        <span class="gc-title">Magic Piano</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../world-preview/packages/eggmong-music-games-1-4/drum-party/index.html">
+        <span class="gc-world">World 5 · Music</span>
+        <span class="gc-title">Drum Party</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../world-preview/packages/eggmong-music-games-1-4/sound-detective/index.html">
+        <span class="gc-world">World 5 · Music</span>
+        <span class="gc-title">Sound Detective</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../world-preview/packages/eggmong-music-games-5-7/melody-memory/index.html">
+        <span class="gc-world">World 5 · Music</span>
+        <span class="gc-title">Melody Memory</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../world-preview/packages/eggmong-music-games-5-7/music-math/index.html">
+        <span class="gc-world">World 5 · Music</span>
+        <span class="gc-title">Music Math</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../world-preview/packages/eggmong-music-games-5-7/my-first-composer/index.html">
+        <span class="gc-world">World 5 · Music</span>
+        <span class="gc-title">My First Composer</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../future-wave1a/magic-camera/">
+        <span class="gc-world">World 6 · Future Lab</span>
+        <span class="gc-title">Magic Camera</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../ar-world/">
+        <span class="gc-world">World 6 · Future Lab</span>
+        <span class="gc-title">AR World</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../robot-coding/">
+        <span class="gc-world">World 6 · Future Lab</span>
+        <span class="gc-title">Robot Coding</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../space-race/">
+        <span class="gc-world">World 6 · Future Lab</span>
+        <span class="gc-title">Space Race</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+      <a class="game-card is-free" href="../dinosaur/">
+        <span class="gc-world">World 6 · Future Lab</span>
+        <span class="gc-title">Dinosaur World</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+      </a>
+    </div>
+
+    <div class="group-head" id="freeTrial">
+      <h3>New free trial · 5 (one per field)</h3>
+      <span class="chip chip-free">✓ FREE after conditions</span>
+    </div>
+    <div class="game-grid" id="freeTrialGrid">
+      <div class="game-card is-free is-trial is-pending" data-ui-pending="true">
+        <span class="gc-world">Brain · new free trial</span>
+        <span class="gc-title">Memory Card Flip</span>
+        <span class="gc-state"><span class="chip chip-pending">English UI pending</span></span>
+        <span class="gc-note">Opens free after the 1A Korean UI is converted to English.</span>
+      </div>
+      <div class="game-card is-free is-trial is-pending" data-ui-pending="true">
+        <span class="gc-world">Science · new free trial</span>
+        <span class="gc-title">Solar System Orbit</span>
+        <span class="gc-state"><span class="chip chip-pending">English UI pending</span></span>
+        <span class="gc-note">Opens free after the 1A Korean UI is converted to English.</span>
+      </div>
+      <div class="game-card is-free is-trial is-pending" data-ui-pending="true">
+        <span class="gc-world">Life · new free trial</span>
+        <span class="gc-title">Handwashing Steps Lab</span>
+        <span class="gc-state"><span class="chip chip-pending">English UI pending</span></span>
+        <span class="gc-note">Opens free after the 1A Korean UI is converted to English.</span>
+      </div>
+      <a class="game-card is-free is-trial" href="../world-preview/packages/eggmong-5worlds-batch1b/games/robot-grid-coder/index.html">
+        <span class="gc-world">Future Lab · new free trial</span>
+        <span class="gc-title">Robot Grid Coder</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+        <span class="gc-note">English UI ready — preview link opens the private hub copy.</span>
+      </a>
+      <a class="game-card is-free is-trial" href="../world-preview/packages/eggmong-5worlds-batch1b/games/hello-around-the-world/index.html">
+        <span class="gc-world">Around the World · new free trial</span>
+        <span class="gc-title">Hello Around the World</span>
+        <span class="gc-state"><span class="chip chip-free">✓ FREE · Open</span><span class="gc-go">Play →</span></span>
+        <span class="gc-note">English UI ready (greeting script only) — preview link opens the private hub copy.</span>
+      </a>
+    </div>
+    <p class="fine-print">1A Korean UI 3종(Memory Card Flip · Solar System Orbit · Handwashing Steps Lab)은 영어 전환 확인 전까지 무료 공개하지 않습니다. World 5 Music 7종은 공개 홈 <code>#music</code> 링크 그대로 FREE 유지.</p>
+  </section>
+
+  <!-- WORLD PASS -->
+  <section class="section" id="pass" aria-labelledby="pass-title">
+    <div class="sec-head">
+      <h2 id="pass-title">WORLD PASS · members only</h2>
+      <p class="sec-sub">7 extension packages + 95 new games across 5 fields. Locked for Guest and Free Member; unlocks automatically when <code>entitled = true</code>. In production these live behind the gate at <code>https://play.eggmong.net/&lt;world&gt;/</code> (not deployed yet).</p>
+    </div>
+    <p class="pass-summary" id="passSummary" aria-live="polite">WORLD PASS: <strong>12 packages · locked</strong> — switch to WORLD PASS Active (or sign in) to see them unlock.</p>
+    <div class="pass-grid" id="passGrid">
+      <article class="pass-card is-locked" data-pass-card data-pass-name="English World 20">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🔤</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">English World 20</h3>
+        <p class="pc-meta">20 games + 1 safety-lock card</p>
+        <p class="pc-desc">11 live favourites, 7 ready and 2 new — with the permanently locked Emotion Detective card (#18).</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/packages/eggmong-english-world-20/index.html" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Math World 20">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🔢</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Math World 20</h3>
+        <p class="pc-meta">20 games · 819 questions</p>
+        <p class="pc-desc">Count, compare, add and sort across 4 age bands. Math 8 books linked.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/packages/eggmong-math-world-20/index.html" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="ART STUDIO v5">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🎨</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">ART STUDIO v5</h3>
+        <p class="pc-meta">50 coloring + 50 Trace It = 100</p>
+        <p class="pc-desc">Coloring and tracing pages with the 9 official EGGMONG friends, 4 age bands and a local gallery.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/packages/eggmong-art-studio-v5/index.html" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Talk and Sound v2">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🗣️</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Talk &amp; Sound v2</h3>
+        <p class="pc-meta">7 topics · 80 items</p>
+        <p class="pc-desc">Everyday talk topics with picture cards and sound. The Emotions topic is permanently locked.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/packages/eggmong-talk-sound-v2/index.html" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Smart Learning Time">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🧠</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Smart Learning Time</h3>
+        <p class="pc-meta">1 flow · 9 buddies</p>
+        <p class="pc-desc">One guided learning flow that maps Math 800, English 768, Art 41 and Music 1–7.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/packages/eggmong-smart-learning-time/index.html" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Theme Learning 12">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">📚</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Theme Learning 12</h3>
+        <p class="pc-meta">11 active themes · 704 missions</p>
+        <p class="pc-desc">Eleven active themes with 704 missions. Theme 09 Feelings &amp; Emotions is permanently locked.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/packages/eggmong-theme-learning-12/index.html" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Rocco Talk v2">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🦝</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Rocco Talk v2</h3>
+        <p class="pc-meta">10 topics × 4 ages = 40 scenarios</p>
+        <p class="pc-desc">Conversation scenarios with Rocco. Browser speech only — no microphone, no recording.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/packages/eggmong-rocco-talk-v2/index.html" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Brain">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🧩</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Brain</h3>
+        <p class="pc-meta">19 games · new field</p>
+        <p class="pc-desc">Memory, mazes, patterns, logic, symmetry and sorting games. 20 built — 1 is a free trial.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/index.html#batch3" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Science">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🔬</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Science</h3>
+        <p class="pc-meta">19 games · new field</p>
+        <p class="pc-desc">Space, plants, magnets, light, water, matter and the human body. 20 built — 1 is a free trial.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/index.html#batch3" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Life">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🍎</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Life</h3>
+        <p class="pc-meta">19 games · new field</p>
+        <p class="pc-desc">Daily-life routines: cashier, crosswalk, handwashing, lunchbox, piggy bank and more. 20 built — 1 is a free trial.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/index.html#batch3" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Future Lab">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🤖</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Future Lab</h3>
+        <p class="pc-meta">19 games · new field</p>
+        <p class="pc-desc">Coding, invention, clean energy, robots and city building. 20 built — 1 is a free trial.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/index.html#batch3" data-pass-open>Open →</a>
+        </div>
+      </article>
+      <article class="pass-card is-locked" data-pass-card data-pass-name="Around the World">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🌍</span>
+          <span class="chip chip-pass lock-chip" data-lock-chip>🔒 WORLD PASS</span>
+        </div>
+        <h3 class="pc-title">Around the World</h3>
+        <p class="pc-meta">19 games · new field</p>
+        <p class="pc-desc">Flags, maps, food, landmarks, homes and world festivals. 20 built — 1 is a free trial.</p>
+        <div class="pc-actions">
+          <button class="btn btn-locked" type="button" data-pass-locked>🔒 Locked · WORLD PASS</button>
+          <a class="btn btn-open" href="../world-preview/index.html#batch3" data-pass-open>Open →</a>
+        </div>
+      </article>
+    </div>
+    <p class="fine-print">Preview links open the private <code>/talk/world-preview/</code> hub for review only. Required before any move: 1A 12 games English UI conversion · 2B source links · real-device QA · owner approval for the private repo + <code>play.eggmong.net</code> (see <code>work/world-pass/PREMIUM_ASSETS_MANIFEST_2026-12-24.md</code>).</p>
+  </section>
+
+  <!-- MY WORLD -->
+  <section class="section" id="myworld" aria-labelledby="myworld-title">
+    <div class="sec-head">
+      <h2 id="myworld-title">My World · learning record sync</h2>
+      <p class="sec-sub">A guest sees a sign-in prompt. A free parent account keeps stars, badges and missions in one place.</p>
+    </div>
+    <div class="mw-card" id="mwCard">
+      <div class="mw-block" id="mwGuest">
+        <div class="mw-art" aria-hidden="true"><img src="../world-preview/assets/chars/char-qumong.jpg" alt="" width="72" height="72"></div>
+        <div class="mw-copy">
+          <h3>Sign in to keep progress</h3>
+          <p>As a guest, FREE games are open — but stars, badges and missions only live in this browser. Join free with your email to sync My World.</p>
+          <button class="btn btn-pink" type="button" data-open-signin>Sign in / Join free</button>
+        </div>
+      </div>
+      <div class="mw-block" id="mwMember" hidden>
+        <div class="mw-art" aria-hidden="true"><img src="../world-preview/assets/chars/char-rocco.jpg" alt="" width="72" height="72"></div>
+        <div class="mw-copy">
+          <h3>My World synced</h3>
+          <p class="mw-email">Signed in as <strong id="mwEmail">—</strong></p>
+          <div class="mw-stats" aria-label="Sample synced progress">
+            <div class="mw-stat"><span class="mw-num" id="mwStars">—</span><span class="mw-label">Stars</span></div>
+            <div class="mw-stat"><span class="mw-num" id="mwBadges">—</span><span class="mw-label">Buddy badges</span></div>
+            <div class="mw-stat"><span class="mw-num" id="mwMissions">—</span><span class="mw-label">Missions done</span></div>
+          </div>
+          <p class="mw-sync" id="mwSyncStatus">—</p>
+          <div class="mw-actions">
+            <button class="btn btn-white btn-sm" type="button" id="btnMwRefresh">Refresh sync</button>
+            <a class="btn btn-white btn-sm" href="../my-world/">Open My World →</a>
+          </div>
+          <p class="fine-print" id="mwPreviewNote">Preview sample data — nothing is uploaded.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="section" id="account" aria-labelledby="account-title">
+    <div class="sec-head">
+      <h2 id="account-title">Account &amp; subscription</h2>
+      <p class="sec-sub">Free sign-up is an email magic link. WORLD PASS adds <strong>Manage subscription</strong> (Stripe Customer Portal via <code>POST /api/portal</code>).</p>
+    </div>
+    <div class="acct-card" id="acctCard">
+      <div class="acct-block" id="acctGuest">
+        <h3>You are browsing as a Guest</h3>
+        <p class="sec-sub">FREE games are open. Sign in with your email to save My World progress and see WORLD PASS.</p>
+        <div class="plan-row"><button class="btn btn-pink" type="button" data-open-signin>Sign in / Join free</button></div>
+      </div>
+      <div class="acct-block" id="acctFree" hidden>
+        <div class="acct-row"><span class="acct-k">Email</span><span class="acct-v" id="acctFreeEmail">—</span></div>
+        <div class="acct-row"><span class="acct-k">Account</span><span class="acct-v"><span class="chip chip-free">FREE MEMBER</span></span></div>
+        <div class="acct-row"><span class="acct-k">WORLD PASS</span><span class="acct-v" id="acctFreePlan">Not active · 12 packages locked</span></div>
+        <div class="acct-row"><span class="acct-k">Guardian consent</span><span class="acct-v" id="acctFreeConsent">—</span></div>
+        <div class="plan-row">
+          <button class="btn btn-gold" type="button" data-subscribe="monthly">Start WORLD PASS · $4.99 / month</button>
+          <button class="btn btn-white" type="button" data-subscribe="annual">$39.99 / year</button>
+        </div>
+        <p class="acct-msg" id="acctFreeMsg" aria-live="polite"></p>
+      </div>
+      <div class="acct-block" id="acctActive" hidden>
+        <div class="acct-row"><span class="acct-k">Email</span><span class="acct-v" id="acctActiveEmail">—</span></div>
+        <div class="acct-row"><span class="acct-k">Account</span><span class="acct-v"><span class="chip chip-open">WORLD PASS · ACTIVE</span></span></div>
+        <div class="acct-row"><span class="acct-k">Plan</span><span class="acct-v" id="acctActivePlan">—</span></div>
+        <div class="acct-row"><span class="acct-k">Status</span><span class="acct-v" id="acctActiveStatus">—</span></div>
+        <div class="acct-row"><span class="acct-k">Renews</span><span class="acct-v" id="acctActiveEnd">—</span></div>
+        <div class="acct-row"><span class="acct-k">Guardian consent</span><span class="acct-v" id="acctActiveConsent">—</span></div>
+        <div class="plan-row">
+          <button class="btn btn-mint" type="button" id="btnPortal">Manage subscription</button>
+          <button class="btn btn-white" type="button" data-action="logout">Log out</button>
+        </div>
+        <p class="acct-msg" id="acctActiveMsg" aria-live="polite">Subscription management opens the Stripe Customer Portal (POST /api/portal).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY LOCKS -->
+  <section class="section" id="safety" aria-labelledby="safety-title">
+    <div class="sec-head">
+      <h2 id="safety-title">Safety locks · permanently locked</h2>
+      <p class="sec-sub">These three never open — not for guests, not for free members, not for active WORLD PASS. The gate returns 403 before it checks any session or subscription.</p>
+    </div>
+    <div class="safety-grid" id="safetyGrid">
+      <article class="safety-card is-locked" data-safety-card="emotion-detective">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🔒</span>
+          <span class="chip chip-safety">PERMANENTLY LOCKED · 403</span>
+        </div>
+        <h3 class="sc-title">Emotion Detective</h3>
+        <p class="sc-where">English World 20 · legacy game #18</p>
+        <p class="sc-desc">Safety review pending (EMO-GATE-01). Only a notice card exists — no game files. Never included in FREE or WORLD PASS.</p>
+        <p class="sc-path"><code>…/eggmong-english-world-20/safety-gate/emotion-detective/</code></p>
+        <p class="sc-lockline">🔒 Stays locked in every state — a WORLD PASS never unlocks a safety-review world.</p>
+      </article>
+      <article class="safety-card is-locked" data-safety-card="talk-sound-emotions">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🔒</span>
+          <span class="chip chip-safety">PERMANENTLY LOCKED · 403</span>
+        </div>
+        <h3 class="sc-title">Talk &amp; Sound — Emotions</h3>
+        <p class="sc-where">Talk &amp; Sound v2 · topic <code>emotions</code></p>
+        <p class="sc-desc">Design-only record (<code>status: "locked"</code>, <code>items: []</code>). No quiz and no audio exist.</p>
+        <p class="sc-path"><code>…/eggmong-talk-sound-v2/data/topics.json → topics[emotions]</code></p>
+        <p class="sc-lockline">🔒 Stays locked in every state — a WORLD PASS never unlocks a safety-review world.</p>
+      </article>
+      <article class="safety-card is-locked" data-safety-card="theme-09">
+        <div class="pc-top">
+          <span class="pc-ico" aria-hidden="true">🔒</span>
+          <span class="chip chip-safety">PERMANENTLY LOCKED · 403</span>
+        </div>
+        <h3 class="sc-title">Theme 09 — Feelings &amp; Emotions</h3>
+        <p class="sc-where">Theme Learning 12 · <code>themes/theme-09.html</code></p>
+        <p class="sc-desc">Notice page only — no activities, no PDF, no Etsy link.</p>
+        <p class="sc-path"><code>…/eggmong-theme-learning-12/themes/theme-09.html</code></p>
+        <p class="sc-lockline">🔒 Stays locked in every state — a WORLD PASS never unlocks a safety-review world.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- API -->
+  <section class="section" id="api" aria-labelledby="api-title">
+    <div class="sec-head">
+      <h2 id="api-title">How this page talks to the staging API</h2>
+      <p class="sec-sub">Every call is <code>fetch(url, { credentials: 'include' })</code> against <code>https://api-staging.eggmong.net</code>. When the Worker is deployed, reloading this page switches it to live mode — no code change.</p>
+    </div>
+    <div class="api-box">
+      <div class="api-line"><span class="acct-k">API base</span><span class="acct-v"><code>https://api-staging.eggmong.net</code></span></div>
+      <div class="api-line"><span class="acct-k">Connection</span><span class="acct-v" id="connDetail">Checking…</span></div>
+      <div class="api-line"><span class="acct-k">Billing</span><span class="acct-v">OFF — <code>BILLING_LIVE = "false"</code> on prod and staging · no R2 · $0 tier</span></div>
+    </div>
+    <div class="table-wrap">
+      <table class="api-table">
+        <thead><tr><th scope="col">Step</th><th scope="col">Request</th><th scope="col">Used for</th><th scope="col">Now (preview simulator)</th></tr></thead>
+        <tbody>
+          <tr><td>Detect</td><td><code>GET /api/me</code></td><td>signedIn · entitled · plan_interval · worlds · consent</td><td id="epMe">probe → preview simulator</td></tr>
+          <tr><td>Free sign-up / sign-in</td><td><code>POST /api/auth/magic-link</code> <code>{email}</code></td><td>202 generic message · 400 <code>invalid_email</code></td><td id="epMagic">simulated — no email sent</td></tr>
+          <tr><td>My World sync</td><td><code>GET /api/my-world/profiles</code> · <code>GET /api/my-world/progress/:childId</code></td><td>child profiles · stars / badges / completed</td><td id="epMw">sample child record</td></tr>
+          <tr><td>Subscribe</td><td><code>POST /api/subscribe</code> <code>{plan}</code></td><td>Stripe Checkout URL · 503 <code>billing_not_live</code> while billing is OFF</td><td id="epSub">simulated upgrade</td></tr>
+          <tr><td>Manage</td><td><code>POST /api/portal</code></td><td>Stripe Customer Portal URL · 503 <code>billing_not_live</code></td><td id="epPortal">simulated</td></tr>
+          <tr><td>Sign out</td><td><code>POST /api/logout</code></td><td>clears the session cookie</td><td id="epLogout">simulated</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-print">Worker contract: <code>work/world-pass/worker/src/index.ts</code>. The request-link route named in earlier notes does not exist in the Worker — the sign-in email route is <code>POST /api/auth/magic-link</code>, and this page matches the Worker.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>EGGMONG · Pass Integration Preview</strong> — private noindex preview (2026-12-24). Not linked from the public site. Public home, /books/, /parents/, live /talk/* games, prices, shop links, robots.txt and sitemap.xml are unchanged.</p>
+  <p>Manifest: <code>work/world-pass/PREMIUM_ASSETS_MANIFEST_2026-12-24.md</code> · preview state is local only · no real sign-up, payment or upload.</p>
+  <div class="foot-nav">
+    <a href="../../">eggmong.net home</a>
+    <a href="../world-preview/">World preview hub</a>
+    <a href="../world-pass-lock-preview/">Lock UI preview</a>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<!-- MAGIC LINK MODAL -->
+<dialog class="modal" id="signinDialog" aria-labelledby="signinTitle">
+  <div class="modal-card">
+    <button class="modal-x" id="signinClose" type="button" aria-label="Close sign-in dialog">×</button>
+    <div id="signinStep1">
+      <h2 id="signinTitle">Join free or sign in</h2>
+      <p>Enter your email. We send a one-time sign-in link good for 15 minutes. A new email automatically creates a free parent account.</p>
+      <form class="modal-form" id="signinForm" novalidate>
+        <label class="field-label" for="signinEmail">Parent email</label>
+        <input class="text-input" id="signinEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="signinError">
+        <p class="field-error" id="signinError" role="alert" aria-live="assertive"></p>
+        <div class="modal-actions">
+          <button class="btn btn-white" id="signinCancel" type="button">Cancel</button>
+          <button class="btn btn-pink" id="signinSubmit" type="submit">Send magic link</button>
+        </div>
+      </form>
+    </div>
+    <div id="signinStep2" hidden>
+      <h2>Check your inbox</h2>
+      <p id="signinSentMsg">If that email can receive mail, a sign-in link is on its way.</p>
+      <p class="sent-email" id="signinSentEmail"></p>
+      <div class="preview-box" id="signinPreviewBox" hidden>
+        <strong>Preview mode — no email was sent.</strong>
+        <span>In live mode the Worker emails a one-time link; tapping it sets the <code>.eggmong.net</code> session cookie. Simulate that tap below.</span>
+        <button class="btn btn-mint" id="btnSimulateVerify" type="button">Simulate the email link → Free Member</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-white" id="signinDone" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
