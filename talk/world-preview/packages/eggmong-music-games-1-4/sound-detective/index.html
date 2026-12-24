@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sound Detective · EGGMONG Music &amp; Rhythm World 4</title>
+<link rel="stylesheet" href="../assets/music.css">
+</head>
+<body class="theme-detective" data-game="sound-detective">
+<a class="sr-only" href="#scr-home">Skip to game</a>
+<div class="sticky-top">
+  <div class="proto-banner" role="note">INTERNAL TEST ONLY · Script/Rule-based Music Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+  <header class="topbar">
+    <a class="home-btn" href="../index.html" aria-label="Back to Music World">←</a>
+    <div class="top-title"><span class="no-chip">04</span>Sound Detective</div>
+    <button id="soundChip" class="sound-chip" type="button" aria-pressed="false">🔈 Tap for sound</button>
+    <div class="audio-controls">
+      <button id="muteBtn" class="mute-btn" type="button" aria-pressed="false" aria-label="Sound is on. Tap to mute.">🔊</button>
+      <div class="vol-wrap">
+        <input id="volumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="Volume">
+        <span id="volPct" class="vol-pct">70%</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="app">
+
+  <!-- ======================= HOME ======================= -->
+  <section class="screen" id="scr-home">
+    <div class="gh-hero">
+      <img class="gh-mascot" src="../../../assets/chars/char-rocco.jpg" alt="Rocco">
+      <div class="gh-hero-txt">
+        <span class="kicker">04 · GUESS THE INSTRUMENT</span>
+        <h1>Sound Detective</h1>
+        <p class="sub">Listen closely! The same little tune is played on 8 different instruments — can you tell which one?</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="age-label" id="ageLabel">Choose your age band</div>
+      <div class="age-grid" id="ageGrid" role="group" aria-labelledby="ageLabel">
+        <button class="age-btn" type="button" data-level="baby" aria-pressed="false"><span class="age-ico">🧸</span><span class="age-name">BABY</span><span class="age-ages">2–3</span></button>
+        <button class="age-btn" type="button" data-level="kids" aria-pressed="true"><span class="age-ico">🐣</span><span class="age-name">KIDS</span><span class="age-ages">4–5</span></button>
+        <button class="age-btn" type="button" data-level="junior" aria-pressed="false"><span class="age-ico">🦊</span><span class="age-name">JUNIOR</span><span class="age-ages">6–7</span></button>
+        <button class="age-btn" type="button" data-level="explorer" aria-pressed="false"><span class="age-ico">🚀</span><span class="age-name">EXPLORER</span><span class="age-ages">8–11</span></button>
+      </div>
+      <div class="level-desc" id="levelDesc"></div>
+    </div>
+
+    <button id="playBtn" class="btn btn-primary big-play" type="button">▶ Play Now (KIDS)</button>
+
+    <div class="badge-shelf" id="badgeShelf">
+      <span class="bs-ico">🕵️</span>
+      <div>
+        <div class="bs-name">Sound Detective badge</div>
+        <div class="bs-state" id="badgeState">Not earned yet — solve one round to earn it.</div>
+      </div>
+    </div>
+
+    <div class="home-links">
+      <button class="btn btn-ghost" id="parentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PLAY ======================= -->
+  <section class="screen" id="scr-play" hidden>
+    <div class="sd-qbar">
+      <span class="pill pill-accent" id="pillLevel">KIDS 4–5</span>
+      <span class="pill" id="pillQ">Question 1 / 4</span>
+      <div class="sd-progress" id="sdProgress" aria-label="Progress"></div>
+    </div>
+    <div class="confetti-host" id="sdConfetti" style="position:fixed; inset:0; z-index:150" aria-hidden="true"></div>
+
+    <button id="mysteryBtn" class="sd-mystery" type="button">🔊 Play the mystery sound<small>tap to hear it again</small></button>
+    <p class="sd-qtext" id="sdQtext">Which instrument did you hear?</p>
+
+    <div class="sd-choices" id="sdChoices" role="group" aria-label="Answer choices"></div>
+
+    <div class="sd-clue" id="sdClue" hidden>
+      <span class="clue-ico">🧩</span>
+      <div><b id="sdClueTitle">CLUE</b><span id="sdClueText"></span></div>
+    </div>
+
+    <p class="sd-msg" id="sdMsg" aria-live="polite">Listen carefully!</p>
+    <p class="sd-note" id="sdNote">Same 4-note motif (do-mi-sol-do) on every instrument — listen to the <b>sound colour</b> (timbre).</p>
+
+    <button class="btn btn-ghost" id="changeLevelBtn" type="button">↩ Change level</button>
+  </section>
+
+  <!-- ======================= DONE ======================= -->
+  <section class="screen" id="scr-done" hidden>
+    <div class="done-card">
+      <div class="confetti-host" id="doneConfetti" aria-hidden="true"></div>
+      <div class="done-badge" id="doneBadge">🏅</div>
+      <h2 id="doneTitle">Case closed!</h2>
+      <p class="done-msg" id="doneMsg">Sound Detective badge earned!</p>
+      <div class="stars" id="doneStars" aria-label="Stars earned"></div>
+      <div class="done-stats" id="doneStats"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="againBtn" type="button">▶ Play again</button>
+      <button class="btn btn-ghost" id="doneParentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PARENTS CORNER ======================= -->
+  <section class="screen pc" id="scr-parents" hidden>
+    <div class="pc-head">
+      <h2 class="pc-title">📖 Parents Corner</h2>
+      <button class="btn btn-ghost" id="parentsBackBtn" type="button">← Back</button>
+    </div>
+
+    <div class="card">
+      <h3>04 · Sound Detective — what it is</h3>
+      <p>A listening game about <b>timbre</b> (sound colour). Eight instruments — Piano, Drum, Xylophone, Bell, Triangle, Guitar, Flute and Tambourine — are synthesized live with Web Audio, and each plays the <b>same 4-note motif</b> (C4–E4–G4–C5, “do–mi–sol–do”). Because the melody and rhythm never change, the only clue is the instrument’s sound. Fewer choices for little detectives; more choices and deeper clues for bigger ones.</p>
+      <p class="ko" style="margin-top:4px">같은 4음 모티프(도-미-솔-도)를 8종 악기로 각각 합성해 들려주고 어떤 악기인지 맞히는 청음 게임입니다. 오답 시 벌점 없이 재도전하며, 단서가 차례로 열리고 3회 오답이면 정답 카드가 빛납니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>Age bands · choices &amp; clues</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Band</th><th>Choices</th><th>Questions</th><th>Clues after a wrong try</th></tr></thead>
+        <tbody>
+          <tr><td><b>BABY 2–3</b></td><td>2 · picture only (no reading needed)</td><td>3</td><td>1 simple “how it is played” clue</td></tr>
+          <tr><td><b>KIDS 4–5</b></td><td>3 · picture + name</td><td>4</td><td>2 clues: how it is played → what it looks like</td></tr>
+          <tr><td><b>JUNIOR 6–7</b></td><td>4 · picture + name</td><td>4</td><td>3 clues: family → how → look</td></tr>
+          <tr><td><b>EXPLORER 8–11</b></td><td>6 · picture + name</td><td>5</td><td>3 clues: family → how → look</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">On the 3rd wrong try the correct card glows and says “Let’s do it together” — the child still taps it (recorded as “with glow help”, never a fail).</p>
+    </div>
+
+    <div class="card">
+      <h3>The 8 synthesized instruments</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Instrument</th><th>Family</th><th>How the sound is built (Web Audio)</th></tr></thead>
+        <tbody>
+          <tr><td>Piano</td><td>Keyboard · struck strings</td><td>5 partials (×1, ×2, ×3, ×4, ×5) + hammer click (high-pass noise)</td></tr>
+          <tr><td>Guitar</td><td>Strings · plucked</td><td>Karplus-Strong plucked string: 1.5 s noise ring buffer, feedback 0.9965</td></tr>
+          <tr><td>Xylophone</td><td>Percussion · struck bars</td><td>Sine + ×3 + ×6.3 inharmonic partials, short 0.4 s decay + mallet click</td></tr>
+          <tr><td>Bell</td><td>Metal · struck</td><td>Inharmonic partials ×1, ×2, ×2.76, ×3, ×5.4, long 2.2 s ring</td></tr>
+          <tr><td>Triangle</td><td>Metal · struck</td><td>Inharmonic partials ×1, ×2.71, ×5.15, ×8.2, two detuned copies (±4 / −5 cents)</td></tr>
+          <tr><td>Flute</td><td>Woodwind · blown</td><td>Sine + ×2 + ×3 with 60 ms soft attack, held tone, breath noise at 2×f</td></tr>
+          <tr><td>Drum</td><td>Percussion · hit</td><td>Kick: sine sweep 150 → 46 Hz + triangle body (motif rhythm: kick, snare, kick, tom)</td></tr>
+          <tr><td>Tambourine</td><td>Percussion · shaken</td><td>High-pass noise 5.8 kHz + jingle bursts + 5.2/6.8 kHz ring (4 shakes)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">Exact synthesis parameters: <code>docs/music_theory_audit.md</code> in the prototype folder.</p>
+    </div>
+
+    <div class="card">
+      <h3>Music theory corner — the motif &amp; timbre</h3>
+      <ul>
+        <li><b>Motif:</b> C4 (261.63 Hz) → E4 (329.63 Hz) → G4 (392.00 Hz) → C5 (523.25 Hz), 0.34 s apart.</li>
+        <li><b>C major arpeggio:</b> do–mi–sol–do. C–E is a major third, E–G a minor third, G–C5 a perfect fourth; together C–E–G is the C major triad.</li>
+        <li><b>Timbre</b> = the mix of overtones and envelope that makes a piano sound like a piano. Same note, different overtone recipe → different instrument.</li>
+        <li><b>Families:</b> keyboard (piano), strings (guitar), woodwind (flute), metal (bell, triangle), percussion (drum, xylophone, tambourine).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>EGGMONG books &amp; free resources · sound rights</h3>
+      <ul>
+        <li><a class="link-ext" href="https://eggmong.net/#sample" target="_blank" rel="noopener noreferrer">EGGMONG 12-Theme Fun Free Sampler ↗</a></li>
+        <li><a class="link-ext" href="https://eggmong.net/#music-world" target="_blank" rel="noopener noreferrer">EGGMONG Music World ↗</a></li>
+      </ul>
+      <p style="margin-top:8px"><b>Sound &amp; rights:</b> every instrument sound is synthesized live in your browser with Web Audio. <b>No YouTube video, no existing EGGMONG recording and no audio file is embedded or played here.</b> Existing EGGMONG songs will only be linked after their rights are confirmed.</p>
+      <p><b>Safety:</b> no timer, no fail, no penalty, no ads or trackers, no microphone, no account. Settings and badges stay in this browser’s localStorage (3 keys).</p>
+    </div>
+
+    <div class="card">
+      <h3>Audio engine status (live on this device)</h3>
+      <div class="pc-audio" aria-label="Audio engine metrics">
+        <span>Context: <b data-m="ctxState">—</b></span>
+        <span>Unlocked: <b data-m="unlocked">—</b></span>
+        <span>Sample rate: <b data-m="sampleRate">—</b></span>
+        <span>Base latency: <b data-m="baseLatencyMs">—</b> ms</span>
+        <span>Output latency: <b data-m="outputLatencyMs">—</b> ms</span>
+        <span>Taps measured: <b data-m="inputSamples">0</b></span>
+        <span>Tap → schedule avg: <b data-m="avgInputToScheduleMs">—</b> ms</span>
+        <span>Max: <b data-m="maxInputToScheduleMs">—</b> ms</span>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">“Tap → schedule” is the time between your finger touching the screen and the sound being scheduled in the Web Audio clock. Phones and tablets keep audio locked until the first tap — that is normal browser autoplay policy.</p>
+      <p class="pc-meta"><b>Not yet verified:</b> real listening quality and whether children can tell the 8 timbres apart (automated tests run headless, without speakers), real-device touch feel, and iOS Safari audio unlock behaviour.</p>
+    </div>
+  </section>
+
+</main>
+
+<button id="unlockBanner" class="unlock-banner" type="button">🔈 Tap anywhere to turn on sound</button>
+<script src="../assets/music-core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="How are you question bubble">
+  <title>How are you?</title>
+  <circle cx="120" cy="124" r="100" fill="#EFE3FF"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="24" y="102" width="192" height="102" rx="30" fill="#EFE3FF" stroke="#223047" stroke-width="6"/>
+  <path d="M 92 202 L 120 230 L 148 202 Z" fill="#EFE3FF" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="30" y="108" width="180" height="66" rx="24" fill="#EFE3FF"/>
+  <text x="120" y="158" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="25" fill="#223047">How are you?</text>
+  <text x="98" y="92" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="56" fill="#7048E8" stroke="#223047" stroke-width="4" paint-order="stroke">?</text>
+  <circle cx="152" cy="62" r="28" fill="#FFE066" stroke="#223047" stroke-width="6"/>
+  <circle cx="143" cy="56" r="4.5" fill="#223047"/><circle cx="161" cy="56" r="4.5" fill="#223047"/>
+  <path d="M 141 68 Q 152 78 163 68" fill="none" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 40.0 34.0 L 42.6 40.4 L 49.5 40.9 L 44.3 45.4 L 45.9 52.1 L 40.0 48.5 L 34.1 52.1 L 35.7 45.4 L 30.5 40.9 L 37.4 40.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 204.0 101.0 L 206.4 106.7 L 212.6 107.2 L 207.9 111.3 L 209.3 117.3 L 204.0 114.0 L 198.7 117.3 L 200.1 111.3 L 195.4 107.2 L 201.6 106.7 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

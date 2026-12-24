@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Thank you heart bubble">
+  <title>Thank you</title>
+  <circle cx="120" cy="124" r="100" fill="#FFE3EC"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="24" y="102" width="192" height="102" rx="30" fill="#FFE3EC" stroke="#223047" stroke-width="6"/>
+  <path d="M 92 202 L 120 230 L 148 202 Z" fill="#FFE3EC" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="30" y="108" width="180" height="66" rx="24" fill="#FFE3EC"/>
+  <text x="120" y="158" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="28" fill="#223047">Thank you</text>
+  <path d="M 120 88 C 104 68 76 74 76 96 C 76 112 100 124 120 140 C 140 124 164 112 164 96 C 164 74 136 68 120 88 Z" fill="#FF6B8A" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 96 88 Q 100 80 110 80" fill="none" stroke="#FFF" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 40.0 39.0 L 42.9 46.0 L 50.5 46.6 L 44.7 51.5 L 46.5 58.9 L 40.0 55.0 L 33.5 58.9 L 35.3 51.5 L 29.5 46.6 L 37.1 46.0 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 202.0 41.0 L 204.9 48.0 L 212.5 48.6 L 206.7 53.5 L 208.5 60.9 L 202.0 57.0 L 195.5 60.9 L 197.3 53.5 L 191.5 48.6 L 199.1 48.0 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

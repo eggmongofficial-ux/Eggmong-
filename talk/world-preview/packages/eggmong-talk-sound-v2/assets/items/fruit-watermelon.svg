@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute watermelon slice">
+  <title>Watermelon</title>
+  <defs>
+    <linearGradient id="wRind" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#40C057"/>
+      <stop offset="1" stop-color="#2B8A3E"/>
+    </linearGradient>
+    <linearGradient id="wFlesh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8787"/>
+      <stop offset="1" stop-color="#FF4D4F"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="128" r="98" fill="#E6FCEB"/>
+  <circle cx="56" cy="70" r="7" fill="#C3FACF"/>
+  <circle cx="190" cy="78" r="5" fill="#C3FACF"/>
+  <!-- outer rind -->
+  <path d="M20 112 A 100 100 0 0 0 220 112 Z" fill="url(#wRind)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- light rind -->
+  <path d="M38 112 A 82 82 0 0 0 202 112 Z" fill="#B2F2BB" stroke="#223047" stroke-width="4"/>
+  <!-- red flesh -->
+  <path d="M54 112 A 66 66 0 0 0 186 112 Z" fill="url(#wFlesh)" stroke="#223047" stroke-width="4"/>
+  <!-- rind stripes -->
+  <path d="M44 130 C 48 156 60 176 74 190 M196 130 C 192 156 180 176 166 190 M120 178 L 120 206" fill="none" stroke="#1B6B2E" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <!-- seeds -->
+  <g fill="#223047">
+    <ellipse cx="80" cy="130" rx="4.5" ry="7" transform="rotate(-24 80 130)"/>
+    <ellipse cx="160" cy="130" rx="4.5" ry="7" transform="rotate(24 160 130)"/>
+    <ellipse cx="98" cy="152" rx="4.5" ry="7" transform="rotate(-10 98 152)"/>
+    <ellipse cx="142" cy="152" rx="4.5" ry="7" transform="rotate(10 142 152)"/>
+    <ellipse cx="120" cy="164" rx="4.5" ry="7"/>
+  </g>
+  <!-- face -->
+  <ellipse cx="88" cy="140" rx="9" ry="5" fill="#FFC9C9" opacity="0.95"/>
+  <ellipse cx="152" cy="140" rx="9" ry="5" fill="#FFC9C9" opacity="0.95"/>
+  <circle cx="103" cy="128" r="7.5" fill="#223047"/>
+  <circle cx="100.5" cy="125.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="137" cy="128" r="7.5" fill="#223047"/>
+  <circle cx="134.5" cy="125.5" r="2.8" fill="#FFFFFF"/>
+  <path d="M111 146 Q 120 158 129 146" fill="none" stroke="#223047" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- sparkles -->
+  <path d="M30 66 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#FFD43B"/>
+  <path d="M200 44 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFD43B"/>
+</svg>

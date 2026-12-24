@@ -1,0 +1,2583 @@
+{
+ "schemaVersion": "1.0",
+ "packId": "shape_color_match_rounds",
+ "game": "shape-color-match",
+ "title": "EGGMONG Theme 04 vocabulary — Shape & Color Match rounds (4 bands × 8 = 32, 4 boards per play)",
+ "createdAt": "2026-12-22",
+ "author": "하나팀장 (EGGMONG GAMES 13–16)",
+ "reusedVocabulary": {
+  "source": "work/eggmong-english12-wave3a/theme04_shape_factory_missions.json (Theme 04 Colors & Shapes pack, reused verbatim by game 15 Shape Factory)",
+  "colors": [
+   "red",
+   "orange",
+   "yellow",
+   "green",
+   "blue",
+   "purple",
+   "pink",
+   "brown"
+  ],
+  "shapes": [
+   "circle",
+   "square",
+   "triangle",
+   "star",
+   "rectangle",
+   "heart"
+  ]
+ },
+ "rules": {
+  "identical": {
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "ruleShort": "Same shape + same color"
+  },
+  "same_shape": {
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "ruleShort": "Same shape (colors may differ)"
+  },
+  "same_color": {
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "ruleShort": "Same color (shapes may differ)"
+  }
+ },
+ "levels": [
+  {
+   "id": "baby",
+   "label": "BABY 2–3",
+   "pairs": 3,
+   "faceUp": true,
+   "gridCols": 3,
+   "rounds": 8
+  },
+  {
+   "id": "kids",
+   "label": "KIDS 4–5",
+   "pairs": 4,
+   "faceUp": false,
+   "gridCols": 4,
+   "rounds": 8
+  },
+  {
+   "id": "junior",
+   "label": "JUNIOR 6–7",
+   "pairs": 4,
+   "faceUp": false,
+   "gridCols": 4,
+   "rounds": 8
+  },
+  {
+   "id": "explorer",
+   "label": "EXPLORER 8–11",
+   "pairs": 5,
+   "faceUp": false,
+   "gridCols": 5,
+   "rounds": 8
+  }
+ ],
+ "roundsPerPlay": 4,
+ "rounds": [
+  {
+   "id": "scm-baby-r01",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "triangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow triangle",
+     "pairKey": "yellow triangle",
+     "id": "c0"
+    },
+    {
+     "shape": "triangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow triangle",
+     "pairKey": "yellow triangle",
+     "id": "c1"
+    },
+    {
+     "shape": "triangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown triangle",
+     "pairKey": "brown triangle",
+     "id": "c2"
+    },
+    {
+     "shape": "star",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange star",
+     "pairKey": "orange star",
+     "id": "c3"
+    },
+    {
+     "shape": "star",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange star",
+     "pairKey": "orange star",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown triangle",
+     "pairKey": "brown triangle",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-baby-r02",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "star",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown star",
+     "pairKey": "brown star",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown star",
+     "pairKey": "brown star",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "green star",
+     "id": "c2"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue triangle",
+     "id": "c3"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "green star",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue triangle",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-baby-r03",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c1"
+    },
+    {
+     "shape": "circle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown circle",
+     "pairKey": "brown circle",
+     "id": "c2"
+    },
+    {
+     "shape": "rectangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue rectangle",
+     "pairKey": "blue rectangle",
+     "id": "c3"
+    },
+    {
+     "shape": "circle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown circle",
+     "pairKey": "brown circle",
+     "id": "c4"
+    },
+    {
+     "shape": "rectangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue rectangle",
+     "pairKey": "blue rectangle",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-baby-r04",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "triangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown triangle",
+     "pairKey": "brown triangle",
+     "id": "c0"
+    },
+    {
+     "shape": "rectangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown rectangle",
+     "pairKey": "brown rectangle",
+     "id": "c1"
+    },
+    {
+     "shape": "triangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow triangle",
+     "pairKey": "yellow triangle",
+     "id": "c2"
+    },
+    {
+     "shape": "triangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown triangle",
+     "pairKey": "brown triangle",
+     "id": "c3"
+    },
+    {
+     "shape": "triangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow triangle",
+     "pairKey": "yellow triangle",
+     "id": "c4"
+    },
+    {
+     "shape": "rectangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown rectangle",
+     "pairKey": "brown rectangle",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-baby-r05",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "rectangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown rectangle",
+     "pairKey": "brown rectangle",
+     "id": "c0"
+    },
+    {
+     "shape": "rectangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown rectangle",
+     "pairKey": "brown rectangle",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange star",
+     "pairKey": "orange star",
+     "id": "c2"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "orange triangle",
+     "id": "c3"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "orange triangle",
+     "id": "c4"
+    },
+    {
+     "shape": "star",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange star",
+     "pairKey": "orange star",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-baby-r06",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow square",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow square",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange star",
+     "pairKey": "orange star",
+     "id": "c2"
+    },
+    {
+     "shape": "star",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange star",
+     "pairKey": "orange star",
+     "id": "c3"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c4"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-baby-r07",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "pink circle",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c1"
+    },
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "pink circle",
+     "id": "c2"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green rectangle",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-baby-r08",
+   "level": "baby",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 3,
+   "faceUp": true,
+   "pairs": 3,
+   "cards": [
+    {
+     "shape": "rectangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue rectangle",
+     "pairKey": "blue rectangle",
+     "id": "c0"
+    },
+    {
+     "shape": "heart",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue heart",
+     "pairKey": "blue heart",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue rectangle",
+     "pairKey": "blue rectangle",
+     "id": "c2"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red square",
+     "id": "c3"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red square",
+     "id": "c4"
+    },
+    {
+     "shape": "heart",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue heart",
+     "pairKey": "blue heart",
+     "id": "c5"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r01",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "heart",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green heart",
+     "pairKey": "green heart",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow square",
+     "id": "c1"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue triangle",
+     "id": "c2"
+    },
+    {
+     "shape": "heart",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green heart",
+     "pairKey": "green heart",
+     "id": "c3"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue triangle",
+     "id": "c4"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green rectangle",
+     "id": "c5"
+    },
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow square",
+     "id": "c6"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green rectangle",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r02",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "heart",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink heart",
+     "pairKey": "pink heart",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow square",
+     "id": "c1"
+    },
+    {
+     "shape": "circle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow circle",
+     "pairKey": "yellow circle",
+     "id": "c2"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "blue star",
+     "id": "c3"
+    },
+    {
+     "shape": "heart",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink heart",
+     "pairKey": "pink heart",
+     "id": "c4"
+    },
+    {
+     "shape": "circle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow circle",
+     "pairKey": "yellow circle",
+     "id": "c5"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "blue star",
+     "id": "c6"
+    },
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow square",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r03",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "circle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange circle",
+     "pairKey": "orange circle",
+     "id": "c0"
+    },
+    {
+     "shape": "heart",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange heart",
+     "pairKey": "orange heart",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown rectangle",
+     "pairKey": "brown rectangle",
+     "id": "c2"
+    },
+    {
+     "shape": "rectangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red rectangle",
+     "pairKey": "red rectangle",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red rectangle",
+     "pairKey": "red rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "circle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange circle",
+     "pairKey": "orange circle",
+     "id": "c5"
+    },
+    {
+     "shape": "heart",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange heart",
+     "pairKey": "orange heart",
+     "id": "c6"
+    },
+    {
+     "shape": "rectangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown rectangle",
+     "pairKey": "brown rectangle",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r04",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue triangle",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red square",
+     "id": "c1"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue triangle",
+     "id": "c2"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red square",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple rectangle",
+     "pairKey": "purple rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "rectangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple rectangle",
+     "pairKey": "purple rectangle",
+     "id": "c5"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "blue star",
+     "id": "c6"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "blue star",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r05",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "orange square",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "orange square",
+     "id": "c1"
+    },
+    {
+     "shape": "circle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown circle",
+     "pairKey": "brown circle",
+     "id": "c2"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "orange triangle",
+     "id": "c3"
+    },
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "pink circle",
+     "id": "c4"
+    },
+    {
+     "shape": "circle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown circle",
+     "pairKey": "brown circle",
+     "id": "c5"
+    },
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "pink circle",
+     "id": "c6"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "orange triangle",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r06",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "orange square",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "green star",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "orange rectangle",
+     "id": "c2"
+    },
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "orange rectangle",
+     "id": "c3"
+    },
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "orange square",
+     "id": "c4"
+    },
+    {
+     "shape": "square",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown square",
+     "pairKey": "brown square",
+     "id": "c5"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "green star",
+     "id": "c6"
+    },
+    {
+     "shape": "square",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown square",
+     "pairKey": "brown square",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r07",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green square",
+     "pairKey": "green square",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c1"
+    },
+    {
+     "shape": "heart",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow heart",
+     "pairKey": "yellow heart",
+     "id": "c2"
+    },
+    {
+     "shape": "heart",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow heart",
+     "pairKey": "yellow heart",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow rectangle",
+     "pairKey": "yellow rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "square",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green square",
+     "pairKey": "green square",
+     "id": "c5"
+    },
+    {
+     "shape": "rectangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow rectangle",
+     "pairKey": "yellow rectangle",
+     "id": "c6"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "pink star",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-kids-r08",
+   "level": "kids",
+   "rule": "identical",
+   "ruleText": "Find two that are exactly the same!",
+   "ruleSpeech": "Find two cards that are the same. Same shape and same color. Tap two cards!",
+   "hint": "Look again! Check both the shape and the color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "pink circle",
+     "id": "c0"
+    },
+    {
+     "shape": "heart",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue heart",
+     "pairKey": "blue heart",
+     "id": "c1"
+    },
+    {
+     "shape": "circle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple circle",
+     "pairKey": "purple circle",
+     "id": "c2"
+    },
+    {
+     "shape": "star",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple star",
+     "pairKey": "purple star",
+     "id": "c3"
+    },
+    {
+     "shape": "star",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple star",
+     "pairKey": "purple star",
+     "id": "c4"
+    },
+    {
+     "shape": "circle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple circle",
+     "pairKey": "purple circle",
+     "id": "c5"
+    },
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "pink circle",
+     "id": "c6"
+    },
+    {
+     "shape": "heart",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue heart",
+     "pairKey": "blue heart",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r01",
+   "level": "junior",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "star",
+     "id": "c0"
+    },
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "circle",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple star",
+     "pairKey": "star",
+     "id": "c2"
+    },
+    {
+     "shape": "square",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green square",
+     "pairKey": "square",
+     "id": "c3"
+    },
+    {
+     "shape": "triangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow triangle",
+     "pairKey": "triangle",
+     "id": "c4"
+    },
+    {
+     "shape": "square",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink square",
+     "pairKey": "square",
+     "id": "c5"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "triangle",
+     "id": "c6"
+    },
+    {
+     "shape": "circle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple circle",
+     "pairKey": "circle",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r02",
+   "level": "junior",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "orange",
+     "id": "c0"
+    },
+    {
+     "shape": "heart",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown heart",
+     "pairKey": "brown",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green",
+     "id": "c2"
+    },
+    {
+     "shape": "triangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red triangle",
+     "pairKey": "red",
+     "id": "c3"
+    },
+    {
+     "shape": "circle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange circle",
+     "pairKey": "orange",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown triangle",
+     "pairKey": "brown",
+     "id": "c5"
+    },
+    {
+     "shape": "triangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green triangle",
+     "pairKey": "green",
+     "id": "c6"
+    },
+    {
+     "shape": "heart",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red heart",
+     "pairKey": "red",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r03",
+   "level": "junior",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "star",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red star",
+     "pairKey": "star",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink square",
+     "pairKey": "square",
+     "id": "c1"
+    },
+    {
+     "shape": "heart",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown heart",
+     "pairKey": "heart",
+     "id": "c2"
+    },
+    {
+     "shape": "heart",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow heart",
+     "pairKey": "heart",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple rectangle",
+     "pairKey": "rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "rectangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue rectangle",
+     "pairKey": "rectangle",
+     "id": "c5"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "star",
+     "id": "c6"
+    },
+    {
+     "shape": "square",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue square",
+     "pairKey": "square",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r04",
+   "level": "junior",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "heart",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink heart",
+     "pairKey": "pink",
+     "id": "c0"
+    },
+    {
+     "shape": "heart",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange heart",
+     "pairKey": "orange",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink rectangle",
+     "pairKey": "pink",
+     "id": "c2"
+    },
+    {
+     "shape": "circle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown circle",
+     "pairKey": "brown",
+     "id": "c3"
+    },
+    {
+     "shape": "square",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue square",
+     "pairKey": "blue",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "orange",
+     "id": "c5"
+    },
+    {
+     "shape": "rectangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue rectangle",
+     "pairKey": "blue",
+     "id": "c6"
+    },
+    {
+     "shape": "star",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown star",
+     "pairKey": "brown",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r05",
+   "level": "junior",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink square",
+     "pairKey": "square",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown star",
+     "pairKey": "star",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple rectangle",
+     "pairKey": "rectangle",
+     "id": "c2"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "triangle",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue rectangle",
+     "pairKey": "rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "star",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple star",
+     "pairKey": "star",
+     "id": "c5"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "square",
+     "id": "c6"
+    },
+    {
+     "shape": "triangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green triangle",
+     "pairKey": "triangle",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r06",
+   "level": "junior",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red",
+     "id": "c0"
+    },
+    {
+     "shape": "triangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple triangle",
+     "pairKey": "purple",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "blue",
+     "id": "c2"
+    },
+    {
+     "shape": "star",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange star",
+     "pairKey": "orange",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "orange",
+     "id": "c4"
+    },
+    {
+     "shape": "heart",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red heart",
+     "pairKey": "red",
+     "id": "c5"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue",
+     "id": "c6"
+    },
+    {
+     "shape": "circle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple circle",
+     "pairKey": "purple",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r07",
+   "level": "junior",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green square",
+     "pairKey": "square",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink square",
+     "pairKey": "square",
+     "id": "c1"
+    },
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "circle",
+     "id": "c2"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "star",
+     "id": "c3"
+    },
+    {
+     "shape": "star",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple star",
+     "pairKey": "star",
+     "id": "c4"
+    },
+    {
+     "shape": "rectangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red rectangle",
+     "pairKey": "rectangle",
+     "id": "c5"
+    },
+    {
+     "shape": "rectangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple rectangle",
+     "pairKey": "rectangle",
+     "id": "c6"
+    },
+    {
+     "shape": "circle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red circle",
+     "pairKey": "circle",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-junior-r08",
+   "level": "junior",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 4,
+   "faceUp": false,
+   "pairs": 4,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue square",
+     "pairKey": "blue",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "blue",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple star",
+     "pairKey": "purple",
+     "id": "c2"
+    },
+    {
+     "shape": "square",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple square",
+     "pairKey": "purple",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red rectangle",
+     "pairKey": "red",
+     "id": "c4"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red",
+     "id": "c5"
+    },
+    {
+     "shape": "circle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green circle",
+     "pairKey": "green",
+     "id": "c6"
+    },
+    {
+     "shape": "triangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green triangle",
+     "pairKey": "green",
+     "id": "c7"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r01",
+   "level": "explorer",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "star",
+     "id": "c0"
+    },
+    {
+     "shape": "star",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink star",
+     "pairKey": "star",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown rectangle",
+     "pairKey": "rectangle",
+     "id": "c2"
+    },
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "square",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow rectangle",
+     "pairKey": "rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink triangle",
+     "pairKey": "triangle",
+     "id": "c5"
+    },
+    {
+     "shape": "circle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown circle",
+     "pairKey": "circle",
+     "id": "c6"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "triangle",
+     "id": "c7"
+    },
+    {
+     "shape": "circle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink circle",
+     "pairKey": "circle",
+     "id": "c8"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "square",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r02",
+   "level": "explorer",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink square",
+     "pairKey": "pink",
+     "id": "c0"
+    },
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "orange",
+     "id": "c1"
+    },
+    {
+     "shape": "circle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple circle",
+     "pairKey": "purple",
+     "id": "c2"
+    },
+    {
+     "shape": "rectangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow rectangle",
+     "pairKey": "yellow",
+     "id": "c3"
+    },
+    {
+     "shape": "triangle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink triangle",
+     "pairKey": "pink",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "orange",
+     "id": "c5"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green",
+     "id": "c6"
+    },
+    {
+     "shape": "heart",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow heart",
+     "pairKey": "yellow",
+     "id": "c7"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "green",
+     "id": "c8"
+    },
+    {
+     "shape": "triangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple triangle",
+     "pairKey": "purple",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r03",
+   "level": "explorer",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "rectangle",
+     "id": "c0"
+    },
+    {
+     "shape": "triangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red triangle",
+     "pairKey": "triangle",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple star",
+     "pairKey": "star",
+     "id": "c2"
+    },
+    {
+     "shape": "circle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow circle",
+     "pairKey": "circle",
+     "id": "c3"
+    },
+    {
+     "shape": "triangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green triangle",
+     "pairKey": "triangle",
+     "id": "c4"
+    },
+    {
+     "shape": "heart",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink heart",
+     "pairKey": "heart",
+     "id": "c5"
+    },
+    {
+     "shape": "heart",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue heart",
+     "pairKey": "heart",
+     "id": "c6"
+    },
+    {
+     "shape": "circle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple circle",
+     "pairKey": "circle",
+     "id": "c7"
+    },
+    {
+     "shape": "star",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue star",
+     "pairKey": "star",
+     "id": "c8"
+    },
+    {
+     "shape": "rectangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple rectangle",
+     "pairKey": "rectangle",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r04",
+   "level": "explorer",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "star",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow star",
+     "pairKey": "yellow",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green square",
+     "pairKey": "green",
+     "id": "c1"
+    },
+    {
+     "shape": "triangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple triangle",
+     "pairKey": "purple",
+     "id": "c2"
+    },
+    {
+     "shape": "triangle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown triangle",
+     "pairKey": "brown",
+     "id": "c3"
+    },
+    {
+     "shape": "circle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow circle",
+     "pairKey": "yellow",
+     "id": "c4"
+    },
+    {
+     "shape": "heart",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red heart",
+     "pairKey": "red",
+     "id": "c5"
+    },
+    {
+     "shape": "circle",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown circle",
+     "pairKey": "brown",
+     "id": "c6"
+    },
+    {
+     "shape": "square",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple square",
+     "pairKey": "purple",
+     "id": "c7"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red",
+     "id": "c8"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r05",
+   "level": "explorer",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "star",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow star",
+     "pairKey": "star",
+     "id": "c0"
+    },
+    {
+     "shape": "heart",
+     "color": "brown",
+     "hex": "#9A5B2E",
+     "label": "brown heart",
+     "pairKey": "heart",
+     "id": "c1"
+    },
+    {
+     "shape": "square",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green square",
+     "pairKey": "square",
+     "id": "c2"
+    },
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "square",
+     "id": "c3"
+    },
+    {
+     "shape": "triangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple triangle",
+     "pairKey": "triangle",
+     "id": "c4"
+    },
+    {
+     "shape": "heart",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue heart",
+     "pairKey": "heart",
+     "id": "c5"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "star",
+     "id": "c6"
+    },
+    {
+     "shape": "circle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green circle",
+     "pairKey": "circle",
+     "id": "c7"
+    },
+    {
+     "shape": "triangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green triangle",
+     "pairKey": "triangle",
+     "id": "c8"
+    },
+    {
+     "shape": "circle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue circle",
+     "pairKey": "circle",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r06",
+   "level": "explorer",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow",
+     "id": "c0"
+    },
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "orange",
+     "id": "c1"
+    },
+    {
+     "shape": "rectangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow rectangle",
+     "pairKey": "yellow",
+     "id": "c2"
+    },
+    {
+     "shape": "heart",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink heart",
+     "pairKey": "pink",
+     "id": "c3"
+    },
+    {
+     "shape": "heart",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange heart",
+     "pairKey": "orange",
+     "id": "c4"
+    },
+    {
+     "shape": "heart",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red heart",
+     "pairKey": "red",
+     "id": "c5"
+    },
+    {
+     "shape": "rectangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red rectangle",
+     "pairKey": "red",
+     "id": "c6"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "green",
+     "id": "c7"
+    },
+    {
+     "shape": "rectangle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink rectangle",
+     "pairKey": "pink",
+     "id": "c8"
+    },
+    {
+     "shape": "heart",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green heart",
+     "pairKey": "green",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r07",
+   "level": "explorer",
+   "rule": "same_shape",
+   "ruleText": "Match two cards with the SAME SHAPE!",
+   "ruleSpeech": "Match two cards with the same shape. The colors can be different!",
+   "hint": "Look again! The colors are different. Find the same shape.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "triangle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple triangle",
+     "pairKey": "triangle",
+     "id": "c0"
+    },
+    {
+     "shape": "heart",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue heart",
+     "pairKey": "heart",
+     "id": "c1"
+    },
+    {
+     "shape": "star",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red star",
+     "pairKey": "star",
+     "id": "c2"
+    },
+    {
+     "shape": "star",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green star",
+     "pairKey": "star",
+     "id": "c3"
+    },
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "rectangle",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange triangle",
+     "pairKey": "triangle",
+     "id": "c5"
+    },
+    {
+     "shape": "heart",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green heart",
+     "pairKey": "heart",
+     "id": "c6"
+    },
+    {
+     "shape": "circle",
+     "color": "purple",
+     "hex": "#8B5CF6",
+     "label": "purple circle",
+     "pairKey": "circle",
+     "id": "c7"
+    },
+    {
+     "shape": "rectangle",
+     "color": "pink",
+     "hex": "#F472B6",
+     "label": "pink rectangle",
+     "pairKey": "rectangle",
+     "id": "c8"
+    },
+    {
+     "shape": "circle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue circle",
+     "pairKey": "circle",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  },
+  {
+   "id": "scm-explorer-r08",
+   "level": "explorer",
+   "rule": "same_color",
+   "ruleText": "Match two cards with the SAME COLOR!",
+   "ruleSpeech": "Match two cards with the same color. The shapes can be different!",
+   "hint": "Look again! The shapes are different. Find the same color.",
+   "gridCols": 5,
+   "faceUp": false,
+   "pairs": 5,
+   "cards": [
+    {
+     "shape": "rectangle",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange rectangle",
+     "pairKey": "orange",
+     "id": "c0"
+    },
+    {
+     "shape": "square",
+     "color": "orange",
+     "hex": "#F97316",
+     "label": "orange square",
+     "pairKey": "orange",
+     "id": "c1"
+    },
+    {
+     "shape": "square",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow square",
+     "pairKey": "yellow",
+     "id": "c2"
+    },
+    {
+     "shape": "square",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red square",
+     "pairKey": "red",
+     "id": "c3"
+    },
+    {
+     "shape": "square",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green square",
+     "pairKey": "green",
+     "id": "c4"
+    },
+    {
+     "shape": "triangle",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue triangle",
+     "pairKey": "blue",
+     "id": "c5"
+    },
+    {
+     "shape": "rectangle",
+     "color": "red",
+     "hex": "#EF4444",
+     "label": "red rectangle",
+     "pairKey": "red",
+     "id": "c6"
+    },
+    {
+     "shape": "triangle",
+     "color": "yellow",
+     "hex": "#FACC15",
+     "label": "yellow triangle",
+     "pairKey": "yellow",
+     "id": "c7"
+    },
+    {
+     "shape": "rectangle",
+     "color": "green",
+     "hex": "#22C55E",
+     "label": "green rectangle",
+     "pairKey": "green",
+     "id": "c8"
+    },
+    {
+     "shape": "square",
+     "color": "blue",
+     "hex": "#3B82F6",
+     "label": "blue square",
+     "pairKey": "blue",
+     "id": "c9"
+    }
+   ],
+   "bookRef": "Theme 04 Colors & Shapes (p.10–15 colours, p.29–43 shapes)"
+  }
+ ],
+ "overlapNote": "Shape & Color Match uses the Theme 04 colour/shape vocabulary but its own 32 game boards and rule prompts; it copies none of the Theme 04 mission prompts/speech (see qa/overlap_audit.json)."
+}

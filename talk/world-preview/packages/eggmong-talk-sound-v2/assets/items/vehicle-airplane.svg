@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute blue and white airplane">
+  <title>Airplane</title>
+  <defs>
+    <linearGradient id="apBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D0EBFF"/>
+    </linearGradient>
+    <linearGradient id="apBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4DABF7"/>
+      <stop offset="1" stop-color="#1C7ED6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="128" r="98" fill="#E0F2FF"/>
+  <!-- clouds -->
+  <g fill="#FFFFFF">
+    <ellipse cx="52" cy="76" rx="24" ry="12"/>
+    <ellipse cx="70" cy="70" rx="16" ry="11"/>
+    <ellipse cx="186" cy="176" rx="24" ry="11"/>
+    <ellipse cx="168" cy="180" rx="15" ry="10"/>
+  </g>
+  <!-- tail fin -->
+  <path d="M58 100 L 34 54 Q 32 46 42 46 L 68 46 Q 76 46 80 54 L 96 92 Z" fill="url(#apBlue)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- lower wing -->
+  <path d="M102 132 L 142 180 Q 148 188 138 190 L 116 190 Q 108 190 102 180 L 78 140 Z" fill="url(#apBlue)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- fuselage -->
+  <path d="M40 118 Q 42 92 74 88 L 168 76 Q 206 72 216 100 Q 220 118 196 128 Q 170 140 120 142 L 72 144 Q 40 142 40 118 Z"
+        fill="url(#apBody)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- blue belly stripe -->
+  <path d="M48 132 Q 96 150 196 126 Q 170 140 120 142 L 72 144 Q 56 143 48 132 Z" fill="#74C0FC" opacity="0.8"/>
+  <!-- windows -->
+  <g fill="#339AF0" stroke="#223047" stroke-width="3.5">
+    <circle cx="92" cy="108" r="7"/>
+    <circle cx="114" cy="105" r="7"/>
+    <circle cx="136" cy="102" r="7"/>
+  </g>
+  <!-- cockpit -->
+  <path d="M170 84 Q 196 80 206 96 L 178 100 Z" fill="#74C0FC" stroke="#223047" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- face on nose -->
+  <circle cx="188" cy="112" r="5.5" fill="#223047"/>
+  <circle cx="186.3" cy="110.3" r="2" fill="#FFFFFF"/>
+  <path d="M196 120 Q 190 126 184 120" fill="none" stroke="#223047" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- motion lines -->
+  <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9">
+    <path d="M26 112 L 46 106"/>
+    <path d="M22 132 L 40 128"/>
+  </g>
+  <!-- sparkles -->
+  <path d="M204 44 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#FFD43B"/>
+  <path d="M34 178 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFD43B"/>
+</svg>

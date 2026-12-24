@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute red drum with drumsticks">
+  <title>Drum</title>
+  <circle cx="120" cy="124" r="100" fill="#FFE8E8"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="210" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <path d="M 44 92 L 58 186 Q 120 206 182 186 L 196 92 Z" fill="#FF6B6B" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="120" cy="92" rx="76" ry="28" fill="#FFF3D6" stroke="#223047" stroke-width="6"/>
+  <ellipse cx="120" cy="92" rx="58" ry="18" fill="#FFE066" stroke="#223047" stroke-width="4"/>
+  <path d="M 62 122 L 82 138 L 102 120 L 122 138 L 142 120 L 162 138 L 178 122" fill="none" stroke="#FFF9EC" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="30" y1="44" x2="96" y2="88" stroke="#223047" stroke-width="9" stroke-linecap="round"/>
+  <line x1="210" y1="44" x2="144" y2="88" stroke="#223047" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="30" cy="44" r="9" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="210" cy="44" r="9" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <path d="M 198.0 140.0 L 200.6 146.4 L 207.5 146.9 L 202.3 151.4 L 203.9 158.1 L 198.0 154.5 L 192.1 158.1 L 193.7 151.4 L 188.5 146.9 L 195.4 146.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 40.0 146.0 L 42.6 152.4 L 49.5 152.9 L 44.3 157.4 L 45.9 164.1 L 40.0 160.5 L 34.1 164.1 L 35.7 157.4 L 30.5 152.9 L 37.4 152.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

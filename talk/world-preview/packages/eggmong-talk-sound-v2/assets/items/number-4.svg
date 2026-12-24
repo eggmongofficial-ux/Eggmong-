@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Number 4 with 4 stars">
+  <title>Number 4</title>
+  <circle cx="120" cy="124" r="100" fill="#E7F5FF"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="120" cy="96" r="66" fill="#FFFFFF" stroke="#223047" stroke-width="6"/>
+  <circle cx="120" cy="96" r="54" fill="#E7F5FF"/>
+  <text x="120" y="132" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="92" fill="#223047">4</text>
+  <path d="M 81.0 176.0 L 83.6 182.4 L 90.5 182.9 L 85.3 187.4 L 86.9 194.1 L 81.0 190.5 L 75.1 194.1 L 76.7 187.4 L 71.5 182.9 L 78.4 182.4 Z" fill="#4DABF7" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 107.0 176.0 L 109.6 182.4 L 116.5 182.9 L 111.3 187.4 L 112.9 194.1 L 107.0 190.5 L 101.1 194.1 L 102.7 187.4 L 97.5 182.9 L 104.4 182.4 Z" fill="#4DABF7" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 133.0 176.0 L 135.6 182.4 L 142.5 182.9 L 137.3 187.4 L 138.9 194.1 L 133.0 190.5 L 127.1 194.1 L 128.7 187.4 L 123.5 182.9 L 130.4 182.4 Z" fill="#4DABF7" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 159.0 176.0 L 161.6 182.4 L 168.5 182.9 L 163.3 187.4 L 164.9 194.1 L 159.0 190.5 L 153.1 194.1 L 154.7 187.4 L 149.5 182.9 L 156.4 182.4 Z" fill="#4DABF7" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 200.0 43.0 L 202.9 50.0 L 210.5 50.6 L 204.7 55.5 L 206.5 62.9 L 200.0 59.0 L 193.5 62.9 L 195.3 55.5 L 189.5 50.6 L 197.1 50.0 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 40.0 38.0 L 42.6 44.4 L 49.5 44.9 L 44.3 49.4 L 45.9 56.1 L 40.0 52.5 L 34.1 56.1 L 35.7 49.4 L 30.5 44.9 L 37.4 44.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Weather World · EGGMONG Game 19 (Internal Test Prototype)</title>
+<meta name="description" content="EGGMONG Game 19 — Weather World: seasons, weather words, nature, and what we wear. Rule/script-based internal prototype. Noindex.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E6F6FF">
+<link rel="icon" type="image/jpeg" href="../../../../../assets/chars/char-qumong.jpg">
+<link rel="stylesheet" href="../assets/game-engine.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page" data-game="weather-world">
+<div id="gateBadge" class="gate-badge" role="note">INTERNAL TEST ONLY · Script/Rule-based Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Back to the Games 17–20 launcher">
+    <img class="brand-logo" src="../../../../../assets/chars/char-qumong.jpg" alt="" width="46" height="46">
+    <span class="brand-text"><span class="brand-name">EGGMONG</span><span class="brand-sub">Game 19 · Weather World</span></span>
+  </a>
+  <div class="top-actions">
+    <button id="soundBtn" class="top-btn" type="button" aria-pressed="true" title="Sound on / off">🔊 Sound on</button>
+    <label class="vol-wrap" for="volSlider">Volume <input id="volSlider" type="range" min="0" max="100" step="5" value="70"></label>
+    <button id="parentsTopBtn" class="top-btn" type="button">👨‍👩‍👧 Parents</button>
+  </div>
+</header>
+
+<main id="gameRoot"></main>
+<footer class="site-foot">EGGMONG Games 17–20 · internal test folder (work/eggmong-games-17-20) · noindex · no external requests</footer>
+<div id="confettiLayer" aria-hidden="true"></div>
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+
+<script src="../assets/icons.js"></script>
+<script src="missions.js"></script>
+<script src="../assets/game-engine.js"></script>
+<script>
+EGGMONG_GAME.boot({
+  id: 'weather-world',
+  number: 19,
+  title: 'Weather World',
+  kicker: 'EGGMONG GAMES · GAME 19 · THEME 11 · SEASONS, WEATHER & NATURE',
+  emoji: '🌦️',
+  mascot: 'qumong',
+  extras: ['shumong', 'rocco'],
+  description: 'What is the weather like? Tap the season, the weather word, the outfit, or the nature word you hear. Explore seasons, weather, and what we wear!',
+  bandBlurbs: {
+    baby_2_4: 'Listen and tap the weather picture · 2 choices',
+    kids_4_6: 'Seasons, weather, and what we need · 3 choices',
+    junior_6_8: 'Finish the weather sentence · 3 choices',
+    explorer_8_12: 'Weather clues and the order of the day · 3 choices'
+  },
+  emotionGate: false,
+  samplePdf: '../assets/samples/Theme11_WeatherAdventure_FreeSample_2p.pdf',
+  sampleLabel: 'Open the free 2-page sample (PDF)',
+  etsyLabel: 'EGGMONG Theme 11 — Seasons, Weather & Nature workbook (80 pages · Etsy)',
+  tips: [
+    'Look out of the window and find a match: “It is sunny! What do we wear?”',
+    'Act out the weather together — pretend to splash in rainy boots, then shake off the cold wind.',
+    'Ask your child to put the four seasons in order: spring, summer, fall, winter.',
+    'Print the free 2-page sample for a quiet tracing activity after the game.'
+  ]
+});
+</script>
+</body>
+</html>

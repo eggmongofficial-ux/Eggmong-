@@ -1,0 +1,20 @@
+/* Community World — pastel warm cream & garden green theme */
+:root {
+  --bg: #FFF7DE;
+  --bg-dot-1: #FFE0B2;
+  --bg-dot-2: #D6F3C8;
+  --accent: #F7C948;
+  --accent-ink: #3A2A05;
+  --accent-soft: #FFF0BF;
+  --surface: #FFFFFF;
+  --surface-2: #FFFCEF;
+}
+body {
+  background:
+    radial-gradient(circle at 8% 10%, var(--bg-dot-1) 0 92px, transparent 93px),
+    radial-gradient(circle at 92% 20%, var(--bg-dot-2) 0 112px, transparent 113px),
+    radial-gradient(circle at 50% 100%, var(--bg-dot-2) 0 150px, transparent 151px),
+    var(--bg);
+  background-attachment: fixed;
+}
+.hero { border-top: 10px solid #F7C948; }

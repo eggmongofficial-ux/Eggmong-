@@ -1,0 +1,4245 @@
+{
+ "schemaVersion": "1.0",
+ "packId": "theme04_shape_factory_missions",
+ "game": "shape-factory",
+ "gameVersion": "신규 (Theme 04 교재 대응 미션 팩 v1 · 4연령×16=64)",
+ "title": "EGGMONG Theme 04 — Colors & Shapes · Shape Factory missions (4 bands × 16 = 64)",
+ "theme": {
+  "number": 4,
+  "title": "Colors & Shapes / 색·도형",
+  "bookTitle": "EGGMONG Theme 4 — Colors & Shapes · My First Colors & Shapes"
+ },
+ "createdAt": "2026-12-22",
+ "author": "하나 팀장",
+ "sourceThread": "1a29fa607c44baf7",
+ "sourceBook": {
+  "file": "Theme04_Colors_and_Shapes_80p_Final.pdf",
+  "location": "work/series04/Theme04_Colors_and_Shapes_80p_Final.pdf (로컬) · Etsy listing 4643390172",
+  "pages": 80,
+  "age": "3–7",
+  "verified": "2026-12-22 pymupdf로 80쪽 전체 텍스트 추출 — 9 parts · 색 10종 · 도형 11종 · 10곡(A1–A10) 확인. audio_verification.txt의 Drive WAV 10곡 파일명·쪽 일치 확인(사람 청취 미실시).",
+  "parts": [
+   {
+    "part": "Part 1 · Welcome",
+    "pages": "1–4"
+   },
+   {
+    "part": "Part 2 · Basic Colors",
+    "pages": "5–16",
+    "words": [
+     "red",
+     "yellow",
+     "blue",
+     "green",
+     "orange",
+     "purple"
+    ]
+   },
+   {
+    "part": "Part 3 · More Colors & Mixing",
+    "pages": "17–28",
+    "words": [
+     "pink",
+     "brown",
+     "black",
+     "white",
+     "mix"
+    ]
+   },
+   {
+    "part": "Part 4 · Basic 2D Shapes",
+    "pages": "29–40",
+    "words": [
+     "circle",
+     "square",
+     "triangle",
+     "rectangle"
+    ]
+   },
+   {
+    "part": "Part 5 · More Shapes & Patterns",
+    "pages": "41–52",
+    "words": [
+     "star",
+     "heart",
+     "diamond",
+     "oval",
+     "semicircle",
+     "pentagon",
+     "hexagon"
+    ]
+   },
+   {
+    "part": "Part 6 · Color + Shape Combos",
+    "pages": "53–62",
+    "words": [
+     "red circle",
+     "blue square"
+    ]
+   },
+   {
+    "part": "Part 7 · Sing & Listen",
+    "pages": "63–70",
+    "tracks": "A1–A10"
+   },
+   {
+    "part": "Part 8 · Character Games & Missions",
+    "pages": "71–76"
+   },
+   {
+    "part": "Part 9 · Review, Answers & Certificate",
+    "pages": "77–80"
+   }
+  ],
+  "colors": [
+   "red",
+   "yellow",
+   "blue",
+   "green",
+   "orange",
+   "purple",
+   "pink",
+   "brown",
+   "black",
+   "white"
+  ],
+  "shapes": {
+   "circle": {
+    "sides": 1,
+    "corners": 0,
+    "page": 29
+   },
+   "square": {
+    "sides": 4,
+    "corners": 4,
+    "page": 29
+   },
+   "triangle": {
+    "sides": 3,
+    "corners": 3,
+    "page": 29
+   },
+   "rectangle": {
+    "sides": 4,
+    "corners": 4,
+    "page": 37
+   },
+   "star": {
+    "points": 5,
+    "sides": 10,
+    "page": 41
+   },
+   "heart": {
+    "curves": 1,
+    "points": 1,
+    "page": 41
+   },
+   "diamond": {
+    "points": 4,
+    "sides": 4,
+    "page": 41
+   },
+   "oval": {
+    "sides": 1,
+    "corners": 0,
+    "page": 42
+   },
+   "semicircle": {
+    "sides": 2,
+    "corners": 0,
+    "page": 42
+   },
+   "pentagon": {
+    "sides": 5,
+    "corners": 5,
+    "page": 43
+   },
+   "hexagon": {
+    "sides": 6,
+    "corners": 6,
+    "page": 43
+   }
+  },
+  "mixes": {
+   "red + yellow": "orange",
+   "blue + yellow": "green",
+   "red + blue": "purple"
+  },
+  "coreWords": [
+   "red",
+   "yellow",
+   "blue",
+   "green",
+   "orange",
+   "purple",
+   "pink",
+   "brown",
+   "black",
+   "white",
+   "circle",
+   "square",
+   "triangle",
+   "rectangle",
+   "star",
+   "heart",
+   "diamond",
+   "oval",
+   "semicircle",
+   "pentagon",
+   "hexagon"
+  ],
+  "keyPhrases": [
+   "Say the color, then the shape.",
+   "Red and yellow make orange.",
+   "Blue and yellow make green.",
+   "Red and blue make purple.",
+   "What comes next?",
+   "One color per cone."
+  ],
+  "pageRefsUsed": [
+   "p.5 Colors Are Everywhere",
+   "p.10 Red",
+   "p.11 Yellow",
+   "p.12 Blue",
+   "p.13 Green",
+   "p.14 Orange",
+   "p.15 Purple",
+   "p.17 Pink, Brown, Black and White",
+   "p.18 Light and Dark",
+   "p.19 Red + Yellow = ?",
+   "p.20 Blue + Yellow = ?",
+   "p.21 Red + Blue = ?",
+   "p.25 Warm and Cool Colors",
+   "p.29 Shapes Are Everywhere",
+   "p.31 Trace the Circle",
+   "p.33 Trace the Square",
+   "p.35 Trace the Triangle",
+   "p.37 The Rectangle: Long and Short",
+   "p.41 Star, Heart and Diamond",
+   "p.42 Oval and Semicircle",
+   "p.43 Pentagon and Hexagon",
+   "p.45 Symmetry: Draw the Other Half",
+   "p.46 Shape Patterns: What Next?",
+   "p.47 Shape Patterns: Two Rules",
+   "p.51 Build a Picture from Shapes",
+   "p.53 A Red Circle, a Blue Square",
+   "p.56 Color Patterns: What Next?",
+   "p.71 QUMONG's Color Scoop",
+   "p.72 ROCCO's Shape Mission",
+   "p.73 TAMONG's Shape Bus",
+   "p.76 EGGMONG's Five-Shape Mission at Home"
+  ]
+ },
+ "common": {
+  "playNowLabel": "▶ Play Now (KIDS · 5)",
+  "playNowLabelRule": "기본 진입 버튼: 지난 판의 난이도·분량을 기억했다면 그 값으로 (예: KIDS · 5). 처음이면 KIDS · 5.",
+  "changeButton": "Change",
+  "changeButtonRule": "작은 보조 버튼. 누르면 난이도(4연령)와 분량(5/10/15)을 독립적으로 선택. 다음 판에도 같은 기기에서 유지(기기 로컬 저장만, 계정·아동 정보 저장 없음).",
+  "ageIsReferenceOnly": true,
+  "noBirthDate": true,
+  "ageFreeSwitch": "나이는 참고용이며 생년월일 입력 없이 자유롭게 바꿉니다.",
+  "lengths": [
+   5,
+   10,
+   15
+  ],
+  "lengthLabels": {
+   "5": "Short · 5",
+   "10": "Medium · 10",
+   "15": "Long · 15"
+  },
+  "lengthUnit": "mission",
+  "lengthUnitPlural": "missions",
+  "lengthMeaning": "도형 조립 게임은 '미션(missions)' — 5/10/15 미션.",
+  "defaultLevel": "kids_4_6",
+  "defaultLength": 5,
+  "lengthRule": "한 판 5/10/15 중복 없음. 레벨마다 16개 보유 → 15개 라운드도 중복 0. 다음 판은 이어서 회전.",
+  "noTimer": true,
+  "timerPressure": false,
+  "noGameOver": true,
+  "replay": true,
+  "hint": true,
+  "easierLevel": true,
+  "easierLevelPath": {
+   "explorer_8_12": "junior_6_8",
+   "junior_6_8": "kids_4_6",
+   "kids_4_6": "baby_2_4",
+   "baby_2_4": null
+  },
+  "firstMoveIsCharacterDemo": true,
+  "oneTapResponse": true,
+  "mic": {
+   "required": false,
+   "affectsProgress": false,
+   "affectsStars": false,
+   "label": "🎤 Say it! (optional)",
+   "ifUnsupported": "Say it! 버튼을 숨기고 🔊 Hear it! + 터치 버튼만 표시. 진행·별·완료에 영향 없음.",
+   "altPath": "touch_only",
+   "noAudioStored": true,
+   "noTranscriptStored": true,
+   "fieldIssue": "현장 피드백: Ice Cream Shop 마이크 미작동. 김실장이 마이크 권한 및 실제 음성 처리 방식(외부 전송 여부 포함)을 검증하기 전까지 마이크는 비활성 안전 모드(보조 기능도 끔)로 유지합니다. Say it! 버튼은 숨기고 Hear it! + 터치만 표시해도 100% 완주됩니다."
+  },
+  "touchOnlyComplete": true,
+  "touchOnlyRule": "모든 미션은 터치만으로 100% 완료 가능합니다. 미션마다 touchPath(터치 동선)가 들어 있습니다.",
+  "extensionLabel": "확장",
+  "extensionRule": "교재 수준(3–7세)을 넘어서는 활동은 mission.extension=true 로 표시하고 카드에 '확장' 라벨을 붙입니다.",
+  "songUse": "테마 앨범 트랙은 배경음·챈트 후보로만 매칭. 실제 음원 파일과 트랙명은 교재·MP3 ZIP의 SONG-LIST.txt에서 확인. Theme 02는 앨범이 없어 자체 챈트 대본(theme02_chant_scripts.md)만 매칭합니다.",
+  "qrPlaceholder": "QR 목적지 검수 대기",
+  "salesLinkRule": "미확인 판매 링크·QR 목적지는 추측하지 않고 '미확인·보류'로 표시."
+ },
+ "existingGame": {
+  "path": null,
+  "status": "new_game",
+  "note": "Theme 04는 신규 게임 Shape Factory — 기존 월드/게임 코드 없음. Ice Cream Shop 주문 문장·Word Builder 48단어와 prompt/speech 중복 0(overlapAudit)."
+ },
+ "levels": [
+  {
+   "id": "baby_2_4",
+   "label": "BABY 2–4",
+   "age": "2–4",
+   "design": "색과 도형을 듣고 2개 중 하나를 터치. 화면 글자 없음 — 캐릭터 시범 먼저.",
+   "rules": {
+    "colors": "red yellow blue green orange purple",
+    "shapes": "circle square triangle star",
+    "choices": 2,
+    "screenText": false,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t04-baby-01",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the red circle. Tap it.",
+     "screenText": false,
+     "speech": "Find the red circle. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "red circle",
+      "prompt": ""
+     },
+     "choices": [
+      "red circle",
+      "blue square"
+     ],
+     "answer": "red circle",
+     "answerValue": "red circle",
+     "hint": "Look for the red circle.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the red circle.",
+      "Tap the red circle."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! I tap the color shape red circle.",
+      "steps": [
+       "tap:color shape:red circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "red circle",
+     "sayWords": [
+      "red circle"
+     ],
+     "sayTarget": "red circle",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 A Red Circle, a Blue Square"
+     ],
+     "bookWordLinks": [
+      "red",
+      "circle"
+     ],
+     "songMatch": "A7 Color & Shape Together"
+    },
+    {
+     "id": "t04-baby-02",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the yellow star. Tap it.",
+     "screenText": false,
+     "speech": "Find the yellow star. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "yellow star",
+      "prompt": ""
+     },
+     "choices": [
+      "yellow star",
+      "green circle"
+     ],
+     "answer": "yellow star",
+     "answerValue": "yellow star",
+     "hint": "Look for the yellow star.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the yellow star.",
+      "Tap the yellow star."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! I tap the color shape yellow star.",
+      "steps": [
+       "tap:color shape:yellow star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "yellow star",
+     "sayWords": [
+      "yellow star"
+     ],
+     "sayTarget": "yellow star",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 A Red Circle, a Blue Square",
+      "p.41 Star"
+     ],
+     "bookWordLinks": [
+      "yellow",
+      "star"
+     ],
+     "songMatch": "A7 Color & Shape Together"
+    },
+    {
+     "id": "t04-baby-03",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the blue square. Tap it.",
+     "screenText": false,
+     "speech": "Find the blue square. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "blue square",
+      "prompt": ""
+     },
+     "choices": [
+      "blue square",
+      "red triangle"
+     ],
+     "answer": "blue square",
+     "answerValue": "blue square",
+     "hint": "Look for the blue square.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the blue square.",
+      "Tap the blue square."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! I tap the color shape blue square.",
+      "steps": [
+       "tap:color shape:blue square"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "blue square",
+     "sayWords": [
+      "blue square"
+     ],
+     "sayTarget": "blue square",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 A Red Circle, a Blue Square"
+     ],
+     "bookWordLinks": [
+      "blue",
+      "square"
+     ],
+     "songMatch": "A7 Color & Shape Together"
+    },
+    {
+     "id": "t04-baby-04",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the green triangle. Tap it.",
+     "screenText": false,
+     "speech": "Find the green triangle. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "green triangle",
+      "prompt": ""
+     },
+     "choices": [
+      "green triangle",
+      "yellow star"
+     ],
+     "answer": "green triangle",
+     "answerValue": "green triangle",
+     "hint": "Look for the green triangle.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the green triangle.",
+      "Tap the green triangle."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! I tap the color shape green triangle.",
+      "steps": [
+       "tap:color shape:green triangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "green triangle",
+     "sayWords": [
+      "green triangle"
+     ],
+     "sayTarget": "green triangle",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 A Red Circle, a Blue Square",
+      "p.29 Triangle"
+     ],
+     "bookWordLinks": [
+      "green",
+      "triangle"
+     ],
+     "songMatch": "A7 Color & Shape Together"
+    },
+    {
+     "id": "t04-baby-05",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the orange circle. Tap it.",
+     "screenText": false,
+     "speech": "Find the orange circle. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "orange circle",
+      "prompt": ""
+     },
+     "choices": [
+      "orange circle",
+      "purple square"
+     ],
+     "answer": "orange circle",
+     "answerValue": "orange circle",
+     "hint": "Look for the orange circle.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the orange circle.",
+      "Tap the orange circle."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! I tap the color shape orange circle.",
+      "steps": [
+       "tap:color shape:orange circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "orange circle",
+     "sayWords": [
+      "orange circle"
+     ],
+     "sayTarget": "orange circle",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.14 Orange",
+      "p.29 Circle"
+     ],
+     "bookWordLinks": [
+      "orange",
+      "circle"
+     ],
+     "songMatch": "A3 Red Blue Yellow Chant"
+    },
+    {
+     "id": "t04-baby-06",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the purple star. Tap it.",
+     "screenText": false,
+     "speech": "Find the purple star. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "purple star",
+      "prompt": ""
+     },
+     "choices": [
+      "purple star",
+      "orange circle"
+     ],
+     "answer": "purple star",
+     "answerValue": "purple star",
+     "hint": "Look for the purple star.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the purple star.",
+      "Tap the purple star."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I tap the color shape purple star.",
+      "steps": [
+       "tap:color shape:purple star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "purple star",
+     "sayWords": [
+      "purple star"
+     ],
+     "sayTarget": "purple star",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.15 Purple",
+      "p.41 Star"
+     ],
+     "bookWordLinks": [
+      "purple",
+      "star"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-baby-07",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the yellow circle. Tap it.",
+     "screenText": false,
+     "speech": "Find the yellow circle. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "yellow circle",
+      "prompt": ""
+     },
+     "choices": [
+      "yellow circle",
+      "green square"
+     ],
+     "answer": "yellow circle",
+     "answerValue": "yellow circle",
+     "hint": "Look for the yellow circle.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the yellow circle.",
+      "Tap the yellow circle."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! I tap the color shape yellow circle.",
+      "steps": [
+       "tap:color shape:yellow circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "yellow circle",
+     "sayWords": [
+      "yellow circle"
+     ],
+     "sayTarget": "yellow circle",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.11 Yellow",
+      "p.29 Circle"
+     ],
+     "bookWordLinks": [
+      "yellow",
+      "circle"
+     ],
+     "songMatch": "A3 Red Blue Yellow Chant"
+    },
+    {
+     "id": "t04-baby-08",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the red square. Tap it.",
+     "screenText": false,
+     "speech": "Find the red square. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "red square",
+      "prompt": ""
+     },
+     "choices": [
+      "red square",
+      "blue circle"
+     ],
+     "answer": "red square",
+     "answerValue": "red square",
+     "hint": "Look for the red square.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the red square.",
+      "Tap the red square."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! I tap the color shape red square.",
+      "steps": [
+       "tap:color shape:red square"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "red square",
+     "sayWords": [
+      "red square"
+     ],
+     "sayTarget": "red square",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.10 Red",
+      "p.29 Square"
+     ],
+     "bookWordLinks": [
+      "red",
+      "square"
+     ],
+     "songMatch": "A3 Red Blue Yellow Chant"
+    },
+    {
+     "id": "t04-baby-09",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the blue triangle. Tap it.",
+     "screenText": false,
+     "speech": "Find the blue triangle. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "blue triangle",
+      "prompt": ""
+     },
+     "choices": [
+      "blue triangle",
+      "yellow circle"
+     ],
+     "answer": "blue triangle",
+     "answerValue": "blue triangle",
+     "hint": "Look for the blue triangle.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the blue triangle.",
+      "Tap the blue triangle."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! I tap the color shape blue triangle.",
+      "steps": [
+       "tap:color shape:blue triangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "blue triangle",
+     "sayWords": [
+      "blue triangle"
+     ],
+     "sayTarget": "blue triangle",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.12 Blue",
+      "p.29 Triangle"
+     ],
+     "bookWordLinks": [
+      "blue",
+      "triangle"
+     ],
+     "songMatch": "A3 Red Blue Yellow Chant"
+    },
+    {
+     "id": "t04-baby-10",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the green star. Tap it.",
+     "screenText": false,
+     "speech": "Find the green star. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "green star",
+      "prompt": ""
+     },
+     "choices": [
+      "green star",
+      "red square"
+     ],
+     "answer": "green star",
+     "answerValue": "green star",
+     "hint": "Look for the green star.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the green star.",
+      "Tap the green star."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! I tap the color shape green star.",
+      "steps": [
+       "tap:color shape:green star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "green star",
+     "sayWords": [
+      "green star"
+     ],
+     "sayTarget": "green star",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.13 Green",
+      "p.41 Star"
+     ],
+     "bookWordLinks": [
+      "green",
+      "star"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-baby-11",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the orange triangle. Tap it.",
+     "screenText": false,
+     "speech": "Find the orange triangle. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "orange triangle",
+      "prompt": ""
+     },
+     "choices": [
+      "orange triangle",
+      "purple circle"
+     ],
+     "answer": "orange triangle",
+     "answerValue": "orange triangle",
+     "hint": "Look for the orange triangle.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the orange triangle.",
+      "Tap the orange triangle."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! I tap the color shape orange triangle.",
+      "steps": [
+       "tap:color shape:orange triangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "orange triangle",
+     "sayWords": [
+      "orange triangle"
+     ],
+     "sayTarget": "orange triangle",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.14 Orange",
+      "p.29 Triangle"
+     ],
+     "bookWordLinks": [
+      "orange",
+      "triangle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-baby-12",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the purple square. Tap it.",
+     "screenText": false,
+     "speech": "Find the purple square. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "purple square",
+      "prompt": ""
+     },
+     "choices": [
+      "purple square",
+      "orange star"
+     ],
+     "answer": "purple square",
+     "answerValue": "purple square",
+     "hint": "Look for the purple square.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the purple square.",
+      "Tap the purple square."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! I tap the color shape purple square.",
+      "steps": [
+       "tap:color shape:purple square"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "purple square",
+     "sayWords": [
+      "purple square"
+     ],
+     "sayTarget": "purple square",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.15 Purple",
+      "p.29 Square"
+     ],
+     "bookWordLinks": [
+      "purple",
+      "square"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-baby-13",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the red star. Tap it.",
+     "screenText": false,
+     "speech": "Find the red star. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "red star",
+      "prompt": ""
+     },
+     "choices": [
+      "red star",
+      "blue triangle"
+     ],
+     "answer": "red star",
+     "answerValue": "red star",
+     "hint": "Look for the red star.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the red star.",
+      "Tap the red star."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! I tap the color shape red star.",
+      "steps": [
+       "tap:color shape:red star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "red star",
+     "sayWords": [
+      "red star"
+     ],
+     "sayTarget": "red star",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.10 Red",
+      "p.41 Star"
+     ],
+     "bookWordLinks": [
+      "red",
+      "star"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-baby-14",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the yellow square. Tap it.",
+     "screenText": false,
+     "speech": "Find the yellow square. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "yellow square",
+      "prompt": ""
+     },
+     "choices": [
+      "yellow square",
+      "green triangle"
+     ],
+     "answer": "yellow square",
+     "answerValue": "yellow square",
+     "hint": "Look for the yellow square.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the yellow square.",
+      "Tap the yellow square."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! I tap the color shape yellow square.",
+      "steps": [
+       "tap:color shape:yellow square"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "yellow square",
+     "sayWords": [
+      "yellow square"
+     ],
+     "sayTarget": "yellow square",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.11 Yellow",
+      "p.29 Square"
+     ],
+     "bookWordLinks": [
+      "yellow",
+      "square"
+     ],
+     "songMatch": "A4 Color Hunt Song"
+    },
+    {
+     "id": "t04-baby-15",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the green circle. Tap it.",
+     "screenText": false,
+     "speech": "Find the green circle. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "green circle",
+      "prompt": ""
+     },
+     "choices": [
+      "green circle",
+      "orange square"
+     ],
+     "answer": "green circle",
+     "answerValue": "green circle",
+     "hint": "Look for the green circle.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the green circle.",
+      "Tap the green circle."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I tap the color shape green circle.",
+      "steps": [
+       "tap:color shape:green circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "green circle",
+     "sayWords": [
+      "green circle"
+     ],
+     "sayTarget": "green circle",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.13 Green",
+      "p.29 Circle"
+     ],
+     "bookWordLinks": [
+      "green",
+      "circle"
+     ],
+     "songMatch": "A4 Color Hunt Song"
+    },
+    {
+     "id": "t04-baby-16",
+     "level": "baby_2_4",
+     "kind": "tap_shape",
+     "prompt": "",
+     "ariaLabel": "Find the blue star. Tap it.",
+     "screenText": false,
+     "speech": "Find the blue star. Tap it.",
+     "choiceType": "color_shape",
+     "visual": {
+      "type": "color_shape",
+      "value": "blue star",
+      "prompt": ""
+     },
+     "choices": [
+      "blue star",
+      "red circle"
+     ],
+     "answer": "blue star",
+     "answerValue": "blue star",
+     "hint": "Look for the blue star.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the blue star.",
+      "Tap the blue star."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! I tap the color shape blue star.",
+      "steps": [
+       "tap:color shape:blue star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "blue star",
+     "sayWords": [
+      "blue star"
+     ],
+     "sayTarget": "blue star",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.12 Blue",
+      "p.41 Star"
+     ],
+     "bookWordLinks": [
+      "blue",
+      "star"
+     ],
+     "songMatch": "A5 Shape Song"
+    }
+   ]
+  },
+  {
+   "id": "kids_4_6",
+   "label": "KIDS 4–6",
+   "age": "4–6",
+   "design": "도형의 변·꼭짓점, 색의 예시 단서로 3지선다. 교재 p.5·p.17·p.29·p.41–43 대응.",
+   "rules": {
+    "colors": "10 colors",
+    "shapes": "circle square triangle rectangle star heart diamond oval semicircle pentagon hexagon",
+    "choices": 3,
+    "screenText": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t04-kids-01",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape has three sides?",
+     "ariaLabel": "Which shape has three sides?",
+     "screenText": true,
+     "speech": "Which shape has three sides? Count the sides.",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "triangle",
+      "prompt": "Which shape has three sides?"
+     },
+     "choices": [
+      "triangle",
+      "square",
+      "circle"
+     ],
+     "answer": "triangle",
+     "answerValue": "triangle",
+     "hint": "A triangle has three sides and three corners.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is triangle.",
+      "Tap triangle."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is triangle. Tap it!",
+      "steps": [
+       "tap:choice:triangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "triangle",
+     "sayWords": [
+      "triangle"
+     ],
+     "sayTarget": "triangle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere",
+      "p.35 Trace the Triangle"
+     ],
+     "bookWordLinks": [
+      "triangle"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-kids-02",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape has four equal sides?",
+     "ariaLabel": "Which shape has four equal sides?",
+     "screenText": true,
+     "speech": "Which shape has four equal sides? Count the sides.",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "square",
+      "prompt": "Which shape has four equal sides?"
+     },
+     "choices": [
+      "square",
+      "rectangle",
+      "circle"
+     ],
+     "answer": "square",
+     "answerValue": "square",
+     "hint": "A square has four equal sides and four corners.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is square.",
+      "Tap square."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is square. Tap it!",
+      "steps": [
+       "tap:choice:square"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "square",
+     "sayWords": [
+      "square"
+     ],
+     "sayTarget": "square",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere",
+      "p.33 Trace the Square"
+     ],
+     "bookWordLinks": [
+      "square"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-kids-03",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape has no corners?",
+     "ariaLabel": "Which shape has no corners?",
+     "screenText": true,
+     "speech": "Which shape has no corners?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "circle",
+      "prompt": "Which shape has no corners?"
+     },
+     "choices": [
+      "circle",
+      "triangle",
+      "square"
+     ],
+     "answer": "circle",
+     "answerValue": "circle",
+     "hint": "A circle has one round side and no corners.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is circle.",
+      "Tap circle."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is circle. Tap it!",
+      "steps": [
+       "tap:choice:circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "circle",
+     "sayWords": [
+      "circle"
+     ],
+     "sayTarget": "circle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere",
+      "p.31 Trace the Circle"
+     ],
+     "bookWordLinks": [
+      "circle"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-kids-04",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape has two long sides and two short sides?",
+     "ariaLabel": "Which shape has two long sides and two short sides?",
+     "screenText": true,
+     "speech": "Which shape has two long sides and two short sides?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "rectangle",
+      "prompt": "Which shape has two long sides and two short sides?"
+     },
+     "choices": [
+      "rectangle",
+      "square",
+      "star"
+     ],
+     "answer": "rectangle",
+     "answerValue": "rectangle",
+     "hint": "A rectangle has four corners and two long, two short sides.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is rectangle.",
+      "Tap rectangle."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is rectangle. Tap it!",
+      "steps": [
+       "tap:choice:rectangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "rectangle",
+     "sayWords": [
+      "rectangle"
+     ],
+     "sayTarget": "rectangle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.37 The Rectangle: Long and Short"
+     ],
+     "bookWordLinks": [
+      "rectangle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-kids-05",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape has five points?",
+     "ariaLabel": "Which shape has five points?",
+     "screenText": true,
+     "speech": "Which shape has five points? Count the points.",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "star",
+      "prompt": "Which shape has five points?"
+     },
+     "choices": [
+      "star",
+      "heart",
+      "circle"
+     ],
+     "answer": "star",
+     "answerValue": "star",
+     "hint": "A star has five points and ten sides.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is star.",
+      "Tap star."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is star. Tap it!",
+      "steps": [
+       "tap:choice:star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "star",
+     "sayWords": [
+      "star"
+     ],
+     "sayTarget": "star",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.41 Star, Heart and Diamond"
+     ],
+     "bookWordLinks": [
+      "star"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-kids-06",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "How many sides does a pentagon have?",
+     "ariaLabel": "How many sides does a pentagon have?",
+     "screenText": true,
+     "speech": "How many sides does a pentagon have? Count the sides.",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "five",
+      "prompt": "How many sides does a pentagon have?"
+     },
+     "choices": [
+      "five",
+      "four",
+      "six"
+     ],
+     "answer": "five",
+     "answerValue": "five",
+     "hint": "A pentagon has five sides and five corners.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is five.",
+      "Tap five."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is five. Tap it!",
+      "steps": [
+       "tap:choice:five"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "five",
+     "sayWords": [
+      "five"
+     ],
+     "sayTarget": "five",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.43 Pentagon and Hexagon"
+     ],
+     "bookWordLinks": [
+      "pentagon"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-kids-07",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "How many sides does a hexagon have?",
+     "ariaLabel": "How many sides does a hexagon have?",
+     "screenText": true,
+     "speech": "How many sides does a hexagon have? Count the sides.",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "six",
+      "prompt": "How many sides does a hexagon have?"
+     },
+     "choices": [
+      "six",
+      "five",
+      "four"
+     ],
+     "answer": "six",
+     "answerValue": "six",
+     "hint": "A hexagon has six sides and six corners.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is six.",
+      "Tap six."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is six. Tap it!",
+      "steps": [
+       "tap:choice:six"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "six",
+     "sayWords": [
+      "six"
+     ],
+     "sayTarget": "six",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.43 Pentagon and Hexagon"
+     ],
+     "bookWordLinks": [
+      "hexagon"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-kids-08",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape looks like a circle stretched longer?",
+     "ariaLabel": "Which shape looks like a circle stretched longer?",
+     "screenText": true,
+     "speech": "Which shape looks like a circle stretched longer?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "oval",
+      "prompt": "Which shape looks like a circle stretched longer?"
+     },
+     "choices": [
+      "oval",
+      "circle",
+      "diamond"
+     ],
+     "answer": "oval",
+     "answerValue": "oval",
+     "hint": "An oval is a circle pulled longer in one direction.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is oval.",
+      "Tap oval."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! The answer is oval. Tap it!",
+      "steps": [
+       "tap:choice:oval"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "oval",
+     "sayWords": [
+      "oval"
+     ],
+     "sayTarget": "oval",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 Oval and Semicircle"
+     ],
+     "bookWordLinks": [
+      "oval"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-kids-09",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape is half of a circle?",
+     "ariaLabel": "Which shape is half of a circle?",
+     "screenText": true,
+     "speech": "Which shape is half of a circle?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "semicircle",
+      "prompt": "Which shape is half of a circle?"
+     },
+     "choices": [
+      "semicircle",
+      "oval",
+      "heart"
+     ],
+     "answer": "semicircle",
+     "answerValue": "semicircle",
+     "hint": "A semicircle is a circle folded in half.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is semicircle.",
+      "Tap semicircle."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! The answer is semicircle. Tap it!",
+      "steps": [
+       "tap:choice:semicircle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "semicircle",
+     "sayWords": [
+      "semicircle"
+     ],
+     "sayTarget": "semicircle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 Oval and Semicircle"
+     ],
+     "bookWordLinks": [
+      "semicircle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-kids-10",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which shape has four points and looks like a kite?",
+     "ariaLabel": "Which shape has four points and looks like a kite?",
+     "screenText": true,
+     "speech": "Which shape has four points and looks like a kite?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "diamond",
+      "prompt": "Which shape has four points and looks like a kite?"
+     },
+     "choices": [
+      "diamond",
+      "heart",
+      "star"
+     ],
+     "answer": "diamond",
+     "answerValue": "diamond",
+     "hint": "A diamond has four points and four sides.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is diamond.",
+      "Tap diamond."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is diamond. Tap it!",
+      "steps": [
+       "tap:choice:diamond"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "diamond",
+     "sayWords": [
+      "diamond"
+     ],
+     "sayTarget": "diamond",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.41 Star, Heart and Diamond"
+     ],
+     "bookWordLinks": [
+      "diamond"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-kids-11",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which color is like grass or a leaf?",
+     "ariaLabel": "Which color is like grass or a leaf?",
+     "screenText": true,
+     "speech": "Which color is like grass or a leaf?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "green",
+      "prompt": "Which color is like grass or a leaf?"
+     },
+     "choices": [
+      "green",
+      "blue",
+      "orange"
+     ],
+     "answer": "green",
+     "answerValue": "green",
+     "hint": "Green is like grass or a leaf.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is green.",
+      "Tap green."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is green. Tap it!",
+      "steps": [
+       "tap:choice:green"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "green",
+     "sayWords": [
+      "green"
+     ],
+     "sayTarget": "green",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.5 Colors Are Everywhere",
+      "p.13 Green"
+     ],
+     "bookWordLinks": [
+      "green"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-kids-12",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which color is like the sky?",
+     "ariaLabel": "Which color is like the sky?",
+     "screenText": true,
+     "speech": "Which color is like the sky?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "blue",
+      "prompt": "Which color is like the sky?"
+     },
+     "choices": [
+      "blue",
+      "red",
+      "yellow"
+     ],
+     "answer": "blue",
+     "answerValue": "blue",
+     "hint": "Blue is like the sky or a pair of jeans.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is blue.",
+      "Tap blue."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is blue. Tap it!",
+      "steps": [
+       "tap:choice:blue"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "blue",
+     "sayWords": [
+      "blue"
+     ],
+     "sayTarget": "blue",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.5 Colors Are Everywhere",
+      "p.12 Blue"
+     ],
+     "bookWordLinks": [
+      "blue"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-kids-13",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which color is like an orange or a carrot?",
+     "ariaLabel": "Which color is like an orange or a carrot?",
+     "screenText": true,
+     "speech": "Which color is like an orange or a carrot?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "orange",
+      "prompt": "Which color is like an orange or a carrot?"
+     },
+     "choices": [
+      "orange",
+      "pink",
+      "purple"
+     ],
+     "answer": "orange",
+     "answerValue": "orange",
+     "hint": "Orange is like an orange or a carrot.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is orange.",
+      "Tap orange."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is orange. Tap it!",
+      "steps": [
+       "tap:choice:orange"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "orange",
+     "sayWords": [
+      "orange"
+     ],
+     "sayTarget": "orange",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.5 Colors Are Everywhere",
+      "p.14 Orange"
+     ],
+     "bookWordLinks": [
+      "orange"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-kids-14",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which color is like a plum or a grape?",
+     "ariaLabel": "Which color is like a plum or a grape?",
+     "screenText": true,
+     "speech": "Which color is like a plum or a grape?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "purple",
+      "prompt": "Which color is like a plum or a grape?"
+     },
+     "choices": [
+      "purple",
+      "red",
+      "brown"
+     ],
+     "answer": "purple",
+     "answerValue": "purple",
+     "hint": "Purple is like a plum or a grape.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is purple.",
+      "Tap purple."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is purple. Tap it!",
+      "steps": [
+       "tap:choice:purple"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "purple",
+     "sayWords": [
+      "purple"
+     ],
+     "sayTarget": "purple",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.5 Colors Are Everywhere",
+      "p.15 Purple"
+     ],
+     "bookWordLinks": [
+      "purple"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-kids-15",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which color is like a flamingo or candy?",
+     "ariaLabel": "Which color is like a flamingo or candy?",
+     "screenText": true,
+     "speech": "Which color is like a flamingo or candy?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "pink",
+      "prompt": "Which color is like a flamingo or candy?"
+     },
+     "choices": [
+      "pink",
+      "white",
+      "black"
+     ],
+     "answer": "pink",
+     "answerValue": "pink",
+     "hint": "Pink is like a flamingo or a piece of candy.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is pink.",
+      "Tap pink."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is pink. Tap it!",
+      "steps": [
+       "tap:choice:pink"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "pink",
+     "sayWords": [
+      "pink"
+     ],
+     "sayTarget": "pink",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.17 Pink, Brown, Black and White"
+     ],
+     "bookWordLinks": [
+      "pink"
+     ],
+     "songMatch": "A4 Color Hunt Song"
+    },
+    {
+     "id": "t04-kids-16",
+     "level": "kids_4_6",
+     "kind": "shape_pick",
+     "prompt": "Which color is like chocolate or a bear?",
+     "ariaLabel": "Which color is like chocolate or a bear?",
+     "screenText": true,
+     "speech": "Which color is like chocolate or a bear?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "brown",
+      "prompt": "Which color is like chocolate or a bear?"
+     },
+     "choices": [
+      "brown",
+      "white",
+      "black"
+     ],
+     "answer": "brown",
+     "answerValue": "brown",
+     "hint": "Brown is like chocolate, mud or a bear.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is brown.",
+      "Tap brown."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is brown. Tap it!",
+      "steps": [
+       "tap:choice:brown"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "brown",
+     "sayWords": [
+      "brown"
+     ],
+     "sayTarget": "brown",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.17 Pink, Brown, Black and White"
+     ],
+     "bookWordLinks": [
+      "brown"
+     ],
+     "songMatch": "A4 Color Hunt Song"
+    }
+   ]
+  },
+  {
+   "id": "junior_6_8",
+   "label": "JUNIOR 6–8",
+   "age": "6–8",
+   "design": "색 섞기·패턴·두 단서(색+도형)·분류·생활 사물 연결 3지선다. 교재 p.19–21·p.46–47·p.53–56·p.51 대응.",
+   "rules": {
+    "focus": "mixing · patterns · color+shape · sorting · build a picture",
+    "choices": 3,
+    "screenText": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t04-junior-01",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What color do red and yellow make?",
+     "ariaLabel": "What color do red and yellow make?",
+     "screenText": true,
+     "speech": "What color do red and yellow make?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "orange",
+      "prompt": "What color do red and yellow make?"
+     },
+     "choices": [
+      "orange",
+      "green",
+      "purple"
+     ],
+     "answer": "orange",
+     "answerValue": "orange",
+     "hint": "Red and yellow make orange.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is orange.",
+      "Tap orange."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is orange. Tap it!",
+      "steps": [
+       "tap:choice:orange"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "orange",
+     "sayWords": [
+      "orange"
+     ],
+     "sayTarget": "orange",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 Red + Yellow = ?"
+     ],
+     "bookWordLinks": [
+      "red",
+      "yellow",
+      "orange"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-junior-02",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What color do blue and yellow make?",
+     "ariaLabel": "What color do blue and yellow make?",
+     "screenText": true,
+     "speech": "What color do blue and yellow make?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "green",
+      "prompt": "What color do blue and yellow make?"
+     },
+     "choices": [
+      "green",
+      "orange",
+      "purple"
+     ],
+     "answer": "green",
+     "answerValue": "green",
+     "hint": "Blue and yellow make green.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is green.",
+      "Tap green."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is green. Tap it!",
+      "steps": [
+       "tap:choice:green"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "green",
+     "sayWords": [
+      "green"
+     ],
+     "sayTarget": "green",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 Blue + Yellow = ?"
+     ],
+     "bookWordLinks": [
+      "blue",
+      "yellow",
+      "green"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-junior-03",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What color do red and blue make?",
+     "ariaLabel": "What color do red and blue make?",
+     "screenText": true,
+     "speech": "What color do red and blue make?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "purple",
+      "prompt": "What color do red and blue make?"
+     },
+     "choices": [
+      "purple",
+      "green",
+      "orange"
+     ],
+     "answer": "purple",
+     "answerValue": "purple",
+     "hint": "Red and blue make purple.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is purple.",
+      "Tap purple."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is purple. Tap it!",
+      "steps": [
+       "tap:choice:purple"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "purple",
+     "sayWords": [
+      "purple"
+     ],
+     "sayTarget": "purple",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 Red + Blue = ?"
+     ],
+     "bookWordLinks": [
+      "red",
+      "blue",
+      "purple"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-junior-04",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "Which two colors make green?",
+     "ariaLabel": "Which two colors make green?",
+     "screenText": true,
+     "speech": "Which two colors make green?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "blue and yellow",
+      "prompt": "Which two colors make green?"
+     },
+     "choices": [
+      "blue and yellow",
+      "red and blue",
+      "red and yellow"
+     ],
+     "answer": "blue and yellow",
+     "answerValue": "blue and yellow",
+     "hint": "Blue and yellow make green.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is blue and yellow.",
+      "Tap blue and yellow."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is blue and yellow. Tap it!",
+      "steps": [
+       "tap:choice:blue and yellow"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "blue and yellow",
+     "sayWords": [
+      "blue and yellow"
+     ],
+     "sayTarget": "blue and yellow",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 Blue + Yellow = ?"
+     ],
+     "bookWordLinks": [
+      "blue",
+      "yellow",
+      "green"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-junior-05",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "Which two colors make purple?",
+     "ariaLabel": "Which two colors make purple?",
+     "screenText": true,
+     "speech": "Which two colors make purple?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "red and blue",
+      "prompt": "Which two colors make purple?"
+     },
+     "choices": [
+      "red and blue",
+      "blue and yellow",
+      "red and yellow"
+     ],
+     "answer": "red and blue",
+     "answerValue": "red and blue",
+     "hint": "Red and blue make purple.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is red and blue.",
+      "Tap red and blue."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is red and blue. Tap it!",
+      "steps": [
+       "tap:choice:red and blue"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "red and blue",
+     "sayWords": [
+      "red and blue"
+     ],
+     "sayTarget": "red and blue",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 Red + Blue = ?"
+     ],
+     "bookWordLinks": [
+      "red",
+      "blue",
+      "purple"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-junior-06",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What comes next: red, blue, red, blue, ___?",
+     "ariaLabel": "What comes next: red, blue, red, blue, ___?",
+     "screenText": true,
+     "speech": "What comes next: red, blue, red, blue, blank?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "red",
+      "prompt": "What comes next: red, blue, red, blue, ___?"
+     },
+     "choices": [
+      "red",
+      "blue",
+      "green"
+     ],
+     "answer": "red",
+     "answerValue": "red",
+     "hint": "The pattern is red, blue, red, blue, red.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is red.",
+      "Tap red."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is red. Tap it!",
+      "steps": [
+       "tap:choice:red"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "red",
+     "sayWords": [
+      "red"
+     ],
+     "sayTarget": "red",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.56 Color Patterns: What Next?"
+     ],
+     "bookWordLinks": [
+      "red",
+      "blue"
+     ],
+     "songMatch": "A3 Red Blue Yellow Chant"
+    },
+    {
+     "id": "t04-junior-07",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What comes next: circle, square, circle, square, ___?",
+     "ariaLabel": "What comes next: circle, square, circle, square, ___?",
+     "screenText": true,
+     "speech": "What comes next: circle, square, circle, square, blank?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "circle",
+      "prompt": "What comes next: circle, square, circle, square, ___?"
+     },
+     "choices": [
+      "circle",
+      "square",
+      "triangle"
+     ],
+     "answer": "circle",
+     "answerValue": "circle",
+     "hint": "The pattern is circle, square, circle, square, circle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is circle.",
+      "Tap circle."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is circle. Tap it!",
+      "steps": [
+       "tap:choice:circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "circle",
+     "sayWords": [
+      "circle"
+     ],
+     "sayTarget": "circle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.46 Shape Patterns: What Next?"
+     ],
+     "bookWordLinks": [
+      "circle",
+      "square"
+     ],
+     "songMatch": "A8 Shape Game Song"
+    },
+    {
+     "id": "t04-junior-08",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What comes next: big star, small star, big star, ___?",
+     "ariaLabel": "What comes next: big star, small star, big star, ___?",
+     "screenText": true,
+     "speech": "What comes next: big star, small star, big star, blank?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "small star",
+      "prompt": "What comes next: big star, small star, big star, ___?"
+     },
+     "choices": [
+      "small star",
+      "big star",
+      "big heart"
+     ],
+     "answer": "small star",
+     "answerValue": "small star",
+     "hint": "Two rules: big, small, big, small. So small star.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is small star.",
+      "Tap small star."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! The answer is small star. Tap it!",
+      "steps": [
+       "tap:choice:small star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "small star",
+     "sayWords": [
+      "small star"
+     ],
+     "sayTarget": "small star",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.47 Shape Patterns: Two Rules"
+     ],
+     "bookWordLinks": [
+      "star"
+     ],
+     "songMatch": "A8 Shape Game Song"
+    },
+    {
+     "id": "t04-junior-09",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What is missing: red circle, blue square, yellow triangle, ___?",
+     "ariaLabel": "What is missing: red circle, blue square, yellow triangle, ___?",
+     "screenText": true,
+     "speech": "What is missing: red circle, blue square, yellow triangle, blank?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "green star",
+      "prompt": "What is missing: red circle, blue square, yellow triangle, ___?"
+     },
+     "choices": [
+      "green star",
+      "red circle",
+      "blue square"
+     ],
+     "answer": "green star",
+     "answerValue": "green star",
+     "hint": "The book pairs red circle, blue square, yellow triangle and green star.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is green star.",
+      "Tap green star."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! The answer is green star. Tap it!",
+      "steps": [
+       "tap:choice:green star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "green star",
+     "sayWords": [
+      "green star"
+     ],
+     "sayTarget": "green star",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 A Red Circle, a Blue Square"
+     ],
+     "bookWordLinks": [
+      "red circle",
+      "blue square",
+      "yellow triangle",
+      "green star"
+     ],
+     "songMatch": "A7 Color & Shape Together"
+    },
+    {
+     "id": "t04-junior-10",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "A house roof is shaped like a ___.",
+     "ariaLabel": "A house roof is shaped like a ___.",
+     "screenText": true,
+     "speech": "A house roof is shaped like a blank. Which shape fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "triangle",
+      "prompt": "A house roof is shaped like a ___."
+     },
+     "choices": [
+      "triangle",
+      "circle",
+      "square"
+     ],
+     "answer": "triangle",
+     "answerValue": "triangle",
+     "hint": "A roof is shaped like a triangle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is triangle.",
+      "Tap triangle."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is triangle. Tap it!",
+      "steps": [
+       "tap:choice:triangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "triangle",
+     "sayWords": [
+      "triangle"
+     ],
+     "sayTarget": "triangle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere",
+      "p.51 Build a Picture from Shapes"
+     ],
+     "bookWordLinks": [
+      "roof",
+      "triangle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-junior-11",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "A wheel is shaped like a ___.",
+     "ariaLabel": "A wheel is shaped like a ___.",
+     "screenText": true,
+     "speech": "A wheel is shaped like a blank. Which shape fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "circle",
+      "prompt": "A wheel is shaped like a ___."
+     },
+     "choices": [
+      "circle",
+      "square",
+      "triangle"
+     ],
+     "answer": "circle",
+     "answerValue": "circle",
+     "hint": "A wheel is a circle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is circle.",
+      "Tap circle."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is circle. Tap it!",
+      "steps": [
+       "tap:choice:circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "circle",
+     "sayWords": [
+      "circle"
+     ],
+     "sayTarget": "circle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere"
+     ],
+     "bookWordLinks": [
+      "wheel",
+      "circle"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-junior-12",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "A door is shaped like a ___.",
+     "ariaLabel": "A door is shaped like a ___.",
+     "screenText": true,
+     "speech": "A door is shaped like a blank. Which shape fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "rectangle",
+      "prompt": "A door is shaped like a ___."
+     },
+     "choices": [
+      "rectangle",
+      "triangle",
+      "circle"
+     ],
+     "answer": "rectangle",
+     "answerValue": "rectangle",
+     "hint": "A door is a rectangle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is rectangle.",
+      "Tap rectangle."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is rectangle. Tap it!",
+      "steps": [
+       "tap:choice:rectangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "rectangle",
+     "sayWords": [
+      "rectangle"
+     ],
+     "sayTarget": "rectangle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere"
+     ],
+     "bookWordLinks": [
+      "door",
+      "rectangle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-junior-13",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "A pizza slice is shaped like a ___.",
+     "ariaLabel": "A pizza slice is shaped like a ___.",
+     "screenText": true,
+     "speech": "A pizza slice is shaped like a blank. Which shape fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "triangle",
+      "prompt": "A pizza slice is shaped like a ___."
+     },
+     "choices": [
+      "triangle",
+      "oval",
+      "square"
+     ],
+     "answer": "triangle",
+     "answerValue": "triangle",
+     "hint": "A pizza slice is shaped like a triangle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is triangle.",
+      "Tap triangle."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is triangle. Tap it!",
+      "steps": [
+       "tap:choice:triangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "triangle",
+     "sayWords": [
+      "triangle"
+     ],
+     "sayTarget": "triangle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere"
+     ],
+     "bookWordLinks": [
+      "pizza slice",
+      "triangle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-junior-14",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "Which two are warm colors: red and yellow, or blue and green?",
+     "ariaLabel": "Which two are warm colors: red and yellow, or blue and green?",
+     "screenText": true,
+     "speech": "Which two are warm colors: red and yellow, or blue and green?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "red and yellow",
+      "prompt": "Which two are warm colors: red and yellow, or blue and green?"
+     },
+     "choices": [
+      "red and yellow",
+      "blue and green",
+      "black and white"
+     ],
+     "answer": "red and yellow",
+     "answerValue": "red and yellow",
+     "hint": "Red and yellow feel warm like the sun.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is red and yellow.",
+      "Tap red and yellow."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is red and yellow. Tap it!",
+      "steps": [
+       "tap:choice:red and yellow"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "red and yellow",
+     "sayWords": [
+      "red and yellow"
+     ],
+     "sayTarget": "red and yellow",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.25 Warm and Cool Colors"
+     ],
+     "bookWordLinks": [
+      "red",
+      "yellow",
+      "warm"
+     ],
+     "songMatch": "A3 Red Blue Yellow Chant"
+    },
+    {
+     "id": "t04-junior-15",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "Which is the lighter shade: light blue or dark blue?",
+     "ariaLabel": "Which is the lighter shade: light blue or dark blue?",
+     "screenText": true,
+     "speech": "Which is the lighter shade: light blue or dark blue?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "light blue",
+      "prompt": "Which is the lighter shade: light blue or dark blue?"
+     },
+     "choices": [
+      "light blue",
+      "dark blue",
+      "black"
+     ],
+     "answer": "light blue",
+     "answerValue": "light blue",
+     "hint": "Light blue is the pale shade.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is light blue.",
+      "Tap light blue."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is light blue. Tap it!",
+      "steps": [
+       "tap:choice:light blue"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "light blue",
+     "sayWords": [
+      "light blue"
+     ],
+     "sayTarget": "light blue",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.18 Light and Dark: Two Shades"
+     ],
+     "bookWordLinks": [
+      "light blue",
+      "dark blue"
+     ],
+     "songMatch": "A3 Red Blue Yellow Chant"
+    },
+    {
+     "id": "t04-junior-16",
+     "level": "junior_6_8",
+     "kind": "pattern_pick",
+     "prompt": "What comes next: circle, circle, square, circle, circle, ___?",
+     "ariaLabel": "What comes next: circle, circle, square, circle, circle, ___?",
+     "screenText": true,
+     "speech": "What comes next: circle, circle, square, circle, circle, blank?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "square",
+      "prompt": "What comes next: circle, circle, square, circle, circle, ___?"
+     },
+     "choices": [
+      "square",
+      "circle",
+      "triangle"
+     ],
+     "answer": "square",
+     "answerValue": "square",
+     "hint": "The pattern is circle, circle, square.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is square.",
+      "Tap square."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is square. Tap it!",
+      "steps": [
+       "tap:choice:square"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "square",
+     "sayWords": [
+      "square"
+     ],
+     "sayTarget": "square",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.46 Shape Patterns: What Next?"
+     ],
+     "bookWordLinks": [
+      "circle",
+      "square"
+     ],
+     "songMatch": "A8 Shape Game Song"
+    }
+   ]
+  },
+  {
+   "id": "explorer_8_12",
+   "label": "EXPLORER 8–12",
+   "age": "8–12",
+   "design": "단서(변·꼭짓점·대칭·반쪽)로 도형을 추리하는 What Am I?. 전 항목 확장(extension=true) 라벨.",
+   "rules": {
+    "focus": "sides · corners · symmetry · halves · cool and warm colors",
+    "choices": 3,
+    "screenText": true,
+    "extension": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t04-explorer-01",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have one round side and no corners. I look like a wheel. What am I?",
+     "ariaLabel": "I have one round side and no corners. I look like a wheel. What am I?",
+     "screenText": true,
+     "speech": "I have one round side and no corners. I look like a wheel. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "circle",
+      "prompt": "I have one round side and no corners. I look like a wheel. What am I?"
+     },
+     "choices": [
+      "circle",
+      "oval",
+      "square"
+     ],
+     "answer": "circle",
+     "answerValue": "circle",
+     "hint": "One round side, no corners: a circle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is circle.",
+      "Tap circle."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is circle. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "circle",
+     "sayWords": [
+      "circle"
+     ],
+     "sayTarget": "circle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere",
+      "p.31 Trace the Circle"
+     ],
+     "bookWordLinks": [
+      "circle"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-explorer-02",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have three sides and three corners. I look like a roof. What am I?",
+     "ariaLabel": "I have three sides and three corners. I look like a roof. What am I?",
+     "screenText": true,
+     "speech": "I have three sides and three corners. I look like a roof. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "triangle",
+      "prompt": "I have three sides and three corners. I look like a roof. What am I?"
+     },
+     "choices": [
+      "triangle",
+      "square",
+      "circle"
+     ],
+     "answer": "triangle",
+     "answerValue": "triangle",
+     "hint": "Three sides and three corners: a triangle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is triangle.",
+      "Tap triangle."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is triangle. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:triangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "triangle",
+     "sayWords": [
+      "triangle"
+     ],
+     "sayTarget": "triangle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere",
+      "p.35 Trace the Triangle"
+     ],
+     "bookWordLinks": [
+      "triangle"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-explorer-03",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have four equal sides and four corners. I look like a window. What am I?",
+     "ariaLabel": "I have four equal sides and four corners. I look like a window. What am I?",
+     "screenText": true,
+     "speech": "I have four equal sides and four corners. I look like a window. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "square",
+      "prompt": "I have four equal sides and four corners. I look like a window. What am I?"
+     },
+     "choices": [
+      "square",
+      "rectangle",
+      "circle"
+     ],
+     "answer": "square",
+     "answerValue": "square",
+     "hint": "Four equal sides: a square.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is square.",
+      "Tap square."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is square. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:square"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "square",
+     "sayWords": [
+      "square"
+     ],
+     "sayTarget": "square",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.29 Shapes Are Everywhere",
+      "p.33 Trace the Square"
+     ],
+     "bookWordLinks": [
+      "square"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-explorer-04",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have four sides. Two are long and two are short. I look like a door. What am I?",
+     "ariaLabel": "I have four sides. Two are long and two are short. I look like a door. What am I?",
+     "screenText": true,
+     "speech": "I have four sides. Two are long and two are short. I look like a door. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "rectangle",
+      "prompt": "I have four sides. Two are long and two are short. I look like a door. What am I?"
+     },
+     "choices": [
+      "rectangle",
+      "square",
+      "star"
+     ],
+     "answer": "rectangle",
+     "answerValue": "rectangle",
+     "hint": "Two long sides and two short sides: a rectangle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is rectangle.",
+      "Tap rectangle."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is rectangle. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:rectangle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "rectangle",
+     "sayWords": [
+      "rectangle"
+     ],
+     "sayTarget": "rectangle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.37 The Rectangle: Long and Short"
+     ],
+     "bookWordLinks": [
+      "rectangle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-05",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have five points and ten sides. I shine in the night sky. What am I?",
+     "ariaLabel": "I have five points and ten sides. I shine in the night sky. What am I?",
+     "screenText": true,
+     "speech": "I have five points and ten sides. I shine in the night sky. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "star",
+      "prompt": "I have five points and ten sides. I shine in the night sky. What am I?"
+     },
+     "choices": [
+      "star",
+      "heart",
+      "diamond"
+     ],
+     "answer": "star",
+     "answerValue": "star",
+     "hint": "Five points and ten sides: a star.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is star.",
+      "Tap star."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is star. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:star"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "star",
+     "sayWords": [
+      "star"
+     ],
+     "sayTarget": "star",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.41 Star, Heart and Diamond"
+     ],
+     "bookWordLinks": [
+      "star"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-06",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I am made of curves and one point at the bottom. I mean love. What am I?",
+     "ariaLabel": "I am made of curves and one point at the bottom. I mean love. What am I?",
+     "screenText": true,
+     "speech": "I am made of curves and one point at the bottom. I mean love. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "heart",
+      "prompt": "I am made of curves and one point at the bottom. I mean love. What am I?"
+     },
+     "choices": [
+      "heart",
+      "star",
+      "oval"
+     ],
+     "answer": "heart",
+     "answerValue": "heart",
+     "hint": "Curves and one point: a heart.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is heart.",
+      "Tap heart."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is heart. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:heart"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "heart",
+     "sayWords": [
+      "heart"
+     ],
+     "sayTarget": "heart",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.41 Star, Heart and Diamond"
+     ],
+     "bookWordLinks": [
+      "heart"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-07",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have four sides and four points. I look like a kite. What am I?",
+     "ariaLabel": "I have four sides and four points. I look like a kite. What am I?",
+     "screenText": true,
+     "speech": "I have four sides and four points. I look like a kite. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "diamond",
+      "prompt": "I have four sides and four points. I look like a kite. What am I?"
+     },
+     "choices": [
+      "diamond",
+      "heart",
+      "star"
+     ],
+     "answer": "diamond",
+     "answerValue": "diamond",
+     "hint": "Four points and four sides: a diamond.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is diamond.",
+      "Tap diamond."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is diamond. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:diamond"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "diamond",
+     "sayWords": [
+      "diamond"
+     ],
+     "sayTarget": "diamond",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.41 Star, Heart and Diamond"
+     ],
+     "bookWordLinks": [
+      "diamond"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-08",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I am a circle pulled longer in one direction. I look like an egg. What am I?",
+     "ariaLabel": "I am a circle pulled longer in one direction. I look like an egg. What am I?",
+     "screenText": true,
+     "speech": "I am a circle pulled longer in one direction. I look like an egg. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "oval",
+      "prompt": "I am a circle pulled longer in one direction. I look like an egg. What am I?"
+     },
+     "choices": [
+      "oval",
+      "circle",
+      "semicircle"
+     ],
+     "answer": "oval",
+     "answerValue": "oval",
+     "hint": "A circle stretched longer: an oval.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is oval.",
+      "Tap oval."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! The answer is oval. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:oval"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "oval",
+     "sayWords": [
+      "oval"
+     ],
+     "sayTarget": "oval",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 Oval and Semicircle"
+     ],
+     "bookWordLinks": [
+      "oval"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-09",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I am half a circle. I have one straight side. I look like a rainbow arch. What am I?",
+     "ariaLabel": "I am half a circle. I have one straight side. I look like a rainbow arch. What am I?",
+     "screenText": true,
+     "speech": "I am half a circle. I have one straight side. I look like a rainbow arch. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "semicircle",
+      "prompt": "I am half a circle. I have one straight side. I look like a rainbow arch. What am I?"
+     },
+     "choices": [
+      "semicircle",
+      "oval",
+      "heart"
+     ],
+     "answer": "semicircle",
+     "answerValue": "semicircle",
+     "hint": "Half a circle: a semicircle.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is semicircle.",
+      "Tap semicircle."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! The answer is semicircle. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:semicircle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "semicircle",
+     "sayWords": [
+      "semicircle"
+     ],
+     "sayTarget": "semicircle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 Oval and Semicircle"
+     ],
+     "bookWordLinks": [
+      "semicircle"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-10",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have five sides and five corners. A home plate looks like me. What am I?",
+     "ariaLabel": "I have five sides and five corners. A home plate looks like me. What am I?",
+     "screenText": true,
+     "speech": "I have five sides and five corners. A home plate looks like me. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "pentagon",
+      "prompt": "I have five sides and five corners. A home plate looks like me. What am I?"
+     },
+     "choices": [
+      "pentagon",
+      "hexagon",
+      "rectangle"
+     ],
+     "answer": "pentagon",
+     "answerValue": "pentagon",
+     "hint": "Five sides and five corners: a pentagon.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is pentagon.",
+      "Tap pentagon."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is pentagon. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:pentagon"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "pentagon",
+     "sayWords": [
+      "pentagon"
+     ],
+     "sayTarget": "pentagon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.43 Pentagon and Hexagon"
+     ],
+     "bookWordLinks": [
+      "pentagon"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-11",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "I have six sides and six corners. A honeycomb cell looks like me. What am I?",
+     "ariaLabel": "I have six sides and six corners. A honeycomb cell looks like me. What am I?",
+     "screenText": true,
+     "speech": "I have six sides and six corners. A honeycomb cell looks like me. What am I?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "hexagon",
+      "prompt": "I have six sides and six corners. A honeycomb cell looks like me. What am I?"
+     },
+     "choices": [
+      "hexagon",
+      "pentagon",
+      "star"
+     ],
+     "answer": "hexagon",
+     "answerValue": "hexagon",
+     "hint": "Six sides and six corners: a hexagon.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is hexagon.",
+      "Tap hexagon."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is hexagon. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:hexagon"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "hexagon",
+     "sayWords": [
+      "hexagon"
+     ],
+     "sayTarget": "hexagon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.43 Pentagon and Hexagon"
+     ],
+     "bookWordLinks": [
+      "hexagon"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-12",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "What do we call it when both halves of a shape match?",
+     "ariaLabel": "What do we call it when both halves of a shape match?",
+     "screenText": true,
+     "speech": "What do we call it when both halves of a shape match?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "symmetry",
+      "prompt": "What do we call it when both halves of a shape match?"
+     },
+     "choices": [
+      "symmetry",
+      "pattern",
+      "mixing"
+     ],
+     "answer": "symmetry",
+     "answerValue": "symmetry",
+     "hint": "Both halves match: symmetry.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is symmetry.",
+      "Tap symmetry."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is symmetry. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:symmetry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "symmetry",
+     "sayWords": [
+      "symmetry"
+     ],
+     "sayTarget": "symmetry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.45 Symmetry: Draw the Other Half"
+     ],
+     "bookWordLinks": [
+      "symmetry"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-13",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "Which shape has more sides: a pentagon or a hexagon?",
+     "ariaLabel": "Which shape has more sides: a pentagon or a hexagon?",
+     "screenText": true,
+     "speech": "Which shape has more sides: a pentagon or a hexagon?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "hexagon",
+      "prompt": "Which shape has more sides: a pentagon or a hexagon?"
+     },
+     "choices": [
+      "hexagon",
+      "pentagon",
+      "the same"
+     ],
+     "answer": "hexagon",
+     "answerValue": "hexagon",
+     "hint": "A hexagon has six sides; a pentagon has five.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is hexagon.",
+      "Tap hexagon."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is hexagon. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:hexagon"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "hexagon",
+     "sayWords": [
+      "hexagon"
+     ],
+     "sayTarget": "hexagon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.43 Pentagon and Hexagon"
+     ],
+     "bookWordLinks": [
+      "pentagon",
+      "hexagon"
+     ],
+     "songMatch": "A5 Shape Song"
+    },
+    {
+     "id": "t04-explorer-14",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "Which one does not belong: circle, square, or triangle?",
+     "ariaLabel": "Which one does not belong: circle, square, or triangle?",
+     "screenText": true,
+     "speech": "Which one does not belong: circle, square, or triangle?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "circle",
+      "prompt": "Which one does not belong: circle, square, or triangle?"
+     },
+     "choices": [
+      "circle",
+      "square",
+      "triangle"
+     ],
+     "answer": "circle",
+     "answerValue": "circle",
+     "hint": "A circle has no corners. The others have corners.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is circle.",
+      "Tap circle."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is circle. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:circle"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "circle",
+     "sayWords": [
+      "circle"
+     ],
+     "sayTarget": "circle",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.40 Review: Four Shapes I Know"
+     ],
+     "bookWordLinks": [
+      "circle",
+      "square",
+      "triangle"
+     ],
+     "songMatch": "A6 Circle Square Triangle"
+    },
+    {
+     "id": "t04-explorer-15",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "Which color feels cool like water: blue or red?",
+     "ariaLabel": "Which color feels cool like water: blue or red?",
+     "screenText": true,
+     "speech": "Which color feels cool like water: blue or red?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "blue",
+      "prompt": "Which color feels cool like water: blue or red?"
+     },
+     "choices": [
+      "blue",
+      "red",
+      "orange"
+     ],
+     "answer": "blue",
+     "answerValue": "blue",
+     "hint": "Blue feels cool like water.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is blue.",
+      "Tap blue."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is blue. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:blue"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "blue",
+     "sayWords": [
+      "blue"
+     ],
+     "sayTarget": "blue",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.25 Warm and Cool Colors"
+     ],
+     "bookWordLinks": [
+      "blue",
+      "cool"
+     ],
+     "songMatch": "A2 Rainbow Colors Song"
+    },
+    {
+     "id": "t04-explorer-16",
+     "level": "explorer_8_12",
+     "kind": "shape_riddle",
+     "prompt": "If you add two more sides to a square, what shape do you make?",
+     "ariaLabel": "If you add two more sides to a square, what shape do you make?",
+     "screenText": true,
+     "speech": "If you add two more sides to a square, what shape do you make?",
+     "choiceType": "shape_word",
+     "visual": {
+      "type": "shape_word",
+      "value": "hexagon",
+      "prompt": "If you add two more sides to a square, what shape do you make?"
+     },
+     "choices": [
+      "hexagon",
+      "pentagon",
+      "triangle"
+     ],
+     "answer": "hexagon",
+     "answerValue": "hexagon",
+     "hint": "Four sides plus two more sides makes six: a hexagon.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is hexagon.",
+      "Tap hexagon."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is hexagon. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:hexagon"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "hexagon",
+     "sayWords": [
+      "hexagon"
+     ],
+     "sayTarget": "hexagon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.43 Pentagon and Hexagon"
+     ],
+     "bookWordLinks": [
+      "square",
+      "hexagon"
+     ],
+     "songMatch": "A5 Shape Song"
+    }
+   ]
+  }
+ ],
+ "songCandidates": [
+  {
+   "code": "A1",
+   "title": "Hello Colors Song",
+   "bookPage": 63,
+   "file": "Hello Colors Song.wav",
+   "use": "게임 시작 인사 챈트 (BABY 진입)",
+   "verifiedFrom": "Theme04 PDF p.63 + audio_verification.txt"
+  },
+  {
+   "code": "A2",
+   "title": "Rainbow Colors Song",
+   "bookPage": 64,
+   "file": "Rainbow Colors Song.wav",
+   "use": "무지개 색 순서 챈트",
+   "verifiedFrom": "Theme04 PDF p.64 + audio_verification.txt"
+  },
+  {
+   "code": "A3",
+   "title": "Red Blue Yellow Chant",
+   "bookPage": 65,
+   "file": "Red Blue Yellow Chant.wav",
+   "use": "기본 색 세 단어 챈트",
+   "verifiedFrom": "Theme04 PDF p.65 + audio_verification.txt"
+  },
+  {
+   "code": "A4",
+   "title": "Color Hunt Song",
+   "bookPage": 66,
+   "file": "Color Hunt Song.wav",
+   "use": "색 찾기 활동 배경",
+   "verifiedFrom": "Theme04 PDF p.66 + audio_verification.txt"
+  },
+  {
+   "code": "A5",
+   "title": "Shape Song",
+   "bookPage": 67,
+   "file": "Shape Song.wav",
+   "use": "도형 이름 챈트",
+   "verifiedFrom": "Theme04 PDF p.67 + audio_verification.txt"
+  },
+  {
+   "code": "A6",
+   "title": "Circle Square Triangle",
+   "bookPage": 68,
+   "file": "Circle Square Triangle.wav",
+   "use": "기본 도형 세 가지 챈트",
+   "verifiedFrom": "Theme04 PDF p.68 + audio_verification.txt"
+  },
+  {
+   "code": "A7",
+   "title": "Color & Shape Together",
+   "bookPage": 66,
+   "file": "Color & Shape Together.wav",
+   "use": "색+도형 두 단어 챈트",
+   "verifiedFrom": "Theme04 PDF p.66 + audio_verification.txt"
+  },
+  {
+   "code": "A8",
+   "title": "Shape Game Song",
+   "bookPage": 69,
+   "file": "Shape Game Song.wav",
+   "use": "도형 게임 배경",
+   "verifiedFrom": "Theme04 PDF p.69 + audio_verification.txt"
+  },
+  {
+   "code": "A9",
+   "title": "Say with Eggmong",
+   "bookPage": 69,
+   "file": "Say with Eggmong.wav",
+   "use": "따라 말하기 챈트",
+   "verifiedFrom": "Theme04 PDF p.69 + audio_verification.txt"
+  },
+  {
+   "code": "A10",
+   "title": "Goodbye Colors Song",
+   "bookPage": 70,
+   "file": "Goodbye Colors Song.wav",
+   "use": "게임 마무리 인사 챈트",
+   "verifiedFrom": "Theme04 PDF p.70 + audio_verification.txt"
+  }
+ ],
+ "assetStatus": {
+  "salesLink": {
+   "status": "live",
+   "note": "Etsy 라이브 · US $4.99 / KR $5.49(VAT 포함) · 2026-12-22 공개 샵 실측",
+   "url": "https://www.etsy.com/listing/4643390172/eggmong-colors-shapes-workbook-80-page"
+  },
+  "etsy": "라이브 · US $4.99 (KR 화면 $5.49, 10% VAT 포함) · listing 4643390172 (2026-12-22 실측)",
+  "homepage": "eggmong.net #books 카드 — Live on Etsy · $5.49 표시(사이트는 KR VAT 포함 표시가)",
+  "audio": "10곡 확인 — A1 Hello Colors Song … A10 Goodbye Colors Song (교재 p.63–70 + audio_verification.txt, Drive WAV 파일명). 사람 청취·공식 가사 대조 미실시.",
+  "shorts": "기존 쇼츠 2편: 'What's Inside the Mystery Egg', 'Help EGGMONG Open the Magic Door' (Theme 4)",
+  "qr": "QR 목적지 검수 대기 — 추측 금지"
+ },
+ "overlapAudit": {
+  "comparedAt": "2026-12-22",
+  "samePromptCount": 0,
+  "sameSpeechCount": 0,
+  "comparedWith": [
+   {
+    "source": "abc_race",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "animal_world",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "city_vehicles",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "word_builder",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "ice_cream_shop",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave1_theme10_icecream_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave1_theme03_basketball_numbers",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave2_theme01_abc_race_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave2_theme06_animal_world_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave2_theme07_city_vehicles_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave3a_theme02",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave3a_theme05",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   }
+  ],
+  "rules": [
+   "영어 월드 기존 게임(ABC Race·Animal World·City & Vehicles·Ice Cream Shop·Basketball Numbers·Word Builder)과 정규화 prompt·speech 교집합 0.",
+   "Ice Cream Shop 주문 문장(One pink scoop, please! 등)과 겹치지 않도록 색·도형 미션은 '색+도형' 조합·도형 단서·색 섞기·패턴으로 새로 쓴다.",
+   "Word Builder의 색·도형 단어 12개(red·blue·circle·square 등)는 단어 자체가 아니라 완전한 질문·문장으로만 쓴다.",
+   "Art Studio(색칠·따라그리기)와는 조작(드래그·채우기)이 달라 문장 중복 없음 — 미션은 교육 질문·정답·힌트 전용."
+  ],
+  "collisionFree": true
+ }
+}

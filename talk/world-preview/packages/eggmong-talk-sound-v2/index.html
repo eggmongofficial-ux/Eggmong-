@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Talk &amp; Sound · EGGMONG — Expansion Prototype v2 (Internal Test Only)</title>
+<meta name="description" content="EGGMONG Talk &amp; Sound internal test prototype v2: script/rule-based listening, Hear &amp; Say practice, and Sound Quiz for 7 live topics. Microphone OFF. No ads.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sticky-head" id="stickyHead">
+  <div class="internal-badge" id="internalBadge" role="note">INTERNAL TEST ONLY · Script/Rule-based Talk &amp; Sound Prototype (NOT Generative AI) · Mic upload disabled · No ads</div>
+  <header class="topbar" id="topbar">
+    <span class="brand">EGGMONG</span>
+    <button class="home-btn" id="homeBtn" type="button" aria-label="Back to topic home" hidden>🏠 Home</button>
+    <div class="audio-controls" role="group" aria-label="Sound controls">
+      <button class="mute-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute sound" title="Mute sound">
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a1 1 0 0 1 1-1h3l4-3.5a1 1 0 0 1 1.6.8v13.4a1 1 0 0 1-1.6.8L8 16H5a1 1 0 0 1-1-1V9z" fill="currentColor"/><path d="M15.5 8.5a1 1 0 0 1 1.4 0 5 5 0 0 1 0 7 1 1 0 0 1-1.4-1.4 3 3 0 0 0 0-4.2 1 1 0 0 1 0-1.4z" fill="currentColor"/><path d="M18 6a1 1 0 0 1 1.4 0 8 8 0 0 1 0 11.4A1 1 0 0 1 18 16a6 6 0 0 0 0-8.5 1 1 0 0 1 0-1.5z" fill="currentColor"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a1 1 0 0 1 1-1h3l4-3.5a1 1 0 0 1 1.6.8v13.4a1 1 0 0 1-1.6.8L8 16H5a1 1 0 0 1-1-1V9z" fill="currentColor"/><path d="M15.3 9.3a1 1 0 0 1 1.4 0l1.8 1.8 1.8-1.8a1 1 0 1 1 1.4 1.4L19.9 12.5l1.8 1.8a1 1 0 0 1-1.4 1.4l-1.8-1.8-1.8 1.8a1 1 0 0 1-1.4-1.4l1.8-1.8-1.8-1.8a1 1 0 0 1 0-1.4z" fill="currentColor"/></svg>
+      </button>
+      <label class="vol-wrap" for="volumeSlider">
+        <span class="sr-only">Sound volume</span>
+        <input type="range" id="volumeSlider" min="0" max="100" step="1" value="70" aria-label="Sound volume">
+      </label>
+      <span class="vol-pct" id="volPct" aria-hidden="true">70%</span>
+    </div>
+  </header>
+</div>
+
+<div class="app" id="app">
+
+  <!-- ===================== LAUNCHER / HOME ===================== -->
+  <section class="launcher" id="launcherView" aria-label="Topic launcher">
+    <div class="hero">
+      <span class="proto-pill">Internal Test Only · Private Preview · noindex</span>
+      <h1>Talk &amp; Sound</h1>
+      <p class="hero-kicker">7 LIVE TOPICS · LISTEN · SAY · QUIZ</p>
+    </div>
+
+    <div class="host-row">
+      <div class="host-pic"><img src="../../assets/chars/char-eggmong.jpg" width="480" height="526" alt="Eggmong"></div>
+      <div class="say" id="hostSayLauncher" role="status" aria-live="polite">Hi! I&rsquo;m Eggmong! Pick a topic, listen to the sound, then say it with me!</div>
+    </div>
+
+    <div class="launcher-head">
+      <h2 class="mini-title"><span class="step-num" aria-hidden="true">1</span> Pick a topic</h2>
+      <span class="progress-pill" id="progressPill" aria-label="My badges and stars">⭐ 0 · 🏅 0</span>
+    </div>
+    <div class="topic-grid" id="topicGrid"></div>
+
+    <section class="gate-notice" id="gateNotice" hidden aria-live="polite">
+      <div class="gate-card">
+        <span class="gate-code" id="gateCode">EMO-GATE-01</span>
+        <h2 id="gateStatus">BLOCKED_PENDING_EXPERT_REVIEW</h2>
+        <p class="gate-mode" id="gateMode">Design Only</p>
+        <p class="gate-text" id="gateText">Emotion and social-emotional content stays locked off until qualified child-clinical / child-counseling expert review and risk-response verification are complete. This is an internal design record only — no activity screen, no audio, and no quiz are shown to children.</p>
+        <button class="soon-btn" id="gateBackBtn" type="button">← Back to topics</button>
+      </div>
+    </section>
+
+    <section class="home-steps" aria-label="How it works">
+      <h2 class="mini-title">How each topic works</h2>
+      <ol class="step-strip">
+        <li><span class="hs-emoji" aria-hidden="true">🔊</span><strong>Listen</strong><span>Tap a picture to hear its English word and a locally synthesized sound.</span></li>
+        <li><span class="hs-emoji" aria-hidden="true">🎤</span><strong>Hear &amp; Say</strong><span>Tap the big button, listen, wait for the 3-second countdown, and say it out loud.</span></li>
+        <li><span class="hs-emoji" aria-hidden="true">🎧</span><strong>Sound Quiz</strong><span>Listen to a sound or clue and find the right picture (4 rounds).</span></li>
+      </ol>
+    </section>
+
+    <section class="parents-corner" id="parentsCorner" aria-label="Parents Corner">
+      <h2>👨‍👩‍👧 Parents Corner</h2>
+      <p class="pc-ai-note" id="aiSpeakingNotice"><strong>AI Speaking notice:</strong> Real AI Speaking / microphone recognition is <strong>OFF</strong>. It will open separately only after guardian consent and on-device verification.</p>
+      <p class="pc-detect" id="onDeviceDetect">On-device speech API check: <span>checking…</span> — never called.</p>
+      <h3>Related EGGMONG workbooks (verified links only)</h3>
+      <ul class="pc-links" id="pcLinks"></ul>
+      <p class="pc-guardian" id="pcGuardian">Everything runs on this device. Only the age level, volume, mute setting, and a small local badge/star count are saved in this browser (localStorage). No names, no voice, no uploads, no ads.</p>
+    </section>
+  </section>
+
+  <!-- ===================== TOPIC VIEW ===================== -->
+  <section class="topic-view" id="topicView" hidden aria-label="Topic activity">
+    <div class="topic-head">
+      <span class="topic-emoji" id="topicEmoji" aria-hidden="true">🍎</span>
+      <div class="topic-head-text">
+        <p class="topic-kicker" id="topicKicker">EGGMONG · YUMMY FRUITS!</p>
+        <h1 class="topic-title" id="topicTitle">Fruits</h1>
+        <p class="topic-intro" id="topicIntro"></p>
+      </div>
+    </div>
+
+    <div class="host-row">
+      <div class="host-pic"><img src="../../assets/chars/char-eggmong.jpg" width="480" height="526" alt="Eggmong"></div>
+      <div class="say" id="hostSay" role="status" aria-live="polite">Hi! I&rsquo;m Eggmong! Tap a picture to hear it, then say it with me!</div>
+    </div>
+
+    <section class="controls-row" id="controlsRow" aria-label="Age level and play mode">
+      <div class="age-box">
+        <h2 class="mini-title"><span class="step-num" aria-hidden="true">1</span> Pick your age level</h2>
+        <div class="age-row" id="ageRow" role="group" aria-label="Age level"></div>
+        <p class="age-hint" id="ageHint"></p>
+      </div>
+      <div class="mode-box">
+        <h2 class="mini-title"><span class="step-num" aria-hidden="true">2</span> Choose a play mode</h2>
+        <div class="mode-switch" role="tablist" aria-label="Play mode">
+          <button class="mode-btn is-active" id="modeListen" type="button" role="tab" aria-selected="true" aria-controls="listenView">🔊 Listen</button>
+          <button class="mode-btn" id="modeSay" type="button" role="tab" aria-selected="false" aria-controls="sayView">🎤 Hear &amp; Say</button>
+          <button class="mode-btn" id="modeQuiz" type="button" role="tab" aria-selected="false" aria-controls="quizView">🎧 Sound Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTEN VIEW -->
+    <section class="explore-view" id="listenView" aria-label="Listen">
+      <div class="play-layout">
+        <section class="speak-stage" id="speakStage" aria-label="Selected picture">
+          <div class="stage-art" id="stageArt">
+            <span class="stage-emoji" id="stageEmoji" aria-hidden="true">🍎</span>
+            <img id="selectedImg" src="assets/items/fruit-apple.svg" alt="" width="240" height="240" hidden draggable="false">
+          </div>
+          <div class="stage-info">
+            <div class="stage-word-row">
+              <h2 class="stage-word" id="selectedWord">Tap a picture!</h2>
+              <span class="sfx-chip" id="selectedSfx">🔊</span>
+            </div>
+            <p class="stage-sub" id="selectedSub" hidden></p>
+            <p class="stage-line" id="selectedLine">Tap any picture below to hear its English name and sound.</p>
+            <div class="stage-actions">
+              <button class="replay-btn" id="replayBtn" type="button" disabled>🔊 Hear it again</button>
+              <span class="voice-note" id="voiceNote" hidden>Voice reading isn&rsquo;t available on this device — read it together!</span>
+            </div>
+          </div>
+          <div class="mic-wrap">
+            <button class="mic-btn" id="stageHearSayBtn" type="button" aria-label="Hear and Say">
+              <span class="mic-emoji" aria-hidden="true">🎤</span>
+            </button>
+            <span class="mic-label">Hear &amp; Say!</span>
+          </div>
+          <div class="mic-status" id="micStatus" role="status" aria-live="polite">Listen mode · microphone OFF — no voice is recorded, checked, or sent.</div>
+        </section>
+
+        <section class="items-section" aria-label="Pictures">
+          <h2 class="mini-title"><span class="step-num" aria-hidden="true">3</span> <span id="gridTitle">Tap a fruit!</span></h2>
+          <div class="item-grid" id="itemGrid"></div>
+          <p class="grid-note" id="gridNote"></p>
+        </section>
+      </div>
+
+      <section class="privacy-card" id="privacyCard">
+        <h2>🔒 Voice &amp; privacy</h2>
+        <p><strong>Hear &amp; Say:</strong> Real microphone recognition is <strong>OFF</strong> in this prototype. No microphone capture, recording, upload, or storage happens. Hear &amp; Say is a touch + read-aloud practice path only.</p>
+        <p>Tap-to-hear and all sound effects run in your browser. Volume, mute, and age level stay on this device only.</p>
+      </section>
+    </section>
+
+    <!-- HEAR & SAY VIEW -->
+    <section class="say-view" id="sayView" hidden aria-label="Hear and Say">
+      <div class="say-card">
+        <div class="say-top">
+          <div class="say-art" id="sayArt"><img id="sayImg" src="assets/items/fruit-apple.svg" alt="" width="240" height="240" draggable="false"></div>
+          <div class="say-info">
+            <h2 class="say-word" id="sayWord">Apple</h2>
+            <span class="sfx-chip" id="saySfx">🔊 Crunch crunch!</span>
+            <p class="say-sub" id="saySub" hidden></p>
+            <p class="say-line" id="sayLine"></p>
+          </div>
+        </div>
+
+        <div class="say-stage">
+          <button class="hear-say-btn" id="hearSayBtn" type="button" aria-label="Hear and Say">
+            <span class="hs-icon" aria-hidden="true">🎤</span>
+            <span class="hs-text" id="hearSayLabel">Hear &amp; Say!</span>
+            <span class="hs-count" id="sayCount" aria-hidden="true"></span>
+          </button>
+          <span class="sticker say-sticker" id="saySticker" hidden>👏 Practice star!</span>
+        </div>
+
+        <div class="say-status" id="sayStatus" role="status" aria-live="polite">Hear &amp; Say · microphone OFF — no voice is recorded, checked, or sent.</div>
+        <p class="say-tip">Tap the big button: listen → 3-second countdown → say it out loud! The microphone is never used.</p>
+
+        <div class="say-chips-wrap">
+          <h3 class="mini-title">Pick a word to practice</h3>
+          <div class="say-chips" id="sayChips" role="group" aria-label="Pick a word to practice"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section class="quiz-view" id="quizView" hidden aria-label="Sound Quiz">
+      <div class="quiz-head">
+        <div class="quiz-title-wrap">
+          <h2 class="quiz-title" id="quizTitle">Sound Quiz</h2>
+          <span class="quiz-round-label" id="quizRoundLabel">Round 1 of 4</span>
+        </div>
+        <div class="quiz-stars" id="quizStars" aria-label="Stars earned">0 / 4 ⭐</div>
+      </div>
+      <div class="quiz-progress" id="quizProgress" aria-hidden="true"></div>
+
+      <div id="quizPlay">
+        <div class="quiz-prompt-bar">
+          <button class="quiz-replay" id="quizReplayBtn" type="button" aria-label="Hear the question again">🔊</button>
+          <p class="quiz-prompt" id="quizPrompt">Find the apple!</p>
+        </div>
+
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite">
+          <div class="quiz-buddy"><img id="quizBuddyImg" src="../../assets/chars/char-qumong.jpg" alt="Qumong"></div>
+          <p class="quiz-feedback-text" id="quizFeedbackText">Tap 🔊 to listen, then find the picture!</p>
+        </div>
+      </div>
+
+      <div class="quiz-complete" id="quizComplete" hidden>
+        <div class="complete-burst" aria-hidden="true">🎉</div>
+        <div class="complete-buddy"><img id="completeBuddyImg" src="../../assets/chars/char-qumong.jpg" alt="Qumong"></div>
+        <h2 id="completeTitle">Hooray! You found all 4 fruits!</h2>
+        <p id="completeLine" class="complete-line">You listened so well!</p>
+        <div class="complete-stars" id="completeStars" aria-hidden="true">⭐⭐⭐⭐</div>
+        <p class="badge-earned" id="badgeEarned">🏅 Badge earned!</p>
+        <div class="recommend" id="recommendBox">
+          <h3 id="recommendHeading">Free &amp; just for fun</h3>
+          <a class="rec-link" id="recWorksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">🖨️ Free EGGMONG worksheet sampler</a>
+          <a class="rec-link rec-link-2" id="recWorkbookLink" href="https://eggmong.net/#books" target="_blank" rel="noopener">📚 Related EGGMONG workbook</a>
+          <p class="rec-note" id="recGuardianNote">For grown-ups: matching EGGMONG workbooks are in the library. You don&rsquo;t need to buy anything to enjoy this game.</p>
+        </div>
+        <div class="complete-actions">
+          <button class="btn-gold" id="quizAgainBtn" type="button">🔁 Play again</button>
+          <button class="btn-blue" id="quizExploreBtn" type="button">🎧 Back to Listen</button>
+          <button class="btn-blue btn-home" id="quizHomeBtn" type="button">🏠 Back to topics</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC PARENTS -->
+    <section class="parents-corner topic-parents" id="topicParents" aria-label="Parents Corner for this topic">
+      <h2>👨‍👩‍👧 Parents Corner</h2>
+      <p class="pc-ai-note" id="topicAiNotice"><strong>AI Speaking notice:</strong> Real AI Speaking / microphone recognition is <strong>OFF</strong>. It will open separately only after guardian consent and on-device verification.</p>
+      <p class="pc-workbook" id="topicWorkbook"></p>
+      <p class="pc-guardian" id="topicGuardian"></p>
+    </section>
+  </section>
+
+  <footer class="foot">
+    <p>Internal test prototype · Private preview (noindex) · Script/Rule-based (NOT Generative AI) · No ads · No voice data collected</p>
+    <p>© EGGMONG · Made with ❤️ for little learners</p>
+  </footer>
+</div>
+
+<!-- overlays -->
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
+<noscript><p style="text-align:center;padding:24px">Please turn on JavaScript to play EGGMONG Talk &amp; Sound.</p></noscript>
+
+<script src="audio-synth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

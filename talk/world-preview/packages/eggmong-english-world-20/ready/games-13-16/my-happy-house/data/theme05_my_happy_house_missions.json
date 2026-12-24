@@ -1,0 +1,4124 @@
+{
+ "schemaVersion": "1.0",
+ "packId": "theme05_my_happy_house_missions",
+ "game": "my-happy-house",
+ "gameVersion": "신규 (Theme 05 교재 대응 미션 팩 v1 · 4연령×16=64)",
+ "title": "EGGMONG Theme 05 — Family & Friends · My Happy House missions (4 bands × 16 = 64)",
+ "theme": {
+  "number": 5,
+  "title": "Family & Friends / 가족·친구",
+  "bookTitle": "EGGMONG Theme 5 — Family & Friends · My First Family & Friends"
+ },
+ "createdAt": "2026-12-22",
+ "author": "하나 팀장",
+ "sourceThread": "1a29fa607c44baf7",
+ "sourceBook": {
+  "file": "Theme05_Family_and_Friends_80p_v4.pdf",
+  "location": "work/series05/Theme05_Family_and_Friends_80p_v4.pdf (로컬) · Etsy listing 4643391022",
+  "pages": 80,
+  "age": "3–7",
+  "verified": "2026-12-22 pymupdf로 80쪽 전체 텍스트 추출 — 9 parts · 가족 8단어 · 방 4종 · 식탁 단어 · 감정 6종 · 10곡(A1–A10) 확인. audio_verification_v4.txt의 Drive WAV 10곡 파일명·쪽 일치 확인(사람 청취·공식 가사 대조 미실시).",
+  "parts": [
+   {
+    "part": "Part 1 · Welcome",
+    "pages": "1–4"
+   },
+   {
+    "part": "Part 2 · Core Family Words",
+    "pages": "5–16",
+    "words": [
+     "mom",
+     "dad",
+     "baby",
+     "me"
+    ]
+   },
+   {
+    "part": "Part 3 · Extended Family",
+    "pages": "17–28",
+    "words": [
+     "grandma",
+     "grandpa",
+     "brother",
+     "sister"
+    ]
+   },
+   {
+    "part": "Part 4 · Friends & Playing",
+    "pages": "29–40",
+    "words": [
+     "friend",
+     "share",
+     "please",
+     "thank you",
+     "swing",
+     "slide",
+     "ball",
+     "teddy"
+    ]
+   },
+   {
+    "part": "Part 5 · Home & Routines",
+    "pages": "41–52",
+    "words": [
+     "living room",
+     "kitchen",
+     "bedroom",
+     "bathroom",
+     "cup",
+     "plate",
+     "spoon",
+     "bowl",
+     "fork"
+    ]
+   },
+   {
+    "part": "Part 6 · Feelings & Kind Words",
+    "pages": "53–62",
+    "words": [
+     "happy",
+     "sad",
+     "angry",
+     "scared",
+     "tired",
+     "excited",
+     "sorry",
+     "wave",
+     "high five",
+     "handshake"
+    ]
+   },
+   {
+    "part": "Part 7 · Sing & Listen",
+    "pages": "63–70",
+    "tracks": "A1–A10"
+   },
+   {
+    "part": "Part 8 · Character Games & Missions",
+    "pages": "71–76"
+   },
+   {
+    "part": "Part 9 · Review, Answers & Certificate",
+    "pages": "77–80"
+   }
+  ],
+  "coreWords": [
+   "mom",
+   "dad",
+   "baby",
+   "me",
+   "grandma",
+   "grandpa",
+   "brother",
+   "sister",
+   "friend",
+   "living room",
+   "kitchen",
+   "bedroom",
+   "bathroom",
+   "cup",
+   "plate",
+   "spoon",
+   "bowl",
+   "fork",
+   "happy",
+   "sad",
+   "angry",
+   "scared",
+   "tired",
+   "excited",
+   "sorry",
+   "share",
+   "please",
+   "thank you"
+  ],
+  "keyPhrases": [
+   "Who is in your family?",
+   "This is my mom.",
+   "I sleep in the bedroom.",
+   "I eat in the kitchen.",
+   "I say please and thank you.",
+   "I feel happy.",
+   "Can I help?"
+  ],
+  "pageRefsUsed": [
+   "p.07 MOM",
+   "p.08 DAD",
+   "p.09 BABY",
+   "p.10 ME",
+   "p.18 GRANDMA",
+   "p.19 GRANDPA",
+   "p.20 BROTHER",
+   "p.21 SISTER",
+   "p.29 My Friends · Share or Keep?",
+   "p.30 FRIEND",
+   "p.32 Share or Keep? Cut and Paste",
+   "p.33 Please and Thank You",
+   "p.35 Playground Words",
+   "p.42 LIVING ROOM",
+   "p.43 KITCHEN",
+   "p.44 BEDROOM",
+   "p.45 BATHROOM",
+   "p.49 Table Words",
+   "p.53 How Do I Feel?",
+   "p.54 HAPPY",
+   "p.55 SAD and ANGRY",
+   "p.56 I Am Sorry · Kind Words",
+   "p.57 Helping Hands at Home",
+   "p.58 High Five, Wave or Handshake",
+   "p.71 QUMONG's Family Bingo",
+   "p.72 BEMONG's Word Hunt",
+   "p.73 EGGMONG's Family Board Game",
+   "p.74 TAMONG's Family Bus"
+  ]
+ },
+ "common": {
+  "playNowLabel": "▶ Play Now (KIDS · 5)",
+  "playNowLabelRule": "기본 진입 버튼: 지난 판의 난이도·분량을 기억했다면 그 값으로 (예: KIDS · 5). 처음이면 KIDS · 5.",
+  "changeButton": "Change",
+  "changeButtonRule": "작은 보조 버튼. 누르면 난이도(4연령)와 분량(5/10/15)을 독립적으로 선택. 다음 판에도 같은 기기에서 유지(기기 로컬 저장만, 계정·아동 정보 저장 없음).",
+  "ageIsReferenceOnly": true,
+  "noBirthDate": true,
+  "ageFreeSwitch": "나이는 참고용이며 생년월일 입력 없이 자유롭게 바꿉니다.",
+  "lengths": [
+   5,
+   10,
+   15
+  ],
+  "lengthLabels": {
+   "5": "Short · 5",
+   "10": "Medium · 10",
+   "15": "Long · 15"
+  },
+  "lengthUnit": "mission",
+  "lengthUnitPlural": "missions",
+  "lengthMeaning": "가족 게임은 '미션(missions)' — 5/10/15 미션.",
+  "defaultLevel": "kids_4_6",
+  "defaultLength": 5,
+  "lengthRule": "한 판 5/10/15 중복 없음. 레벨마다 16개 보유 → 15개 라운드도 중복 0. 다음 판은 이어서 회전.",
+  "noTimer": true,
+  "timerPressure": false,
+  "noGameOver": true,
+  "replay": true,
+  "hint": true,
+  "easierLevel": true,
+  "easierLevelPath": {
+   "explorer_8_12": "junior_6_8",
+   "junior_6_8": "kids_4_6",
+   "kids_4_6": "baby_2_4",
+   "baby_2_4": null
+  },
+  "firstMoveIsCharacterDemo": true,
+  "oneTapResponse": true,
+  "mic": {
+   "required": false,
+   "affectsProgress": false,
+   "affectsStars": false,
+   "label": "🎤 Say it! (optional)",
+   "ifUnsupported": "Say it! 버튼을 숨기고 🔊 Hear it! + 터치 버튼만 표시. 진행·별·완료에 영향 없음.",
+   "altPath": "touch_only",
+   "noAudioStored": true,
+   "noTranscriptStored": true,
+   "fieldIssue": "현장 피드백: Ice Cream Shop 마이크 미작동. 김실장이 마이크 권한 및 실제 음성 처리 방식(외부 전송 여부 포함)을 검증하기 전까지 마이크는 비활성 안전 모드(보조 기능도 끔)로 유지합니다. Say it! 버튼은 숨기고 Hear it! + 터치만 표시해도 100% 완주됩니다."
+  },
+  "touchOnlyComplete": true,
+  "touchOnlyRule": "모든 미션은 터치만으로 100% 완료 가능합니다. 미션마다 touchPath(터치 동선)가 들어 있습니다.",
+  "extensionLabel": "확장",
+  "extensionRule": "교재 수준(3–7세)을 넘어서는 활동은 mission.extension=true 로 표시하고 카드에 '확장' 라벨을 붙입니다.",
+  "songUse": "테마 앨범 트랙은 배경음·챈트 후보로만 매칭. 실제 음원 파일과 트랙명은 교재·MP3 ZIP의 SONG-LIST.txt에서 확인. Theme 02는 앨범이 없어 자체 챈트 대본(theme02_chant_scripts.md)만 매칭합니다.",
+  "qrPlaceholder": "QR 목적지 검수 대기",
+  "salesLinkRule": "미확인 판매 링크·QR 목적지는 추측하지 않고 '미확인·보류'로 표시."
+ },
+ "existingGame": {
+  "path": null,
+  "status": "new_game",
+  "note": "Theme 05는 신규 게임 My Happy House — 기존 월드/게임 코드 없음. Word Builder 48단어·Theme 01/02/04 미션과 prompt/speech 중복 0(overlapAudit)."
+ },
+ "levels": [
+  {
+   "id": "baby_2_4",
+   "label": "BABY 2–4",
+   "age": "2–4",
+   "design": "가족·친구 호칭을 듣고 2명 중 하나를 터치. 화면 글자 없음 — 캐릭터 시범 먼저.",
+   "rules": {
+    "words": "mom dad baby me grandma grandpa brother sister friend",
+    "choices": 2,
+    "screenText": false,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t05-baby-01",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find mom. Tap mom!",
+     "screenText": false,
+     "speech": "Find mom. Tap mom!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "mom",
+      "prompt": ""
+     },
+     "choices": [
+      "mom",
+      "dad"
+     ],
+     "answer": "mom",
+     "answerValue": "mom",
+     "hint": "Listen again and tap mom.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the mom.",
+      "Tap the mom."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! I tap the person mom.",
+      "steps": [
+       "tap:person:mom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "mom",
+     "sayWords": [
+      "mom"
+     ],
+     "sayTarget": "mom",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.07 MOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "mom"
+     ],
+     "songMatch": "A3 Mom and Dad Song"
+    },
+    {
+     "id": "t05-baby-02",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find dad. Tap dad!",
+     "screenText": false,
+     "speech": "Find dad. Tap dad!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "dad",
+      "prompt": ""
+     },
+     "choices": [
+      "dad",
+      "mom"
+     ],
+     "answer": "dad",
+     "answerValue": "dad",
+     "hint": "Listen again and tap dad.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the dad.",
+      "Tap the dad."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! I tap the person dad.",
+      "steps": [
+       "tap:person:dad"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "dad",
+     "sayWords": [
+      "dad"
+     ],
+     "sayTarget": "dad",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.08 DAD · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "dad"
+     ],
+     "songMatch": "A3 Mom and Dad Song"
+    },
+    {
+     "id": "t05-baby-03",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find baby. Tap baby!",
+     "screenText": false,
+     "speech": "Find baby. Tap baby!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "baby",
+      "prompt": ""
+     },
+     "choices": [
+      "baby",
+      "mom"
+     ],
+     "answer": "baby",
+     "answerValue": "baby",
+     "hint": "Listen again and tap baby.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the baby.",
+      "Tap the baby."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! I tap the person baby.",
+      "steps": [
+       "tap:person:baby"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "baby",
+     "sayWords": [
+      "baby"
+     ],
+     "sayTarget": "baby",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.09 BABY · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "baby"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-baby-04",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find me. Tap me!",
+     "screenText": false,
+     "speech": "Find me. Tap me!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "me",
+      "prompt": ""
+     },
+     "choices": [
+      "me",
+      "baby"
+     ],
+     "answer": "me",
+     "answerValue": "me",
+     "hint": "Listen again and tap me.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the me.",
+      "Tap the me."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! I tap the person me.",
+      "steps": [
+       "tap:person:me"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "me",
+     "sayWords": [
+      "me"
+     ],
+     "sayTarget": "me",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.10 ME · My Name and My Face"
+     ],
+     "bookWordLinks": [
+      "me"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-baby-05",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find grandma. Tap grandma!",
+     "screenText": false,
+     "speech": "Find grandma. Tap grandma!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "grandma",
+      "prompt": ""
+     },
+     "choices": [
+      "grandma",
+      "grandpa"
+     ],
+     "answer": "grandma",
+     "answerValue": "grandma",
+     "hint": "Listen again and tap grandma.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the grandma.",
+      "Tap the grandma."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! I tap the person grandma.",
+      "steps": [
+       "tap:person:grandma"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandma",
+     "sayWords": [
+      "grandma"
+     ],
+     "sayTarget": "grandma",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.18 GRANDMA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandma"
+     ],
+     "songMatch": "A4 Grandma Grandpa Song"
+    },
+    {
+     "id": "t05-baby-06",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find grandpa. Tap grandpa!",
+     "screenText": false,
+     "speech": "Find grandpa. Tap grandpa!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "grandpa",
+      "prompt": ""
+     },
+     "choices": [
+      "grandpa",
+      "grandma"
+     ],
+     "answer": "grandpa",
+     "answerValue": "grandpa",
+     "hint": "Listen again and tap grandpa.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the grandpa.",
+      "Tap the grandpa."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I tap the person grandpa.",
+      "steps": [
+       "tap:person:grandpa"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandpa",
+     "sayWords": [
+      "grandpa"
+     ],
+     "sayTarget": "grandpa",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 GRANDPA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandpa"
+     ],
+     "songMatch": "A4 Grandma Grandpa Song"
+    },
+    {
+     "id": "t05-baby-07",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find brother. Tap brother!",
+     "screenText": false,
+     "speech": "Find brother. Tap brother!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "brother",
+      "prompt": ""
+     },
+     "choices": [
+      "brother",
+      "sister"
+     ],
+     "answer": "brother",
+     "answerValue": "brother",
+     "hint": "Listen again and tap brother.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the brother.",
+      "Tap the brother."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! I tap the person brother.",
+      "steps": [
+       "tap:person:brother"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "brother",
+     "sayWords": [
+      "brother"
+     ],
+     "sayTarget": "brother",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 BROTHER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "brother"
+     ],
+     "songMatch": "A5 Brother Sister Song"
+    },
+    {
+     "id": "t05-baby-08",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find sister. Tap sister!",
+     "screenText": false,
+     "speech": "Find sister. Tap sister!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "sister",
+      "prompt": ""
+     },
+     "choices": [
+      "sister",
+      "brother"
+     ],
+     "answer": "sister",
+     "answerValue": "sister",
+     "hint": "Listen again and tap sister.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the sister.",
+      "Tap the sister."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! I tap the person sister.",
+      "steps": [
+       "tap:person:sister"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sister",
+     "sayWords": [
+      "sister"
+     ],
+     "sayTarget": "sister",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 SISTER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "sister"
+     ],
+     "songMatch": "A5 Brother Sister Song"
+    },
+    {
+     "id": "t05-baby-09",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Find the friend. Tap friend!",
+     "screenText": false,
+     "speech": "Find the friend. Tap friend!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "friend",
+      "prompt": ""
+     },
+     "choices": [
+      "friend",
+      "mom"
+     ],
+     "answer": "friend",
+     "answerValue": "friend",
+     "hint": "Listen again and tap friend.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the friend.",
+      "Tap the friend."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! I tap the person friend.",
+      "steps": [
+       "tap:person:friend"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "friend",
+     "sayWords": [
+      "friend"
+     ],
+     "sayTarget": "friend",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.30 FRIEND · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "friend"
+     ],
+     "songMatch": "A6 My Friend Song"
+    },
+    {
+     "id": "t05-baby-10",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Here is baby. Tap baby!",
+     "screenText": false,
+     "speech": "Here is baby. Tap baby!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "baby",
+      "prompt": ""
+     },
+     "choices": [
+      "baby",
+      "grandpa"
+     ],
+     "answer": "baby",
+     "answerValue": "baby",
+     "hint": "Listen again and tap baby.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the baby.",
+      "Tap the baby."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! I tap the person baby.",
+      "steps": [
+       "tap:person:baby"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "baby",
+     "sayWords": [
+      "baby"
+     ],
+     "sayTarget": "baby",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.09 BABY · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "baby"
+     ],
+     "songMatch": "A2 My Family Song"
+    },
+    {
+     "id": "t05-baby-11",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Here is grandma. Tap grandma!",
+     "screenText": false,
+     "speech": "Here is grandma. Tap grandma!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "grandma",
+      "prompt": ""
+     },
+     "choices": [
+      "grandma",
+      "sister"
+     ],
+     "answer": "grandma",
+     "answerValue": "grandma",
+     "hint": "Listen again and tap grandma.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the grandma.",
+      "Tap the grandma."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! I tap the person grandma.",
+      "steps": [
+       "tap:person:grandma"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandma",
+     "sayWords": [
+      "grandma"
+     ],
+     "sayTarget": "grandma",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.18 GRANDMA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandma"
+     ],
+     "songMatch": "A2 My Family Song"
+    },
+    {
+     "id": "t05-baby-12",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Here is brother. Tap brother!",
+     "screenText": false,
+     "speech": "Here is brother. Tap brother!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "brother",
+      "prompt": ""
+     },
+     "choices": [
+      "brother",
+      "dad"
+     ],
+     "answer": "brother",
+     "answerValue": "brother",
+     "hint": "Listen again and tap brother.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the brother.",
+      "Tap the brother."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! I tap the person brother.",
+      "steps": [
+       "tap:person:brother"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "brother",
+     "sayWords": [
+      "brother"
+     ],
+     "sayTarget": "brother",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 BROTHER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "brother"
+     ],
+     "songMatch": "A2 My Family Song"
+    },
+    {
+     "id": "t05-baby-13",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Here is mom. Tap mom!",
+     "screenText": false,
+     "speech": "Here is mom. Tap mom!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "mom",
+      "prompt": ""
+     },
+     "choices": [
+      "mom",
+      "friend"
+     ],
+     "answer": "mom",
+     "answerValue": "mom",
+     "hint": "Listen again and tap mom.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the mom.",
+      "Tap the mom."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! I tap the person mom.",
+      "steps": [
+       "tap:person:mom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "mom",
+     "sayWords": [
+      "mom"
+     ],
+     "sayTarget": "mom",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.07 MOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "mom"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-baby-14",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Here is sister. Tap sister!",
+     "screenText": false,
+     "speech": "Here is sister. Tap sister!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "sister",
+      "prompt": ""
+     },
+     "choices": [
+      "sister",
+      "me"
+     ],
+     "answer": "sister",
+     "answerValue": "sister",
+     "hint": "Listen again and tap sister.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the sister.",
+      "Tap the sister."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! I tap the person sister.",
+      "steps": [
+       "tap:person:sister"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sister",
+     "sayWords": [
+      "sister"
+     ],
+     "sayTarget": "sister",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 SISTER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "sister"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-baby-15",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Here is grandpa. Tap grandpa!",
+     "screenText": false,
+     "speech": "Here is grandpa. Tap grandpa!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "grandpa",
+      "prompt": ""
+     },
+     "choices": [
+      "grandpa",
+      "brother"
+     ],
+     "answer": "grandpa",
+     "answerValue": "grandpa",
+     "hint": "Listen again and tap grandpa.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the grandpa.",
+      "Tap the grandpa."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! I tap the person grandpa.",
+      "steps": [
+       "tap:person:grandpa"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandpa",
+     "sayWords": [
+      "grandpa"
+     ],
+     "sayTarget": "grandpa",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 GRANDPA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandpa"
+     ],
+     "songMatch": "A5 Brother Sister Song"
+    },
+    {
+     "id": "t05-baby-16",
+     "level": "baby_2_4",
+     "kind": "tap_person",
+     "prompt": "",
+     "ariaLabel": "Here is dad. Tap dad!",
+     "screenText": false,
+     "speech": "Here is dad. Tap dad!",
+     "choiceType": "person_word",
+     "visual": {
+      "type": "person_word",
+      "value": "dad",
+      "prompt": ""
+     },
+     "choices": [
+      "dad",
+      "grandma"
+     ],
+     "answer": "dad",
+     "answerValue": "dad",
+     "hint": "Listen again and tap dad.",
+     "hintSteps": [
+      "Hear it! plays the sound again.",
+      "Look for the dad.",
+      "Tap the dad."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! I tap the person dad.",
+      "steps": [
+       "tap:person:dad"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "dad",
+     "sayWords": [
+      "dad"
+     ],
+     "sayTarget": "dad",
+     "touchPath": [
+      "Tap ▶ Play Now (BABY · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo: it taps the right picture (no reading needed)",
+      "Tap the right picture",
+      "Hear it! replays the sound; next item comes right away",
+      "No mic needed — everything is finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.08 DAD · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "dad"
+     ],
+     "songMatch": "A3 Mom and Dad Song"
+    }
+   ]
+  },
+  {
+   "id": "kids_4_6",
+   "label": "KIDS 4–6",
+   "age": "4–6",
+   "design": "가족 관계·집 안 방·식탁 단어·예절 말 3지선다. 교재 p.17–21·p.41–49·p.33 대응.",
+   "rules": {
+    "focus": "family · rooms · table words · please and thank you",
+    "choices": 3,
+    "screenText": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t05-kids-01",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Who is your mom's mom?",
+     "ariaLabel": "Who is your mom's mom?",
+     "screenText": true,
+     "speech": "Who is your mom's mom?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "grandma",
+      "prompt": "Who is your mom's mom?"
+     },
+     "choices": [
+      "grandma",
+      "grandpa",
+      "sister"
+     ],
+     "answer": "grandma",
+     "answerValue": "grandma",
+     "hint": "Your mom's mom is your grandma.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is grandma.",
+      "Tap grandma."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is grandma. Tap it!",
+      "steps": [
+       "tap:choice:grandma"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandma",
+     "sayWords": [
+      "grandma"
+     ],
+     "sayTarget": "grandma",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.18 GRANDMA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandma",
+      "mom"
+     ],
+     "songMatch": "A4 Grandma Grandpa Song"
+    },
+    {
+     "id": "t05-kids-02",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Who is your dad's father?",
+     "ariaLabel": "Who is your dad's father?",
+     "screenText": true,
+     "speech": "Who is your dad's father?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "grandpa",
+      "prompt": "Who is your dad's father?"
+     },
+     "choices": [
+      "grandpa",
+      "grandma",
+      "brother"
+     ],
+     "answer": "grandpa",
+     "answerValue": "grandpa",
+     "hint": "Your dad's father is your grandpa.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is grandpa.",
+      "Tap grandpa."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is grandpa. Tap it!",
+      "steps": [
+       "tap:choice:grandpa"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandpa",
+     "sayWords": [
+      "grandpa"
+     ],
+     "sayTarget": "grandpa",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.19 GRANDPA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandpa",
+      "dad"
+     ],
+     "songMatch": "A4 Grandma Grandpa Song"
+    },
+    {
+     "id": "t05-kids-03",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Who is the smallest person in the family?",
+     "ariaLabel": "Who is the smallest person in the family?",
+     "screenText": true,
+     "speech": "Who is the smallest person in the family?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "baby",
+      "prompt": "Who is the smallest person in the family?"
+     },
+     "choices": [
+      "baby",
+      "grandma",
+      "dad"
+     ],
+     "answer": "baby",
+     "answerValue": "baby",
+     "hint": "The smallest person is the baby.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is baby.",
+      "Tap baby."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is baby. Tap it!",
+      "steps": [
+       "tap:choice:baby"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "baby",
+     "sayWords": [
+      "baby"
+     ],
+     "sayTarget": "baby",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.09 BABY · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "baby"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-04",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Who is a boy or a man with the same mother or father as you?",
+     "ariaLabel": "Who is a boy or a man with the same mother or father as you?",
+     "screenText": true,
+     "speech": "Who is a boy or a man with the same mother or father as you?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "brother",
+      "prompt": "Who is a boy or a man with the same mother or father as you?"
+     },
+     "choices": [
+      "brother",
+      "sister",
+      "mom"
+     ],
+     "answer": "brother",
+     "answerValue": "brother",
+     "hint": "A boy with the same mother or father is your brother.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is brother.",
+      "Tap brother."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is brother. Tap it!",
+      "steps": [
+       "tap:choice:brother"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "brother",
+     "sayWords": [
+      "brother"
+     ],
+     "sayTarget": "brother",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.20 BROTHER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "brother"
+     ],
+     "songMatch": "A5 Brother Sister Song"
+    },
+    {
+     "id": "t05-kids-05",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Who is a girl or a woman with the same mother or father as you?",
+     "ariaLabel": "Who is a girl or a woman with the same mother or father as you?",
+     "screenText": true,
+     "speech": "Who is a girl or a woman with the same mother or father as you?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "sister",
+      "prompt": "Who is a girl or a woman with the same mother or father as you?"
+     },
+     "choices": [
+      "sister",
+      "brother",
+      "dad"
+     ],
+     "answer": "sister",
+     "answerValue": "sister",
+     "hint": "A girl with the same mother or father is your sister.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is sister.",
+      "Tap sister."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is sister. Tap it!",
+      "steps": [
+       "tap:choice:sister"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sister",
+     "sayWords": [
+      "sister"
+     ],
+     "sayTarget": "sister",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.21 SISTER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "sister"
+     ],
+     "songMatch": "A5 Brother Sister Song"
+    },
+    {
+     "id": "t05-kids-06",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Who is someone you like to be with at school or at home?",
+     "ariaLabel": "Who is someone you like to be with at school or at home?",
+     "screenText": true,
+     "speech": "Who is someone you like to be with at school or at home?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "friend",
+      "prompt": "Who is someone you like to be with at school or at home?"
+     },
+     "choices": [
+      "friend",
+      "baby",
+      "grandpa"
+     ],
+     "answer": "friend",
+     "answerValue": "friend",
+     "hint": "A friend is someone you like to be with.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is friend.",
+      "Tap friend."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is friend. Tap it!",
+      "steps": [
+       "tap:choice:friend"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "friend",
+     "sayWords": [
+      "friend"
+     ],
+     "sayTarget": "friend",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.30 FRIEND · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "friend"
+     ],
+     "songMatch": "A6 My Friend Song"
+    },
+    {
+     "id": "t05-kids-07",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Where do you sleep in the house?",
+     "ariaLabel": "Where do you sleep in the house?",
+     "screenText": true,
+     "speech": "Where do you sleep in the house?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "bedroom",
+      "prompt": "Where do you sleep in the house?"
+     },
+     "choices": [
+      "bedroom",
+      "kitchen",
+      "bathroom"
+     ],
+     "answer": "bedroom",
+     "answerValue": "bedroom",
+     "hint": "You sleep in the bedroom.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is bedroom.",
+      "Tap bedroom."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is bedroom. Tap it!",
+      "steps": [
+       "tap:choice:bedroom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "bedroom",
+     "sayWords": [
+      "bedroom"
+     ],
+     "sayTarget": "bedroom",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.44 BEDROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "bedroom"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-08",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Where is food cooked and eaten?",
+     "ariaLabel": "Where is food cooked and eaten?",
+     "screenText": true,
+     "speech": "Where is food cooked and eaten?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "kitchen",
+      "prompt": "Where is food cooked and eaten?"
+     },
+     "choices": [
+      "kitchen",
+      "living room",
+      "bedroom"
+     ],
+     "answer": "kitchen",
+     "answerValue": "kitchen",
+     "hint": "Food is cooked and eaten in the kitchen.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is kitchen.",
+      "Tap kitchen."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! The answer is kitchen. Tap it!",
+      "steps": [
+       "tap:choice:kitchen"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "kitchen",
+     "sayWords": [
+      "kitchen"
+     ],
+     "sayTarget": "kitchen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.43 KITCHEN · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "kitchen"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-09",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Where do you wash and brush your teeth?",
+     "ariaLabel": "Where do you wash and brush your teeth?",
+     "screenText": true,
+     "speech": "Where do you wash and brush your teeth?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "bathroom",
+      "prompt": "Where do you wash and brush your teeth?"
+     },
+     "choices": [
+      "bathroom",
+      "bedroom",
+      "kitchen"
+     ],
+     "answer": "bathroom",
+     "answerValue": "bathroom",
+     "hint": "You wash in the bathroom.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is bathroom.",
+      "Tap bathroom."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! The answer is bathroom. Tap it!",
+      "steps": [
+       "tap:choice:bathroom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "bathroom",
+     "sayWords": [
+      "bathroom"
+     ],
+     "sayTarget": "bathroom",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.45 BATHROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "bathroom"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-10",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "Where does the family sit on the sofa?",
+     "ariaLabel": "Where does the family sit on the sofa?",
+     "screenText": true,
+     "speech": "Where does the family sit on the sofa?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "living room",
+      "prompt": "Where does the family sit on the sofa?"
+     },
+     "choices": [
+      "living room",
+      "kitchen",
+      "bathroom"
+     ],
+     "answer": "living room",
+     "answerValue": "living room",
+     "hint": "The family sits in the living room.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is living room.",
+      "Tap living room."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is living room. Tap it!",
+      "steps": [
+       "tap:choice:living room"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "living room",
+     "sayWords": [
+      "living room"
+     ],
+     "sayTarget": "living room",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 LIVING ROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "living room"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-11",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "What do you use to eat soup?",
+     "ariaLabel": "What do you use to eat soup?",
+     "screenText": true,
+     "speech": "What do you use to eat soup?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "spoon",
+      "prompt": "What do you use to eat soup?"
+     },
+     "choices": [
+      "spoon",
+      "cup",
+      "plate"
+     ],
+     "answer": "spoon",
+     "answerValue": "spoon",
+     "hint": "You eat soup with a spoon.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is spoon.",
+      "Tap spoon."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is spoon. Tap it!",
+      "steps": [
+       "tap:choice:spoon"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "spoon",
+     "sayWords": [
+      "spoon"
+     ],
+     "sayTarget": "spoon",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.49 Table Words · Cup, Plate, Spoon"
+     ],
+     "bookWordLinks": [
+      "spoon"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-12",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "What do you drink from?",
+     "ariaLabel": "What do you drink from?",
+     "screenText": true,
+     "speech": "What do you drink from?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "cup",
+      "prompt": "What do you drink from?"
+     },
+     "choices": [
+      "cup",
+      "plate",
+      "spoon"
+     ],
+     "answer": "cup",
+     "answerValue": "cup",
+     "hint": "You drink from a cup.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is cup.",
+      "Tap cup."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is cup. Tap it!",
+      "steps": [
+       "tap:choice:cup"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "cup",
+     "sayWords": [
+      "cup"
+     ],
+     "sayTarget": "cup",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.49 Table Words · Cup, Plate, Spoon"
+     ],
+     "bookWordLinks": [
+      "cup"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-13",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "What do you put your food on?",
+     "ariaLabel": "What do you put your food on?",
+     "screenText": true,
+     "speech": "What do you put your food on?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "plate",
+      "prompt": "What do you put your food on?"
+     },
+     "choices": [
+      "plate",
+      "cup",
+      "spoon"
+     ],
+     "answer": "plate",
+     "answerValue": "plate",
+     "hint": "You put your food on a plate.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is plate.",
+      "Tap plate."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is plate. Tap it!",
+      "steps": [
+       "tap:choice:plate"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "plate",
+     "sayWords": [
+      "plate"
+     ],
+     "sayTarget": "plate",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.49 Table Words · Cup, Plate, Spoon"
+     ],
+     "bookWordLinks": [
+      "plate"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-kids-14",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "What do you say when you ask for something?",
+     "ariaLabel": "What do you say when you ask for something?",
+     "screenText": true,
+     "speech": "What do you say when you ask for something?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "please",
+      "prompt": "What do you say when you ask for something?"
+     },
+     "choices": [
+      "please",
+      "thank you",
+      "sorry"
+     ],
+     "answer": "please",
+     "answerValue": "please",
+     "hint": "Say please when you ask for something.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is please.",
+      "Tap please."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is please. Tap it!",
+      "steps": [
+       "tap:choice:please"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "please",
+     "sayWords": [
+      "please"
+     ],
+     "sayTarget": "please",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.33 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "please"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t05-kids-15",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "What do you say when someone helps you?",
+     "ariaLabel": "What do you say when someone helps you?",
+     "screenText": true,
+     "speech": "What do you say when someone helps you?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "thank you",
+      "prompt": "What do you say when someone helps you?"
+     },
+     "choices": [
+      "thank you",
+      "please",
+      "sorry"
+     ],
+     "answer": "thank you",
+     "answerValue": "thank you",
+     "hint": "Say thank you when someone helps you.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is thank you.",
+      "Tap thank you."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is thank you. Tap it!",
+      "steps": [
+       "tap:choice:thank you"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "thank you",
+     "sayWords": [
+      "thank you"
+     ],
+     "sayTarget": "thank you",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.33 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "thank you"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t05-kids-16",
+     "level": "kids_4_6",
+     "kind": "family_pick",
+     "prompt": "What do you say when you make a mistake?",
+     "ariaLabel": "What do you say when you make a mistake?",
+     "screenText": true,
+     "speech": "What do you say when you make a mistake?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "sorry",
+      "prompt": "What do you say when you make a mistake?"
+     },
+     "choices": [
+      "sorry",
+      "please",
+      "thank you"
+     ],
+     "answer": "sorry",
+     "answerValue": "sorry",
+     "hint": "Say I am sorry when you make a mistake.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is sorry.",
+      "Tap sorry."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is sorry. Tap it!",
+      "steps": [
+       "tap:choice:sorry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sorry",
+     "sayWords": [
+      "sorry"
+     ],
+     "sayTarget": "sorry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.56 I Am Sorry · Kind Words"
+     ],
+     "bookWordLinks": [
+      "sorry"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    }
+   ]
+  },
+  {
+   "id": "junior_6_8",
+   "label": "JUNIOR 6–8",
+   "age": "6–8",
+   "design": "문장 완성: 가족·방·감정·예절·집안일 문장에 3지선다로 빈칸을 채운다. 교재 p.29–62 대응.",
+   "rules": {
+    "focus": "sentence · feelings · kind words · helping hands",
+    "choices": 3,
+    "screenText": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t05-junior-01",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "I ___ my toys with my friend.",
+     "ariaLabel": "I ___ my toys with my friend.",
+     "screenText": true,
+     "speech": "I blank my toys with my friend. Which word fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "share",
+      "prompt": "I ___ my toys with my friend."
+     },
+     "choices": [
+      "share",
+      "keep",
+      "hide"
+     ],
+     "answer": "share",
+     "answerValue": "share",
+     "hint": "I share my toys with my friend.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is share.",
+      "Tap share."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is share. Tap it!",
+      "steps": [
+       "tap:choice:share"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "share",
+     "sayWords": [
+      "share"
+     ],
+     "sayTarget": "share",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.29 My Friends · Share or Keep?",
+      "p.32 Share or Keep? Cut and Paste"
+     ],
+     "bookWordLinks": [
+      "share",
+      "friend"
+     ],
+     "songMatch": "A7 We Play Together"
+    },
+    {
+     "id": "t05-junior-02",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "I sleep in the ___.",
+     "ariaLabel": "I sleep in the ___.",
+     "screenText": true,
+     "speech": "I sleep in the blank. Which room fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "bedroom",
+      "prompt": "I sleep in the ___."
+     },
+     "choices": [
+      "bedroom",
+      "kitchen",
+      "bathroom"
+     ],
+     "answer": "bedroom",
+     "answerValue": "bedroom",
+     "hint": "I sleep in the bedroom.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is bedroom.",
+      "Tap bedroom."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is bedroom. Tap it!",
+      "steps": [
+       "tap:choice:bedroom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "bedroom",
+     "sayWords": [
+      "bedroom"
+     ],
+     "sayTarget": "bedroom",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.44 BEDROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "bedroom"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-junior-03",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "We sit in the ___ and talk.",
+     "ariaLabel": "We sit in the ___ and talk.",
+     "screenText": true,
+     "speech": "We sit in the blank and talk. Which room fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "living room",
+      "prompt": "We sit in the ___ and talk."
+     },
+     "choices": [
+      "living room",
+      "bedroom",
+      "bathroom"
+     ],
+     "answer": "living room",
+     "answerValue": "living room",
+     "hint": "We sit in the living room and talk.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is living room.",
+      "Tap living room."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is living room. Tap it!",
+      "steps": [
+       "tap:choice:living room"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "living room",
+     "sayWords": [
+      "living room"
+     ],
+     "sayTarget": "living room",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.42 LIVING ROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "living room"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-junior-04",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "I wash my hands in the ___.",
+     "ariaLabel": "I wash my hands in the ___.",
+     "screenText": true,
+     "speech": "I wash my hands in the blank. Which room fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "bathroom",
+      "prompt": "I wash my hands in the ___."
+     },
+     "choices": [
+      "bathroom",
+      "kitchen",
+      "living room"
+     ],
+     "answer": "bathroom",
+     "answerValue": "bathroom",
+     "hint": "I wash my hands in the bathroom.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is bathroom.",
+      "Tap bathroom."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is bathroom. Tap it!",
+      "steps": [
+       "tap:choice:bathroom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "bathroom",
+     "sayWords": [
+      "bathroom"
+     ],
+     "sayTarget": "bathroom",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.45 BATHROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "bathroom"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-junior-05",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "I eat in the ___.",
+     "ariaLabel": "I eat in the ___.",
+     "screenText": true,
+     "speech": "I eat in the blank. Which room fits?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "kitchen",
+      "prompt": "I eat in the ___."
+     },
+     "choices": [
+      "kitchen",
+      "bedroom",
+      "living room"
+     ],
+     "answer": "kitchen",
+     "answerValue": "kitchen",
+     "hint": "I eat in the kitchen.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is kitchen.",
+      "Tap kitchen."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is kitchen. Tap it!",
+      "steps": [
+       "tap:choice:kitchen"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "kitchen",
+     "sayWords": [
+      "kitchen"
+     ],
+     "sayTarget": "kitchen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.43 KITCHEN · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "kitchen"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-junior-06",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "I say ___ when I want to play with a friend's ball.",
+     "ariaLabel": "I say ___ when I want to play with a friend's ball.",
+     "screenText": true,
+     "speech": "I say blank when I want to play with a friend's ball.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "please",
+      "prompt": "I say ___ when I want to play with a friend's ball."
+     },
+     "choices": [
+      "please",
+      "thank you",
+      "sorry"
+     ],
+     "answer": "please",
+     "answerValue": "please",
+     "hint": "Say please when you ask for something.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is please.",
+      "Tap please."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is please. Tap it!",
+      "steps": [
+       "tap:choice:please"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "please",
+     "sayWords": [
+      "please"
+     ],
+     "sayTarget": "please",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.33 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "please",
+      "ball"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t05-junior-07",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "I say ___ when my friend gives me a ball.",
+     "ariaLabel": "I say ___ when my friend gives me a ball.",
+     "screenText": true,
+     "speech": "I say blank when my friend gives me a ball.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "thank you",
+      "prompt": "I say ___ when my friend gives me a ball."
+     },
+     "choices": [
+      "thank you",
+      "please",
+      "sorry"
+     ],
+     "answer": "thank you",
+     "answerValue": "thank you",
+     "hint": "Say thank you when someone gives you something.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is thank you.",
+      "Tap thank you."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is thank you. Tap it!",
+      "steps": [
+       "tap:choice:thank you"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "thank you",
+     "sayWords": [
+      "thank you"
+     ],
+     "sayTarget": "thank you",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.33 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "thank you",
+      "ball"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t05-junior-08",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "When I have a big smile, I feel ___.",
+     "ariaLabel": "When I have a big smile, I feel ___.",
+     "screenText": true,
+     "speech": "When I have a big smile, I feel blank.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "happy",
+      "prompt": "When I have a big smile, I feel ___."
+     },
+     "choices": [
+      "happy",
+      "sad",
+      "angry"
+     ],
+     "answer": "happy",
+     "answerValue": "happy",
+     "hint": "A big smile means happy.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is happy.",
+      "Tap happy."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! The answer is happy. Tap it!",
+      "steps": [
+       "tap:choice:happy"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "happy",
+     "sayWords": [
+      "happy"
+     ],
+     "sayTarget": "happy",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.54 HAPPY · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "happy"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-junior-09",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "When I cry and feel down, I feel ___.",
+     "ariaLabel": "When I cry and feel down, I feel ___.",
+     "screenText": true,
+     "speech": "When I cry and feel down, I feel blank.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "sad",
+      "prompt": "When I cry and feel down, I feel ___."
+     },
+     "choices": [
+      "sad",
+      "happy",
+      "excited"
+     ],
+     "answer": "sad",
+     "answerValue": "sad",
+     "hint": "Crying and feeling down means sad.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is sad.",
+      "Tap sad."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! The answer is sad. Tap it!",
+      "steps": [
+       "tap:choice:sad"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sad",
+     "sayWords": [
+      "sad"
+     ],
+     "sayTarget": "sad",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.55 SAD and ANGRY"
+     ],
+     "bookWordLinks": [
+      "sad"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-junior-10",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "When my cheeks feel hot, I feel ___.",
+     "ariaLabel": "When my cheeks feel hot, I feel ___.",
+     "screenText": true,
+     "speech": "When my cheeks feel hot, I feel blank.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "angry",
+      "prompt": "When my cheeks feel hot, I feel ___."
+     },
+     "choices": [
+      "angry",
+      "tired",
+      "happy"
+     ],
+     "answer": "angry",
+     "answerValue": "angry",
+     "hint": "Hot cheeks mean angry.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is angry.",
+      "Tap angry."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is angry. Tap it!",
+      "steps": [
+       "tap:choice:angry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "angry",
+     "sayWords": [
+      "angry"
+     ],
+     "sayTarget": "angry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.55 SAD and ANGRY"
+     ],
+     "bookWordLinks": [
+      "angry"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-junior-11",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "When I yawn and want to sleep, I feel ___.",
+     "ariaLabel": "When I yawn and want to sleep, I feel ___.",
+     "screenText": true,
+     "speech": "When I yawn and want to sleep, I feel blank.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "tired",
+      "prompt": "When I yawn and want to sleep, I feel ___."
+     },
+     "choices": [
+      "tired",
+      "excited",
+      "happy"
+     ],
+     "answer": "tired",
+     "answerValue": "tired",
+     "hint": "Yawning means tired.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is tired.",
+      "Tap tired."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is tired. Tap it!",
+      "steps": [
+       "tap:choice:tired"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "tired",
+     "sayWords": [
+      "tired"
+     ],
+     "sayTarget": "tired",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 How Do I Feel?"
+     ],
+     "bookWordLinks": [
+      "tired"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-junior-12",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "When I want to hide under the blanket, I feel ___.",
+     "ariaLabel": "When I want to hide under the blanket, I feel ___.",
+     "screenText": true,
+     "speech": "When I want to hide under the blanket, I feel blank.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "scared",
+      "prompt": "When I want to hide under the blanket, I feel ___."
+     },
+     "choices": [
+      "scared",
+      "excited",
+      "happy"
+     ],
+     "answer": "scared",
+     "answerValue": "scared",
+     "hint": "Wanting to hide means scared.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is scared.",
+      "Tap scared."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is scared. Tap it!",
+      "steps": [
+       "tap:choice:scared"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "scared",
+     "sayWords": [
+      "scared"
+     ],
+     "sayTarget": "scared",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 How Do I Feel?"
+     ],
+     "bookWordLinks": [
+      "scared"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-junior-13",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "On my birthday, I feel ___.",
+     "ariaLabel": "On my birthday, I feel ___.",
+     "screenText": true,
+     "speech": "On my birthday, I feel blank.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "excited",
+      "prompt": "On my birthday, I feel ___."
+     },
+     "choices": [
+      "excited",
+      "sad",
+      "angry"
+     ],
+     "answer": "excited",
+     "answerValue": "excited",
+     "hint": "On a birthday, you feel excited.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is excited.",
+      "Tap excited."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is excited. Tap it!",
+      "steps": [
+       "tap:choice:excited"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "excited",
+     "sayWords": [
+      "excited"
+     ],
+     "sayTarget": "excited",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.53 How Do I Feel?"
+     ],
+     "bookWordLinks": [
+      "excited"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-junior-14",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "When my friend is hurt, I say ___.",
+     "ariaLabel": "When my friend is hurt, I say ___.",
+     "screenText": true,
+     "speech": "When my friend is hurt, I say blank.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "I am sorry",
+      "prompt": "When my friend is hurt, I say ___."
+     },
+     "choices": [
+      "I am sorry",
+      "Thank you",
+      "Please"
+     ],
+     "answer": "I am sorry",
+     "answerValue": "I am sorry",
+     "hint": "When a friend is hurt, say I am sorry.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is I am sorry.",
+      "Tap I am sorry."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is I am sorry. Tap it!",
+      "steps": [
+       "tap:choice:I am sorry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "i am sorry",
+     "sayWords": [
+      "i am sorry"
+     ],
+     "sayTarget": "I am sorry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.56 I Am Sorry · Kind Words"
+     ],
+     "bookWordLinks": [
+      "sorry"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t05-junior-15",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "I can help at home. I can ___ the table.",
+     "ariaLabel": "I can help at home. I can ___ the table.",
+     "screenText": true,
+     "speech": "I can help at home. I can blank the table.",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "set",
+      "prompt": "I can help at home. I can ___ the table."
+     },
+     "choices": [
+      "set",
+      "break",
+      "throw"
+     ],
+     "answer": "set",
+     "answerValue": "set",
+     "hint": "I can set the table.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is set.",
+      "Tap set."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is set. Tap it!",
+      "steps": [
+       "tap:choice:set"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "set",
+     "sayWords": [
+      "set"
+     ],
+     "sayTarget": "set",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.57 Helping Hands at Home"
+     ],
+     "bookWordLinks": [
+      "set the table"
+     ],
+     "songMatch": "A7 We Play Together"
+    },
+    {
+     "id": "t05-junior-16",
+     "level": "junior_6_8",
+     "kind": "sentence_complete",
+     "prompt": "Which greeting uses one hand and one shake?",
+     "ariaLabel": "Which greeting uses one hand and one shake?",
+     "screenText": true,
+     "speech": "Which greeting uses one hand and one shake?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "handshake",
+      "prompt": "Which greeting uses one hand and one shake?"
+     },
+     "choices": [
+      "handshake",
+      "wave",
+      "high five"
+     ],
+     "answer": "handshake",
+     "answerValue": "handshake",
+     "hint": "A handshake uses one hand and one shake.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is handshake.",
+      "Tap handshake."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is handshake. Tap it!",
+      "steps": [
+       "tap:choice:handshake"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "handshake",
+     "sayWords": [
+      "handshake"
+     ],
+     "sayTarget": "handshake",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": false,
+     "bookRef": [
+      "p.58 High Five, Wave or Handshake"
+     ],
+     "bookWordLinks": [
+      "handshake"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    }
+   ]
+  },
+  {
+   "id": "explorer_8_12",
+   "label": "EXPLORER 8–12",
+   "age": "8–12",
+   "design": "방·가족·감정·놀이 기구 단서를 읽고 추리하는 What Am I? · Who Am I?. 전 항목 확장(extension=true) 라벨.",
+   "rules": {
+    "focus": "riddles · rooms · family · feelings · playground",
+    "choices": 3,
+    "screenText": true,
+    "extension": true,
+    "timer": false
+   },
+   "count": 16,
+   "missions": [
+    {
+     "id": "t05-explorer-01",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the room with the sofa. The family sits here. What room am I?",
+     "ariaLabel": "I am the room with the sofa. The family sits here. What room am I?",
+     "screenText": true,
+     "speech": "I am the room with the sofa. The family sits here. What room am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "living room",
+      "prompt": "I am the room with the sofa. The family sits here. What room am I?"
+     },
+     "choices": [
+      "living room",
+      "kitchen",
+      "bedroom"
+     ],
+     "answer": "living room",
+     "answerValue": "living room",
+     "hint": "The room with the sofa is the living room.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is living room.",
+      "Tap living room."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is living room. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:living room"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "living room",
+     "sayWords": [
+      "living room"
+     ],
+     "sayTarget": "living room",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.42 LIVING ROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "living room",
+      "sofa"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-explorer-02",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the room where food is cooked and eaten. What room am I?",
+     "ariaLabel": "I am the room where food is cooked and eaten. What room am I?",
+     "screenText": true,
+     "speech": "I am the room where food is cooked and eaten. What room am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "kitchen",
+      "prompt": "I am the room where food is cooked and eaten. What room am I?"
+     },
+     "choices": [
+      "kitchen",
+      "bedroom",
+      "bathroom"
+     ],
+     "answer": "kitchen",
+     "answerValue": "kitchen",
+     "hint": "Food is cooked and eaten in the kitchen.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is kitchen.",
+      "Tap kitchen."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is kitchen. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:kitchen"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "kitchen",
+     "sayWords": [
+      "kitchen"
+     ],
+     "sayTarget": "kitchen",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.43 KITCHEN · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "kitchen"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-explorer-03",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the room with the bed, where you sleep. What room am I?",
+     "ariaLabel": "I am the room with the bed, where you sleep. What room am I?",
+     "screenText": true,
+     "speech": "I am the room with the bed, where you sleep. What room am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "bedroom",
+      "prompt": "I am the room with the bed, where you sleep. What room am I?"
+     },
+     "choices": [
+      "bedroom",
+      "kitchen",
+      "bathroom"
+     ],
+     "answer": "bedroom",
+     "answerValue": "bedroom",
+     "hint": "The room with the bed is the bedroom.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is bedroom.",
+      "Tap bedroom."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is bedroom. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:bedroom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "bedroom",
+     "sayWords": [
+      "bedroom"
+     ],
+     "sayTarget": "bedroom",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.44 BEDROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "bedroom",
+      "bed"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-explorer-04",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the room with the bath and the toothbrush. What room am I?",
+     "ariaLabel": "I am the room with the bath and the toothbrush. What room am I?",
+     "screenText": true,
+     "speech": "I am the room with the bath and the toothbrush. What room am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "bathroom",
+      "prompt": "I am the room with the bath and the toothbrush. What room am I?"
+     },
+     "choices": [
+      "bathroom",
+      "bedroom",
+      "living room"
+     ],
+     "answer": "bathroom",
+     "answerValue": "bathroom",
+     "hint": "The room with the bath and toothbrush is the bathroom.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is bathroom.",
+      "Tap bathroom."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is bathroom. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:bathroom"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "bathroom",
+     "sayWords": [
+      "bathroom"
+     ],
+     "sayTarget": "bathroom",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.45 BATHROOM · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "bathroom"
+     ],
+     "songMatch": "A1 Hello Family Song"
+    },
+    {
+     "id": "t05-explorer-05",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the person: your mother's mother. Who am I?",
+     "ariaLabel": "I am the person: your mother's mother. Who am I?",
+     "screenText": true,
+     "speech": "I am the person: your mother's mother. Who am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "grandma",
+      "prompt": "I am the person: your mother's mother. Who am I?"
+     },
+     "choices": [
+      "grandma",
+      "grandpa",
+      "sister"
+     ],
+     "answer": "grandma",
+     "answerValue": "grandma",
+     "hint": "Your mother's mother is your grandma.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is grandma.",
+      "Tap grandma."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is grandma. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:grandma"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandma",
+     "sayWords": [
+      "grandma"
+     ],
+     "sayTarget": "grandma",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.18 GRANDMA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandma"
+     ],
+     "songMatch": "A4 Grandma Grandpa Song"
+    },
+    {
+     "id": "t05-explorer-06",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the person: your father's father. Who am I?",
+     "ariaLabel": "I am the person: your father's father. Who am I?",
+     "screenText": true,
+     "speech": "I am the person: your father's father. Who am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "grandpa",
+      "prompt": "I am the person: your father's father. Who am I?"
+     },
+     "choices": [
+      "grandpa",
+      "grandma",
+      "brother"
+     ],
+     "answer": "grandpa",
+     "answerValue": "grandpa",
+     "hint": "Your father's father is your grandpa.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is grandpa.",
+      "Tap grandpa."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is grandpa. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:grandpa"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "grandpa",
+     "sayWords": [
+      "grandpa"
+     ],
+     "sayTarget": "grandpa",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.19 GRANDPA · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "grandpa"
+     ],
+     "songMatch": "A4 Grandma Grandpa Song"
+    },
+    {
+     "id": "t05-explorer-07",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am a boy or a man with the same parents as you. Who am I?",
+     "ariaLabel": "I am a boy or a man with the same parents as you. Who am I?",
+     "screenText": true,
+     "speech": "I am a boy or a man with the same parents as you. Who am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "brother",
+      "prompt": "I am a boy or a man with the same parents as you. Who am I?"
+     },
+     "choices": [
+      "brother",
+      "sister",
+      "dad"
+     ],
+     "answer": "brother",
+     "answerValue": "brother",
+     "hint": "A boy with the same parents is your brother.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is brother.",
+      "Tap brother."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is brother. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:brother"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "brother",
+     "sayWords": [
+      "brother"
+     ],
+     "sayTarget": "brother",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.20 BROTHER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "brother"
+     ],
+     "songMatch": "A5 Brother Sister Song"
+    },
+    {
+     "id": "t05-explorer-08",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am a girl or a woman with the same parents as you. Who am I?",
+     "ariaLabel": "I am a girl or a woman with the same parents as you. Who am I?",
+     "screenText": true,
+     "speech": "I am a girl or a woman with the same parents as you. Who am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "sister",
+      "prompt": "I am a girl or a woman with the same parents as you. Who am I?"
+     },
+     "choices": [
+      "sister",
+      "brother",
+      "mom"
+     ],
+     "answer": "sister",
+     "answerValue": "sister",
+     "hint": "A girl with the same parents is your sister.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is sister.",
+      "Tap sister."
+     ],
+     "demo": {
+      "buddy": "byeolsarang",
+      "line": "Watch me! The answer is sister. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:sister"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "sister",
+     "sayWords": [
+      "sister"
+     ],
+     "sayTarget": "sister",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BYEOLSARANG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.21 SISTER · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "sister"
+     ],
+     "songMatch": "A5 Brother Sister Song"
+    },
+    {
+     "id": "t05-explorer-09",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the word you say when you ask for something. What word am I?",
+     "ariaLabel": "I am the word you say when you ask for something. What word am I?",
+     "screenText": true,
+     "speech": "I am the word you say when you ask for something. What word am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "please",
+      "prompt": "I am the word you say when you ask for something. What word am I?"
+     },
+     "choices": [
+      "please",
+      "thank you",
+      "sorry"
+     ],
+     "answer": "please",
+     "answerValue": "please",
+     "hint": "The asking word is please.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is please.",
+      "Tap please."
+     ],
+     "demo": {
+      "buddy": "tamong",
+      "line": "Watch me! The answer is please. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:please"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "please",
+     "sayWords": [
+      "please"
+     ],
+     "sayTarget": "please",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch TAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.33 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "please"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t05-explorer-10",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the word you say when someone helps you. What word am I?",
+     "ariaLabel": "I am the word you say when someone helps you. What word am I?",
+     "screenText": true,
+     "speech": "I am the word you say when someone helps you. What word am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "thank you",
+      "prompt": "I am the word you say when someone helps you. What word am I?"
+     },
+     "choices": [
+      "thank you",
+      "please",
+      "sorry"
+     ],
+     "answer": "thank you",
+     "answerValue": "thank you",
+     "hint": "The helping word is thank you.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is thank you.",
+      "Tap thank you."
+     ],
+     "demo": {
+      "buddy": "eggmong",
+      "line": "Watch me! The answer is thank you. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:thank you"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "thank you",
+     "sayWords": [
+      "thank you"
+     ],
+     "sayTarget": "thank you",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch EGGMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.33 Please and Thank You"
+     ],
+     "bookWordLinks": [
+      "thank you"
+     ],
+     "songMatch": "A9 Say with Eggmong"
+    },
+    {
+     "id": "t05-explorer-11",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the feeling with a big smile. What feeling am I?",
+     "ariaLabel": "I am the feeling with a big smile. What feeling am I?",
+     "screenText": true,
+     "speech": "I am the feeling with a big smile. What feeling am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "happy",
+      "prompt": "I am the feeling with a big smile. What feeling am I?"
+     },
+     "choices": [
+      "happy",
+      "sad",
+      "angry"
+     ],
+     "answer": "happy",
+     "answerValue": "happy",
+     "hint": "A big smile is happy.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is happy.",
+      "Tap happy."
+     ],
+     "demo": {
+      "buddy": "bemong",
+      "line": "Watch me! The answer is happy. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:happy"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "happy",
+     "sayWords": [
+      "happy"
+     ],
+     "sayTarget": "happy",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch BEMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.54 HAPPY · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "happy"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-explorer-12",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the feeling with hot cheeks. What feeling am I?",
+     "ariaLabel": "I am the feeling with hot cheeks. What feeling am I?",
+     "screenText": true,
+     "speech": "I am the feeling with hot cheeks. What feeling am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "angry",
+      "prompt": "I am the feeling with hot cheeks. What feeling am I?"
+     },
+     "choices": [
+      "angry",
+      "tired",
+      "sad"
+     ],
+     "answer": "angry",
+     "answerValue": "angry",
+     "hint": "Hot cheeks mean angry.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is angry.",
+      "Tap angry."
+     ],
+     "demo": {
+      "buddy": "qumong",
+      "line": "Watch me! The answer is angry. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:angry"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "angry",
+     "sayWords": [
+      "angry"
+     ],
+     "sayTarget": "angry",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch QUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.55 SAD and ANGRY"
+     ],
+     "bookWordLinks": [
+      "angry"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-explorer-13",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "You can go up and down on me at the playground. What am I?",
+     "ariaLabel": "You can go up and down on me at the playground. What am I?",
+     "screenText": true,
+     "speech": "You can go up and down on me at the playground. What am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "swing",
+      "prompt": "You can go up and down on me at the playground. What am I?"
+     },
+     "choices": [
+      "swing",
+      "slide",
+      "ball"
+     ],
+     "answer": "swing",
+     "answerValue": "swing",
+     "hint": "Go up and down: the swing.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is swing.",
+      "Tap swing."
+     ],
+     "demo": {
+      "buddy": "jjamong",
+      "line": "Watch me! The answer is swing. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:swing"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "swing",
+     "sayWords": [
+      "swing"
+     ],
+     "sayTarget": "swing",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch JJAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.35 Playground Words"
+     ],
+     "bookWordLinks": [
+      "swing"
+     ],
+     "songMatch": "A7 We Play Together"
+    },
+    {
+     "id": "t05-explorer-14",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "You can slide down me at the playground. What am I?",
+     "ariaLabel": "You can slide down me at the playground. What am I?",
+     "screenText": true,
+     "speech": "You can slide down me at the playground. What am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "slide",
+      "prompt": "You can slide down me at the playground. What am I?"
+     },
+     "choices": [
+      "slide",
+      "swing",
+      "teddy"
+     ],
+     "answer": "slide",
+     "answerValue": "slide",
+     "hint": "Slide down: the slide.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is slide.",
+      "Tap slide."
+     ],
+     "demo": {
+      "buddy": "shumong",
+      "line": "Watch me! The answer is slide. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:slide"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "slide",
+     "sayWords": [
+      "slide"
+     ],
+     "sayTarget": "slide",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch SHUMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.35 Playground Words"
+     ],
+     "bookWordLinks": [
+      "slide"
+     ],
+     "songMatch": "A7 We Play Together"
+    },
+    {
+     "id": "t05-explorer-15",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I am the feeling: you yawn and want to sleep. What feeling am I?",
+     "ariaLabel": "I am the feeling: you yawn and want to sleep. What feeling am I?",
+     "screenText": true,
+     "speech": "I am the feeling: you yawn and want to sleep. What feeling am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "tired",
+      "prompt": "I am the feeling: you yawn and want to sleep. What feeling am I?"
+     },
+     "choices": [
+      "tired",
+      "excited",
+      "scared"
+     ],
+     "answer": "tired",
+     "answerValue": "tired",
+     "hint": "Yawning means tired.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is tired.",
+      "Tap tired."
+     ],
+     "demo": {
+      "buddy": "raramong",
+      "line": "Watch me! The answer is tired. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:tired"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "tired",
+     "sayWords": [
+      "tired"
+     ],
+     "sayTarget": "tired",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch LARAMONG's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.53 How Do I Feel?"
+     ],
+     "bookWordLinks": [
+      "tired"
+     ],
+     "songMatch": "A8 Love My Family Song"
+    },
+    {
+     "id": "t05-explorer-16",
+     "level": "explorer_8_12",
+     "kind": "house_riddle",
+     "prompt": "I come to your house to play, and I am not in your family. Who am I?",
+     "ariaLabel": "I come to your house to play, and I am not in your family. Who am I?",
+     "screenText": true,
+     "speech": "I come to your house to play, and I am not in your family. Who am I?",
+     "choiceType": "word",
+     "visual": {
+      "type": "word",
+      "value": "friend",
+      "prompt": "I come to your house to play, and I am not in your family. Who am I?"
+     },
+     "choices": [
+      "friend",
+      "brother",
+      "grandma"
+     ],
+     "answer": "friend",
+     "answerValue": "friend",
+     "hint": "Someone who comes to play is a friend.",
+     "hintSteps": [
+      "Hear the question again.",
+      "Think: the answer is friend.",
+      "Tap friend."
+     ],
+     "demo": {
+      "buddy": "rocco",
+      "line": "Watch me! The answer is friend. Tap it!",
+      "steps": [
+       "listen:clue",
+       "tap:choice:friend"
+      ],
+      "autoPlayFirstRound": true,
+      "repeatable": true
+     },
+     "sayWord": "friend",
+     "sayWords": [
+      "friend"
+     ],
+     "sayTarget": "friend",
+     "touchPath": [
+      "Tap ▶ Play Now (KIDS · 5) — tap Change to pick another band or length",
+      "Watch ROCCO's demo (auto)",
+      "Tap the right answer button",
+      "Hear it! replays the question; HINT shows the next step; no timer",
+      "No mic needed — every item can be finished by tapping"
+     ],
+     "extension": true,
+     "bookRef": [
+      "p.30 FRIEND · say, trace, find"
+     ],
+     "bookWordLinks": [
+      "friend"
+     ],
+     "songMatch": "A6 My Friend Song"
+    }
+   ]
+  }
+ ],
+ "songCandidates": [
+  {
+   "code": "A1",
+   "title": "Hello Family Song",
+   "bookPage": 63,
+   "file": "Hello Family Song.wav",
+   "use": "게임 시작 인사 챈트 (BABY 진입)",
+   "verifiedFrom": "Theme05 PDF p.63 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A2",
+   "title": "My Family Song",
+   "bookPage": 64,
+   "file": "My Family Song.wav",
+   "use": "우리 가족 소개 챈트",
+   "verifiedFrom": "Theme05 PDF p.64 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A3",
+   "title": "Mom and Dad Song",
+   "bookPage": 65,
+   "file": "Mom and Dad Song.wav",
+   "use": "mom · dad 챈트",
+   "verifiedFrom": "Theme05 PDF p.65 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A4",
+   "title": "Grandma Grandpa Song",
+   "bookPage": 66,
+   "file": "Grandma Grandpa Song.wav",
+   "use": "grandma · grandpa 챈트",
+   "verifiedFrom": "Theme05 PDF p.66 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A5",
+   "title": "Brother Sister Song",
+   "bookPage": 67,
+   "file": "Brother Sister Song.wav",
+   "use": "brother · sister 챈트",
+   "verifiedFrom": "Theme05 PDF p.67 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A6",
+   "title": "My Friend Song",
+   "bookPage": 68,
+   "file": "My Friend Song.wav",
+   "use": "friend 소개 챈트",
+   "verifiedFrom": "Theme05 PDF p.68 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A7",
+   "title": "We Play Together",
+   "bookPage": 68,
+   "file": "We Play Together.wav",
+   "use": "함께 놀기 챈트",
+   "verifiedFrom": "Theme05 PDF p.68 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A8",
+   "title": "Love My Family Song",
+   "bookPage": 69,
+   "file": "Love My Family Song.wav",
+   "use": "가족 사랑 챈트",
+   "verifiedFrom": "Theme05 PDF p.69 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A9",
+   "title": "Say with Eggmong",
+   "bookPage": 69,
+   "file": "Say with Eggmong.wav",
+   "use": "따라 말하기 챈트",
+   "verifiedFrom": "Theme05 PDF p.69 + audio_verification_v4.txt"
+  },
+  {
+   "code": "A10",
+   "title": "Goodbye Family Song",
+   "bookPage": 70,
+   "file": "Goodbye Family Song.wav",
+   "use": "게임 마무리 인사 챈트",
+   "verifiedFrom": "Theme05 PDF p.70 + audio_verification_v4.txt"
+  }
+ ],
+ "assetStatus": {
+  "salesLink": {
+   "status": "live",
+   "note": "Etsy 라이브 · US $4.99 / KR $5.49(VAT 포함) · 2026-12-22 공개 샵 실측",
+   "url": "https://www.etsy.com/listing/4643391022/eggmong-family-friends-workbook-80-page"
+  },
+  "etsy": "라이브 · US $4.99 (KR 화면 $5.49, 10% VAT 포함) · listing 4643391022 (2026-12-22 실측)",
+  "homepage": "eggmong.net #books 카드 — Live on Etsy · $5.49 표시(사이트는 KR VAT 포함 표시가)",
+  "audio": "10곡 확인 — A1 Hello Family Song … A10 Goodbye Family Song (교재 p.63–70 + audio_verification_v4.txt, Drive WAV 파일명). 사람 청취·공식 가사 대조 미실시. 음원 전달 방식·4권 묶음 96kbps는 대표 결정 대기.",
+  "shorts": "기존 쇼츠 1편: 'Find the Hidden EGGMONG' (Theme 5)",
+  "qr": "QR 목적지 검수 대기 — 추측 금지"
+ },
+ "overlapAudit": {
+  "comparedAt": "2026-12-22",
+  "samePromptCount": 0,
+  "sameSpeechCount": 0,
+  "comparedWith": [
+   {
+    "source": "abc_race",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "animal_world",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "city_vehicles",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "word_builder",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "ice_cream_shop",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave1_theme10_icecream_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave1_theme03_basketball_numbers",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave2_theme01_abc_race_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave2_theme06_animal_world_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave2_theme07_city_vehicles_missions",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave3a_theme02",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   },
+   {
+    "source": "wave3a_theme04",
+    "samePrompt": 0,
+    "sameSpeech": 0
+   }
+  ],
+  "rules": [
+   "영어 월드 기존 게임 전부와 정규화 prompt·speech 교집합 0.",
+   "Word Builder의 가족 단어 7개(mom·dad·baby·sister·brother·grandma·bed)는 단어 자체가 아니라 '누구/어디' 관계 질문·문장 완성으로만 쓴다.",
+   "Theme 01(가족 이름·안부 인사)과 달리 Theme 05는 가족 관계·방·감정·예절·집안일만 다룬다.",
+   "Theme 04의 방·사물 단어(cup·plate·spoon 등)는 Theme 05 교재의 식탁 단어로 쓰되 문장은 새로 만든다(교집합 0)."
+  ],
+  "collisionFree": true
+ }
+}

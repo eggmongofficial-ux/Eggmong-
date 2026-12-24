@@ -1,0 +1,2182 @@
+{
+  "meta": {
+    "title": "EGGMONG TALK & SOUND — Expansion Prototype v2",
+    "version": "2.0.0-internal",
+    "status": "internal-test-only",
+    "noindex": true,
+    "internalBadge": "INTERNAL TEST ONLY · Script/Rule-based Talk & Sound Prototype (NOT Generative AI) · Mic upload disabled · No ads",
+    "voiceRecognitionEnabled": false,
+    "voiceRecognitionPolicy": "DISABLED — browser SpeechRecognition can send audio to a cloud service; this prototype calls no microphone API and no SpeechRecognition API.",
+    "voicePrivacyNote": "Microphone OFF. No microphone capture, recording, upload, or storage happens. Hear & Say is a touch + TTS practice path only.",
+    "aiSpeakingNotice": "Real AI Speaking / microphone recognition is OFF. It will open separately only after guardian consent and on-device verification.",
+    "onDeviceSpeechNote": "On-device speech recognition is not verified. This panel only detects whether the browser exposes a speech API — it is never called.",
+    "defaultAge": "kids",
+    "defaultVolume": 70,
+    "ageLevels": [
+      {
+        "id": "baby",
+        "label": "BABY",
+        "range": "2–3",
+        "hint": "Word only",
+        "rate": 0.78
+      },
+      {
+        "id": "kids",
+        "label": "KIDS",
+        "range": "4–5",
+        "hint": "Short sentence",
+        "rate": 0.86
+      },
+      {
+        "id": "junior",
+        "label": "JUNIOR",
+        "range": "6–7",
+        "hint": "Question & answer",
+        "rate": 0.9
+      },
+      {
+        "id": "explorer",
+        "label": "EXPLORER",
+        "range": "8–11",
+        "hint": "Description & quiz",
+        "rate": 0.95
+      }
+    ],
+    "characters": {
+      "eggmong": {
+        "name": "Eggmong",
+        "role": "Friendly leader",
+        "image": "../../assets/chars/char-eggmong.jpg"
+      },
+      "bemong": {
+        "name": "Bemong",
+        "role": "Rainbow scarf",
+        "image": "../../assets/chars/char-bemong.jpg"
+      },
+      "qumong": {
+        "name": "Qumong",
+        "role": "Pink bow",
+        "image": "../../assets/chars/char-qumong.jpg"
+      },
+      "raramong": {
+        "name": "Raramong",
+        "role": "Music fairy",
+        "image": "../../assets/chars/char-raramong.jpg"
+      },
+      "shumong": {
+        "name": "Shumong",
+        "role": "Flying robot",
+        "image": "../../assets/chars/char-shumong.jpg"
+      },
+      "jjamong": {
+        "name": "Jjamong",
+        "role": "Curious builder",
+        "image": "../../assets/chars/char-jjamong.jpg"
+      },
+      "byeolsarang": {
+        "name": "Byeolsarang",
+        "role": "Star friend",
+        "image": "../../assets/chars/char-byeolsarang.jpg"
+      },
+      "tamong": {
+        "name": "Tamong",
+        "role": "Flying bus",
+        "image": "../../assets/chars/char-tamong.jpg"
+      },
+      "rocco": {
+        "name": "Rocco",
+        "role": "Smiley robot",
+        "image": "../../assets/chars/char-rocco.jpg"
+      }
+    },
+    "parentsCorner": {
+      "title": "Parents Corner",
+      "aiNotice": "Real AI Speaking / microphone recognition is OFF. It will open separately only after guardian consent and on-device verification.",
+      "verifiedLinks": [
+        {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        {
+          "label": "EGGMONG workbook library (eggmong.net)",
+          "url": "https://eggmong.net/#books"
+        },
+        {
+          "label": "EggmongShop on Etsy (verified shop)",
+          "url": "https://www.etsy.com/shop/EggmongShop"
+        }
+      ],
+      "guardianNote": "Everything runs on this device. Only the age level, volume, mute setting, and a small local badge/star count are saved in this browser (localStorage). No names, no voice, no uploads, no ads."
+    },
+    "emotionsGate": {
+      "code": "EMO-GATE-01",
+      "status": "BLOCKED_PENDING_EXPERT_REVIEW",
+      "mode": "Design Only"
+    }
+  },
+  "topics": [
+    {
+      "id": "fruits",
+      "order": 1,
+      "status": "live",
+      "name": "Fruits",
+      "nameKo": "과일",
+      "emoji": "🍎",
+      "kicker": "EGGMONG · YUMMY FRUITS!",
+      "color": "#EF4B4B",
+      "soft": "#FFE3E3",
+      "buddy": "qumong",
+      "hostLine": "Hi! I'm Eggmong! Tap a fruit to hear it, then say it with me!",
+      "intro": "Tap a fruit to hear its name, sound, and a line for your age!",
+      "effect": "droplets",
+      "items": [
+        {
+          "id": "apple",
+          "word": "Apple",
+          "article": "an",
+          "image": "assets/items/fruit-apple.svg",
+          "sound": "apple",
+          "sfxLabel": "Crunch crunch!",
+          "tile": "#FFE3E3",
+          "accent": "#FF4D4F",
+          "effect": "droplets",
+          "lines": {
+            "baby": "Apple! Apple!",
+            "kids": "It's a red apple. Crunch, crunch!",
+            "junior": "What color is an apple? An apple is red. Do you like apples?",
+            "explorer": "An apple is a crunchy fruit that grows on a tree. Apples can be red, green, or yellow. Can you say apple?"
+          }
+        },
+        {
+          "id": "banana",
+          "word": "Banana",
+          "article": "a",
+          "image": "assets/items/fruit-banana.svg",
+          "sound": "banana",
+          "sfxLabel": "Peel & boing!",
+          "tile": "#FFF6CC",
+          "accent": "#F5B700",
+          "effect": "sparkles",
+          "lines": {
+            "baby": "Banana! Banana!",
+            "kids": "It's a yellow banana. Peel, peel, yum!",
+            "junior": "Where does a banana grow? Bananas grow on tropical trees. Do you like bananas?",
+            "explorer": "A banana is a long yellow fruit with a soft, sweet inside. Monkeys love bananas! Can you say banana?"
+          }
+        },
+        {
+          "id": "strawberry",
+          "word": "Strawberry",
+          "article": "a",
+          "image": "assets/items/fruit-strawberry.svg",
+          "sound": "strawberry",
+          "sfxLabel": "Ta-da!",
+          "tile": "#FFE0E5",
+          "accent": "#FF4D6D",
+          "effect": "sparkles",
+          "lines": {
+            "baby": "Strawberry! Strawberry!",
+            "kids": "It's a red strawberry. Sweet and juicy!",
+            "junior": "What is a strawberry? A strawberry is a small red fruit with tiny seeds. Can you find the seeds?",
+            "explorer": "A strawberry is a sweet red fruit with seeds on the outside. It is full of vitamin C and tastes great in summer. Can you say strawberry?"
+          }
+        },
+        {
+          "id": "orange",
+          "word": "Orange",
+          "article": "an",
+          "image": "assets/items/fruit-orange.svg",
+          "sound": "orange",
+          "sfxLabel": "Squish squelch!",
+          "tile": "#FFE8C7",
+          "accent": "#FF922B",
+          "effect": "droplets",
+          "lines": {
+            "baby": "Orange! Orange!",
+            "kids": "It's a round orange. Squeeze, squeeze, juicy!",
+            "junior": "What color is an orange? An orange is orange! What does an orange taste like?",
+            "explorer": "An orange is a round citrus fruit with a juicy, sweet inside. You can peel it, squeeze it into juice, or eat the slices. Can you say orange?"
+          }
+        },
+        {
+          "id": "watermelon",
+          "word": "Watermelon",
+          "article": "a",
+          "image": "assets/items/fruit-watermelon.svg",
+          "sound": "watermelon",
+          "sfxLabel": "Splash crunch!",
+          "tile": "#E6FCEB",
+          "accent": "#37B24D",
+          "effect": "droplets",
+          "lines": {
+            "baby": "Watermelon! Watermelon!",
+            "kids": "It's a big watermelon. Red and juicy!",
+            "junior": "What color is the inside of a watermelon? It is red with black seeds. Do you like watermelon?",
+            "explorer": "A watermelon is a big green fruit with sweet red flesh and lots of seeds. It is mostly water, which makes it a perfect summer snack. Can you say watermelon?"
+          }
+        },
+        {
+          "id": "grape",
+          "word": "Grape",
+          "article": "a",
+          "image": "assets/items/fruit-grape.svg",
+          "sound": "grape",
+          "sfxLabel": "Bloop bloop!",
+          "tile": "#EFE3FF",
+          "accent": "#845EF7",
+          "effect": "droplets",
+          "lines": {
+            "baby": "Grape! Grape!",
+            "kids": "It's a purple grape. Pop, pop, pop!",
+            "junior": "How do grapes grow? Grapes grow in bunches on a vine. What color are these grapes?",
+            "explorer": "Grapes are small, round, juicy fruits that grow in bunches. They can be purple, green, or red, and they can be dried to make raisins. Can you say grape?"
+          }
+        },
+        {
+          "id": "mango",
+          "word": "Mango",
+          "article": "a",
+          "image": "assets/items/fruit-mango.svg",
+          "sound": "mango",
+          "sfxLabel": "Marimba!",
+          "tile": "#FFF3CC",
+          "accent": "#FFB020",
+          "effect": "sparkles",
+          "lines": {
+            "baby": "Mango! Mango!",
+            "kids": "It's a sweet mango. Yellow and juicy!",
+            "junior": "Where do mangoes grow? Mangoes grow on trees in warm places. What does a mango taste like?",
+            "explorer": "A mango is a sweet tropical fruit with soft, golden-orange flesh. It has a big flat seed in the middle. Can you say mango?"
+          }
+        },
+        {
+          "id": "peach",
+          "word": "Peach",
+          "article": "a",
+          "image": "assets/items/fruit-peach.svg",
+          "sound": "peach",
+          "sfxLabel": "Twinkle!",
+          "tile": "#FFE8EF",
+          "accent": "#F0658A",
+          "effect": "sparkles",
+          "lines": {
+            "baby": "Peach! Peach!",
+            "kids": "It's a soft peach. Soft and sweet!",
+            "junior": "What does a peach feel like? A peach is soft and fuzzy. What color is it?",
+            "explorer": "A peach is a soft, sweet fruit with fuzzy skin and a big pit inside. It turns pink and yellow when it is ripe. Can you say peach?"
+          }
+        }
+      ],
+      "quiz": {
+        "id": "fruits-listen-find",
+        "title": "Listen & Find: Fruits",
+        "promptPrefix": "Find the",
+        "rounds": [
+          {
+            "answer": "apple",
+            "prompt": "Find the apple!",
+            "options": [
+              "apple",
+              "banana",
+              "grape",
+              "watermelon"
+            ]
+          },
+          {
+            "answer": "banana",
+            "prompt": "Find the banana!",
+            "options": [
+              "banana",
+              "orange",
+              "strawberry",
+              "peach"
+            ]
+          },
+          {
+            "answer": "strawberry",
+            "prompt": "Find the strawberry!",
+            "options": [
+              "strawberry",
+              "apple",
+              "mango",
+              "grape"
+            ]
+          },
+          {
+            "answer": "watermelon",
+            "prompt": "Find the watermelon!",
+            "options": [
+              "watermelon",
+              "orange",
+              "peach",
+              "banana"
+            ]
+          }
+        ],
+        "completeTitle": "Hooray! You found all 4 fruits!",
+        "completeLine": "You listened so well! Qumong is so proud of you!",
+        "praise": [
+          "Yes! That's the apple!",
+          "Yummy! You found the banana!",
+          "Sweet! That's the strawberry!",
+          "Splash! You found the watermelon!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        "guardianNote": "For grown-ups: matching EGGMONG workbooks are in the library. You don't need to buy anything to enjoy this game.",
+        "workbook": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        }
+      },
+      "gridTitle": "Tap a fruit!",
+      "reuseFrom": "work/eggmong-talk-sound/data/topics.json (v1.0.0-mvp, byte-identical values)"
+    },
+    {
+      "id": "vehicles",
+      "order": 2,
+      "status": "live",
+      "name": "Vehicles",
+      "nameKo": "탈것",
+      "emoji": "🚗",
+      "kicker": "EGGMONG · ON THE GO!",
+      "color": "#1565C0",
+      "soft": "#DCEBFF",
+      "buddy": "tamong",
+      "hostLine": "Vroom vroom! Tap a vehicle to hear its sound and say its name!",
+      "intro": "Tap a vehicle to hear its name, sound, and a line for your age!",
+      "effect": "sparkles",
+      "items": [
+        {
+          "id": "police-car",
+          "word": "Police car",
+          "article": "a",
+          "image": "assets/items/vehicle-police-car.svg",
+          "sound": "police-car",
+          "sfxLabel": "Wee-oo wee-oo!",
+          "tile": "#DCEBFF",
+          "accent": "#1C7ED6",
+          "effect": "siren-police",
+          "lines": {
+            "baby": "Police car! Police car!",
+            "kids": "It's a police car. Wee-oo, wee-oo!",
+            "junior": "What do the lights on a police car do? They flash red and blue. What sound does it make?",
+            "explorer": "A police car helps keep people safe on the road. Its siren goes wee-oo, wee-oo, and its red and blue lights flash. Can you say police car?"
+          }
+        },
+        {
+          "id": "fire-truck",
+          "word": "Fire truck",
+          "article": "a",
+          "image": "assets/items/vehicle-fire-truck.svg",
+          "sound": "fire-truck",
+          "sfxLabel": "Ding ding, wee-oo!",
+          "tile": "#FFE3DE",
+          "accent": "#E03131",
+          "effect": "siren-fire",
+          "lines": {
+            "baby": "Fire truck! Fire truck!",
+            "kids": "It's a big red fire truck. Ding ding, ring ring!",
+            "junior": "What does a fire truck carry? It carries water, a long ladder, and a hose. Why does it have a bell?",
+            "explorer": "A fire truck rushes to fires with its siren and bell ringing. Firefighters use the long ladder, the hose, and lots of water to put out flames. Can you say fire truck?"
+          }
+        },
+        {
+          "id": "ambulance",
+          "word": "Ambulance",
+          "article": "an",
+          "image": "assets/items/vehicle-ambulance.svg",
+          "sound": "ambulance",
+          "sfxLabel": "Nee-naw nee-naw!",
+          "tile": "#E3F4FF",
+          "accent": "#FF4D4F",
+          "effect": "siren-ambulance",
+          "lines": {
+            "baby": "Ambulance! Ambulance!",
+            "kids": "It's an ambulance. Nee-naw, nee-naw!",
+            "junior": "What is the red cross on an ambulance for? It shows this car helps sick people get to the hospital. What sound does it make?",
+            "explorer": "An ambulance is a white van with a red cross that takes sick or hurt people to the hospital. It has flashing lights and a fast nee-naw siren. Can you say ambulance?"
+          }
+        },
+        {
+          "id": "school-bus",
+          "word": "School bus",
+          "article": "a",
+          "image": "assets/items/vehicle-school-bus.svg",
+          "sound": "school-bus",
+          "sfxLabel": "Honk honk!",
+          "tile": "#FFF6CC",
+          "accent": "#F5B700",
+          "effect": "honk",
+          "lines": {
+            "baby": "School bus! School bus!",
+            "kids": "It's a yellow school bus. Honk, honk!",
+            "junior": "What color is a school bus? It is yellow. Who rides the school bus?",
+            "explorer": "A school bus takes children to school every day. It is bright yellow so everyone can see it clearly, and it has a red STOP sign on the side. Can you say school bus?"
+          }
+        },
+        {
+          "id": "train",
+          "word": "Train",
+          "article": "a",
+          "image": "assets/items/vehicle-train.svg",
+          "sound": "train",
+          "sfxLabel": "Choo-choo!",
+          "tile": "#E3F4FF",
+          "accent": "#1971C2",
+          "effect": "puffs",
+          "lines": {
+            "baby": "Train! Train!",
+            "kids": "It's a fast train. Choo-choo, chug-chug!",
+            "junior": "Where does a train travel? Trains travel on tracks. What sound does a train make?",
+            "explorer": "A train runs on metal tracks and can carry many people or heavy loads. Its whistle goes choo-choo, and its wheels go chug-chug. Can you say train?"
+          }
+        },
+        {
+          "id": "airplane",
+          "word": "Airplane",
+          "article": "an",
+          "image": "assets/items/vehicle-airplane.svg",
+          "sound": "airplane",
+          "sfxLabel": "Whoosh!",
+          "tile": "#E0F2FF",
+          "accent": "#339AF0",
+          "effect": "whoosh",
+          "lines": {
+            "baby": "Airplane! Airplane!",
+            "kids": "It's a big airplane. Whoosh, up in the sky!",
+            "junior": "Where does an airplane fly? Airplanes fly high in the sky, above the clouds. Have you ever flown in one?",
+            "explorer": "An airplane is a flying machine with wings and engines. It takes people high above the clouds to faraway places. Can you say airplane?"
+          }
+        },
+        {
+          "id": "boat",
+          "word": "Boat",
+          "article": "a",
+          "image": "assets/items/vehicle-boat.svg",
+          "sound": "boat",
+          "sfxLabel": "Hooonk!",
+          "tile": "#DFF4FF",
+          "accent": "#1C7ED6",
+          "effect": "splash",
+          "lines": {
+            "baby": "Boat! Boat!",
+            "kids": "It's a little boat. Toot toot, splash splash!",
+            "junior": "Where does a boat go? Boats float on water: on a river, a lake, or the sea. What sound does a boat horn make?",
+            "explorer": "A boat is a vehicle that floats and travels on water. Big boats have engines or sails, and their deep horn goes hooonk! Can you say boat?"
+          }
+        },
+        {
+          "id": "rocket",
+          "word": "Rocket",
+          "article": "a",
+          "image": "assets/items/vehicle-rocket.svg",
+          "sound": "rocket",
+          "sfxLabel": "Blast off!",
+          "tile": "#E9E3FF",
+          "accent": "#845EF7",
+          "effect": "liftoff",
+          "lines": {
+            "baby": "Rocket! Rocket!",
+            "kids": "It's a shiny rocket. Three, two, one, blast off!",
+            "junior": "Where does a rocket go? It flies up into space. What do you want to see in space?",
+            "explorer": "A rocket blasts off with fire and smoke to travel into space. Astronauts ride rockets to visit space stations and the Moon. Can you say rocket?"
+          }
+        }
+      ],
+      "quiz": {
+        "id": "vehicles-listen-find",
+        "title": "Listen & Find: Vehicles",
+        "promptPrefix": "Find the",
+        "rounds": [
+          {
+            "answer": "police-car",
+            "prompt": "Find the police car!",
+            "options": [
+              "police-car",
+              "fire-truck",
+              "train",
+              "boat"
+            ]
+          },
+          {
+            "answer": "fire-truck",
+            "prompt": "Find the fire truck!",
+            "options": [
+              "fire-truck",
+              "ambulance",
+              "airplane",
+              "school-bus"
+            ]
+          },
+          {
+            "answer": "train",
+            "prompt": "Find the train!",
+            "options": [
+              "train",
+              "rocket",
+              "school-bus",
+              "boat"
+            ]
+          },
+          {
+            "answer": "airplane",
+            "prompt": "Find the airplane!",
+            "options": [
+              "airplane",
+              "rocket",
+              "ambulance",
+              "police-car"
+            ]
+          }
+        ],
+        "completeTitle": "Hooray! You found all 4 vehicles!",
+        "completeLine": "Beep beep! Tamong is so proud of you!",
+        "praise": [
+          "Wee-oo! You found the police car!",
+          "Ding ding! That's the fire truck!",
+          "Choo-choo! You found the train!",
+          "Whoosh! That's the airplane!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        "guardianNote": "For grown-ups: matching EGGMONG workbooks are in the library. You don't need to buy anything to enjoy this game.",
+        "workbook": {
+          "label": "EGGMONG Theme 07 · Transportation & Travel workbook (Etsy)",
+          "url": "https://www.etsy.com/listing/4643401893/eggmong-transportation-travel-workbook"
+        }
+      },
+      "gridTitle": "Tap a vehicle!",
+      "reuseFrom": "work/eggmong-talk-sound/data/topics.json (v1.0.0-mvp, byte-identical values)"
+    },
+    {
+      "id": "animals",
+      "order": 3,
+      "status": "live",
+      "name": "Animals",
+      "nameKo": "동물",
+      "emoji": "🐻",
+      "kicker": "EGGMONG · ANIMAL FRIENDS!",
+      "color": "#2F9E44",
+      "soft": "#E6FCEB",
+      "buddy": "eggmong",
+      "hostLine": "Woof! Meow! Roar! Tap an animal to hear its sound and say its name!",
+      "intro": "Tap an animal to hear its name, a synthesized animal sound, and a line for your age!",
+      "gridTitle": "Tap an animal!",
+      "vocabSource": "EGGMONG Theme 06 · My First Animals (theme06_animal_world_missions.json — dog, cat, bird, rabbit, cow, duck, lion, elephant, monkey)",
+      "items": [
+        {
+          "id": "dog",
+          "word": "Dog",
+          "image": "assets/items/animal-dog.svg",
+          "sound": "animal-dog",
+          "sfxLabel": "Woof, woof!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "paw",
+          "lines": {
+            "baby": "Dog! Dog!",
+            "kids": "It's a dog. Woof, woof!",
+            "junior": "What sound does a dog make? A dog says woof, woof! Do you like dogs?",
+            "explorer": "A dog is a friendly pet that can run and fetch. Dogs say woof, woof to talk to us. Can you say dog?"
+          }
+        },
+        {
+          "id": "cat",
+          "word": "Cat",
+          "image": "assets/items/animal-cat.svg",
+          "sound": "animal-cat",
+          "sfxLabel": "Meow, meow!",
+          "tile": "#FFE8D6",
+          "accent": "#FF922B",
+          "effect": "paw",
+          "lines": {
+            "baby": "Cat! Cat!",
+            "kids": "It's a cat. Meow, meow!",
+            "junior": "What sound does a cat make? A cat says meow! Cats like to nap in the sun.",
+            "explorer": "A cat is a soft, furry pet with whiskers. Cats say meow and love to nap in warm spots. Can you say cat?"
+          }
+        },
+        {
+          "id": "lion",
+          "word": "Lion",
+          "image": "assets/items/animal-lion.svg",
+          "sound": "animal-lion",
+          "sfxLabel": "Roar!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "paw",
+          "lines": {
+            "baby": "Lion! Lion!",
+            "kids": "It's a big lion. Roar!",
+            "junior": "What sound does a lion make? A lion roars! Lions live on the savanna.",
+            "explorer": "A lion is a big wild cat with a fluffy mane. Its roar is very loud. Lions live in family groups called prides. Can you say lion?"
+          }
+        },
+        {
+          "id": "elephant",
+          "word": "Elephant",
+          "image": "assets/items/animal-elephant.svg",
+          "sound": "animal-elephant",
+          "sfxLabel": "Pawoo! Trumpet!",
+          "tile": "#E3F0FF",
+          "accent": "#1C7ED6",
+          "effect": "paw",
+          "lines": {
+            "baby": "Elephant! Elephant!",
+            "kids": "It's a big elephant. Trumpet, trumpet!",
+            "junior": "What does an elephant use to say hello? It uses its long trunk! Elephants are very big.",
+            "explorer": "An elephant is the biggest land animal. It has a long trunk for drinking and saying hello. Elephants make a loud trumpet sound. Can you say elephant?"
+          }
+        },
+        {
+          "id": "duck",
+          "word": "Duck",
+          "image": "assets/items/animal-duck.svg",
+          "sound": "animal-duck",
+          "sfxLabel": "Quack, quack!",
+          "tile": "#EFFFF0",
+          "accent": "#2F9E44",
+          "effect": "paw",
+          "lines": {
+            "baby": "Duck! Duck!",
+            "kids": "It's a yellow duck. Quack, quack!",
+            "junior": "Where does a duck swim? A duck swims in the pond. It says quack!",
+            "explorer": "A duck is a bird that swims in water and says quack, quack. Its feet are webbed for swimming. Can you say duck?"
+          }
+        },
+        {
+          "id": "cow",
+          "word": "Cow",
+          "image": "assets/items/animal-cow.svg",
+          "sound": "animal-cow",
+          "sfxLabel": "Moo, moo!",
+          "tile": "#EFFFF0",
+          "accent": "#2F9E44",
+          "effect": "paw",
+          "lines": {
+            "baby": "Cow! Cow!",
+            "kids": "It's a cow. Moo, moo!",
+            "junior": "What sound does a cow make? A cow says moo! Cows live on a farm.",
+            "explorer": "A cow is a farm animal that gives us milk. Cows say moo and eat grass all day. Can you say cow?"
+          }
+        },
+        {
+          "id": "frog",
+          "word": "Frog",
+          "image": "assets/items/animal-frog.svg",
+          "sound": "animal-frog",
+          "sfxLabel": "Ribbit, ribbit!",
+          "tile": "#E6FCEB",
+          "accent": "#2F9E44",
+          "effect": "paw",
+          "lines": {
+            "baby": "Frog! Frog!",
+            "kids": "It's a green frog. Ribbit, ribbit!",
+            "junior": "Where does a frog live? A frog lives near water and can jump very high.",
+            "explorer": "A frog is a green animal with strong back legs for jumping. Frogs say ribbit and live near ponds. Can you say frog?"
+          }
+        },
+        {
+          "id": "bird",
+          "word": "Bird",
+          "image": "assets/items/animal-bird.svg",
+          "sound": "animal-bird",
+          "sfxLabel": "Tweet, tweet!",
+          "tile": "#E7F5FF",
+          "accent": "#1C7ED6",
+          "effect": "paw",
+          "lines": {
+            "baby": "Bird! Bird!",
+            "kids": "It's a little bird. Tweet, tweet!",
+            "junior": "What does a bird use to fly? A bird uses its wings to fly in the sky.",
+            "explorer": "A bird is an animal with feathers, wings, and a beak. Birds say tweet, tweet and can fly. Can you say bird?"
+          }
+        },
+        {
+          "id": "rabbit",
+          "word": "Rabbit",
+          "image": "assets/items/animal-rabbit.svg",
+          "sound": "animal-rabbit",
+          "sfxLabel": "Hop, hop!",
+          "tile": "#FFE9F1",
+          "accent": "#E64980",
+          "effect": "paw",
+          "lines": {
+            "baby": "Rabbit! Rabbit!",
+            "kids": "It's a fluffy rabbit. Hop, hop!",
+            "junior": "How does a rabbit move? A rabbit hops! It has long ears and a fluffy tail.",
+            "explorer": "A rabbit is a small furry animal with long ears. Rabbits hop quickly and love carrots. Can you say rabbit?"
+          }
+        },
+        {
+          "id": "monkey",
+          "word": "Monkey",
+          "image": "assets/items/animal-monkey.svg",
+          "sound": "animal-monkey",
+          "sfxLabel": "Ooh-ooh, ah-ah!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "paw",
+          "lines": {
+            "baby": "Monkey! Monkey!",
+            "kids": "It's a funny monkey. Ooh-ooh, ah-ah!",
+            "junior": "What does a monkey love to do? A monkey loves to climb and swing from trees.",
+            "explorer": "A monkey is a clever animal with long arms and a tail. Monkeys swing through trees and say ooh-ooh, ah-ah. Can you say monkey?"
+          }
+        }
+      ],
+      "quiz": {
+        "id": "animals-sound-find",
+        "title": "Sound Quiz: Animals",
+        "rounds": [
+          {
+            "answer": "dog",
+            "prompt": "Listen! Woof, woof! Find the dog!",
+            "options": [
+              "dog",
+              "cat",
+              "lion",
+              "duck"
+            ],
+            "sfx": "animal-dog"
+          },
+          {
+            "answer": "lion",
+            "prompt": "Listen! Roar! Find the lion!",
+            "options": [
+              "lion",
+              "cow",
+              "elephant",
+              "frog"
+            ],
+            "sfx": "animal-lion"
+          },
+          {
+            "answer": "duck",
+            "prompt": "Listen! Quack, quack! Find the duck!",
+            "options": [
+              "duck",
+              "bird",
+              "rabbit",
+              "monkey"
+            ],
+            "sfx": "animal-duck"
+          },
+          {
+            "answer": "cow",
+            "prompt": "Listen! Moo, moo! Find the cow!",
+            "options": [
+              "cow",
+              "dog",
+              "frog",
+              "bird"
+            ],
+            "sfx": "animal-cow"
+          }
+        ],
+        "completeTitle": "Hooray! You found all 4 animals!",
+        "completeLine": "You listened so well! Eggmong is so proud of you!",
+        "praise": [
+          "Woof! You found the dog!",
+          "Roar! That's the lion!",
+          "Quack! You found the duck!",
+          "Moo! That's the cow!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        "workbook": {
+          "label": "EGGMONG Theme 06 · My First Animals workbook (Etsy)",
+          "url": "https://www.etsy.com/listing/4643401323/eggmong-animals-workbook-80-page"
+        },
+        "guardianNote": "For grown-ups: the matching EGGMONG workbook is Theme 06 Animals (verified Etsy listing). You don't need to buy anything to enjoy this game."
+      }
+    },
+    {
+      "id": "instruments",
+      "order": 4,
+      "status": "live",
+      "name": "Instruments",
+      "nameKo": "악기",
+      "emoji": "🎵",
+      "kicker": "EGGMONG · MUSIC TIME!",
+      "color": "#7048E8",
+      "soft": "#EFE3FF",
+      "buddy": "raramong",
+      "hostLine": "Plink plonk! Boom boom! Tap an instrument to hear its sound and say its name!",
+      "intro": "Tap an instrument to hear its name, a locally synthesized instrument sound, and a line for your age!",
+      "gridTitle": "Tap an instrument!",
+      "vocabSource": "Musical Instruments — original Talk & Sound vocabulary (new local Web Audio synthesis, no asset copied from the music games line)",
+      "items": [
+        {
+          "id": "piano",
+          "word": "Piano",
+          "image": "assets/items/instrument-piano.svg",
+          "sound": "instrument-piano",
+          "sfxLabel": "Plink plonk!",
+          "tile": "#EFE3FF",
+          "accent": "#7048E8",
+          "effect": "notes",
+          "lines": {
+            "baby": "Piano! Piano!",
+            "kids": "It's a piano. Plink, plonk!",
+            "junior": "How do you play a piano? You press the black and white keys with your fingers.",
+            "explorer": "A piano has black and white keys. When you press the keys, little hammers hit strings to make music. Can you say piano?"
+          }
+        },
+        {
+          "id": "drum",
+          "word": "Drum",
+          "image": "assets/items/instrument-drum.svg",
+          "sound": "instrument-drum",
+          "sfxLabel": "Boom, boom!",
+          "tile": "#FFE8E8",
+          "accent": "#E03131",
+          "effect": "notes",
+          "lines": {
+            "baby": "Drum! Drum!",
+            "kids": "It's a drum. Boom, boom!",
+            "junior": "How do you play a drum? You tap it with your hands or drumsticks.",
+            "explorer": "A drum is a percussion instrument. You hit the drumhead to make a deep boom sound. Can you say drum?"
+          }
+        },
+        {
+          "id": "guitar",
+          "word": "Guitar",
+          "image": "assets/items/instrument-guitar.svg",
+          "sound": "instrument-guitar",
+          "sfxLabel": "Strum, strum!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "notes",
+          "lines": {
+            "baby": "Guitar! Guitar!",
+            "kids": "It's a guitar. Strum, strum!",
+            "junior": "How do you play a guitar? You strum the strings with your fingers.",
+            "explorer": "A guitar has six strings. When you strum or pluck them, they vibrate and make music. Can you say guitar?"
+          }
+        },
+        {
+          "id": "flute",
+          "word": "Flute",
+          "image": "assets/items/instrument-flute.svg",
+          "sound": "instrument-flute",
+          "sfxLabel": "Toot, toot!",
+          "tile": "#E7F5FF",
+          "accent": "#1C7ED6",
+          "effect": "notes",
+          "lines": {
+            "baby": "Flute! Flute!",
+            "kids": "It's a flute. Toot, toot!",
+            "junior": "How do you play a flute? You blow air across the hole gently.",
+            "explorer": "A flute is a wind instrument. You blow air over the mouth hole and cover the keys to change the notes. Can you say flute?"
+          }
+        },
+        {
+          "id": "xylophone",
+          "word": "Xylophone",
+          "image": "assets/items/instrument-xylophone.svg",
+          "sound": "instrument-xylophone",
+          "sfxLabel": "Ding ding dong!",
+          "tile": "#EFE3FF",
+          "accent": "#7048E8",
+          "effect": "notes",
+          "lines": {
+            "baby": "Xylophone! Xylophone!",
+            "kids": "It's a xylophone. Ding, ding, dong!",
+            "junior": "How do you play a xylophone? You tap the colorful bars with two mallets.",
+            "explorer": "A xylophone has wooden bars of different lengths. Short bars make high notes and long bars make low notes. Can you say xylophone?"
+          }
+        },
+        {
+          "id": "bell",
+          "word": "Bell",
+          "image": "assets/items/instrument-bell.svg",
+          "sound": "instrument-bell",
+          "sfxLabel": "Ring, ring!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "notes",
+          "lines": {
+            "baby": "Bell! Bell!",
+            "kids": "It's a bell. Ring, ring!",
+            "junior": "What happens when you shake a bell? It rings! It sounds like ding-a-ling.",
+            "explorer": "A bell is a metal instrument that rings when it is shaken or struck. Its clear sound travels far. Can you say bell?"
+          }
+        },
+        {
+          "id": "trumpet",
+          "word": "Trumpet",
+          "image": "assets/items/instrument-trumpet.svg",
+          "sound": "instrument-trumpet",
+          "sfxLabel": "Ta-da! Toot!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "notes",
+          "lines": {
+            "baby": "Trumpet! Trumpet!",
+            "kids": "It's a trumpet. Toot, toot!",
+            "junior": "How do you play a trumpet? You buzz your lips and press the buttons.",
+            "explorer": "A trumpet is a shiny brass instrument. You buzz your lips and press three valves to make a bright, loud sound. Can you say trumpet?"
+          }
+        },
+        {
+          "id": "tambourine",
+          "word": "Tambourine",
+          "image": "assets/items/instrument-tambourine.svg",
+          "sound": "instrument-tambourine",
+          "sfxLabel": "Shake, jingle!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "notes",
+          "lines": {
+            "baby": "Tambourine! Tambourine!",
+            "kids": "It's a tambourine. Shake, jingle!",
+            "junior": "What do you do with a tambourine? You shake it or tap it to make jingly sounds.",
+            "explorer": "A tambourine is a ring of metal jingles in a wooden frame. Shake it to make a sparkly rhythm. Can you say tambourine?"
+          }
+        }
+      ],
+      "quiz": {
+        "id": "instruments-sound-find",
+        "title": "Sound Quiz: Instruments",
+        "rounds": [
+          {
+            "answer": "piano",
+            "prompt": "Listen! Plink plonk! Find the piano!",
+            "options": [
+              "piano",
+              "guitar",
+              "trumpet",
+              "drum"
+            ],
+            "sfx": "instrument-piano"
+          },
+          {
+            "answer": "drum",
+            "prompt": "Listen! Boom, boom! Find the drum!",
+            "options": [
+              "drum",
+              "bell",
+              "flute",
+              "xylophone"
+            ],
+            "sfx": "instrument-drum"
+          },
+          {
+            "answer": "bell",
+            "prompt": "Listen! Ring, ring! Find the bell!",
+            "options": [
+              "bell",
+              "tambourine",
+              "trumpet",
+              "piano"
+            ],
+            "sfx": "instrument-bell"
+          },
+          {
+            "answer": "flute",
+            "prompt": "Listen! Toot, toot! Find the flute!",
+            "options": [
+              "flute",
+              "guitar",
+              "drum",
+              "bell"
+            ],
+            "sfx": "instrument-flute"
+          }
+        ],
+        "completeTitle": "Hooray! You found all 4 instruments!",
+        "completeLine": "What a musical ear! Raramong is so proud of you!",
+        "praise": [
+          "Plink plonk! You found the piano!",
+          "Boom boom! That's the drum!",
+          "Ring ring! You found the bell!",
+          "Toot toot! That's the flute!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        "workbook": {
+          "label": "EGGMONG workbook library (eggmong.net)",
+          "url": "https://eggmong.net/#books"
+        },
+        "guardianNote": "For grown-ups: EGGMONG songs and the workbook library live on eggmong.net. You don't need to buy anything to enjoy this game."
+      }
+    },
+    {
+      "id": "numbers",
+      "order": 5,
+      "status": "live",
+      "name": "Numbers",
+      "nameKo": "숫자",
+      "emoji": "🔢",
+      "kicker": "EGGMONG · COUNT WITH ME!",
+      "color": "#F76707",
+      "soft": "#FFE8C7",
+      "buddy": "qumong",
+      "hostLine": "One, two, three! Tap a number to hear it, count the stars, and say it with me!",
+      "intro": "Tap a number to hear its name, count the stars, and practice saying it!",
+      "gridTitle": "Tap a number!",
+      "vocabSource": "EGGMONG Theme 03 · Numbers & Counting (theme03_basketball_numbers.json — 1–10 counting words)",
+      "items": [
+        {
+          "id": "one",
+          "word": "One",
+          "image": "assets/items/number-1.svg",
+          "sound": "number-1",
+          "sfxLabel": "1 ding!",
+          "tile": "#FFE8C7",
+          "accent": "#FF922B",
+          "effect": "count",
+          "lines": {
+            "baby": "One! One!",
+            "kids": "One! Count with me: one.",
+            "junior": "How many stars? One star! What number comes after one?",
+            "explorer": "One is the first counting number. One star means there is just one. Can you say one?"
+          },
+          "count": 1
+        },
+        {
+          "id": "two",
+          "word": "Two",
+          "image": "assets/items/number-2.svg",
+          "sound": "number-2",
+          "sfxLabel": "2 dings!",
+          "tile": "#FFE3E3",
+          "accent": "#FF6B6B",
+          "effect": "count",
+          "lines": {
+            "baby": "Two! Two!",
+            "kids": "Two! One, two.",
+            "junior": "How many stars? Two stars! One and one more make two.",
+            "explorer": "Two is one more than one. Two stars can be counted as one, two. Can you say two?"
+          },
+          "count": 2
+        },
+        {
+          "id": "three",
+          "word": "Three",
+          "image": "assets/items/number-3.svg",
+          "sound": "number-3",
+          "sfxLabel": "3 dings!",
+          "tile": "#E6FCEB",
+          "accent": "#51CF66",
+          "effect": "count",
+          "lines": {
+            "baby": "Three! Three!",
+            "kids": "Three! One, two, three.",
+            "junior": "How many stars? Three stars! Two and one more make three.",
+            "explorer": "Three is one more than two. Count them: one, two, three. Can you say three?"
+          },
+          "count": 3
+        },
+        {
+          "id": "four",
+          "word": "Four",
+          "image": "assets/items/number-4.svg",
+          "sound": "number-4",
+          "sfxLabel": "4 dings!",
+          "tile": "#E7F5FF",
+          "accent": "#4DABF7",
+          "effect": "count",
+          "lines": {
+            "baby": "Four! Four!",
+            "kids": "Four! One, two, three, four.",
+            "junior": "How many stars? Four stars! Two and two make four.",
+            "explorer": "Four is two and two together. Four stars can be counted as one, two, three, four. Can you say four?"
+          },
+          "count": 4
+        },
+        {
+          "id": "five",
+          "word": "Five",
+          "image": "assets/items/number-5.svg",
+          "sound": "number-5",
+          "sfxLabel": "5 dings!",
+          "tile": "#EFE3FF",
+          "accent": "#845EF7",
+          "effect": "count",
+          "lines": {
+            "baby": "Five! Five!",
+            "kids": "Five! Count to five.",
+            "junior": "How many stars? Five stars! Five is the number of fingers on one hand.",
+            "explorer": "Five is one more than four. Five stars and five fingers on one hand. Can you say five?"
+          },
+          "count": 5
+        },
+        {
+          "id": "six",
+          "word": "Six",
+          "image": "assets/items/number-6.svg",
+          "sound": "number-6",
+          "sfxLabel": "6 dings!",
+          "tile": "#FFF3D6",
+          "accent": "#FFC93C",
+          "effect": "count",
+          "lines": {
+            "baby": "Six! Six!",
+            "kids": "Six! One, two, three, four, five, six.",
+            "junior": "How many stars? Six stars! Five and one more make six.",
+            "explorer": "Six is one more than five. Count the six stars: one, two, three, four, five, six. Can you say six?"
+          },
+          "count": 6
+        },
+        {
+          "id": "seven",
+          "word": "Seven",
+          "image": "assets/items/number-7.svg",
+          "sound": "number-7",
+          "sfxLabel": "7 dings!",
+          "tile": "#FFE9F1",
+          "accent": "#F783AC",
+          "effect": "count",
+          "lines": {
+            "baby": "Seven! Seven!",
+            "kids": "Seven! Count with me to seven.",
+            "junior": "How many stars? Seven stars! Six and one more make seven.",
+            "explorer": "Seven is one more than six. Seven stars can be counted one by one. Can you say seven?"
+          },
+          "count": 7
+        },
+        {
+          "id": "eight",
+          "word": "Eight",
+          "image": "assets/items/number-8.svg",
+          "sound": "number-8",
+          "sfxLabel": "8 dings!",
+          "tile": "#E6FCEB",
+          "accent": "#2F9E44",
+          "effect": "count",
+          "lines": {
+            "baby": "Eight! Eight!",
+            "kids": "Eight! Count to eight.",
+            "junior": "How many stars? Eight stars! Four and four make eight.",
+            "explorer": "Eight is four and four together. Count the eight stars: one, two, three, four, five, six, seven, eight. Can you say eight?"
+          },
+          "count": 8
+        },
+        {
+          "id": "nine",
+          "word": "Nine",
+          "image": "assets/items/number-9.svg",
+          "sound": "number-9",
+          "sfxLabel": "9 dings!",
+          "tile": "#E7F5FF",
+          "accent": "#1C7ED6",
+          "effect": "count",
+          "lines": {
+            "baby": "Nine! Nine!",
+            "kids": "Nine! Count to nine.",
+            "junior": "How many stars? Nine stars! Eight and one more make nine.",
+            "explorer": "Nine is one more than eight. Nine stars are almost ten. Can you say nine?"
+          },
+          "count": 9
+        },
+        {
+          "id": "ten",
+          "word": "Ten",
+          "image": "assets/items/number-10.svg",
+          "sound": "number-10",
+          "sfxLabel": "10 dings!",
+          "tile": "#FFE8C7",
+          "accent": "#F76707",
+          "effect": "count",
+          "lines": {
+            "baby": "Ten! Ten!",
+            "kids": "Ten! Count to ten.",
+            "junior": "How many stars? Ten stars! Two hands with five fingers each make ten.",
+            "explorer": "Ten is two hands with five fingers each. Count the ten stars slowly: one to ten. Can you say ten?"
+          },
+          "count": 10
+        }
+      ],
+      "quiz": {
+        "id": "numbers-sound-find",
+        "title": "Sound Quiz: Numbers",
+        "rounds": [
+          {
+            "answer": "three",
+            "prompt": "Find the number three! Count: one, two, three!",
+            "options": [
+              "three",
+              "two",
+              "five",
+              "one"
+            ],
+            "sfx": "number-3"
+          },
+          {
+            "answer": "six",
+            "prompt": "Find the number six! Count to six!",
+            "options": [
+              "six",
+              "four",
+              "eight",
+              "five"
+            ],
+            "sfx": "number-6"
+          },
+          {
+            "answer": "nine",
+            "prompt": "Find the number nine! Nine stars!",
+            "options": [
+              "nine",
+              "seven",
+              "ten",
+              "six"
+            ],
+            "sfx": "number-9"
+          },
+          {
+            "answer": "ten",
+            "prompt": "Find the number ten! Two hands, ten fingers!",
+            "options": [
+              "ten",
+              "eight",
+              "nine",
+              "four"
+            ],
+            "sfx": "number-10"
+          }
+        ],
+        "completeTitle": "Hooray! You counted all 4 numbers!",
+        "completeLine": "You are a super counter! Qumong is so proud of you!",
+        "praise": [
+          "One, two, three! You found three!",
+          "Great counting! That's six!",
+          "Almost ten! You found nine!",
+          "Ten! You found the number ten!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        "workbook": {
+          "label": "EGGMONG Theme 03 · Numbers & Counting workbook (Etsy)",
+          "url": "https://www.etsy.com/listing/4643398277/eggmong-numbers-counting-workbook-80"
+        },
+        "guardianNote": "For grown-ups: the matching EGGMONG workbook is Theme 03 Numbers & Counting (verified Etsy listing). You don't need to buy anything to enjoy this game."
+      }
+    },
+    {
+      "id": "alphabet",
+      "order": 6,
+      "status": "live",
+      "name": "Alphabet",
+      "nameKo": "알파벳",
+      "emoji": "🔤",
+      "kicker": "EGGMONG · A TO Z!",
+      "color": "#E64980",
+      "soft": "#FFE0EC",
+      "buddy": "bemong",
+      "hostLine": "A, B, C! Tap a letter to hear its name, its sound, and a word!",
+      "intro": "Tap a letter to hear its letter name, phonics sound, and example word!",
+      "gridTitle": "Tap a letter!",
+      "vocabSource": "EGGMONG Theme 01 ABC Sing & Learn + Theme 02 ABC Phonics (letter words apple…zebra, phonics sound words)",
+      "items": [
+        {
+          "id": "letter-a",
+          "word": "A",
+          "image": "assets/items/letter-a.svg",
+          "sound": "letter-a",
+          "sfxLabel": "ah! A is for Apple!",
+          "tile": "#FFE0EC",
+          "accent": "#E64980",
+          "effect": "letters",
+          "lines": {
+            "baby": "A! A!",
+            "kids": "A says ah! A is for Apple.",
+            "junior": "What letter is this? It's A! A says ah, like Apple. Can you find the letter A?",
+            "explorer": "A is the first letter of the alphabet. It makes the sound ah, as in Apple. A is for Apple. Can you say A?"
+          },
+          "sub": "Apple · /æ/",
+          "phonics": "/æ/",
+          "exampleWord": "Apple",
+          "sayText": "A"
+        },
+        {
+          "id": "letter-b",
+          "word": "B",
+          "image": "assets/items/letter-b.svg",
+          "sound": "letter-b",
+          "sfxLabel": "buh! B is for Ball!",
+          "tile": "#FFE8D6",
+          "accent": "#E8890C",
+          "effect": "letters",
+          "lines": {
+            "baby": "B! B!",
+            "kids": "B says buh! B is for Ball.",
+            "junior": "What letter is this? It's B! B says buh, like Ball. Can you find the letter B?",
+            "explorer": "B is the second letter of the alphabet. It makes the sound buh, as in Ball. B is for Ball. Can you say B?"
+          },
+          "sub": "Ball · /b/",
+          "phonics": "/b/",
+          "exampleWord": "Ball",
+          "sayText": "B"
+        },
+        {
+          "id": "letter-c",
+          "word": "C",
+          "image": "assets/items/letter-c.svg",
+          "sound": "letter-c",
+          "sfxLabel": "kuh! C is for Cat!",
+          "tile": "#FFF3D6",
+          "accent": "#F59F00",
+          "effect": "letters",
+          "lines": {
+            "baby": "C! C!",
+            "kids": "C says kuh! C is for Cat.",
+            "junior": "What letter is this? It's C! C says kuh, like Cat. Can you find the letter C?",
+            "explorer": "C is the third letter of the alphabet. It makes the sound kuh, as in Cat. C is for Cat. Can you say C?"
+          },
+          "sub": "Cat · /k/",
+          "phonics": "/k/",
+          "exampleWord": "Cat",
+          "sayText": "C"
+        },
+        {
+          "id": "letter-d",
+          "word": "D",
+          "image": "assets/items/letter-d.svg",
+          "sound": "letter-d",
+          "sfxLabel": "duh! D is for Dog!",
+          "tile": "#E6FCEB",
+          "accent": "#2F9E44",
+          "effect": "letters",
+          "lines": {
+            "baby": "D! D!",
+            "kids": "D says duh! D is for Dog.",
+            "junior": "What letter is this? It's D! D says duh, like Dog. Can you find the letter D?",
+            "explorer": "D is the fourth letter of the alphabet. It makes the sound duh, as in Dog. D is for Dog. Can you say D?"
+          },
+          "sub": "Dog · /d/",
+          "phonics": "/d/",
+          "exampleWord": "Dog",
+          "sayText": "D"
+        },
+        {
+          "id": "letter-e",
+          "word": "E",
+          "image": "assets/items/letter-e.svg",
+          "sound": "letter-e",
+          "sfxLabel": "eh! E is for Elephant!",
+          "tile": "#E7F5FF",
+          "accent": "#1C7ED6",
+          "effect": "letters",
+          "lines": {
+            "baby": "E! E!",
+            "kids": "E says eh! E is for Elephant.",
+            "junior": "What letter is this? It's E! E says eh, like Elephant. Can you find the letter E?",
+            "explorer": "E is the fifth letter of the alphabet. It makes the sound eh, as in Elephant. E is for Elephant. Can you say E?"
+          },
+          "sub": "Elephant · /e/",
+          "phonics": "/e/",
+          "exampleWord": "Elephant",
+          "sayText": "E"
+        },
+        {
+          "id": "letter-f",
+          "word": "F",
+          "image": "assets/items/letter-f.svg",
+          "sound": "letter-f",
+          "sfxLabel": "fff! F is for Fish!",
+          "tile": "#EFE3FF",
+          "accent": "#7048E8",
+          "effect": "letters",
+          "lines": {
+            "baby": "F! F!",
+            "kids": "F says fff! F is for Fish.",
+            "junior": "What letter is this? It's F! F says fff, like Fish. Can you find the letter F?",
+            "explorer": "F is the sixth letter of the alphabet. It makes the sound fff, as in Fish. F is for Fish. Can you say F?"
+          },
+          "sub": "Fish · /f/",
+          "phonics": "/f/",
+          "exampleWord": "Fish",
+          "sayText": "F"
+        },
+        {
+          "id": "letter-g",
+          "word": "G",
+          "image": "assets/items/letter-g.svg",
+          "sound": "letter-g",
+          "sfxLabel": "guh! G is for Goat!",
+          "tile": "#FFE0EC",
+          "accent": "#E64980",
+          "effect": "letters",
+          "lines": {
+            "baby": "G! G!",
+            "kids": "G says guh! G is for Goat.",
+            "junior": "What letter is this? It's G! G says guh, like Goat. Can you find the letter G?",
+            "explorer": "G is the seventh letter of the alphabet. It makes the sound guh, as in Goat. G is for Goat. Can you say G?"
+          },
+          "sub": "Goat · /g/",
+          "phonics": "/g/",
+          "exampleWord": "Goat",
+          "sayText": "G"
+        },
+        {
+          "id": "letter-h",
+          "word": "H",
+          "image": "assets/items/letter-h.svg",
+          "sound": "letter-h",
+          "sfxLabel": "huh! H is for Hat!",
+          "tile": "#FFE8D6",
+          "accent": "#E8890C",
+          "effect": "letters",
+          "lines": {
+            "baby": "H! H!",
+            "kids": "H says huh! H is for Hat.",
+            "junior": "What letter is this? It's H! H says huh, like Hat. Can you find the letter H?",
+            "explorer": "H is the eighth letter of the alphabet. It makes the sound huh, as in Hat. H is for Hat. Can you say H?"
+          },
+          "sub": "Hat · /h/",
+          "phonics": "/h/",
+          "exampleWord": "Hat",
+          "sayText": "H"
+        },
+        {
+          "id": "letter-i",
+          "word": "I",
+          "image": "assets/items/letter-i.svg",
+          "sound": "letter-i",
+          "sfxLabel": "ih! I is for Ice cream!",
+          "tile": "#FFF3D6",
+          "accent": "#F59F00",
+          "effect": "letters",
+          "lines": {
+            "baby": "I! I!",
+            "kids": "I says ih! I is for Ice cream.",
+            "junior": "What letter is this? It's I! I says ih, like Ice cream. Can you find the letter I?",
+            "explorer": "I is the ninth letter of the alphabet. It makes the sound ih, as in Ice cream. I is for Ice cream. Can you say I?"
+          },
+          "sub": "Ice cream · /ɪ/",
+          "phonics": "/ɪ/",
+          "exampleWord": "Ice cream",
+          "sayText": "I"
+        },
+        {
+          "id": "letter-j",
+          "word": "J",
+          "image": "assets/items/letter-j.svg",
+          "sound": "letter-j",
+          "sfxLabel": "juh! J is for Juice!",
+          "tile": "#E6FCEB",
+          "accent": "#2F9E44",
+          "effect": "letters",
+          "lines": {
+            "baby": "J! J!",
+            "kids": "J says juh! J is for Juice.",
+            "junior": "What letter is this? It's J! J says juh, like Juice. Can you find the letter J?",
+            "explorer": "J is the tenth letter of the alphabet. It makes the sound juh, as in Juice. J is for Juice. Can you say J?"
+          },
+          "sub": "Juice · /dʒ/",
+          "phonics": "/dʒ/",
+          "exampleWord": "Juice",
+          "sayText": "J"
+        },
+        {
+          "id": "letter-k",
+          "word": "K",
+          "image": "assets/items/letter-k.svg",
+          "sound": "letter-k",
+          "sfxLabel": "kuh! K is for Kite!",
+          "tile": "#E7F5FF",
+          "accent": "#1C7ED6",
+          "effect": "letters",
+          "lines": {
+            "baby": "K! K!",
+            "kids": "K says kuh! K is for Kite.",
+            "junior": "What letter is this? It's K! K says kuh, like Kite. Can you find the letter K?",
+            "explorer": "K is the eleventh letter of the alphabet. It makes the sound kuh, as in Kite. K is for Kite. Can you say K?"
+          },
+          "sub": "Kite · /k/",
+          "phonics": "/k/",
+          "exampleWord": "Kite",
+          "sayText": "K"
+        },
+        {
+          "id": "letter-l",
+          "word": "L",
+          "image": "assets/items/letter-l.svg",
+          "sound": "letter-l",
+          "sfxLabel": "lll! L is for Lion!",
+          "tile": "#EFE3FF",
+          "accent": "#7048E8",
+          "effect": "letters",
+          "lines": {
+            "baby": "L! L!",
+            "kids": "L says lll! L is for Lion.",
+            "junior": "What letter is this? It's L! L says lll, like Lion. Can you find the letter L?",
+            "explorer": "L is the twelfth letter of the alphabet. It makes the sound lll, as in Lion. L is for Lion. Can you say L?"
+          },
+          "sub": "Lion · /l/",
+          "phonics": "/l/",
+          "exampleWord": "Lion",
+          "sayText": "L"
+        },
+        {
+          "id": "letter-m",
+          "word": "M",
+          "image": "assets/items/letter-m.svg",
+          "sound": "letter-m",
+          "sfxLabel": "mmm! M is for Monkey!",
+          "tile": "#FFE0EC",
+          "accent": "#E64980",
+          "effect": "letters",
+          "lines": {
+            "baby": "M! M!",
+            "kids": "M says mmm! M is for Monkey.",
+            "junior": "What letter is this? It's M! M says mmm, like Monkey. Can you find the letter M?",
+            "explorer": "M is the thirteenth letter of the alphabet. It makes the sound mmm, as in Monkey. M is for Monkey. Can you say M?"
+          },
+          "sub": "Monkey · /m/",
+          "phonics": "/m/",
+          "exampleWord": "Monkey",
+          "sayText": "M"
+        },
+        {
+          "id": "letter-n",
+          "word": "N",
+          "image": "assets/items/letter-n.svg",
+          "sound": "letter-n",
+          "sfxLabel": "nnn! N is for Nose!",
+          "tile": "#FFE8D6",
+          "accent": "#E8890C",
+          "effect": "letters",
+          "lines": {
+            "baby": "N! N!",
+            "kids": "N says nnn! N is for Nose.",
+            "junior": "What letter is this? It's N! N says nnn, like Nose. Can you find the letter N?",
+            "explorer": "N is the fourteenth letter of the alphabet. It makes the sound nnn, as in Nose. N is for Nose. Can you say N?"
+          },
+          "sub": "Nose · /n/",
+          "phonics": "/n/",
+          "exampleWord": "Nose",
+          "sayText": "N"
+        },
+        {
+          "id": "letter-o",
+          "word": "O",
+          "image": "assets/items/letter-o.svg",
+          "sound": "letter-o",
+          "sfxLabel": "ah! O is for Orange!",
+          "tile": "#FFF3D6",
+          "accent": "#F59F00",
+          "effect": "letters",
+          "lines": {
+            "baby": "O! O!",
+            "kids": "O says ah! O is for Orange.",
+            "junior": "What letter is this? It's O! O says ah, like Orange. Can you find the letter O?",
+            "explorer": "O is the fifteenth letter of the alphabet. It makes the sound ah, as in Orange. O is for Orange. Can you say O?"
+          },
+          "sub": "Orange · /ɒ/",
+          "phonics": "/ɒ/",
+          "exampleWord": "Orange",
+          "sayText": "O"
+        },
+        {
+          "id": "letter-p",
+          "word": "P",
+          "image": "assets/items/letter-p.svg",
+          "sound": "letter-p",
+          "sfxLabel": "puh! P is for Pig!",
+          "tile": "#E6FCEB",
+          "accent": "#2F9E44",
+          "effect": "letters",
+          "lines": {
+            "baby": "P! P!",
+            "kids": "P says puh! P is for Pig.",
+            "junior": "What letter is this? It's P! P says puh, like Pig. Can you find the letter P?",
+            "explorer": "P is the sixteenth letter of the alphabet. It makes the sound puh, as in Pig. P is for Pig. Can you say P?"
+          },
+          "sub": "Pig · /p/",
+          "phonics": "/p/",
+          "exampleWord": "Pig",
+          "sayText": "P"
+        },
+        {
+          "id": "letter-q",
+          "word": "Q",
+          "image": "assets/items/letter-q.svg",
+          "sound": "letter-q",
+          "sfxLabel": "kwuh! Q is for Queen!",
+          "tile": "#E7F5FF",
+          "accent": "#1C7ED6",
+          "effect": "letters",
+          "lines": {
+            "baby": "Q! Q!",
+            "kids": "Q says kwuh! Q is for Queen.",
+            "junior": "What letter is this? It's Q! Q says kwuh, like Queen. Can you find the letter Q?",
+            "explorer": "Q is the seventeenth letter of the alphabet. It makes the sound kwuh, as in Queen. Q is for Queen. Can you say Q?"
+          },
+          "sub": "Queen · /kw/",
+          "phonics": "/kw/",
+          "exampleWord": "Queen",
+          "sayText": "Q"
+        },
+        {
+          "id": "letter-r",
+          "word": "R",
+          "image": "assets/items/letter-r.svg",
+          "sound": "letter-r",
+          "sfxLabel": "rrr! R is for Rabbit!",
+          "tile": "#EFE3FF",
+          "accent": "#7048E8",
+          "effect": "letters",
+          "lines": {
+            "baby": "R! R!",
+            "kids": "R says rrr! R is for Rabbit.",
+            "junior": "What letter is this? It's R! R says rrr, like Rabbit. Can you find the letter R?",
+            "explorer": "R is the eighteenth letter of the alphabet. It makes the sound rrr, as in Rabbit. R is for Rabbit. Can you say R?"
+          },
+          "sub": "Rabbit · /r/",
+          "phonics": "/r/",
+          "exampleWord": "Rabbit",
+          "sayText": "R"
+        },
+        {
+          "id": "letter-s",
+          "word": "S",
+          "image": "assets/items/letter-s.svg",
+          "sound": "letter-s",
+          "sfxLabel": "sss! S is for Sun!",
+          "tile": "#FFE0EC",
+          "accent": "#E64980",
+          "effect": "letters",
+          "lines": {
+            "baby": "S! S!",
+            "kids": "S says sss! S is for Sun.",
+            "junior": "What letter is this? It's S! S says sss, like Sun. Can you find the letter S?",
+            "explorer": "S is the nineteenth letter of the alphabet. It makes the sound sss, as in Sun. S is for Sun. Can you say S?"
+          },
+          "sub": "Sun · /s/",
+          "phonics": "/s/",
+          "exampleWord": "Sun",
+          "sayText": "S"
+        },
+        {
+          "id": "letter-t",
+          "word": "T",
+          "image": "assets/items/letter-t.svg",
+          "sound": "letter-t",
+          "sfxLabel": "tuh! T is for Tiger!",
+          "tile": "#FFE8D6",
+          "accent": "#E8890C",
+          "effect": "letters",
+          "lines": {
+            "baby": "T! T!",
+            "kids": "T says tuh! T is for Tiger.",
+            "junior": "What letter is this? It's T! T says tuh, like Tiger. Can you find the letter T?",
+            "explorer": "T is the twentieth letter of the alphabet. It makes the sound tuh, as in Tiger. T is for Tiger. Can you say T?"
+          },
+          "sub": "Tiger · /t/",
+          "phonics": "/t/",
+          "exampleWord": "Tiger",
+          "sayText": "T"
+        },
+        {
+          "id": "letter-u",
+          "word": "U",
+          "image": "assets/items/letter-u.svg",
+          "sound": "letter-u",
+          "sfxLabel": "uh! U is for Umbrella!",
+          "tile": "#FFF3D6",
+          "accent": "#F59F00",
+          "effect": "letters",
+          "lines": {
+            "baby": "U! U!",
+            "kids": "U says uh! U is for Umbrella.",
+            "junior": "What letter is this? It's U! U says uh, like Umbrella. Can you find the letter U?",
+            "explorer": "U is the twenty-first letter of the alphabet. It makes the sound uh, as in Umbrella. U is for Umbrella. Can you say U?"
+          },
+          "sub": "Umbrella · /ʌ/",
+          "phonics": "/ʌ/",
+          "exampleWord": "Umbrella",
+          "sayText": "U"
+        },
+        {
+          "id": "letter-v",
+          "word": "V",
+          "image": "assets/items/letter-v.svg",
+          "sound": "letter-v",
+          "sfxLabel": "vvv! V is for Van!",
+          "tile": "#E6FCEB",
+          "accent": "#2F9E44",
+          "effect": "letters",
+          "lines": {
+            "baby": "V! V!",
+            "kids": "V says vvv! V is for Van.",
+            "junior": "What letter is this? It's V! V says vvv, like Van. Can you find the letter V?",
+            "explorer": "V is the twenty-second letter of the alphabet. It makes the sound vvv, as in Van. V is for Van. Can you say V?"
+          },
+          "sub": "Van · /v/",
+          "phonics": "/v/",
+          "exampleWord": "Van",
+          "sayText": "V"
+        },
+        {
+          "id": "letter-w",
+          "word": "W",
+          "image": "assets/items/letter-w.svg",
+          "sound": "letter-w",
+          "sfxLabel": "wuh! W is for Water!",
+          "tile": "#E7F5FF",
+          "accent": "#1C7ED6",
+          "effect": "letters",
+          "lines": {
+            "baby": "W! W!",
+            "kids": "W says wuh! W is for Water.",
+            "junior": "What letter is this? It's W! W says wuh, like Water. Can you find the letter W?",
+            "explorer": "W is the twenty-third letter of the alphabet. It makes the sound wuh, as in Water. W is for Water. Can you say W?"
+          },
+          "sub": "Water · /w/",
+          "phonics": "/w/",
+          "exampleWord": "Water",
+          "sayText": "W"
+        },
+        {
+          "id": "letter-x",
+          "word": "X",
+          "image": "assets/items/letter-x.svg",
+          "sound": "letter-x",
+          "sfxLabel": "ks! X is for Box!",
+          "tile": "#EFE3FF",
+          "accent": "#7048E8",
+          "effect": "letters",
+          "lines": {
+            "baby": "X! X!",
+            "kids": "X says ks! X is for Box.",
+            "junior": "What letter is this? It's X! X says ks, like Box. Can you find the letter X?",
+            "explorer": "X is the twenty-fourth letter of the alphabet. It makes the sound ks, as in Box. X is for Box. Can you say X?"
+          },
+          "sub": "Box · /ks/",
+          "phonics": "/ks/",
+          "exampleWord": "Box",
+          "sayText": "X"
+        },
+        {
+          "id": "letter-y",
+          "word": "Y",
+          "image": "assets/items/letter-y.svg",
+          "sound": "letter-y",
+          "sfxLabel": "yuh! Y is for Yellow!",
+          "tile": "#FFE0EC",
+          "accent": "#E64980",
+          "effect": "letters",
+          "lines": {
+            "baby": "Y! Y!",
+            "kids": "Y says yuh! Y is for Yellow.",
+            "junior": "What letter is this? It's Y! Y says yuh, like Yellow. Can you find the letter Y?",
+            "explorer": "Y is the twenty-fifth letter of the alphabet. It makes the sound yuh, as in Yellow. Y is for Yellow. Can you say Y?"
+          },
+          "sub": "Yellow · /j/",
+          "phonics": "/j/",
+          "exampleWord": "Yellow",
+          "sayText": "Y"
+        },
+        {
+          "id": "letter-z",
+          "word": "Z",
+          "image": "assets/items/letter-z.svg",
+          "sound": "letter-z",
+          "sfxLabel": "zzz! Z is for Zebra!",
+          "tile": "#FFE8D6",
+          "accent": "#E8890C",
+          "effect": "letters",
+          "lines": {
+            "baby": "Z! Z!",
+            "kids": "Z says zzz! Z is for Zebra.",
+            "junior": "What letter is this? It's Z! Z says zzz, like Zebra. Can you find the letter Z?",
+            "explorer": "Z is the twenty-sixth letter of the alphabet. It makes the sound zzz, as in Zebra. Z is for Zebra. Can you say Z?"
+          },
+          "sub": "Zebra · /z/",
+          "phonics": "/z/",
+          "exampleWord": "Zebra",
+          "sayText": "Z"
+        }
+      ],
+      "quiz": {
+        "id": "alphabet-sound-find",
+        "title": "Sound Quiz: Alphabet",
+        "rounds": [
+          {
+            "answer": "letter-a",
+            "prompt": "Find the letter A! A says ah, like Apple.",
+            "options": [
+              "letter-a",
+              "letter-b",
+              "letter-c",
+              "letter-d"
+            ],
+            "sfx": "letter-a"
+          },
+          {
+            "answer": "letter-k",
+            "prompt": "Find the letter K! K says kuh, like Kite.",
+            "options": [
+              "letter-k",
+              "letter-h",
+              "letter-m",
+              "letter-j"
+            ],
+            "sfx": "letter-k"
+          },
+          {
+            "answer": "letter-s",
+            "prompt": "Find the letter S! S says sss, like Sun.",
+            "options": [
+              "letter-s",
+              "letter-c",
+              "letter-t",
+              "letter-r"
+            ],
+            "sfx": "letter-s"
+          },
+          {
+            "answer": "letter-z",
+            "prompt": "Find the letter Z! Z says zzz, like Zebra.",
+            "options": [
+              "letter-z",
+              "letter-x",
+              "letter-y",
+              "letter-v"
+            ],
+            "sfx": "letter-z"
+          }
+        ],
+        "completeTitle": "Hooray! You found all 4 letters!",
+        "completeLine": "You are an alphabet star! Bemong is so proud of you!",
+        "praise": [
+          "Yes! That's the letter A for Apple!",
+          "Kuh! You found K for Kite!",
+          "Sss! That's S for Sun!",
+          "Zzz! You found Z for Zebra!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        "workbook": {
+          "label": "EGGMONG Theme 01 · ABC Sing & Learn workbook (Etsy)",
+          "url": "https://www.etsy.com/listing/4642004546/eggmong-abc-sing-learn-80-page-alphabet"
+        },
+        "guardianNote": "For grown-ups: matching EGGMONG workbooks are Theme 01 ABC Sing & Learn and Theme 02 ABC Phonics (verified Etsy listings). You don't need to buy anything to enjoy this game."
+      }
+    },
+    {
+      "id": "daily-english",
+      "order": 7,
+      "status": "live",
+      "name": "Daily English",
+      "nameKo": "생활영어",
+      "emoji": "💬",
+      "kicker": "EGGMONG · EVERYDAY WORDS!",
+      "color": "#0C8599",
+      "soft": "#D8F5FA",
+      "buddy": "byeolsarang",
+      "hostLine": "Hello! Thank you! Let's play! Tap a phrase to hear it and say it with me!",
+      "intro": "Tap a phrase to hear when to say it, then practice saying it out loud!",
+      "gridTitle": "Tap a phrase!",
+      "vocabSource": "EGGMONG Theme 05 Family & Friends (please, thank you, sorry) + Theme 12 Places & Community (help, share, listen, wait) + Theme 01 Talk («Say hello!»)",
+      "items": [
+        {
+          "id": "hello",
+          "word": "Hello!",
+          "image": "assets/items/daily-hello.svg",
+          "sound": "daily-hello",
+          "sfxLabel": "Hi there!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Hello! Hello!",
+            "kids": "Hello! Say hello with a wave!",
+            "junior": "When do you say hello? You say hello when you meet a friend! Hello!",
+            "explorer": "Hello is a friendly greeting. You can say hello with a wave when you meet someone. Can you say hello?"
+          },
+          "sayText": "Hello"
+        },
+        {
+          "id": "thank-you",
+          "word": "Thank you",
+          "image": "assets/items/daily-thank-you.svg",
+          "sound": "daily-thank-you",
+          "sfxLabel": "Warm heart!",
+          "tile": "#FFE3EC",
+          "accent": "#E64980",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Thank you! Thank you!",
+            "kids": "Thank you! Say thank you when someone helps you.",
+            "junior": "When do you say thank you? You say thank you when someone shares or helps. Thank you!",
+            "explorer": "Thank you shows kindness. Say thank you when someone gives you something or helps you. Can you say thank you?"
+          },
+          "sayText": "Thank you"
+        },
+        {
+          "id": "please",
+          "word": "Please",
+          "image": "assets/items/daily-please.svg",
+          "sound": "daily-please",
+          "sfxLabel": "Gentle ask!",
+          "tile": "#D8F5FA",
+          "accent": "#0C8599",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Please! Please!",
+            "kids": "Please! Say please when you ask for something.",
+            "junior": "How do you ask politely? You say please! May I have it, please?",
+            "explorer": "Please is a polite word we use when we ask for something. Say please to show good manners. Can you say please?"
+          },
+          "sayText": "Please"
+        },
+        {
+          "id": "good-morning",
+          "word": "Good morning",
+          "image": "assets/items/daily-good-morning.svg",
+          "sound": "daily-good-morning",
+          "sfxLabel": "Sunrise chime!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Good morning!",
+            "kids": "Good morning! Say it when the sun comes up.",
+            "junior": "When do you say good morning? In the morning when you wake up!",
+            "explorer": "Good morning is what we say at the start of a new day. The sun is up and it is time to smile! Can you say good morning?"
+          },
+          "sayText": "Good morning"
+        },
+        {
+          "id": "sorry",
+          "word": "Sorry",
+          "image": "assets/items/daily-sorry.svg",
+          "sound": "daily-sorry",
+          "sfxLabel": "Soft sorry!",
+          "tile": "#FFE3E3",
+          "accent": "#E03131",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Sorry! Sorry!",
+            "kids": "Sorry! Say sorry when you make a mistake.",
+            "junior": "When do you say sorry? You say sorry when you bump or hurt someone.",
+            "explorer": "Sorry is a caring word. When we make a small mistake, saying sorry helps our friends feel better. Can you say sorry?"
+          },
+          "sayText": "Sorry"
+        },
+        {
+          "id": "excuse-me",
+          "word": "Excuse me",
+          "image": "assets/items/daily-excuse-me.svg",
+          "sound": "daily-excuse-me",
+          "sfxLabel": "Tap tap!",
+          "tile": "#FFE8D6",
+          "accent": "#E8890C",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Excuse me!",
+            "kids": "Excuse me! Say it when you need to pass.",
+            "junior": "When do you say excuse me? When you need someone's attention or need to walk past.",
+            "explorer": "Excuse me is a polite phrase. Use it when you want to get past someone or ask a question. Can you say excuse me?"
+          },
+          "sayText": "Excuse me"
+        },
+        {
+          "id": "lets-play",
+          "word": "Let's play!",
+          "image": "assets/items/daily-lets-play.svg",
+          "sound": "daily-lets-play",
+          "sfxLabel": "Playtime bounce!",
+          "tile": "#E6FCEB",
+          "accent": "#2F9E44",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Let's play!",
+            "kids": "Let's play! Say it to a friend and have fun!",
+            "junior": "What do you say to start a game? Let's play! Do you want to play with me?",
+            "explorer": "Let's play is a friendly way to invite a friend to join a game. Let's play together! Can you say let's play?"
+          },
+          "sayText": "Let's play"
+        },
+        {
+          "id": "bye-bye",
+          "word": "Bye-bye",
+          "image": "assets/items/daily-bye-bye.svg",
+          "sound": "daily-bye-bye",
+          "sfxLabel": "Wave goodbye!",
+          "tile": "#FFF3D6",
+          "accent": "#E8890C",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Bye-bye!",
+            "kids": "Bye-bye! Wave your hand and say bye-bye.",
+            "junior": "When do you say bye-bye? When you leave or go home!",
+            "explorer": "Bye-bye is what we say when we leave. You can wave your hand and say bye-bye. Can you say bye-bye?"
+          },
+          "sayText": "Bye-bye"
+        },
+        {
+          "id": "good-night",
+          "word": "Good night",
+          "image": "assets/items/daily-good-night.svg",
+          "sound": "daily-good-night",
+          "sfxLabel": "Lullaby chime!",
+          "tile": "#DCEBFF",
+          "accent": "#1C7ED6",
+          "effect": "hearts",
+          "lines": {
+            "baby": "Good night!",
+            "kids": "Good night! Say it before you go to sleep.",
+            "junior": "When do you say good night? At bedtime, before you sleep. Sweet dreams!",
+            "explorer": "Good night is what we say before going to sleep. The moon and stars are out. Sleep well! Can you say good night?"
+          },
+          "sayText": "Good night"
+        },
+        {
+          "id": "how-are-you",
+          "word": "How are you?",
+          "image": "assets/items/daily-how-are-you.svg",
+          "sound": "daily-how-are-you",
+          "sfxLabel": "Friendly hello!",
+          "tile": "#EFE3FF",
+          "accent": "#7048E8",
+          "effect": "hearts",
+          "lines": {
+            "baby": "How are you?",
+            "kids": "How are you? Say: I'm happy!",
+            "junior": "How do you ask how a friend feels? How are you? And you can answer: I'm good, thank you!",
+            "explorer": "How are you? is a friendly question. When someone asks, you can answer: I'm good, thank you! Can you say how are you?"
+          },
+          "sayText": "How are you"
+        }
+      ],
+      "quiz": {
+        "id": "daily-english-listen-find",
+        "title": "Sound Quiz: Daily English",
+        "rounds": [
+          {
+            "answer": "hello",
+            "prompt": "Which words do you say when you meet a friend? Find: Hello!",
+            "options": [
+              "hello",
+              "bye-bye",
+              "good-night",
+              "sorry"
+            ],
+            "sfx": "daily-hello"
+          },
+          {
+            "answer": "thank-you",
+            "prompt": "Which words do you say when someone helps you? Find: Thank you!",
+            "options": [
+              "thank-you",
+              "please",
+              "excuse-me",
+              "hello"
+            ],
+            "sfx": "daily-thank-you"
+          },
+          {
+            "answer": "good-morning",
+            "prompt": "Which words do you say when the sun comes up? Find: Good morning!",
+            "options": [
+              "good-morning",
+              "good-night",
+              "bye-bye",
+              "sorry"
+            ],
+            "sfx": "daily-good-morning"
+          },
+          {
+            "answer": "lets-play",
+            "prompt": "Which words do you say to start a game with a friend? Find: Let's play!",
+            "options": [
+              "lets-play",
+              "please",
+              "excuse-me",
+              "good-night"
+            ],
+            "sfx": "daily-lets-play"
+          }
+        ],
+        "completeTitle": "Hooray! You learned 4 daily phrases!",
+        "completeLine": "You are so polite and kind! Byeolsarang is so proud of you!",
+        "praise": [
+          "Hello! You found the greeting!",
+          "Thank you! You found the kind words!",
+          "Good morning! That is the sunrise greeting!",
+          "Let's play! You found the playtime words!"
+        ]
+      },
+      "recommend": {
+        "heading": "Free & just for fun",
+        "freeWorksheet": {
+          "label": "Free EGGMONG worksheet sampler",
+          "url": "https://eggmong.net/#sample"
+        },
+        "workbook": {
+          "label": "EGGMONG Theme 05 · Family & Friends workbook (Etsy)",
+          "url": "https://www.etsy.com/listing/4643391022/eggmong-family-friends-workbook-80-page"
+        },
+        "guardianNote": "For grown-ups: matching EGGMONG workbooks are Theme 05 Family & Friends and Theme 12 Places & Community (verified Etsy listings). You don't need to buy anything to enjoy this game."
+      }
+    },
+    {
+      "id": "emotions",
+      "order": 8,
+      "status": "locked",
+      "name": "Emotions",
+      "nameKo": "감정",
+      "emoji": "😊",
+      "kicker": "EGGMONG · HOW DO YOU FEEL?",
+      "color": "#F08C00",
+      "soft": "#FFF3BF",
+      "summary": "Design-only record. No activity screen is shown to children.",
+      "gate": {
+        "code": "EMO-GATE-01",
+        "status": "BLOCKED_PENDING_EXPERT_REVIEW",
+        "mode": "Design Only",
+        "display": "EMO-GATE-01 · BLOCKED_PENDING_EXPERT_REVIEW (Design Only)",
+        "reason": "Emotion and social-emotional content stays locked off until qualified child-clinical / child-counseling expert review and risk-response verification are complete.",
+        "designNote": "Internal design only: feeling-word vocabulary and gentle sound cues were planned on paper. No items, audio, quiz, or activity screen are exposed to children in this prototype.",
+        "internalDesignWords": [
+          "happy",
+          "sad",
+          "angry",
+          "surprised",
+          "scared",
+          "calm",
+          "proud",
+          "sleepy"
+        ]
+      },
+      "hostLine": "Emotions is locked for expert review. EMO-GATE-01."
+    }
+  ]
+}

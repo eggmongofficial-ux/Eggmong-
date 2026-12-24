@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute orange guitar">
+  <title>Guitar</title>
+  <circle cx="120" cy="124" r="100" fill="#FFF3D6"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="212" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <rect x="142" y="30" width="24" height="104" rx="8" fill="#8A5A2B" stroke="#223047" stroke-width="6" transform="rotate(24 154 82)"/>
+  <rect x="168" y="18" width="36" height="30" rx="8" fill="#5C3D2E" stroke="#223047" stroke-width="6" transform="rotate(24 186 33)"/>
+  <circle cx="96" cy="154" r="52" fill="#FF922B" stroke="#223047" stroke-width="6"/>
+  <circle cx="118" cy="110" r="40" fill="#FF922B" stroke="#223047" stroke-width="6"/>
+  <circle cx="108" cy="124" r="30" fill="#FF922B"/>
+  <circle cx="100" cy="136" r="20" fill="#5C3D2E" stroke="#223047" stroke-width="5"/>
+  <circle cx="100" cy="136" r="10" fill="#FFD43B"/>
+  <line x1="88" y1="150" x2="176" y2="38" stroke="#FFF9EC" stroke-width="3"/>
+  <line x1="98" y1="154" x2="184" y2="44" stroke="#FFF9EC" stroke-width="3"/>
+  <line x1="108" y1="156" x2="192" y2="50" stroke="#FFF9EC" stroke-width="3"/>
+  <rect x="70" y="164" width="30" height="10" rx="4" fill="#223047" transform="rotate(20 85 169)"/>
+  <path d="M 48.0 50.0 L 51.2 57.6 L 59.4 58.3 L 53.1 63.7 L 55.1 71.7 L 48.0 67.4 L 40.9 71.7 L 42.9 63.7 L 36.6 58.3 L 44.8 57.6 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 196.0 162.0 L 198.6 168.4 L 205.5 168.9 L 200.3 173.4 L 201.9 180.1 L 196.0 176.5 L 190.1 180.1 L 191.7 173.4 L 186.5 168.9 L 193.4 168.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

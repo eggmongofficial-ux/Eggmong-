@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Rhythm Challenge · EGGMONG Music &amp; Rhythm World 1</title>
+<link rel="stylesheet" href="../assets/music.css">
+</head>
+<body class="theme-rhythm" data-game="rhythm-challenge">
+<a class="sr-only" href="#scr-home">Skip to game</a>
+<div class="sticky-top">
+  <div class="proto-banner" role="note">INTERNAL TEST ONLY · Script/Rule-based Music Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+  <header class="topbar">
+    <a class="home-btn" href="../index.html" aria-label="Back to Music World">←</a>
+    <div class="top-title"><span class="no-chip">01</span>Rhythm Challenge</div>
+    <button id="soundChip" class="sound-chip" type="button" aria-pressed="false">🔈 Tap for sound</button>
+    <div class="audio-controls">
+      <button id="muteBtn" class="mute-btn" type="button" aria-pressed="false" aria-label="Sound is on. Tap to mute.">🔊</button>
+      <div class="vol-wrap">
+        <input id="volumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="Volume">
+        <span id="volPct" class="vol-pct">70%</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="app">
+
+  <!-- ======================= HOME ======================= -->
+  <section class="screen" id="scr-home">
+    <div class="gh-hero">
+      <img class="gh-mascot" src="../../../assets/chars/char-eggmong.jpg" alt="Eggmong">
+      <div class="gh-hero-txt">
+        <span class="kicker">01 · TAP THE BEAT</span>
+        <h1>Rhythm Challenge</h1>
+        <p class="sub">Listen, watch and tap the beat with Eggmong!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="age-label" id="ageLabel">Choose your age band</div>
+      <div class="age-grid" id="ageGrid" role="group" aria-labelledby="ageLabel">
+        <button class="age-btn" type="button" data-level="baby" aria-pressed="false"><span class="age-ico">🧸</span><span class="age-name">BABY</span><span class="age-ages">2–3</span></button>
+        <button class="age-btn" type="button" data-level="kids" aria-pressed="true"><span class="age-ico">🐣</span><span class="age-name">KIDS</span><span class="age-ages">4–5</span></button>
+        <button class="age-btn" type="button" data-level="junior" aria-pressed="false"><span class="age-ico">🦊</span><span class="age-name">JUNIOR</span><span class="age-ages">6–7</span></button>
+        <button class="age-btn" type="button" data-level="explorer" aria-pressed="false"><span class="age-ico">🚀</span><span class="age-name">EXPLORER</span><span class="age-ages">8–11</span></button>
+      </div>
+      <div class="level-desc" id="levelDesc"></div>
+    </div>
+
+    <button id="playBtn" class="btn btn-primary big-play" type="button">▶ Play Now (KIDS)</button>
+
+    <div class="badge-shelf" id="badgeShelf">
+      <span class="bs-ico">🎵</span>
+      <div>
+        <div class="bs-name">Rhythm Star badge</div>
+        <div class="bs-state" id="badgeState">Not earned yet — finish one round to earn it.</div>
+      </div>
+    </div>
+
+    <div class="home-links">
+      <button class="btn btn-ghost" id="parentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PLAY ======================= -->
+  <section class="screen" id="scr-play" hidden>
+    <div class="rc-topline">
+      <span class="pill pill-accent" id="pillLevel">KIDS 4–5</span>
+      <span class="pill" id="pillTempo">84 BPM</span>
+      <span class="pill" id="pillBar">Demo · 1/1</span>
+    </div>
+    <p class="rc-status" id="rcStatus" aria-live="polite">Get ready…</p>
+
+    <div class="rc-stage" id="rcStage">
+      <div class="rc-ring-wrap">
+        <div class="rc-ring" id="rcRing"></div>
+        <div class="rc-count" id="rcCount">–<small>BEAT</small></div>
+      </div>
+      <div class="rc-track" id="rcTrack" aria-label="Beat track"></div>
+      <p class="rc-sub" id="rcSub">The moving bar shows where the beat is.</p>
+      <div class="rc-fx" id="rcFx" aria-hidden="true"></div>
+    </div>
+
+    <div class="rc-tap">
+      <button id="tapBtn" class="tap-btn" type="button" aria-label="Tap the beat">TAP 👏</button>
+      <div class="rc-feedback" id="rcFeedback" aria-live="polite"></div>
+    </div>
+
+    <button class="btn btn-ghost" id="changeLevelBtn" type="button">↩ Change level</button>
+  </section>
+
+  <!-- ======================= DONE ======================= -->
+  <section class="screen" id="scr-done" hidden>
+    <div class="done-card">
+      <div class="confetti-host" id="doneConfetti" aria-hidden="true"></div>
+      <div class="done-badge" id="doneBadge">🏅</div>
+      <h2 id="doneTitle">You kept the beat!</h2>
+      <p class="done-msg" id="doneMsg">Rhythm Star badge earned!</p>
+      <div class="stars" id="doneStars" aria-label="Stars earned"></div>
+      <div class="done-stats" id="doneStats"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="againBtn" type="button">▶ Play again</button>
+      <button class="btn btn-ghost" id="doneParentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PARENTS CORNER ======================= -->
+  <section class="screen pc" id="scr-parents" hidden>
+    <div class="pc-head">
+      <h2 class="pc-title">📖 Parents Corner</h2>
+      <button class="btn btn-ghost" id="parentsBackBtn" type="button">← Back</button>
+    </div>
+
+    <div class="card">
+      <h3>01 · Rhythm Challenge — what it is</h3>
+      <p>A steady-beat tapping game. A synthesized metronome and a soft drum groove keep time while your child taps the big <b>TAP</b> button on the beats. A moving beat bar, a pulsing ring and big <b>1-2-3-4</b> numbers show the beat too, so it works by listening <i>or</i> by looking (visual beat option).</p>
+      <p class="ko" style="margin-top:4px">합성 메트로놈·드럼 비트와 함께 움직이는 박자 바·펄스 링·1-2-3-4 숫자를 보며 큰 TAP 버튼을 누르는 박자 놀이입니다. 놓쳐도 실패·감점·게임오버가 없습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>Age bands &amp; musical focus</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Band</th><th>Pattern</th><th>Focus</th></tr></thead>
+        <tbody>
+          <tr><td><b>BABY 2–3</b></td><td>Slow 4-beat pulse · 66 BPM · free tap</td><td>Every tap is a happy success; feeling a steady pulse with the body.</td></tr>
+          <tr><td><b>KIDS 4–5</b></td><td>4 beats · 84 BPM · accent on beats 1 &amp; 3</td><td>Tap all 4 beats; feel strong (1, 3) and weak (2, 4) beats.</td></tr>
+          <tr><td><b>JUNIOR 6–7</b></td><td>Eighth-note patterns · 84 BPM</td><td>“1 &amp; 2 &amp; 3 &amp; 4 &amp;” subdivision; the pattern changes on bar 2.</td></tr>
+          <tr><td><b>EXPLORER 8–11</b></td><td>Syncopated patterns · tempo stages 96 → 104 → 112 BPM</td><td>Off-beat / syncopated taps and keeping the beat as the tempo rises.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Music theory corner (grown-ups)</h3>
+      <ul>
+        <li><b>4/4 time</b> — four beats in a bar; a quarter note lasts one beat.</li>
+        <li><b>Accent</b> — beat 1 is the strongest beat and beat 3 is the secondary strong beat: strong · weak · medium-strong · weak.</li>
+        <li><b>Eighth note</b> — half a beat, counted “1 &amp; 2 &amp; 3 &amp; 4 &amp;”.</li>
+        <li><b>Syncopation</b> — taps placed between the main beats (on the “&amp;” of a beat), used in EXPLORER.</li>
+        <li><b>Tempo</b> — measured in BPM (beats per minute). Only EXPLORER changes tempo, step by step.</li>
+      </ul>
+      <p class="pc-meta" style="margin-top:8px">Full frequency, pattern and synthesis audit: <code>docs/music_theory_audit.md</code> in the prototype folder.</p>
+    </div>
+
+    <div class="card">
+      <h3>EGGMONG books &amp; free resources</h3>
+      <ul>
+        <li><a class="link-ext" href="https://eggmong.net/#sample" target="_blank" rel="noopener noreferrer">EGGMONG 12-Theme Fun Free Sampler ↗</a> — free printable sample pages.</li>
+        <li><a class="link-ext" href="https://eggmong.net/#music-world" target="_blank" rel="noopener noreferrer">EGGMONG Music World ↗</a> — EGGMONG songs and sing-alongs.</li>
+      </ul>
+      <p style="margin-top:8px"><b>Sound &amp; rights:</b> every sound in this game is synthesized live in your browser with Web Audio. <b>No YouTube video, no existing EGGMONG recording and no audio file is embedded or played here.</b> Existing EGGMONG songs will only be linked after their rights are confirmed.</p>
+      <p><b>Safety:</b> no timer, no fail, no penalty, no ads or trackers, no microphone, no account. Settings and badges stay in this browser’s localStorage (3 keys).</p>
+    </div>
+
+    <div class="card">
+      <h3>Audio engine status (live on this device)</h3>
+      <div class="pc-audio" aria-label="Audio engine metrics">
+        <span>Context: <b data-m="ctxState">—</b></span>
+        <span>Unlocked: <b data-m="unlocked">—</b></span>
+        <span>Sample rate: <b data-m="sampleRate">—</b></span>
+        <span>Base latency: <b data-m="baseLatencyMs">—</b> ms</span>
+        <span>Output latency: <b data-m="outputLatencyMs">—</b> ms</span>
+        <span>Taps measured: <b data-m="inputSamples">0</b></span>
+        <span>Tap → schedule avg: <b data-m="avgInputToScheduleMs">—</b> ms</span>
+        <span>Max: <b data-m="maxInputToScheduleMs">—</b> ms</span>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">“Tap → schedule” is the time between your finger touching the screen and the sound being scheduled in the Web Audio clock. Phones and tablets keep audio locked until the first tap — that is normal browser autoplay policy.</p>
+      <p class="pc-meta"><b>Not yet verified:</b> real listening quality and loudness balance (automated tests run headless, without speakers), real-device touch feel, and iOS Safari audio unlock behaviour.</p>
+    </div>
+  </section>
+
+</main>
+
+<button id="unlockBanner" class="unlock-banner" type="button">🔈 Tap anywhere to turn on sound</button>
+<script src="../assets/music-core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute silver flute with music notes">
+  <title>Flute</title>
+  <circle cx="120" cy="124" r="100" fill="#E7F5FF"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="212" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <g transform="rotate(-28 120 120)">
+    <rect x="20" y="104" width="200" height="30" rx="15" fill="#D0EBFF" stroke="#223047" stroke-width="6"/>
+    <rect x="20" y="112" width="16" height="14" rx="4" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+    <circle cx="64" cy="119" r="5.5" fill="#223047"/>
+    <circle cx="90" cy="119" r="5.5" fill="#223047"/>
+    <circle cx="116" cy="119" r="5.5" fill="#223047"/>
+    <circle cx="142" cy="119" r="5.5" fill="#223047"/>
+    <circle cx="168" cy="119" r="5.5" fill="#223047"/>
+    <circle cx="194" cy="119" r="5.5" fill="#223047"/>
+  </g>
+  <path d="M 168 62 L 168 78 M 168 62 Q 180 60 184 68 M 168 78 Q 180 76 184 84" fill="none" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 198 92 L 198 106 M 198 92 Q 208 90 212 98 M 198 106 Q 208 104 212 112" fill="none" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 44.0 50.0 L 47.2 57.6 L 55.4 58.3 L 49.1 63.7 L 51.1 71.7 L 44.0 67.4 L 36.9 71.7 L 38.9 63.7 L 32.6 58.3 L 40.8 57.6 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 208.0 158.0 L 210.6 164.4 L 217.5 164.9 L 212.3 169.4 L 213.9 176.1 L 208.0 172.5 L 202.1 176.1 L 203.7 169.4 L 198.5 164.9 L 205.4 164.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

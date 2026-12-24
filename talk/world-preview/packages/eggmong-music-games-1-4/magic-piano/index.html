@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Magic Piano · EGGMONG Music &amp; Rhythm World 2</title>
+<link rel="stylesheet" href="../assets/music.css">
+</head>
+<body class="theme-piano" data-game="magic-piano">
+<a class="sr-only" href="#scr-home">Skip to game</a>
+<div class="sticky-top">
+  <div class="proto-banner" role="note">INTERNAL TEST ONLY · Script/Rule-based Music Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+  <header class="topbar">
+    <a class="home-btn" href="../index.html" aria-label="Back to Music World">←</a>
+    <div class="top-title"><span class="no-chip">02</span>Magic Piano</div>
+    <button id="soundChip" class="sound-chip" type="button" aria-pressed="false">🔈 Tap for sound</button>
+    <div class="audio-controls">
+      <button id="muteBtn" class="mute-btn" type="button" aria-pressed="false" aria-label="Sound is on. Tap to mute.">🔊</button>
+      <div class="vol-wrap">
+        <input id="volumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="Volume">
+        <span id="volPct" class="vol-pct">70%</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="app">
+
+  <!-- ======================= HOME ======================= -->
+  <section class="screen" id="scr-home">
+    <div class="gh-hero">
+      <img class="gh-mascot" src="../../../assets/chars/char-byeolsarang.jpg" alt="Byeolsarang">
+      <div class="gh-hero-txt">
+        <span class="kicker">02 · PLAY THE KEYS</span>
+        <h1>Magic Piano</h1>
+        <p class="sub">A rainbow keyboard tuned to real pitches. Play freely or follow a song with Byeolsarang!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="age-label" id="ageLabel">Choose your age band</div>
+      <div class="age-grid" id="ageGrid" role="group" aria-labelledby="ageLabel">
+        <button class="age-btn" type="button" data-level="baby" aria-pressed="false"><span class="age-ico">🧸</span><span class="age-name">BABY</span><span class="age-ages">2–3</span></button>
+        <button class="age-btn" type="button" data-level="kids" aria-pressed="true"><span class="age-ico">🐣</span><span class="age-name">KIDS</span><span class="age-ages">4–5</span></button>
+        <button class="age-btn" type="button" data-level="junior" aria-pressed="false"><span class="age-ico">🦊</span><span class="age-name">JUNIOR</span><span class="age-ages">6–7</span></button>
+        <button class="age-btn" type="button" data-level="explorer" aria-pressed="false"><span class="age-ico">🚀</span><span class="age-name">EXPLORER</span><span class="age-ages">8–11</span></button>
+      </div>
+      <div class="level-desc" id="levelDesc"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px">
+      <button id="playBtn" class="btn btn-primary big-play" type="button">▶ Play: Follow the Song (KIDS)</button>
+      <button id="freeBtn" class="btn" type="button">🎹 Free Play (any key, any time)</button>
+    </div>
+
+    <div class="badge-shelf" id="badgeShelf">
+      <span class="bs-ico">🎹</span>
+      <div>
+        <div class="bs-name">Melody Maker badge</div>
+        <div class="bs-state" id="badgeState">Not earned yet — follow one song to earn it.</div>
+      </div>
+    </div>
+
+    <div class="home-links">
+      <button class="btn btn-ghost" id="parentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PLAY ======================= -->
+  <section class="screen" id="scr-play" hidden>
+    <div class="rc-topline">
+      <span class="pill pill-accent" id="pillLevel">KIDS 4–5</span>
+      <span class="pill" id="pillMode">Follow the Song</span>
+      <span class="pill" id="pillSong">Twinkle</span>
+    </div>
+    <div class="confetti-host" id="mpConfetti" style="position:fixed; inset:0; z-index:150" aria-hidden="true"></div>
+
+    <div class="mp-mode" role="group" aria-label="Play mode">
+      <button id="modeFollow" type="button" aria-pressed="true">🎵 Follow the Song</button>
+      <button id="modeFree" type="button" aria-pressed="false">🎹 Free Play</button>
+    </div>
+
+    <div id="mpFollowPanel">
+      <div class="mp-songbar">
+        <span class="mp-songname" id="mpSongName">Twinkle, Twinkle, Little Star</span>
+        <span class="mp-line-info" id="mpLineInfo">Line 1 of 2</span>
+      </div>
+      <div class="mp-tokens" id="mpTokens" aria-label="Notes to play"></div>
+      <p class="mp-msg" id="mpMsg" aria-live="polite">Listen first!</p>
+      <div class="btn-row">
+        <button class="btn" id="listenBtn" type="button">▶ Listen first</button>
+        <button class="btn btn-ghost" id="restartLineBtn" type="button">↩ Restart line</button>
+      </div>
+    </div>
+    <p class="mp-msg" id="mpFreeMsg" hidden>Free Play! Tap any key 🎹</p>
+
+    <div class="card" style="padding:12px">
+      <div class="mp-keys-wrap" id="mpKeysWrap">
+        <div class="keys" id="keys" role="group" aria-label="Piano keys"></div>
+        <div class="keys-sharps" id="keysSharps" role="group" aria-label="Sharp keys" hidden></div>
+        <div class="mp-fx" id="mpFx" aria-hidden="true"></div>
+      </div>
+      <div class="mp-opts" style="margin-top:10px">
+        <button class="mp-toggle" id="sharpToggle" type="button" aria-pressed="false">Sharp keys: Off</button>
+        <button class="mp-toggle" id="solToggle" type="button" aria-pressed="true">Do-Re-Mi labels: On</button>
+      </div>
+      <p class="mp-keys-legend" id="mpLegend"></p>
+    </div>
+
+    <button class="btn btn-ghost" id="changeLevelBtn" type="button">↩ Change level</button>
+  </section>
+
+  <!-- ======================= DONE ======================= -->
+  <section class="screen" id="scr-done" hidden>
+    <div class="done-card">
+      <div class="confetti-host" id="doneConfetti" aria-hidden="true"></div>
+      <div class="done-badge" id="doneBadge">🏅</div>
+      <h2 id="doneTitle">What a melody!</h2>
+      <p class="done-msg" id="doneMsg">Melody Maker badge earned!</p>
+      <div class="stars" id="doneStars" aria-label="Stars earned"></div>
+      <div class="done-stats" id="doneStats"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="againBtn" type="button">▶ Play again</button>
+      <button class="btn btn-ghost" id="doneParentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PARENTS CORNER ======================= -->
+  <section class="screen pc" id="scr-parents" hidden>
+    <div class="pc-head">
+      <h2 class="pc-title">📖 Parents Corner</h2>
+      <button class="btn btn-ghost" id="parentsBackBtn" type="button">← Back</button>
+    </div>
+
+    <div class="card">
+      <h3>02 · Magic Piano — what it is</h3>
+      <p>A rainbow keyboard tuned to <b>real equal-temperament pitches</b> (A4 = 440 Hz; C4 = 261.63 Hz → C5 = 523.25 Hz). Every key is synthesized live: three partials plus a soft hammer click, a quick attack and a natural decay — like a small toy piano with true tuning. Children can play freely, or follow a short phrase of a <b>public-domain</b> tune: the next key glows, wrong keys are never penalised, and after wrong tries the correct key glows as a hint.</p>
+      <p class="ko" style="margin-top:4px">실제 평균율 주파수(C4 261.63Hz~C5 523.25Hz)로 조율된 무지개 건반입니다. 자유 연주와 퍼블릭 도메인 멜로디 따라 치기를 제공하며, 틀려도 벌점 없이 힌트 건반이 빛납니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>Age bands &amp; songs</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Band</th><th>Keys</th><th>Follow-along song (public domain)</th></tr></thead>
+        <tbody>
+          <tr><td><b>BABY 2–3</b></td><td>C–G, 5 keys</td><td><i>Mary Had a Little Lamb</i> — next key always glows, slow demo</td></tr>
+          <tr><td><b>KIDS 4–5</b></td><td>C4–C5, 8 keys</td><td><i>Twinkle, Twinkle, Little Star</i> — 2 short lines</td></tr>
+          <tr><td><b>JUNIOR 6–7</b></td><td>C4–C5, 8 keys</td><td><i>Ode to Joy</i> (Beethoven) — 2 lines</td></tr>
+          <tr><td><b>EXPLORER 8–11</b></td><td>C4–C5, 8 keys + optional sharps</td><td><i>Row, Row, Row Your Boat</i> — 2 lines, fastest demo tempo</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">The “Sharp keys” switch adds the five black keys (C♯ D♯ F♯ G♯ A♯) for free play and exploration. The follow-along tunes are diatonic (white keys only) in C major.</p>
+    </div>
+
+    <div class="card">
+      <h3>Music theory corner — tunings used</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Note</th><th>Do-Re-Mi</th><th>Frequency</th></tr></thead>
+        <tbody>
+          <tr><td>C4</td><td>do</td><td>261.63 Hz</td></tr>
+          <tr><td>D4</td><td>re</td><td>293.66 Hz</td></tr>
+          <tr><td>E4</td><td>mi</td><td>329.63 Hz</td></tr>
+          <tr><td>F4</td><td>fa</td><td>349.23 Hz</td></tr>
+          <tr><td>G4</td><td>sol</td><td>392.00 Hz</td></tr>
+          <tr><td>A4</td><td>la</td><td>440.00 Hz</td></tr>
+          <tr><td>B4</td><td>ti</td><td>493.88 Hz</td></tr>
+          <tr><td>C5</td><td>do′ (octave)</td><td>523.25 Hz</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul style="margin-top:8px">
+        <li><b>Equal temperament:</b> frequency = 440 × 2<sup>(n−69)/12</sup>, where n is the MIDI note number (C4 = 60, C5 = 72).</li>
+        <li><b>Octave:</b> C5 is exactly twice C4 (261.63 × 2 = 523.25 Hz) — the same note, higher.</li>
+        <li><b>Semitone (sharp ♯):</b> the next key to the right, ×1.0595 in frequency (e.g. C♯4 = 277.18 Hz).</li>
+        <li><b>Do-Re-Mi</b> is solfège (movable “do”); in C major here C = do, D = re, E = mi, F = fa, G = sol, A = la, B = ti.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Public-domain melodies only</h3>
+      <ul>
+        <li><i>Mary Had a Little Lamb</i> — traditional (Sarah Josepha Hale, 1830s)</li>
+        <li><i>Twinkle, Twinkle, Little Star</i> — French folk tune “Ah! vous dirai-je, maman” (18th c.)</li>
+        <li><i>Ode to Joy</i> — Ludwig van Beethoven, Symphony No. 9 (1824)</li>
+        <li><i>Row, Row, Row Your Boat</i> — traditional (1852)</li>
+      </ul>
+      <p style="margin-top:8px"><b>Sound &amp; rights:</b> every note is synthesized live in your browser with Web Audio. <b>No YouTube video, no existing EGGMONG recording and no audio file is embedded or played here.</b> Existing EGGMONG songs will only be linked after their rights are confirmed.</p>
+      <p><b>Safety:</b> no timer, no fail, no penalty, no ads or trackers, no microphone, no account. Settings and badges stay in this browser’s localStorage (3 keys).</p>
+      <ul>
+        <li><a class="link-ext" href="https://eggmong.net/#sample" target="_blank" rel="noopener noreferrer">EGGMONG 12-Theme Fun Free Sampler ↗</a></li>
+        <li><a class="link-ext" href="https://eggmong.net/#music-world" target="_blank" rel="noopener noreferrer">EGGMONG Music World ↗</a></li>
+      </ul>
+      <p class="pc-meta" style="margin-top:8px">Full frequency, melody and synthesis audit: <code>docs/music_theory_audit.md</code> in the prototype folder.</p>
+    </div>
+
+    <div class="card">
+      <h3>Audio engine status (live on this device)</h3>
+      <div class="pc-audio" aria-label="Audio engine metrics">
+        <span>Context: <b data-m="ctxState">—</b></span>
+        <span>Unlocked: <b data-m="unlocked">—</b></span>
+        <span>Sample rate: <b data-m="sampleRate">—</b></span>
+        <span>Base latency: <b data-m="baseLatencyMs">—</b> ms</span>
+        <span>Output latency: <b data-m="outputLatencyMs">—</b> ms</span>
+        <span>Taps measured: <b data-m="inputSamples">0</b></span>
+        <span>Tap → schedule avg: <b data-m="avgInputToScheduleMs">—</b> ms</span>
+        <span>Max: <b data-m="maxInputToScheduleMs">—</b> ms</span>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">“Tap → schedule” is the time between your finger touching the screen and the sound being scheduled in the Web Audio clock. Phones and tablets keep audio locked until the first tap — that is normal browser autoplay policy.</p>
+      <p class="pc-meta"><b>Not yet verified:</b> real listening quality and loudness balance (automated tests run headless, without speakers), real-device touch feel, and iOS Safari audio unlock behaviour.</p>
+    </div>
+  </section>
+
+</main>
+
+<button id="unlockBanner" class="unlock-banner" type="button">🔈 Tap anywhere to turn on sound</button>
+<script src="../assets/music-core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

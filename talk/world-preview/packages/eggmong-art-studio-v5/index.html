@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>EGGMONG ART STUDIO v5 · Coloring 50 &amp; Trace It 50 (Internal Test Preview)</title>
+<meta name="description" content="EGGMONG ART STUDIO v5 (Internal Test) — 50 coloring pages and 50 Trace It pages with the 9 official EGGMONG friends. Design System 1.0 prototype (noindex).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F8FBFF">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="internal-badge" role="note" aria-label="Internal test prototype notice">INTERNAL TEST ONLY · Art Studio v5 Prototype (Design System 1.0 · NOT Generative AI) · No ads or data uploaded</div>
+<div class="app">
+
+  <!-- ======================= TOP BAR ======================= -->
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand">EGGMONG</span>
+      <span class="brand-sub">ART <span class="brand-dot">●</span> STUDIO</span>
+    </div>
+    <div class="top-actions">
+      <span class="proto-pill" title="Private preview prototype — not indexed">Preview · noindex</span>
+      <span class="stars-chip" title="Your art stars"><span aria-hidden="true">⭐</span> <span id="starCount">0</span></span>
+      <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true">🔊 Sound On</button>
+      <button id="galleryTopBtn" class="chip-btn" type="button" aria-label="My Gallery"><span class="chip-ico">🖼️</span><span class="chip-long"> My Gallery</span> <span class="badge" id="galleryBadge">0</span></button>
+      <button id="parentsBtn" class="chip-btn" type="button" aria-label="For Parents"><span class="chip-ico">👪</span><span class="chip-long"> For Parents</span></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================= HOME ======================= -->
+    <section id="screen-home" class="screen" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-splash" aria-hidden="true">
+          <span class="splash s1"></span><span class="splash s2"></span><span class="splash s3"></span>
+        </div>
+        <h1 id="home-title" class="hero-title">EGGMONG <span class="hl">ART STUDIO</span></h1>
+        <p class="hero-kicker">DRAW · COLOR · PLAY WITH THE EGGMONG FRIENDS!</p>
+      </div>
+
+      <div class="home-buddy-row">
+        <div class="buddy-avatar-wrap">
+          <img id="homeBuddyImg" class="buddy-avatar-img" src="../../assets/chars/char-eggmong.jpg" alt="Eggmong" width="480" height="526">
+        </div>
+        <p class="say bubble" id="homeSay" role="status" aria-live="polite">Hi friend! I'm Eggmong! Let's make a masterpiece!</p>
+      </div>
+
+      <h2 class="step-title"><span class="step-num" aria-hidden="true">1</span> Pick Your Art Buddy <span class="step-ko">내 그림 친구</span></h2>
+      <div id="buddyGrid" class="buddy-grid" role="group" aria-label="Pick your EGGMONG art buddy"></div>
+
+      <h2 class="step-title"><span class="step-num step-num-2" aria-hidden="true">2</span> What Shall We Make? <span class="step-ko">무엇을 만들까?</span></h2>
+      <div class="mode-grid">
+        <button class="mode-card mode-coloring" id="modeColoring" type="button">
+          <span class="mode-art" aria-hidden="true">🖍️</span>
+          <span class="mode-title">Coloring Book</span>
+          <span class="mode-ko">색칠 놀이 · 31 pages</span>
+          <span class="mode-go">Let's Color →</span>
+        </button>
+        <button class="mode-card mode-free" id="modeFree" type="button">
+          <span class="mode-art" aria-hidden="true">🖌️</span>
+          <span class="mode-title">Free Draw</span>
+          <span class="mode-ko">자유 그림 · brush &amp; crayon</span>
+          <span class="mode-go">Draw Now →</span>
+        </button>
+        <button class="mode-card mode-trace" id="modeTrace" type="button">
+          <span class="mode-art" aria-hidden="true">✏️</span>
+          <span class="mode-title">Trace It</span>
+          <span class="mode-ko">따라 그리기 · 50 pages</span>
+          <span class="mode-go">Trace Now →</span>
+        </button>
+        <button class="mode-card mode-gallery" id="modeGallery" type="button">
+          <span class="mode-art" aria-hidden="true">🖼️</span>
+          <span class="mode-title">My Gallery</span>
+          <span class="mode-ko">내 작품 · <span id="modeGalleryCount">Empty</span></span>
+          <span class="mode-go">See My Art →</span>
+        </button>
+      </div>
+
+      <div class="home-parent">
+        <button id="homeParentsBtn" class="parent-link" type="button">👪 For Parents · 보호자 안내</button>
+        <span class="home-parent-note">Ad-free · No purchases for kids · Art stays on this device</span>
+      </div>
+    </section>
+
+    <!-- ======================= COLORING PICKER ======================= -->
+    <section id="screen-coloring" class="screen picker" aria-labelledby="coloring-title" hidden>
+      <header class="pick-head">
+        <button class="back-btn" type="button" data-go="home">← Home</button>
+        <div class="pick-head-text">
+          <h2 id="coloring-title" class="screen-title">Coloring Book <span class="ko">색칠 놀이</span></h2>
+          <p class="screen-sub">Pick a picture and tap to fill it with color! <span class="sub-ko">50 fun pages — all 9 EGGMONG friends + 41 kid favorites!</span></p>
+        </div>
+      </header>
+      <div class="picker-tabs" role="tablist" aria-label="Art activities">
+        <button class="picker-tab" type="button" data-tab="coloring" role="tab" aria-selected="true">🖍️ Coloring <span class="tab-count" id="tabCountColoring">(50)</span></button>
+        <button class="picker-tab" type="button" data-tab="trace" role="tab" aria-selected="false">✏️ Trace It <span class="tab-count" id="tabCountTrace">(50)</span></button>
+      </div>
+      <div id="coloringFilters" class="filter-chips" role="group" aria-label="Coloring page categories"></div>
+      <div id="coloringGrid" class="page-grid"></div>
+    </section>
+
+    <!-- ======================= TRACE PICKER ======================= -->
+    <section id="screen-trace" class="screen picker" aria-labelledby="trace-title" hidden>
+      <header class="pick-head">
+        <button class="back-btn" type="button" data-go="home">← Home</button>
+        <div class="pick-head-text">
+          <h2 id="trace-title" class="screen-title">Trace It <span class="ko">따라 그리기</span></h2>
+          <p class="screen-sub">Follow the dotted lines with your finger or mouse! <span class="sub-ko">50 fun pages to trace!</span></p>
+        </div>
+      </header>
+      <div class="picker-tabs" role="tablist" aria-label="Art activities">
+        <button class="picker-tab" type="button" data-tab="coloring" role="tab" aria-selected="false">🖍️ Coloring <span class="tab-count" id="tabCountColoring2">(50)</span></button>
+        <button class="picker-tab" type="button" data-tab="trace" role="tab" aria-selected="true">✏️ Trace It <span class="tab-count" id="tabCountTrace2">(50)</span></button>
+      </div>
+      <div id="traceFilters" class="filter-chips" role="group" aria-label="Trace page categories"></div>
+      <div id="traceGrid" class="page-grid"></div>
+    </section>
+
+    <!-- ======================= EDITOR ======================= -->
+    <section id="screen-editor" class="screen editor" aria-labelledby="editorTitle" hidden>
+      <div class="editor-top">
+        <button class="back-btn" id="editorBackBtn" type="button">← Back</button>
+        <div class="editor-title-wrap">
+          <span class="mode-pill" id="editorModePill">COLORING</span>
+          <h2 class="editor-title" id="editorTitle">Eggmong Says Hi!</h2>
+        </div>
+        <div class="editor-progress" id="progressWrap">
+          <div class="progress-text" id="progressText">Colored 0 / 18</div>
+          <div class="progress-track" role="progressbar" aria-label="Coloring progress"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <div class="editor-layout">
+        <div class="stage-col">
+          <div class="editor-buddy-row">
+            <div class="editor-buddy-avatar"><img id="editorBuddyImg" src="../../assets/chars/char-eggmong.jpg" alt=""></div>
+            <p class="say bubble bubble-small" id="editorBubble" role="status" aria-live="polite">Tap a color, then tap the picture!</p>
+          </div>
+          <div class="stage-wrap" id="stageWrap">
+            <canvas id="artCanvas" width="1000" height="1000" aria-label="Art canvas"></canvas>
+          </div>
+          <div class="stage-actions">
+            <button class="btn btn-ghost btn-sm" id="changePageBtn" type="button">🖼️ Pages</button>
+            <button class="btn btn-mint btn-sm" id="undoBtn" type="button">↶ Undo</button>
+            <button class="btn btn-mint btn-sm" id="redoBtn" type="button">↷ Redo</button>
+            <button class="btn btn-white btn-sm" id="clearBtn" type="button">🧽 Clear</button>
+            <button class="btn btn-white btn-sm" id="bgToggleBtn" type="button" aria-pressed="false" hidden>✨ Background Off</button>
+            <button class="btn btn-gold" id="saveBtn" type="button">⭐ Save My Art</button>
+          </div>
+        </div>
+
+        <aside class="tool-col" aria-label="Art tools">
+          <div class="palette-head">
+            <h3 class="tool-h">🎨 Colors <span class="tool-ko">색 고르기</span></h3>
+            <span id="voiceNote" class="voice-note" hidden></span>
+          </div>
+          <div id="palette" class="palette" role="group" aria-label="Color palette"></div>
+
+          <h3 class="tool-h">🛠️ Tools <span class="tool-ko">그림 도구</span></h3>
+          <div id="toolButtons" class="tool-buttons" role="group" aria-label="Drawing tools"></div>
+          <div id="stickerTray" class="sticker-tray" role="group" aria-label="Stickers" hidden></div>
+
+          <div class="size-row">
+            <span class="size-label">Size</span>
+            <div id="sizeButtons" class="size-buttons" role="group" aria-label="Brush size">
+              <button type="button" data-size="S" aria-pressed="false">S</button>
+              <button type="button" data-size="M" aria-pressed="true" class="is-picked">M</button>
+              <button type="button" data-size="L" aria-pressed="false">L</button>
+            </div>
+            <span class="size-hint">브러시 굵기</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= GALLERY ======================= -->
+    <section id="screen-gallery" class="screen" aria-labelledby="gallery-title" hidden>
+      <header class="pick-head">
+        <button class="back-btn" type="button" data-go="home">← Home</button>
+        <div class="pick-head-text">
+          <h2 id="gallery-title" class="screen-title">My Gallery <span class="ko">내 작품</span></h2>
+          <p class="screen-sub">Saved only in this browser (no server) · <span id="galleryCountText">0</span> artworks</p>
+        </div>
+      </header>
+      <div id="galleryEmpty" class="empty-state" hidden>
+        <div class="empty-art" aria-hidden="true">🖼️</div>
+        <h3>No artworks yet!</h3>
+        <p>Color a picture or draw something fun, then tap <strong>⭐ Save My Art</strong>.<br>Your art will show up right here — only on this device.</p>
+        <button class="btn btn-gold" type="button" data-go="home">🎨 Let's Make Art!</button>
+      </div>
+      <div id="galleryGrid" class="gallery-grid" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <span>EGGMONG ART STUDIO v5 · Internal test prototype (noindex)</span>
+    <span class="foot-sep">·</span>
+    <span>Art &amp; voice stay on your device · No ads · No purchases for kids</span>
+  </footer>
+</div>
+
+<!-- ======================= REWARD MODAL ======================= -->
+<div id="rewardModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle" hidden>
+  <div class="modal-card reward-card">
+    <div class="reward-ribbon" id="rewardRibbon">ART STAR!</div>
+    <button class="modal-x" type="button" data-close="rewardModal" aria-label="Close">✕</button>
+    <div class="reward-top">
+      <img id="rewardBuddyImg" class="reward-buddy" src="../../assets/chars/char-eggmong.jpg" alt="">
+      <div class="reward-stars" id="rewardStars">+3 ⭐</div>
+    </div>
+    <h2 id="rewardTitle" class="reward-title">You're an artist!</h2>
+    <p id="rewardMsg" class="reward-msg"></p>
+    <div class="reward-badges" id="rewardBadges" aria-hidden="true"></div>
+    <div class="reward-actions">
+      <button class="btn btn-gold btn-wide" id="rewardSaveBtn" type="button">⭐ Save to My Gallery</button>
+      <div class="reward-actions-row">
+        <button class="btn btn-white" id="rewardKeepBtn" type="button">🖌️ Keep Drawing</button>
+        <button class="btn btn-ghost" id="rewardGalleryBtn" type="button">🖼️ My Gallery</button>
+        <button class="btn btn-white" id="rewardHomeBtn" type="button">🏠 Home</button>
+      </div>
+    </div>
+
+    <!-- Listen & Say! (3-turn English talk inside the ART STAR! reward) -->
+    <div id="listenSay" class="listen-say" hidden>
+      <div class="ls-head">🗣️ Listen &amp; Say! <span class="ls-ko">영어로 말해 봐요</span></div>
+      <div class="ls-step" id="lsStep1">
+        <div class="ls-buddy-row">
+          <img id="lsAvatar" class="ls-avatar" src="../../assets/chars/char-eggmong.jpg" alt="">
+          <p class="ls-line" id="lsLine1">Wow! What did you draw?</p>
+        </div>
+        <button class="ls-btn" id="lsBtn1" type="button">I drew a rocket! <span class="ls-spk" aria-hidden="true">🔊</span></button>
+      </div>
+      <div class="ls-step" id="lsStep2" hidden>
+        <div class="ls-buddy-row">
+          <img class="ls-avatar ls-avatar2" src="../../assets/chars/char-eggmong.jpg" alt="">
+          <p class="ls-line" id="lsLine2">What color is your rocket?</p>
+        </div>
+        <button class="ls-btn" id="lsBtn2" type="button">It's red! <span class="ls-spk" aria-hidden="true">🔊</span></button>
+      </div>
+      <div class="ls-step" id="lsStep3" hidden>
+        <div class="ls-buddy-row">
+          <img class="ls-avatar ls-avatar3" src="../../assets/chars/char-eggmong.jpg" alt="">
+          <p class="ls-line ls-cheer" id="lsLine3">Amazing! Let's fly to the moon!</p>
+        </div>
+      </div>
+      <p class="ls-hint" id="lsHint">Tap the button and say it out loud!</p>
+      <p class="ls-note">🎤 Mic speaking practice coming soon with parent approval.</p>
+    </div>
+
+    <div class="free-card">
+      <div class="free-card-title">🎁 Free Worksheet for You!</div>
+      <div class="free-links">
+        <a href="https://eggmong.net/files/EGGMONG-12-Theme-Fun-Free-Sampler.pdf" target="_blank" rel="noopener">12-Theme Fun Free Sampler (PDF)</a>
+        <a href="https://eggmong.net/files/qumong-reward-stickers.pdf" target="_blank" rel="noopener">Qumong Reward Stickers (PDF)</a>
+        <a href="https://eggmong.net/files/eggmong-abc-free-2p.pdf" target="_blank" rel="noopener">ABC Free 2-Page Worksheet (PDF)</a>
+      </div>
+    </div>
+
+    <details class="parent-box" id="rewardParentBox">
+      <summary>👪 For Parents · 보호자 안내 (교재 추천)</summary>
+      <div class="parent-box-body">
+        <p><strong>아이 화면에는 광고·구매 버튼이 없습니다.</strong> 아래는 보호자님을 위한 안내입니다.</p>
+        <p><strong>추천 교재</strong> · 색칠한 주제와 이어지는 무료 워크시트와 보호자 전용 교재:</p>
+        <ul>
+          <li><a href="https://eggmong.net/#books" target="_blank" rel="noopener">EGGMONG ABC Sing &amp; Learn (Theme 1) 외 영어 워크북 12종</a></li>
+          <li><a href="https://eggmong.net/#math" target="_blank" rel="noopener">EGGMONG Math Adventure 수학 워크북 8종</a></li>
+          <li><a href="https://eggmong.net/files/EGGMONG-12-Theme-Fun-Free-Sampler.pdf" target="_blank" rel="noopener">무료 샘플러 PDF (12-Theme Fun Free Sampler)</a></li>
+        </ul>
+        <p class="tiny">작품은 이 브라우저에만 저장됩니다. 서버 전송 없음 · 계정 없음 · 마이크 사용 없음. 교재 판매는 eggmong.net 별도 페이지에서만 안내됩니다.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ======================= PARENTS MODAL ======================= -->
+<div id="parentsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="parentsTitle" hidden>
+  <div class="modal-card parents-card">
+    <button class="modal-x" type="button" data-close="parentsModal" aria-label="Close">✕</button>
+    <span class="parent-ribbon">👪 FOR PARENTS · 보호자 안내</span>
+    <h2 id="parentsTitle" class="parents-title">About EGGMONG ART STUDIO</h2>
+    <p class="parents-lead">A calm, ad-free art playground for ages 3–7. Kids color, draw, trace, and hear color names in English with the 9 official EGGMONG friends.</p>
+
+    <div class="parent-grid">
+      <div class="parent-tile">
+        <h3>🔒 Private by design</h3>
+        <p>Artworks, stars, and settings are stored <strong>only in this browser</strong> (IndexedDB + localStorage). Nothing is uploaded — no server, no account, no analytics, no cookies for tracking.</p>
+      </div>
+      <div class="parent-tile">
+        <h3>🗣️ Voice &amp; sound</h3>
+        <p>Color names are read aloud in English using the browser's built-in speech synthesis (Web Speech API). The microphone is never used. Sound can be muted at any time with the <strong>Sound</strong> button.</p>
+      </div>
+      <div class="parent-tile">
+        <h3>🚫 No ads, no pressure</h3>
+        <p>The kid screens have no ads, no purchase buttons, and no external links. Workbook recommendations live only in parent panels and on eggmong.net.</p>
+      </div>
+      <div class="parent-tile">
+        <h3>🧪 Prototype notice</h3>
+        <p>This is a private preview prototype (<code>noindex</code>). Payments, accounts, and public release are not active. Planned for EGGMONG WORLD at <code>/talk/art-studio/</code>.</p>
+      </div>
+    </div>
+
+    <div class="parent-section">
+      <h3>🎁 Free worksheets &amp; parent picks</h3>
+      <div class="free-links">
+        <a href="https://eggmong.net/files/EGGMONG-12-Theme-Fun-Free-Sampler.pdf" target="_blank" rel="noopener">12-Theme Fun Free Sampler (PDF)</a>
+        <a href="https://eggmong.net/files/eggmong-abc-free-2p.pdf" target="_blank" rel="noopener">ABC Free 2-Page Worksheet (PDF)</a>
+        <a href="https://eggmong.net/files/qumong-reward-stickers.pdf" target="_blank" rel="noopener">Qumong Reward Stickers (PDF)</a>
+        <a href="https://eggmong.net/#books" target="_blank" rel="noopener">English Workbooks (eggmong.net)</a>
+        <a href="https://eggmong.net/#math" target="_blank" rel="noopener">Math Workbooks (eggmong.net)</a>
+      </div>
+    </div>
+
+    <div class="parent-section">
+      <h3>🖼️ Managing saved art</h3>
+      <p class="tiny">Go to <strong>My Gallery</strong> to view, download (PNG), or delete any artwork. Deleting art or clearing browser data removes it permanently. Downloaded PNGs can be printed at home.</p>
+    </div>
+
+    <button class="btn btn-white btn-wide" type="button" data-close="parentsModal">Close · 닫기</button>
+  </div>
+</div>
+
+<!-- ======================= VIEWER MODAL ======================= -->
+<div id="viewerModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+  <div class="modal-card viewer-card">
+    <button class="modal-x" type="button" data-close="viewerModal" aria-label="Close">✕</button>
+    <h2 id="viewerTitle" class="viewer-title">Artwork</h2>
+    <p id="viewerMeta" class="viewer-meta"></p>
+    <div class="viewer-img-wrap"><img id="viewerImg" src="" alt=""></div>
+    <div class="viewer-actions">
+      <button class="btn btn-gold btn-sm" id="viewerDownloadBtn" type="button">⬇️ Download PNG</button>
+      <button class="btn btn-mint btn-sm" id="viewerEditBtn" type="button">🖌️ Open &amp; Keep Drawing</button>
+      <button class="btn btn-white btn-sm danger" id="viewerDeleteBtn" type="button">🗑️ Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= CONFIRM MODAL ======================= -->
+<div id="confirmModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+  <div class="modal-card confirm-card">
+    <h2 id="confirmTitle" class="confirm-title">Delete this artwork?</h2>
+    <p id="confirmText" class="confirm-text"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-white" id="confirmCancelBtn" type="button">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn" type="button">🗑️ Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="pages.js"></script>
+<script src="pages-v5-extra.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

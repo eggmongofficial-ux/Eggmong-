@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://eggmong.net/schemas/talk-sound.topics.v2.schema.json",
+  "title": "EGGMONG TALK & SOUND — topics.json content schema v2 (internal test)",
+  "description": "Static content schema for the Talk & Sound expansion prototype v2. Source data only: no child names, no voice, no accounts. Emotions is design-only and carries EMO-GATE-01.",
+  "type": "object",
+  "required": ["meta", "topics"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "version", "status", "noindex", "internalBadge", "voiceRecognitionEnabled", "ageLevels", "characters", "parentsCorner", "emotionsGate"],
+      "properties": {
+        "title": { "type": "string" },
+        "version": { "type": "string" },
+        "status": { "type": "string", "enum": ["internal-test-only", "private-prototype", "review", "public"] },
+        "noindex": { "type": "boolean" },
+        "internalBadge": { "type": "string" },
+        "voiceRecognitionEnabled": { "type": "boolean", "const": false, "description": "Must stay false. Browser SpeechRecognition is never enabled or called." },
+        "voiceRecognitionPolicy": { "type": "string" },
+        "voicePrivacyNote": { "type": "string" },
+        "aiSpeakingNotice": { "type": "string" },
+        "onDeviceSpeechNote": { "type": "string" },
+        "defaultAge": { "type": "string", "enum": ["baby", "kids", "junior", "explorer"] },
+        "defaultVolume": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ageLevels": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "range", "hint", "rate"],
+            "properties": {
+              "id": { "type": "string", "enum": ["baby", "kids", "junior", "explorer"] },
+              "label": { "type": "string" },
+              "range": { "type": "string" },
+              "hint": { "type": "string" },
+              "rate": { "type": "number", "minimum": 0.5, "maximum": 1.5 }
+            }
+          }
+        },
+        "characters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["name", "role", "image"],
+            "properties": { "name": { "type": "string" }, "role": { "type": "string" }, "image": { "type": "string" } }
+          }
+        },
+        "parentsCorner": {
+          "type": "object",
+          "required": ["title", "aiNotice", "verifiedLinks", "guardianNote"],
+          "properties": {
+            "title": { "type": "string" },
+            "aiNotice": { "type": "string" },
+            "verifiedLinks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["label", "url"],
+                "properties": { "label": { "type": "string" }, "url": { "type": "string", "format": "uri" } }
+              }
+            },
+            "guardianNote": { "type": "string" }
+          }
+        },
+        "emotionsGate": {
+          "type": "object",
+          "required": ["code", "status", "mode"],
+          "properties": {
+            "code": { "type": "string", "const": "EMO-GATE-01" },
+            "status": { "type": "string", "const": "BLOCKED_PENDING_EXPERT_REVIEW" },
+            "mode": { "type": "string", "const": "Design Only" }
+          }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 8,
+      "items": { "$ref": "#/definitions/topic" }
+    }
+  },
+  "definitions": {
+    "topic": {
+      "type": "object",
+      "required": ["id", "order", "status", "name", "nameKo", "emoji", "kicker", "color", "soft"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "order": { "type": "integer", "minimum": 1 },
+        "status": { "type": "string", "enum": ["live", "locked"] },
+        "name": { "type": "string" },
+        "nameKo": { "type": "string" },
+        "emoji": { "type": "string" },
+        "kicker": { "type": "string" },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "soft": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "buddy": { "type": "string" },
+        "hostLine": { "type": "string" },
+        "intro": { "type": "string" },
+        "gridTitle": { "type": "string" },
+        "reuseFrom": { "type": "string" },
+        "vocabSource": { "type": "string" },
+        "items": { "type": "array", "items": { "$ref": "#/definitions/item" } },
+        "quiz": { "$ref": "#/definitions/quiz" },
+        "recommend": { "$ref": "#/definitions/recommend" },
+        "gate": { "$ref": "#/definitions/gate" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "live" } } },
+          "then": { "required": ["items", "quiz", "recommend"], "properties": { "items": { "minItems": 8 } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "locked" } } },
+          "then": { "required": ["gate"], "not": { "required": ["items"] } }
+        }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "word", "image", "sound", "sfxLabel", "tile", "accent", "effect", "lines"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "word": { "type": "string" },
+        "article": { "type": "string" },
+        "image": { "type": "string" },
+        "sound": { "type": "string" },
+        "sfxLabel": { "type": "string" },
+        "tile": { "type": "string" },
+        "accent": { "type": "string" },
+        "effect": { "type": "string", "enum": ["droplets", "sparkles", "siren-police", "siren-fire", "siren-ambulance", "honk", "puffs", "whoosh", "splash", "liftoff", "paw", "notes", "count", "letters", "hearts"] },
+        "lines": {
+          "type": "object", "required": ["baby", "kids", "junior", "explorer"],
+          "properties": { "baby": { "type": "string" }, "kids": { "type": "string" }, "junior": { "type": "string" }, "explorer": { "type": "string" } }
+        },
+        "sub": { "type": "string" },
+        "phonics": { "type": "string" },
+        "exampleWord": { "type": "string" },
+        "sayText": { "type": "string" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 10 }
+      }
+    },
+    "quiz": {
+      "type": "object",
+      "required": ["id", "title", "rounds", "completeTitle", "completeLine", "praise"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "rounds": {
+          "type": "array", "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["answer", "prompt", "options"],
+            "properties": {
+              "answer": { "type": "string" },
+              "prompt": { "type": "string" },
+              "options": { "type": "array", "minItems": 4, "items": { "type": "string" } },
+              "sfx": { "type": "string" }
+            }
+          }
+        },
+        "completeTitle": { "type": "string" },
+        "completeLine": { "type": "string" },
+        "praise": { "type": "array", "minItems": 4, "items": { "type": "string" } }
+      }
+    },
+    "recommend": {
+      "type": "object",
+      "required": ["heading", "freeWorksheet", "guardianNote"],
+      "properties": {
+        "heading": { "type": "string" },
+        "freeWorksheet": {
+          "type": "object", "required": ["label", "url"],
+          "properties": { "label": { "type": "string" }, "url": { "type": "string", "enum": ["https://eggmong.net/#sample"] } }
+        },
+        "workbook": {
+          "type": "object", "required": ["label", "url"],
+          "properties": { "label": { "type": "string" }, "url": { "type": "string", "format": "uri" } }
+        },
+        "guardianNote": { "type": "string" }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": ["code", "status", "mode", "display", "reason"],
+      "properties": {
+        "code": { "type": "string", "const": "EMO-GATE-01" },
+        "status": { "type": "string", "const": "BLOCKED_PENDING_EXPERT_REVIEW" },
+        "mode": { "type": "string", "const": "Design Only" },
+        "display": { "type": "string" },
+        "reason": { "type": "string" },
+        "designNote": { "type": "string" },
+        "internalDesignWords": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

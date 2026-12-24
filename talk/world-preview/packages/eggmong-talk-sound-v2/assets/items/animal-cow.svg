@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute black and white cow">
+  <title>Cow</title>
+  <circle cx="120" cy="124" r="100" fill="#EFFFF0"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="214" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <path d="M 76 70 Q 60 48 78 42 Q 86 52 92 66 Z" fill="#FFF3D6" stroke="#223047" stroke-width="5"/>
+  <path d="M 164 70 Q 180 48 162 42 Q 154 52 148 66 Z" fill="#FFF3D6" stroke="#223047" stroke-width="5"/>
+  <ellipse cx="52" cy="102" rx="22" ry="14" fill="#FFF9EC" stroke="#223047" stroke-width="6" transform="rotate(-18 52 102)"/>
+  <ellipse cx="188" cy="102" rx="22" ry="14" fill="#FFF9EC" stroke="#223047" stroke-width="6" transform="rotate(18 188 102)"/>
+  <circle cx="120" cy="122" r="66" fill="#FFF9EC" stroke="#223047" stroke-width="6"/>
+  <ellipse cx="82" cy="96" rx="18" ry="15" fill="#223047"/>
+  <ellipse cx="160" cy="108" rx="14" ry="11" fill="#223047"/>
+  <ellipse cx="120" cy="152" rx="38" ry="27" fill="#FFC9D6" stroke="#223047" stroke-width="5"/>
+  <ellipse cx="106" cy="148" rx="6" ry="8" fill="#223047"/>
+  <ellipse cx="134" cy="148" rx="6" ry="8" fill="#223047"/>
+  <ellipse cx="82" cy="124" rx="11" ry="6.5" fill="#FF9C9C" opacity="0.75"/>
+  <ellipse cx="158" cy="124" rx="11" ry="6.5" fill="#FF9C9C" opacity="0.75"/>
+  <circle cx="98" cy="110" r="8.5" fill="#223047"/>
+  <circle cx="95" cy="107" r="3" fill="#FFFFFF"/>
+  <circle cx="142" cy="110" r="8.5" fill="#223047"/>
+  <circle cx="139" cy="107" r="3" fill="#FFFFFF"/>
+  <path d="M 120.0 126 Q 120 142 120.0 126" fill="none" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 198.0 42.0 L 201.2 49.6 L 209.4 50.3 L 203.1 55.7 L 205.1 63.7 L 198.0 59.4 L 190.9 63.7 L 192.9 55.7 L 186.6 50.3 L 194.8 49.6 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 40.0 166.0 L 42.6 172.4 L 49.5 172.9 L 44.3 177.4 L 45.9 184.1 L 40.0 180.5 L 34.1 184.1 L 35.7 177.4 L 30.5 172.9 L 37.4 172.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

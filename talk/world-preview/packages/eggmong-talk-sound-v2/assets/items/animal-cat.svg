@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute orange cat">
+  <title>Cat</title>
+  <circle cx="120" cy="124" r="100" fill="#FFE8D6"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="214" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <path d="M 66 78 L 58 30 L 104 56 Z" fill="#FFB366" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 174 78 L 182 30 L 136 56 Z" fill="#FFB366" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 72 68 L 68 44 L 92 58 Z" fill="#FFD9B3"/>
+  <path d="M 168 68 L 172 44 L 148 58 Z" fill="#FFD9B3"/>
+  <circle cx="120" cy="126" r="66" fill="#FFB366" stroke="#223047" stroke-width="6"/>
+  <path d="M 104 68 L 108 84 M 120 64 L 120 82 M 136 68 L 132 84" stroke="#E8890C" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="120" cy="150" rx="30" ry="22" fill="#FFF3E0"/>
+  <path d="M 112 142 L 128 142 L 120 151 Z" fill="#FF8FA3" stroke="#223047" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 120 151 Q 112 164 104 158 M 120 151 Q 128 164 136 158" fill="none" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 58 134 L 32 128 M 58 146 L 34 150 M 182 134 L 208 128 M 182 146 L 206 150" stroke="#223047" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="80" cy="126" rx="11" ry="6.5" fill="#FF9C9C" opacity="0.75"/>
+  <ellipse cx="160" cy="126" rx="11" ry="6.5" fill="#FF9C9C" opacity="0.75"/>
+  <circle cx="96" cy="112" r="8.5" fill="#223047"/>
+  <circle cx="93" cy="109" r="3" fill="#FFFFFF"/>
+  <circle cx="144" cy="112" r="8.5" fill="#223047"/>
+  <circle cx="141" cy="109" r="3" fill="#FFFFFF"/>
+  <path d="M 120.0 128 Q 120 144 120.0 128" fill="none" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 198.0 48.0 L 201.2 55.6 L 209.4 56.3 L 203.1 61.7 L 205.1 69.7 L 198.0 65.4 L 190.9 69.7 L 192.9 61.7 L 186.6 56.3 L 194.8 55.6 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 38.0 164.0 L 40.6 170.4 L 47.5 170.9 L 42.3 175.4 L 43.9 182.1 L 38.0 178.5 L 32.1 182.1 L 33.7 175.4 L 28.5 170.9 L 35.4 170.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

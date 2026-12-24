@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Drum Party · EGGMONG Music &amp; Rhythm World 3</title>
+<link rel="stylesheet" href="../assets/music.css">
+</head>
+<body class="theme-drums" data-game="drum-party">
+<a class="sr-only" href="#scr-home">Skip to game</a>
+<div class="sticky-top">
+  <div class="proto-banner" role="note">INTERNAL TEST ONLY · Script/Rule-based Music Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+  <header class="topbar">
+    <a class="home-btn" href="../index.html" aria-label="Back to Music World">←</a>
+    <div class="top-title"><span class="no-chip">03</span>Drum Party</div>
+    <button id="soundChip" class="sound-chip" type="button" aria-pressed="false">🔈 Tap for sound</button>
+    <div class="audio-controls">
+      <button id="muteBtn" class="mute-btn" type="button" aria-pressed="false" aria-label="Sound is on. Tap to mute.">🔊</button>
+      <div class="vol-wrap">
+        <input id="volumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="Volume">
+        <span id="volPct" class="vol-pct">70%</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="app">
+
+  <!-- ======================= HOME ======================= -->
+  <section class="screen" id="scr-home">
+    <div class="gh-hero">
+      <img class="gh-mascot" src="../../../assets/chars/char-jjamong.jpg" alt="Jjamong">
+      <div class="gh-hero-txt">
+        <span class="kicker">03 · DRUM WITH THE BAND</span>
+        <h1>Drum Party</h1>
+        <p class="sub">Six synth drum pads, a dancing band, and beat patterns to follow. Jam with Jjamong!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="age-label" id="ageLabel">Choose your age band</div>
+      <div class="age-grid" id="ageGrid" role="group" aria-labelledby="ageLabel">
+        <button class="age-btn" type="button" data-level="baby" aria-pressed="false"><span class="age-ico">🧸</span><span class="age-name">BABY</span><span class="age-ages">2–3</span></button>
+        <button class="age-btn" type="button" data-level="kids" aria-pressed="true"><span class="age-ico">🐣</span><span class="age-name">KIDS</span><span class="age-ages">4–5</span></button>
+        <button class="age-btn" type="button" data-level="junior" aria-pressed="false"><span class="age-ico">🦊</span><span class="age-name">JUNIOR</span><span class="age-ages">6–7</span></button>
+        <button class="age-btn" type="button" data-level="explorer" aria-pressed="false"><span class="age-ico">🚀</span><span class="age-name">EXPLORER</span><span class="age-ages">8–11</span></button>
+      </div>
+      <div class="level-desc" id="levelDesc"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px">
+      <button id="playBtn" class="btn btn-primary big-play" type="button">▶ Play: Follow the Beat (KIDS)</button>
+      <button id="jamBtn" class="btn" type="button">🥁 Free Jam (tap all six pads)</button>
+    </div>
+
+    <div class="badge-shelf" id="badgeShelf">
+      <span class="bs-ico">🥁</span>
+      <div>
+        <div class="bs-name">Drum Groove Hero badge</div>
+        <div class="bs-state" id="badgeState">Not earned yet — follow one beat pattern to earn it.</div>
+      </div>
+    </div>
+
+    <div class="home-links">
+      <button class="btn btn-ghost" id="parentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PLAY ======================= -->
+  <section class="screen" id="scr-play" hidden>
+    <div class="rc-topline">
+      <span class="pill pill-accent" id="pillLevel">KIDS 4–5</span>
+      <span class="pill" id="pillTempo">84 BPM</span>
+      <span class="pill" id="pillLoop">Demo · listen</span>
+    </div>
+
+    <div class="dp-mode" role="group" aria-label="Play mode">
+      <button id="modeBeat" type="button" aria-pressed="true">🎯 Follow the Beat</button>
+      <button id="modeJam" type="button" aria-pressed="false">🥁 Free Jam</button>
+    </div>
+
+    <div class="dp-stage-chars" id="dpChars" aria-hidden="true">
+      <img class="dp-char" src="../../../assets/chars/char-eggmong.jpg" alt="">
+      <img class="dp-char" src="../../../assets/chars/char-jjamong.jpg" alt="">
+      <img class="dp-char" src="../../../assets/chars/char-raramong.jpg" alt="">
+      <img class="dp-char" src="../../../assets/chars/char-qumong.jpg" alt="">
+    </div>
+
+    <p class="dp-msg" id="dpMsg" aria-live="polite">Get ready…</p>
+
+    <div class="dp-pattern-wrap" id="dpPatternWrap">
+      <div class="pgrid" id="pgrid" aria-label="Beat pattern grid"></div>
+    </div>
+
+    <div class="pads" id="pads">
+      <div class="dp-fx" id="dpFx" aria-hidden="true"></div>
+      <button class="pad" type="button" data-pad="kick" style="--pad:#EF4444; --pad-deep:#991B1B" aria-label="Kick drum"><span class="pad-name">Kick</span><span class="pad-sub">BOOM</span></button>
+      <button class="pad" type="button" data-pad="snare" style="--pad:#F59E0B; --pad-deep:#92400E" aria-label="Snare drum"><span class="pad-name">Snare</span><span class="pad-sub">TAK</span></button>
+      <button class="pad" type="button" data-pad="hihat" style="--pad:#0EA5E9; --pad-deep:#075985" aria-label="Hi-Hat"><span class="pad-name">Hi-Hat</span><span class="pad-sub">TSS</span></button>
+      <button class="pad" type="button" data-pad="clap" style="--pad:#8B5CF6; --pad-deep:#5B21B6" aria-label="Clap"><span class="pad-name">Clap</span><span class="pad-sub">CLAP</span></button>
+      <button class="pad" type="button" data-pad="tom" style="--pad:#22C55E; --pad-deep:#166534" aria-label="Tom drum"><span class="pad-name">Tom</span><span class="pad-sub">DOM</span></button>
+      <button class="pad" type="button" data-pad="tamb" style="--pad:#EC4899; --pad-deep:#9D174D" aria-label="Tambourine"><span class="pad-name">Tambourine</span><span class="pad-sub">JINGLE</span></button>
+    </div>
+
+    <p class="rc-sub" id="dpSub">Tap a pad to hear it. In Follow the Beat, tap when the moving bar reaches a coloured block.</p>
+
+    <button class="btn btn-ghost" id="changeLevelBtn" type="button">↩ Change level</button>
+  </section>
+
+  <!-- ======================= DONE ======================= -->
+  <section class="screen" id="scr-done" hidden>
+    <div class="done-card">
+      <div class="confetti-host" id="doneConfetti" aria-hidden="true"></div>
+      <div class="done-badge" id="doneBadge">🏅</div>
+      <h2 id="doneTitle">What a groove!</h2>
+      <p class="done-msg" id="doneMsg">Drum Groove Hero badge earned!</p>
+      <div class="stars" id="doneStars" aria-label="Stars earned"></div>
+      <div class="done-stats" id="doneStats"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="againBtn" type="button">▶ Play again</button>
+      <button class="btn btn-ghost" id="doneParentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PARENTS CORNER ======================= -->
+  <section class="screen pc" id="scr-parents" hidden>
+    <div class="pc-head">
+      <h2 class="pc-title">📖 Parents Corner</h2>
+      <button class="btn btn-ghost" id="parentsBackBtn" type="button">← Back</button>
+    </div>
+
+    <div class="card">
+      <h3>03 · Drum Party — what it is</h3>
+      <p>Six percussion pads — <b>Kick, Snare, Hi-Hat, Clap, Tom, Tambourine</b> — each synthesized from its own waveform and noise envelope (no samples, no audio files). Children can jam freely or follow a short beat pattern: a moving bar crosses the grid, the matching pad glows, and every tap makes a character dance with a burst of particles.</p>
+      <p class="ko" style="margin-top:4px">6종 타악기 패드를 실제 파형·노이즈 엔벨로프 합성으로 구현했습니다. 자유 잼과 비트 패턴 따라 치기를 제공하며, 탭할 때마다 캐릭터가 춤추고 파티클이 터집니다. 놓쳐도 실패·감점이 없습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>Age bands &amp; beat patterns</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Band</th><th>Pattern (steps)</th><th>Focus</th></tr></thead>
+        <tbody>
+          <tr><td><b>BABY 2–3</b></td><td>4 quarter steps · 76 BPM · Kick – Snare – Kick – Snare</td><td>Big slow back-and-forth beat; one pad per step.</td></tr>
+          <tr><td><b>KIDS 4–5</b></td><td>8 eighth steps · 84 BPM · Kick · Snare · Kick Kick · Snare</td><td>Two sounds can live inside one bar; a double kick.</td></tr>
+          <tr><td><b>JUNIOR 6–7</b></td><td>8 eighth steps · 88 BPM · Hi-Hat on every step + Kick/Snare</td><td>Steady subdivision with a layered groove; 8 hits per loop.</td></tr>
+          <tr><td><b>EXPLORER 8–11</b></td><td>16 eighth steps (2 bars) · 100 BPM · syncopated Kick / Snare / Clap / Tambourine</td><td>Longer phrase, more pads, off-beat accents.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">Each round = 1 demo loop (watch &amp; listen) + 2 scored loops. Missing a block is never a penalty; after 2 misses the next blocks glow as a hint.</p>
+    </div>
+
+    <div class="card">
+      <h3>How each drum is synthesized (Web Audio)</h3>
+      <ul>
+        <li><b>Kick</b> — sine sweep 150 Hz → 46 Hz over 0.34 s + triangle body 90 → 42 Hz + tiny low-pass click.</li>
+        <li><b>Snare</b> — band-pass noise at 1.9 kHz + high-pass noise 4.2 kHz + triangle tone 185 Hz, 0.2 s decay.</li>
+        <li><b>Hi-Hat</b> — high-pass noise at 7.6 kHz, very fast 0.055 s decay.</li>
+        <li><b>Clap</b> — three short band-pass noise bursts (11 ms apart) + a 0.17 s tail, centred at 1.35–1.5 kHz.</li>
+        <li><b>Tom</b> — sine sweep 230 Hz → 110 Hz over 0.32 s + triangle attack.</li>
+        <li><b>Tambourine</b> — high-pass noise at 5.8 kHz + two short jingle bursts + 5.2/6.8 kHz ring.</li>
+      </ul>
+      <p class="pc-meta" style="margin-top:8px">Exact parameters: <code>docs/music_theory_audit.md</code> in the prototype folder.</p>
+    </div>
+
+    <div class="card">
+      <h3>EGGMONG books &amp; free resources · sound rights</h3>
+      <ul>
+        <li><a class="link-ext" href="https://eggmong.net/#sample" target="_blank" rel="noopener noreferrer">EGGMONG 12-Theme Fun Free Sampler ↗</a></li>
+        <li><a class="link-ext" href="https://eggmong.net/#music-world" target="_blank" rel="noopener noreferrer">EGGMONG Music World ↗</a></li>
+      </ul>
+      <p style="margin-top:8px"><b>Sound &amp; rights:</b> every drum hit is synthesized live in your browser with Web Audio. <b>No YouTube video, no existing EGGMONG recording and no audio file is embedded or played here.</b> Existing EGGMONG songs will only be linked after their rights are confirmed.</p>
+      <p><b>Safety:</b> no timer, no fail, no penalty, no ads or trackers, no microphone, no account. Settings and badges stay in this browser’s localStorage (3 keys).</p>
+    </div>
+
+    <div class="card">
+      <h3>Audio engine status (live on this device)</h3>
+      <div class="pc-audio" aria-label="Audio engine metrics">
+        <span>Context: <b data-m="ctxState">—</b></span>
+        <span>Unlocked: <b data-m="unlocked">—</b></span>
+        <span>Sample rate: <b data-m="sampleRate">—</b></span>
+        <span>Base latency: <b data-m="baseLatencyMs">—</b> ms</span>
+        <span>Output latency: <b data-m="outputLatencyMs">—</b> ms</span>
+        <span>Taps measured: <b data-m="inputSamples">0</b></span>
+        <span>Tap → schedule avg: <b data-m="avgInputToScheduleMs">—</b> ms</span>
+        <span>Max: <b data-m="maxInputToScheduleMs">—</b> ms</span>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">“Tap → schedule” is the time between your finger touching the screen and the sound being scheduled in the Web Audio clock. Phones and tablets keep audio locked until the first tap — that is normal browser autoplay policy.</p>
+      <p class="pc-meta"><b>Not yet verified:</b> real listening quality and loudness balance (automated tests run headless, without speakers), real-device touch feel, and iOS Safari audio unlock behaviour.</p>
+    </div>
+  </section>
+
+</main>
+
+<button id="unlockBanner" class="unlock-banner" type="button">🔈 Tap anywhere to turn on sound</button>
+<script src="../assets/music-core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

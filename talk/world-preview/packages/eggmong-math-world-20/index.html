@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>EGGMONG Math World · 20-Game Roster (Internal Test Prototype)</title>
+<meta name="description" content="EGGMONG Math World 20 — integrated internal-test launcher: 20 math games (2 existing, 1 ready, 17 new) linked to the 8 Math Adventure books and 800 questions. Rule-based, no ads, no data uploaded.">
+<link rel="icon" type="image/jpeg" href="../../assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="launcher">
+<a class="sr-only" href="#roster">Skip to the 20 games</a>
+<div class="proto-badge" role="note">INTERNAL TEST ONLY · Math World 20 Prototype (Design System 1.0 · Rule-based · NOT Generative AI) · No ads or data uploaded</div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="../../assets/chars/char-eggmong.jpg" alt="EGGMONG" width="46" height="46">
+    <div><b>EGGMONG</b><span>Math World · 20-Game Roster · Internal Test</span></div>
+  </div>
+  <nav class="top-nav" aria-label="Page sections">
+    <a href="#roster">20 Games</a>
+    <a href="#source">Source Audit</a>
+    <a href="#matrix">Matrix</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <p class="kicker">MATH WORLD · 8 WORKBOOKS · 800 QUESTIONS · DESIGN SYSTEM 1.0</p>
+    <h1 id="heroTitle">Math World — 20-game roster</h1>
+    <p>Two math games are already live, one completed game is copied unchanged, and <b>17 brand-new visual math games</b> were built for this expansion — compared against the real source files, with <b>zero duplicated games</b> and <b>zero duplicated bank questions</b> across the new decks.</p>
+    <div class="hero-friends" aria-hidden="true">
+      <img src="../../assets/chars/char-tamong.jpg" alt="">
+      <img src="../../assets/chars/char-bemong.jpg" alt="">
+      <img src="../../assets/chars/char-qumong.jpg" alt="">
+      <img src="../../assets/chars/char-jjamong.jpg" alt="">
+      <img src="../../assets/chars/char-shumong.jpg" alt="">
+      <img src="../../assets/chars/char-raramong.jpg" alt="">
+      <img src="../../assets/chars/char-rocco.jpg" alt="">
+      <img src="../../assets/chars/char-byeolsarang.jpg" alt="">
+      <img src="../../assets/chars/char-eggmong.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Roster counts">
+    <div class="stat stat--public"><b id="statPublic">20</b><span>Math games · Existing 2 · Ready 1 · New 17</span></div>
+    <div class="stat stat--bank"><b id="statBank">600</b><span id="statBankNote">Math 800 bank questions linked (of 800; the 200 Math Race questions stay in game #1) + interactive-mechanic items</span></div>
+    <div class="stat stat--dup"><b id="statDup">0</b><span>Duplicate slots · duplicate linked question IDs across the 17 new decks</span></div>
+    <div class="stat stat--cost"><b>$0</b><span>Cost · 0 external requests · 0 child data uploaded</span></div>
+  </section>
+
+  <section id="roster" aria-labelledby="rosterTitle">
+    <h2 class="sec-title" id="rosterTitle">The 20 math games</h2>
+    <p class="sec-sub">Existing = live on eggmong.net (opens the live page) · Ready = completed internal game, copied here byte-for-byte to play · New = built in this task and fully playable here.</p>
+    <div class="filters" role="group" aria-label="Filter by status">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 20</button>
+      <button class="filter-btn" type="button" data-filter="existing" aria-pressed="false">Existing 2</button>
+      <button class="filter-btn" type="button" data-filter="ready" aria-pressed="false">Ready 1</button>
+      <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">New 17</button>
+    </div>
+    <div class="roster-grid" id="rosterGrid"></div>
+  </section>
+
+  <section id="source" aria-labelledby="sourceTitle">
+    <h2 class="sec-title" id="sourceTitle">Source audit — how the counts stay honest</h2>
+    <div class="audit-grid">
+      <div class="audit-card">
+        <h3>Already live (2)</h3>
+        <ul>
+          <li><b>01 Math Race</b> — <code>work/eggmong-site/repo/talk/math-race/</code> · live at <code>eggmong.net/talk/math-race/</code> · 200 questions, 4 bands.</li>
+          <li><b>02 Basketball Numbers</b> — <code>tmp/eggmong-repo/talk/basketball-numbers/</code> · live at <code>eggmong.net/talk/basketball-numbers/</code> · Theme 03, 64 missions.</li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Completed, copied unchanged (1)</h3>
+        <ul>
+          <li><b>03 Shape Factory</b> — <code>work/eggmong-games-13-16/shape-factory/</code> → <code>ready/games-13-16/shape-factory/</code> (byte-identical copy, sha256 verified, 64 missions).</li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Math 800 link (8 books · 800 questions)</h3>
+        <ul>
+          <li>The 200 questions with <code>source: reused_math_race:*</code> are already served by game #1 Math Race → <b>not reused</b> in the 17 new games.</li>
+          <li>The remaining <b>600 bank questions</b> are split across 15 bank-linked new games with <b>zero shared IDs</b> (each question in at most one new deck).</li>
+          <li>Interactive mechanics that the bank cannot express (pizza fractions, robot grid coding, cookie sharing, decimal number line, clock setting) use each game's own topic-linked generator and are tagged <code>interactive_mechanic</code> instead of pretending to be bank items.</li>
+          <li>Full per-game figures: <code>docs/MATH_20_MATRIX.md</code> · <code>data/deck_manifest.json</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix" aria-labelledby="matrixTitle">
+    <h2 class="sec-title" id="matrixTitle">20-slot comparison matrix</h2>
+    <p class="sec-sub">One row per game. Source paths are relative to <code>work/</code>.</p>
+    <div class="matrix-scroll">
+      <table class="matrix" id="matrixTable">
+        <thead>
+          <tr><th>#</th><th>Game</th><th>Status</th><th>Book / topic</th><th>Original / local source</th><th>Math 800 link</th><th>Visual mechanic</th></tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot-note">EGGMONG Math World 20 · internal test prototype · <code>work/eggmong-math-world-20/</code> · <code>noindex, nofollow</code> · $0 · no microphone · no accounts · no ads · no data uploaded. See <code>docs/MATH_20_MATRIX.md</code>, <code>docs/SMART_LEARNING_MATH_INTEGRATION.md</code>, <code>docs/HANDOFF_FOR_KIM.md</code> and <code>QA_REPORT.md</code>.</p>
+</main>
+
+<script src="data/roster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

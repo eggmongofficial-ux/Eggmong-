@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Melody Memory · EGGMONG Music &amp; Rhythm World 5</title>
+<link rel="stylesheet" href="../assets/music.css">
+<link rel="stylesheet" href="../assets/games57.css">
+</head>
+<body class="theme-memory" data-game="melody-memory">
+<a class="sr-only" href="#scr-home">Skip to game</a>
+<div class="sticky-top">
+  <div class="proto-banner" role="note">INTERNAL TEST ONLY · Script/Rule-based Music Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+  <header class="topbar">
+    <a class="home-btn" href="../index.html" aria-label="Back to Music World">←</a>
+    <div class="top-title"><span class="no-chip">05</span>Melody Memory</div>
+    <button id="soundChip" class="sound-chip" type="button" aria-pressed="false">🔈 Tap for sound</button>
+    <div class="audio-controls">
+      <button id="muteBtn" class="mute-btn" type="button" aria-pressed="false" aria-label="Sound is on. Tap to mute.">🔊</button>
+      <div class="vol-wrap">
+        <input id="volumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="Volume">
+        <span id="volPct" class="vol-pct">70%</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="app">
+
+  <!-- ======================= HOME ======================= -->
+  <section class="screen" id="scr-home">
+    <div class="gh-hero">
+      <img class="gh-mascot" src="../../../assets/chars/char-raramong.jpg" alt="Raramong">
+      <div class="gh-hero-txt">
+        <span class="kicker">05 · LISTEN &amp; ECHO</span>
+        <h1>Melody Memory</h1>
+        <p class="sub">Listen to a short melody on the rainbow keyboard, then tap it back from memory with Raramong!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="age-label" id="ageLabel">Choose your age band</div>
+      <div class="age-grid" id="ageGrid" role="group" aria-labelledby="ageLabel">
+        <button class="age-btn" type="button" data-level="baby" aria-pressed="false"><span class="age-ico">🧸</span><span class="age-name">BABY</span><span class="age-ages">2–3</span></button>
+        <button class="age-btn" type="button" data-level="kids" aria-pressed="true"><span class="age-ico">🐣</span><span class="age-name">KIDS</span><span class="age-ages">4–5</span></button>
+        <button class="age-btn" type="button" data-level="junior" aria-pressed="false"><span class="age-ico">🦊</span><span class="age-name">JUNIOR</span><span class="age-ages">6–7</span></button>
+        <button class="age-btn" type="button" data-level="explorer" aria-pressed="false"><span class="age-ico">🚀</span><span class="age-name">EXPLORER</span><span class="age-ages">8–11</span></button>
+      </div>
+      <div class="level-desc" id="levelDesc"></div>
+    </div>
+
+    <button id="playBtn" class="btn btn-primary big-play" type="button">▶ Play: Echo the Melody (KIDS)</button>
+
+    <div class="badge-shelf" id="badgeShelf">
+      <span class="bs-ico">🎧</span>
+      <div>
+        <div class="bs-name">Echo Buddy badge</div>
+        <div class="bs-state" id="badgeState">Not earned yet — echo one melody to earn it.</div>
+      </div>
+    </div>
+
+    <div class="home-links">
+      <button class="btn btn-ghost" id="parentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PLAY ======================= -->
+  <section class="screen" id="scr-play" hidden>
+    <div class="rc-topline">
+      <span class="pill pill-accent" id="pillLevel">KIDS 4–5</span>
+      <span class="pill" id="pillRound">Round 1 / 4</span>
+      <span class="pill" id="pillKeys">8 keys</span>
+    </div>
+    <div class="confetti-host" id="mmConfetti" style="position:fixed; inset:0; z-index:150" aria-hidden="true"></div>
+
+    <div class="dot-row" id="mmDots" aria-label="Rounds"></div>
+
+    <div class="card" style="padding:12px">
+      <p class="mm-listen-info" id="mmListenInfo">Listen to the melody…</p>
+      <div class="mm-tokens" id="mmTokens" aria-label="Melody notes"></div>
+      <p class="mm-msg" id="mmMsg" aria-live="polite">Listen first!</p>
+      <div class="btn-row">
+        <button class="btn" id="listenBtn" type="button">▶ Listen again</button>
+        <button class="mp-toggle" id="repeatToggle" type="button" aria-pressed="false">🔁 Repeat demo: Off</button>
+        <button class="btn btn-ghost" id="restartBtn" type="button">↩ Start round over</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px">
+      <div class="mm-keys-wrap" id="mmKeysWrap">
+        <div class="keys" id="keys" role="group" aria-label="Piano keys"></div>
+        <div class="mm-fx" id="mmFx" aria-hidden="true"></div>
+      </div>
+      <p class="mm-legend" id="mmLegend"></p>
+    </div>
+
+    <button class="btn btn-ghost" id="changeLevelBtn" type="button">↩ Change level</button>
+  </section>
+
+  <!-- ======================= DONE ======================= -->
+  <section class="screen" id="scr-done" hidden>
+    <div class="done-card">
+      <div class="confetti-host" id="doneConfetti" aria-hidden="true"></div>
+      <div class="done-badge" id="doneBadge">🏅</div>
+      <h2 id="doneTitle">Memory magic!</h2>
+      <p class="done-msg" id="doneMsg">Echo Buddy badge earned!</p>
+      <div class="stars" id="doneStars" aria-label="Stars earned"></div>
+      <div class="done-stats" id="doneStats"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="againBtn" type="button">▶ Play again</button>
+      <button class="btn btn-ghost" id="doneParentsBtn" type="button">📖 Parents Corner</button>
+      <a class="btn btn-ghost" href="../index.html">🏠 Music World</a>
+    </div>
+  </section>
+
+  <!-- ======================= PARENTS CORNER ======================= -->
+  <section class="screen pc" id="scr-parents" hidden>
+    <div class="pc-head">
+      <h2 class="pc-title">📖 Parents Corner</h2>
+      <button class="btn btn-ghost" id="parentsBackBtn" type="button">← Back</button>
+    </div>
+
+    <div class="card">
+      <h3>05 · Melody Memory — what it is</h3>
+      <p>Listen-and-echo with a rainbow keyboard tuned to <b>real equal-temperament pitches</b> (A4 = 440 Hz; C4 = 261.63 Hz → C5 = 523.25 Hz). A short melody is played on the keys (the key lights up, the Do-Re-Mi name appears and the piano note sounds). Then it is your child’s turn to tap the keys back <b>from memory</b>. Wrong keys are never penalised — they just play their own note; after 2 wrong tries the next key glows as a hint. All melodies are short <b>C-pentatonic</b> phrases (C D E G A C′), so every echo sounds pleasant.</p>
+      <p class="ko" style="margin-top:4px">실제 평균율 주파수(C4 261.63Hz~C5 523.25Hz)의 무지개 건반으로 짧은 멜로디를 들려주고 기억으로 따라 치는 게임입니다. C 펜타토닉(C D E G A C′) 멜로디만 사용하며, 틀려도 벌점 없이 2회 후 다음 건반이 빛나는 힌트로 바뀝니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>Age bands &amp; notes</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Band</th><th>Keys</th><th>Melody length</th><th>Rounds</th><th>Help</th></tr></thead>
+        <tbody>
+          <tr><td><b>BABY 2–3</b></td><td>C–G, 5 keys</td><td>2–3 notes</td><td>3</td><td>Next key always glows (listen &amp; echo)</td></tr>
+          <tr><td><b>KIDS 4–5</b></td><td>C4–C5, 8 keys</td><td>3–4 notes</td><td>4</td><td>Glow hint after 2 wrong tries</td></tr>
+          <tr><td><b>JUNIOR 6–7</b></td><td>C4–C5, 8 keys</td><td>4–6 notes</td><td>4</td><td>Glow hint after 2 wrong tries</td></tr>
+          <tr><td><b>EXPLORER 8–11</b></td><td>C4–C5, 8 keys</td><td>5–8 notes</td><td>4</td><td>Optional 🔁 Repeat demo (plays the tune twice)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">“Listen again” and “Start round over” are always available — there is no timer and no score penalty.</p>
+    </div>
+
+    <div class="card">
+      <h3>Music theory corner — the notes you will hear</h3>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Note</th><th>Do-Re-Mi</th><th>Frequency</th><th>In the melody set</th></tr></thead>
+        <tbody>
+          <tr><td>C4</td><td>do</td><td>261.63 Hz</td><td>yes (C)</td></tr>
+          <tr><td>D4</td><td>re</td><td>293.66 Hz</td><td>yes (D)</td></tr>
+          <tr><td>E4</td><td>mi</td><td>329.63 Hz</td><td>yes (E)</td></tr>
+          <tr><td>G4</td><td>sol</td><td>392.00 Hz</td><td>yes (G)</td></tr>
+          <tr><td>A4</td><td>la</td><td>440.00 Hz</td><td>yes (A)</td></tr>
+          <tr><td>C5</td><td>do′ (octave)</td><td>523.25 Hz</td><td>yes (C′)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul style="margin-top:8px">
+        <li><b>Pentatonic set:</b> C D E G A (C′) — no semitone steps, so any order sounds consonant. F4 (fa) and B4 (ti) are on the keyboard for free play but not used in the melodies.</li>
+        <li><b>Equal temperament:</b> frequency = 440 × 2<sup>(n−69)/12</sup> (C4 = MIDI 60, C5 = MIDI 72). C5 is exactly twice C4.</li>
+        <li><b>Memory ladder:</b> BABY 2–3 notes → KIDS 3–4 → JUNIOR 4–6 → EXPLORER 5–8 notes.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Sound, rights &amp; safety</h3>
+      <p><b>Sound &amp; rights:</b> every note is synthesized live in your browser with Web Audio (five partials plus a soft hammer click). <b>No YouTube video, no existing EGGMONG recording and no audio file is embedded or played here.</b> Existing EGGMONG songs will only be linked after their rights are confirmed.</p>
+      <p><b>Safety:</b> no timer, no fail, no penalty, no ads or trackers, no microphone, no account. Settings and badges stay in this browser’s localStorage (shared 3 keys from the music core).</p>
+      <ul>
+        <li><a class="link-ext" href="https://eggmong.net/#sample" target="_blank" rel="noopener noreferrer">EGGMONG 12-Theme Fun Free Sampler ↗</a></li>
+        <li><a class="link-ext" href="https://eggmong.net/#music-world" target="_blank" rel="noopener noreferrer">EGGMONG Music World ↗</a></li>
+      </ul>
+      <p class="pc-meta" style="margin-top:8px">Theory and synthesis audit: <code>docs/music_theory_audit_5_7.md</code> in the prototype folder.</p>
+    </div>
+
+    <div class="card">
+      <h3>Audio engine status (live on this device)</h3>
+      <div class="pc-audio" aria-label="Audio engine metrics">
+        <span>Context: <b data-m="ctxState">—</b></span>
+        <span>Unlocked: <b data-m="unlocked">—</b></span>
+        <span>Sample rate: <b data-m="sampleRate">—</b></span>
+        <span>Base latency: <b data-m="baseLatencyMs">—</b> ms</span>
+        <span>Output latency: <b data-m="outputLatencyMs">—</b> ms</span>
+        <span>Taps measured: <b data-m="inputSamples">0</b></span>
+        <span>Tap → schedule avg: <b data-m="avgInputToScheduleMs">—</b> ms</span>
+        <span>Max: <b data-m="maxInputToScheduleMs">—</b> ms</span>
+      </div>
+      <p class="pc-meta" style="margin-top:8px">“Tap → schedule” is the time between your finger touching the screen and the sound being scheduled in the Web Audio clock. Phones and tablets keep audio locked until the first tap — that is normal browser autoplay policy.</p>
+      <p class="pc-meta"><b>Not yet verified:</b> real listening quality and loudness balance (automated tests run headless, without speakers), real-device touch feel, and iOS Safari audio unlock behaviour.</p>
+    </div>
+  </section>
+
+</main>
+
+<button id="unlockBanner" class="unlock-banner" type="button">🔈 Tap anywhere to turn on sound</button>
+<script src="../assets/music-core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute red strawberry">
+  <title>Strawberry</title>
+  <defs>
+    <radialGradient id="sBody" cx="40%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FF8FA3"/>
+      <stop offset="0.5" stop-color="#FF4D6D"/>
+      <stop offset="1" stop-color="#D61F45"/>
+    </radialGradient>
+    <linearGradient id="sLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8CE99A"/>
+      <stop offset="1" stop-color="#2F9E44"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="128" r="98" fill="#FFE0E5"/>
+  <circle cx="58" cy="80" r="7" fill="#FFC9D2" opacity="0.8"/>
+  <circle cx="188" cy="96" r="5" fill="#FFC9D2" opacity="0.8"/>
+  <ellipse cx="120" cy="210" rx="56" ry="9" fill="#7A1F2E" opacity="0.12"/>
+  <!-- body -->
+  <path d="M120 212 C 72 180 44 142 48 108 C 52 76 86 62 120 86 C 154 62 188 76 192 108 C 196 142 168 180 120 212 Z"
+        fill="url(#sBody)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- crown leaves -->
+  <path d="M120 88 L 96 62 L 108 82 L 76 76 L 98 96 L 68 104 L 104 108 L 120 92 L 136 108 L 172 104 L 142 96 L 164 76 L 132 82 L 144 62 Z"
+        fill="url(#sLeaf)" stroke="#1B6B2E" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M120 86 L 120 58" fill="none" stroke="#2F9E44" stroke-width="8" stroke-linecap="round"/>
+  <!-- seeds -->
+  <g fill="#FFE066" stroke="#B8860B" stroke-width="2">
+    <ellipse cx="74" cy="124" rx="4" ry="6" transform="rotate(-20 74 124)"/>
+    <ellipse cx="166" cy="124" rx="4" ry="6" transform="rotate(20 166 124)"/>
+    <ellipse cx="94" cy="158" rx="4" ry="6" transform="rotate(-12 94 158)"/>
+    <ellipse cx="150" cy="160" rx="4" ry="6" transform="rotate(12 150 160)"/>
+    <ellipse cx="120" cy="182" rx="4" ry="6"/>
+    <ellipse cx="62" cy="148" rx="4" ry="6" transform="rotate(-28 62 148)"/>
+    <ellipse cx="178" cy="148" rx="4" ry="6" transform="rotate(28 178 148)"/>
+  </g>
+  <!-- shine -->
+  <path d="M72 100 C 80 86 96 82 108 84" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+  <!-- face -->
+  <ellipse cx="86" cy="136" rx="10" ry="6" fill="#FF9C9C" opacity="0.85"/>
+  <ellipse cx="154" cy="136" rx="10" ry="6" fill="#FF9C9C" opacity="0.85"/>
+  <circle cx="102" cy="122" r="8" fill="#223047"/>
+  <circle cx="99" cy="119" r="3" fill="#FFFFFF"/>
+  <circle cx="138" cy="122" r="8" fill="#223047"/>
+  <circle cx="135" cy="119" r="3" fill="#FFFFFF"/>
+  <path d="M110 140 Q 120 152 130 140" fill="none" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <!-- sparkles -->
+  <path d="M190 54 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#FFD43B"/>
+  <path d="M36 118 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFD43B"/>
+</svg>

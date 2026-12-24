@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute rocket blasting off">
+  <title>Rocket</title>
+  <defs>
+    <linearGradient id="rkBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D0EBFF"/>
+    </linearGradient>
+    <linearGradient id="rkRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8787"/>
+      <stop offset="1" stop-color="#E03131"/>
+    </linearGradient>
+    <linearGradient id="rkFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3A3"/>
+      <stop offset="0.5" stop-color="#FFA94D"/>
+      <stop offset="1" stop-color="#FF6B6B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="128" r="98" fill="#E9E3FF"/>
+  <!-- stars -->
+  <g fill="#FFD43B">
+    <path d="M46 64 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z"/>
+    <path d="M196 76 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z"/>
+    <path d="M40 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z"/>
+    <circle cx="198" cy="142" r="4"/>
+  </g>
+  <!-- flame -->
+  <path d="M96 176 Q 102 220 120 226 Q 138 220 144 176 Z" fill="url(#rkFlame)" stroke="#223047" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M110 178 Q 114 204 120 210 Q 126 204 130 178 Z" fill="#FFF3A3"/>
+  <!-- fins -->
+  <path d="M78 134 Q 46 142 42 178 Q 60 176 80 162 Z" fill="url(#rkRed)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M162 134 Q 194 142 198 178 Q 180 176 160 162 Z" fill="url(#rkRed)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- body -->
+  <path d="M120 26 Q 164 62 164 122 L 164 168 Q 164 178 154 178 L 86 178 Q 76 178 76 168 L 76 122 Q 76 62 120 26 Z"
+        fill="url(#rkBody)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- nose cone -->
+  <path d="M120 26 Q 148 52 158 86 L 82 86 Q 92 52 120 26 Z" fill="url(#rkRed)" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <!-- stripe -->
+  <rect x="78" y="150" width="84" height="12" fill="#4DABF7"/>
+  <!-- window -->
+  <circle cx="120" cy="108" r="26" fill="#74C0FC" stroke="#223047" stroke-width="6"/>
+  <path d="M104 98 C 108 90 116 86 124 86" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <!-- face -->
+  <circle cx="111" cy="110" r="5.5" fill="#223047"/>
+  <circle cx="109.3" cy="108.3" r="2" fill="#FFFFFF"/>
+  <circle cx="129" cy="110" r="5.5" fill="#223047"/>
+  <circle cx="127.3" cy="108.3" r="2" fill="#FFFFFF"/>
+  <path d="M113 120 Q 120 127 127 120" fill="none" stroke="#223047" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- nozzle -->
+  <rect x="94" y="168" width="52" height="12" rx="5" fill="#495057" stroke="#223047" stroke-width="5"/>
+</svg>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>EGGMONG Music &amp; Rhythm World 1–4 · Internal Test Launcher</title>
+<link rel="stylesheet" href="assets/music.css">
+</head>
+<body class="theme-launcher" data-game="launcher">
+<a class="sr-only" href="#games">Skip to games</a>
+<div class="sticky-top">
+  <div class="proto-banner" role="note">INTERNAL TEST ONLY · Script/Rule-based Music Game Prototype (NOT Generative AI) · No ads or data uploaded</div>
+  <header class="topbar">
+    <div class="top-title" style="flex:1 1 auto"><span class="no-chip">EGGMONG</span>Music &amp; Rhythm World 1–4</div>
+    <button id="soundChip" class="sound-chip" type="button" aria-pressed="false">🔈 Tap for sound</button>
+    <div class="audio-controls">
+      <button id="muteBtn" class="mute-btn" type="button" aria-pressed="false" aria-label="Sound is on. Tap to mute.">🔊</button>
+      <div class="vol-wrap">
+        <input id="volumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="Volume">
+        <span id="volPct" class="vol-pct">70%</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="app launcher">
+  <section class="launcher-hero">
+    <span class="kicker">PRIVATE PROTOTYPE · INTERNAL TEST · NOINDEX</span>
+    <h1>EGGMONG Music &amp; Rhythm World</h1>
+    <p class="sub">Four hands-on music games for ages 2–11 — tap the beat, play the keys, drum with the band and guess the mystery instrument. Every sound is synthesized live in your browser with Web Audio: no audio files, no YouTube, no microphone, no data uploaded.</p>
+  </section>
+
+  <section class="launcher-grid" id="games" aria-label="Music games 1 to 4">
+
+    <article class="game-card gc-rhythm">
+      <div class="gc-head">
+        <span class="gc-no">01</span>
+        <h2 class="gc-title">Rhythm Challenge</h2>
+        <img class="gc-char" src="../../assets/chars/char-eggmong.jpg" alt="Eggmong">
+      </div>
+      <p class="gc-desc">Feel the beat and tap along! A metronome and a soft drum groove keep the time while a moving beat bar, a pulsing ring and big 1-2-3-4 numbers show the beat — so you can <b>hear</b> it or <b>see</b> it.</p>
+      <ul class="gc-meta">
+        <li>👏 Tap the beat</li>
+        <li>🥁 Synth metronome + drum groove</li>
+        <li>⏱ No fail · no timer</li>
+      </ul>
+      <div class="gc-foot">
+        <a class="gc-play" href="rhythm-challenge/index.html" aria-label="Play Rhythm Challenge">▶ Play</a>
+        <span class="gc-badge" data-badge-game="rhythm-challenge">🎵 Badge: Rhythm Star — not yet</span>
+      </div>
+    </article>
+
+    <article class="game-card gc-piano">
+      <div class="gc-head">
+        <span class="gc-no">02</span>
+        <h2 class="gc-title">Magic Piano</h2>
+        <img class="gc-char" src="../../assets/chars/char-byeolsarang.jpg" alt="Byeolsarang">
+      </div>
+      <p class="gc-desc">A rainbow keyboard tuned to real pitches (C4 = 261.63 Hz → C5 = 523.25 Hz). Free play, or follow along with public-domain tunes — Twinkle Twinkle, Mary Had a Little Lamb, Ode to Joy and Jingle Bells.</p>
+      <ul class="gc-meta">
+        <li>🎹 5 or 8 keys + optional sharps</li>
+        <li>🎵 Do-Re-Mi + note names</li>
+        <li>🎼 Follow-along songs</li>
+      </ul>
+      <div class="gc-foot">
+        <a class="gc-play" href="magic-piano/index.html" aria-label="Play Magic Piano">▶ Play</a>
+        <span class="gc-badge" data-badge-game="magic-piano">🎹 Badge: Melody Maker — not yet</span>
+      </div>
+    </article>
+
+    <article class="game-card gc-drums">
+      <div class="gc-head">
+        <span class="gc-no">03</span>
+        <h2 class="gc-title">Drum Party</h2>
+        <img class="gc-char" src="../../assets/chars/char-jjamong.jpg" alt="Jjamong">
+      </div>
+      <p class="gc-desc">Six percussion pads — Kick, Snare, Hi-Hat, Clap, Tom and Tambourine — each built from its own waveform and noise envelope. Jam freely, or follow a beat pattern while the EGGMONG band dances along.</p>
+      <ul class="gc-meta">
+        <li>🥁 6 synth drum pads</li>
+        <li>💃 Character dance + particles</li>
+        <li>🎯 Pattern challenge</li>
+      </ul>
+      <div class="gc-foot">
+        <a class="gc-play" href="drum-party/index.html" aria-label="Play Drum Party">▶ Play</a>
+        <span class="gc-badge" data-badge-game="drum-party">🥁 Badge: Drum Groove Hero — not yet</span>
+      </div>
+    </article>
+
+    <article class="game-card gc-detective">
+      <div class="gc-head">
+        <span class="gc-no">04</span>
+        <h2 class="gc-title">Sound Detective</h2>
+        <img class="gc-char" src="../../assets/chars/char-rocco.jpg" alt="Rocco">
+      </div>
+      <p class="gc-desc">Listen to the same short 4-note motif played on 8 different instruments. Guess which one you heard! Fewer choices for little detectives, more choices and deeper clues for big ones.</p>
+      <ul class="gc-meta">
+        <li>🎧 8 synth instruments</li>
+        <li>🔍 2–6 answer choices</li>
+        <li>🧩 Clues · 3-try glow help</li>
+      </ul>
+      <div class="gc-foot">
+        <a class="gc-play" href="sound-detective/index.html" aria-label="Play Sound Detective">▶ Play</a>
+        <span class="gc-badge" data-badge-game="sound-detective">🕵️ Badge: Sound Detective — not yet</span>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="launcher-strip" aria-label="Sound status">
+    <div class="ls-item">
+      <span class="ls-ico">🔊</span>
+      <span><b id="audioStateLine">🔈 Sound is locked until your first tap (browser autoplay rule).</b>
+        Tap once anywhere to unlock audio. <span id="badgeCount">0 / 4 badges earned on this device</span></span>
+    </div>
+    <div class="ls-item">
+      <span class="ls-ico">⏱</span>
+      <span><b>Audio engine status (live)</b>
+        Context: <span id="stCtx">uninitialized</span> · Rate: <span id="stRate">—</span> · Base latency: <span id="stBase">—</span> · Output latency: <span id="stOut">—</span> · Tap → sound schedule: <span id="stLat">tap a game to measure</span></span>
+    </div>
+    <div class="ls-item">
+      <span class="ls-ico">🛡️</span>
+      <span><b>Private internal test</b>
+        Not deployed publicly · no ads, no trackers, no accounts · no microphone or camera · no child data collected or sent. Settings and badges stay in this browser's localStorage only (3 keys).</span>
+    </div>
+    <div class="ls-item">
+      <span class="ls-ico">👨‍👩‍👧</span>
+      <span><b>For grown-ups</b>
+        Every game has a <b>Parents Corner</b> with age focus, EGGMONG book links and safety notes. No YouTube video or existing EGGMONG recording is embedded here — all audio is synthesized locally. <a class="link-ext" href="https://eggmong.net/#music-world" target="_blank" rel="noopener noreferrer">EGGMONG Music World ↗</a></span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Cast">
+    <h2 style="font-size:22px; margin-bottom:6px">Meet the EGGMONG band</h2>
+    <p class="sub" style="margin-bottom:10px">Official EGGMONG characters (9) — copied unchanged from the verified EGGMONG assets.</p>
+    <div class="cast-strip">
+      <figure><img src="../../assets/chars/char-eggmong.jpg" alt="Eggmong"><figcaption>Eggmong</figcaption></figure>
+      <figure><img src="../../assets/chars/char-bemong.jpg" alt="Bemong"><figcaption>Bemong</figcaption></figure>
+      <figure><img src="../../assets/chars/char-qumong.jpg" alt="Qumong"><figcaption>Qumong</figcaption></figure>
+      <figure><img src="../../assets/chars/char-jjamong.jpg" alt="Jjamong"><figcaption>Jjamong</figcaption></figure>
+      <figure><img src="../../assets/chars/char-shumong.jpg" alt="Shumong"><figcaption>Shumong</figcaption></figure>
+      <figure><img src="../../assets/chars/char-raramong.jpg" alt="Raramong"><figcaption>Raramong</figcaption></figure>
+      <figure><img src="../../assets/chars/char-rocco.jpg" alt="Rocco"><figcaption>Rocco</figcaption></figure>
+      <figure><img src="../../assets/chars/char-byeolsarang.jpg" alt="Byeolsarang"><figcaption>Byeolsarang</figcaption></figure>
+      <figure><img src="../../assets/chars/char-tamong.jpg" alt="Tamong"><figcaption>Tamong</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" aria-label="How to start">
+    <h2 style="font-size:22px; margin-bottom:6px">How it works</h2>
+    <ul class="pc" style="margin:0; padding-left:20px; font-size:14px; line-height:1.6">
+      <li><b>4 age bands</b> (exclusive, one active): BABY 2–3 · KIDS 4–5 · JUNIOR 6–7 · EXPLORER 8–11. Ages are a guide only — no birthday is ever asked.</li>
+      <li><b>No fail, no timer, no score penalty.</b> Missed beats simply pass by; every round ends with stars, confetti and a badge saved on this device.</li>
+      <li><b>First tap unlocks sound.</b> Phones and tablets block audio until you touch the screen — tap the dark “Tap anywhere to turn on sound” banner once.</li>
+      <li><b>Visual beat option.</b> In Rhythm Challenge and Drum Party the beat is also shown as moving bars, pulses and big numbers for children who prefer to see the rhythm.</li>
+      <li><b>No child data.</b> No name, birthday, photo, voice or location is requested. Nothing is uploaded anywhere.</li>
+    </ul>
+  </section>
+
+  <footer style="text-align:center; padding:6px 0 18px">
+    <p class="pc-meta">EGGMONG Music &amp; Rhythm World 1–4 · internal test prototype · 2026-12-23 · <a class="link-ext" href="https://eggmong.net/#music-world" target="_blank" rel="noopener noreferrer">eggmong.net Music World ↗</a></p>
+  </footer>
+</main>
+
+<button id="unlockBanner" class="unlock-banner" type="button">🔈 Tap anywhere to turn on sound</button>
+<script src="assets/music-core.js"></script>
+<script src="assets/launcher.js"></script>
+</body>
+</html>
