@@ -253,6 +253,32 @@ code {
 .world-talk    { --wbg: #D9F6EB; --wacc: #75DCC1; --wdeep: #17735E; --wico: #FFFFFF; }
 .world-slt     { --wbg: #FFE8D6; --wacc: #FFB477; --wdeep: #A44E08; --wico: #FFFFFF; }
 
+/* Batch 3 · 5 new worlds (tints follow the Batch 3 packages) */
+.world-brain   { --wbg: #EAE4FF; --wacc: #B6A0F5; --wdeep: #5B3FB5; --wico: #FFFFFF; }
+.world-science { --wbg: #DDF6EC; --wacc: #75DCC1; --wdeep: #12705A; --wico: #FFFFFF; }
+.world-life    { --wbg: #FFF0D6; --wacc: #FFB477; --wdeep: #8A5A00; --wico: #263248; }
+.world-future  { --wbg: #E8F6FF; --wacc: #64B5F6; --wdeep: #2E86C8; --wico: #FFFFFF; }
+.world-around  { --wbg: #FFF1E0; --wacc: #FFB477; --wdeep: #C96A1B; --wico: #263248; }
+
+/* Direct game links inside a Batch 3 world card */
+.wc-games {
+  list-style: none; margin: 8px 0 0; padding: 0; width: 100%;
+  display: grid; gap: 6px;
+}
+.wc-games a {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .82);
+  color: var(--ink-strong);
+  font-size: 13px; font-weight: 700; line-height: 1.2;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform .12s ease, color .12s ease, box-shadow .12s ease;
+}
+.wc-games a:hover { color: var(--wdeep, var(--blue-deep)); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(52, 68, 92, .10); }
+.wc-games .gno { font-size: 11px; font-weight: 800; color: var(--wdeep, var(--blue-deep)); flex: none; min-width: 18px; }
+
 /* ============ SAFETY LOCKS ============ */
 .lock-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
 @media (min-width: 760px) { .lock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

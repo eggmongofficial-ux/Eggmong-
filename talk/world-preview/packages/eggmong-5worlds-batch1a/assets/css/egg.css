@@ -1,0 +1,703 @@
+/* ============================================================
+   EGGMONG 5 Worlds Batch 1A — Design System 1.0 shared styles
+   bg #F8FBFF · text #34445C · card #FFFFFF · yellow #FFD54F
+   world tints: Brain #EAE4FF · Science #DDF6EC · Life #FFF0D6
+   No thick dark borders · no hard dark shadows · card radius 20–24px
+   ============================================================ */
+@font-face {
+  font-family: 'JuaLatin';
+  src: url('../fonts/jua-latin.woff') format('woff');
+  font-display: swap;
+}
+
+:root {
+  --bg: #F8FBFF;
+  --text: #34445C;
+  --text-soft: #5A6C85;
+  --card: #FFFFFF;
+  --yellow: #FFD54F;
+  --blue: #64B5F6;
+  --pink: #FF91B5;
+  --mint: #75DCC1;
+  --purple: #B6A0F5;
+  --peach: #FFB477;
+  --line: #D9E6F2;
+  --radius: 24px;
+  --radius-sm: 20px;
+  --shadow: 0 10px 26px rgba(52, 68, 92, 0.10);
+  --shadow-sm: 0 6px 16px rgba(52, 68, 92, 0.08);
+  --font: 'JuaLatin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+}
+body[data-world="brain"] { --world-bg: #EAE4FF; --world-ink: #5B3FB5; }
+body[data-world="science"] { --world-bg: #DDF6EC; --world-ink: #12705A; }
+body[data-world="life"] { --world-bg: #FFF0D6; --world-ink: #8A5A00; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; color: inherit; cursor: pointer; }
+a { color: #2F6FD1; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 3px solid var(--blue); outline-offset: 3px;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+[hidden] { display: none !important; }
+
+/* ---------- sticky internal-test badge ---------- */
+.proto-badge {
+  position: sticky; top: 0; z-index: 70;
+  padding: 9px 14px;
+  background: var(--text); color: #FFFFFF;
+  font-size: 12px; font-weight: 700; letter-spacing: .01em;
+  line-height: 1.35; text-align: center;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  max-width: 960px; margin: 0 auto; padding: 12px 16px 4px;
+}
+.home-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 8px 16px;
+  background: var(--card); color: var(--text);
+  border-radius: 999px; text-decoration: none; font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.top-title {
+  flex: 1 1 auto; display: flex; align-items: center; gap: 8px;
+  font-size: 20px; font-weight: 700;
+}
+.no-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; height: 34px; padding: 0 8px;
+  background: var(--world-bg, var(--blue)); color: var(--world-ink, #FFFFFF); border-radius: 12px; font-size: 15px;
+}
+.mute-btn {
+  min-height: 48px; padding: 8px 16px;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 15px; font-weight: 700; box-shadow: var(--shadow-sm);
+}
+
+/* ---------- layout ---------- */
+.app { max-width: 960px; margin: 0 auto; padding: 10px 16px 40px; }
+.screen { display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+/* ---------- home ---------- */
+.hero {
+  background: var(--world-bg, #DDF0FF);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.hero .mascot {
+  width: 96px; height: 96px; border-radius: 50%;
+  object-fit: cover; box-shadow: var(--shadow-sm);
+}
+.kicker {
+  margin: 4px 0 0; font-size: 13px; font-weight: 700;
+  color: var(--world-ink, #2F6FD1); letter-spacing: .02em;
+}
+.hero h1 { margin: 2px 0 0; font-size: 34px; line-height: 1.2; }
+.hero .sub { margin: 0; font-size: 18px; color: var(--text-soft); }
+.mascot-line {
+  margin: 8px 0 0; max-width: 640px;
+  background: var(--card); border-radius: var(--radius-sm);
+  padding: 12px 16px; font-size: 16px; box-shadow: var(--shadow-sm);
+}
+
+.panel h2 { margin: 0 0 4px; font-size: 22px; }
+.panel-note { margin: 0 0 12px; font-size: 14px; color: var(--text-soft); }
+
+.band-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.band-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  min-height: 86px; padding: 14px 16px; text-align: left;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  box-shadow: none; transition: transform .12s ease, box-shadow .12s ease;
+}
+.band-btn .band-name { font-size: 19px; font-weight: 700; }
+.band-btn .band-name small { font-size: 13px; color: var(--text-soft); font-weight: 700; }
+.band-btn .band-note { font-size: 13px; color: var(--text-soft); line-height: 1.35; }
+.band-btn.is-on {
+  background: var(--world-bg, #DDF0FF);
+  border-color: var(--blue);
+  box-shadow: var(--shadow-sm);
+}
+.band-btn:hover { transform: translateY(-1px); }
+.band-current { margin: 12px 0 8px; font-size: 15px; color: var(--text-soft); }
+
+.btn-gold, .btn-blue, .btn-soft {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px; padding: 12px 24px;
+  border: 0; border-radius: 999px;
+  font-size: 19px; font-weight: 700; text-decoration: none;
+  box-shadow: var(--shadow-sm); transition: transform .12s ease;
+}
+.btn-gold { background: var(--yellow); color: var(--text); }
+.btn-blue { background: var(--blue); color: #0B3B66; }
+.btn-soft { background: var(--card); color: var(--text); border: 1px solid var(--line); font-size: 16px; min-height: 48px; padding: 10px 18px; }
+.btn-gold:hover, .btn-blue:hover, .btn-soft:hover { transform: translateY(-1px); }
+.btn-gold:disabled, .btn-blue:disabled { opacity: .55; cursor: default; }
+.btn-play { width: 100%; font-size: 21px; }
+.btn-mini { min-height: 48px; font-size: 15px; padding: 8px 16px; }
+
+.how-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.how-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+.step-no {
+  flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--world-bg, #DDF0FF); color: var(--world-ink, var(--text)); font-size: 14px; font-weight: 700;
+}
+
+.parents summary {
+  display: flex; align-items: center; min-height: 48px;
+  font-size: 19px; font-weight: 700; cursor: pointer;
+}
+.parents-about { font-size: 15px; color: var(--text-soft); }
+.parents h3 { margin: 16px 0 6px; font-size: 17px; }
+.tips { margin: 0; padding-left: 20px; font-size: 15px; }
+.tips li { margin-bottom: 6px; }
+.source-list li { color: var(--text-soft); }
+.source-list strong { color: var(--text); }
+.fine { font-size: 13px; color: var(--text-soft); }
+.foot-note { display: flex; justify-content: center; margin: 4px 0 0; }
+
+/* ---------- play ---------- */
+.play-head {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--card); border-radius: var(--radius-sm);
+  padding: 10px 16px; box-shadow: var(--shadow-sm);
+}
+.progress { letter-spacing: 4px; font-size: 20px; color: var(--blue); }
+.band-pill {
+  background: var(--world-bg, #DDF0FF); color: var(--world-ink, var(--text)); font-weight: 700;
+  border-radius: 999px; padding: 4px 12px; font-size: 14px;
+}
+.mission-count { margin-left: auto; font-size: 15px; color: var(--text-soft); }
+
+.prompt-card {
+  background: var(--world-bg, #DDF0FF); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  min-height: 108px; justify-content: center;
+}
+.prompt-text { margin: 0; font-size: 23px; font-weight: 700; line-height: 1.32; }
+.prompt-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+.stage { padding: 18px; }
+.hint { margin: 0; min-height: 28px; text-align: center; font-size: 17px; font-weight: 700; }
+.hint.is-good { color: #1E8E5A; }
+.hint.is-try { color: #B06500; }
+.play-foot { display: flex; justify-content: center; }
+
+/* ---------- done ---------- */
+.done-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.star-row { display: flex; gap: 6px; justify-content: center; }
+.star { display: inline-flex; }
+.star svg { width: 34px; height: 34px; display: block; }
+.done-card h2 { margin: 0; font-size: 30px; }
+.badge-medal {
+  margin: 4px 0 0; padding: 10px 20px;
+  background: var(--yellow); border-radius: 999px; font-size: 20px; font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.done-line { margin: 0; font-size: 17px; color: var(--text-soft); }
+.done-stars { margin: 0; font-size: 15px; color: var(--text-soft); }
+.done-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; margin-top: 8px; }
+
+/* ---------- confetti ---------- */
+#confettiLayer { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.confetti-bit {
+  position: absolute; top: -16px; width: 10px; height: 16px; border-radius: 3px;
+  animation: fall 1.9s ease-in forwards;
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: .85; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes glowPulse {
+  from { box-shadow: 0 0 0 4px rgba(255, 213, 79, 0.35), var(--shadow-sm); }
+  to { box-shadow: 0 0 0 10px rgba(255, 213, 79, 0.65), var(--shadow-sm); }
+}
+.is-glow { animation: glowPulse 0.9s ease-in-out infinite alternate !important; }
+.is-shake { animation: shake .35s ease !important; }
+.miss-flash { animation: shake .35s ease; }
+
+/* ============================================================
+   GAME 01 — Memory Card Flip
+   ============================================================ */
+.mem-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 640px; margin: 0 auto; }
+.mem-card {
+  position: relative; aspect-ratio: 3 / 4; min-height: 68px; padding: 4px;
+  border-radius: 20px; border: 0; background: #E3EEFF; box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  font-size: clamp(26px, 8vw, 44px); font-weight: 700; line-height: 1.05;
+  transition: transform .15s ease, background .15s ease;
+}
+.mem-card:active { transform: scale(.97); }
+.mem-card .mem-face { display: none; }
+.mem-card .mem-back { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; box-shadow: var(--shadow-sm); }
+.mem-card .mem-back img { width: 100%; height: 100%; object-fit: cover; }
+.mem-card.is-flipped, .mem-card.is-matched { background: #FFFFFF; }
+.mem-card.is-flipped .mem-face, .mem-card.is-matched .mem-face { display: inline-block; }
+.mem-card.is-flipped .mem-back, .mem-card.is-matched .mem-back { display: none; }
+.mem-card.is-matched { background: #E8FBF2; }
+.mem-card.is-word .mem-face { font-size: clamp(15px, 4.6vw, 24px); letter-spacing: .02em; }
+.mem-card.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.mem-powered { text-align: center; font-size: 14px; color: var(--text-soft); margin: 10px 0 0; }
+
+/* ============================================================
+   GAME 02 — Maze Explorer
+   ============================================================ */
+.maze-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.maze-board {
+  position: relative; width: min(100%, 420px); aspect-ratio: 1 / 1;
+  display: grid; gap: 0; padding: 0; background: #C4D5E8; border-radius: 20px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.maze-cell { border-radius: 0; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E3ECF6; display: flex; align-items: center; justify-content: center; font-size: clamp(12px, 3.4vw, 20px); }
+.maze-cell.wall { background: #C4D5E8; box-shadow: none; }
+.maze-cell.start { background: #E3FBF4; }
+.maze-cell.goal { background: #FFF4CC; }
+.maze-cell.is-hint { box-shadow: inset 0 0 0 4px #FFD54F; animation: glowPulse .8s ease-in-out infinite alternate; }
+.maze-hero {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; transition: left .16s ease, top .16s ease; z-index: 2;
+}
+.maze-hero img { width: 78%; height: 78%; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-sm); }
+.maze-pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 56px); gap: 8px; }
+.pad-btn {
+  border: 0; border-radius: 18px; background: var(--card); box-shadow: var(--shadow-sm);
+  font-size: 22px; font-weight: 700; min-height: 56px; min-width: 56px;
+}
+.pad-btn:active { transform: scale(.96); }
+.pad-btn.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.pad-up { grid-column: 2; grid-row: 1; }
+.pad-left { grid-column: 1; grid-row: 2; }
+.pad-down { grid-column: 2; grid-row: 3; }
+.pad-right { grid-column: 3; grid-row: 2; }
+.pad-mid { grid-column: 2; grid-row: 2; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+
+/* ============================================================
+   GAME 03 — Pattern Bridge
+   ============================================================ */
+.pat-wrap { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.pat-bridge { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+.pat-side { font-size: 34px; line-height: 1; }
+.pat-stones { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.p-stone, .pat-slot {
+  width: 56px; height: 56px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 700; background: #EAF3FF; color: var(--text); border: 0; box-shadow: var(--shadow-sm);
+}
+.pat-slot { background: #FFFFFF; border: 2px dashed #B9CDE3; font-size: 22px; color: var(--text-soft); }
+.pat-slot.is-filled { border-style: solid; border-color: var(--blue); background: #EAF3FF; color: var(--text); font-size: 28px; }
+.pat-slot.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.pat-slot.is-wrong { background: #FFE9EF; border-color: var(--pink); }
+.pat-options { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.stone-option {
+  min-width: 64px; height: 64px; padding: 6px 12px; border-radius: 20px; border: 0;
+  background: var(--card); box-shadow: var(--shadow); font-size: 28px; font-weight: 700;
+  transition: transform .12s ease;
+}
+.stone-option.is-selected { background: #FFF4CC; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(255,213,79,.55), var(--shadow-sm); }
+.stone-option.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.pat-note { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; }
+
+/* ============================================================
+   GAME 04 — Spot the Difference
+   ============================================================ */
+.spot-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.spot-scene {
+  position: relative; background: #EAF6FF; border-radius: 20px; overflow: hidden;
+  box-shadow: var(--shadow-sm); touch-action: manipulation;
+}
+.spot-scene svg { display: block; width: 100%; height: auto; }
+.spot-scene-label {
+  position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.9); font-size: 13px; font-weight: 700; color: var(--text-soft);
+}
+.spot-hot {
+  position: absolute; width: 46px; height: 46px; min-width: 44px; min-height: 44px;
+  transform: translate(-50%, -50%); border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, 0.14); padding: 0; color: transparent; font-size: 22px; font-weight: 700;
+}
+.spot-hot.is-found { background: rgba(117, 220, 193, 0.92); color: #0B5A44; }
+.spot-hot.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.spot-count { text-align: center; font-size: 16px; font-weight: 700; color: var(--text-soft); margin: 0; }
+
+/* ============================================================
+   GAME 05 — Sort & Classify
+   ============================================================ */
+.sort-wrap { display: flex; flex-direction: column; gap: 14px; }
+.sort-bins { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sort-bins[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sort-bin {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 120px;
+  padding: 12px 10px; border-radius: var(--radius-sm); border: 2px solid transparent;
+  background: #F1F7FF; box-shadow: var(--shadow-sm); text-align: center;
+}
+.sort-bin .bin-emoji { font-size: 30px; line-height: 1; }
+.sort-bin .bin-label { font-size: 16px; font-weight: 700; }
+.sort-bin .bin-items { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; min-height: 26px; font-size: 22px; }
+.sort-bin .bin-count { font-size: 12px; color: var(--text-soft); }
+.sort-bin.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.sort-bin.is-shake { animation: shake .35s ease; }
+.sort-tray { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.sort-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 84px; min-height: 84px; padding: 8px 10px; border-radius: var(--radius-sm); border: 0;
+  background: var(--card); box-shadow: var(--shadow); font-size: 30px;
+  transition: transform .12s ease;
+}
+.sort-item .sort-item-label { font-size: 12px; color: var(--text-soft); }
+.sort-item.is-selected { background: #FFF4CC; transform: translateY(-3px); box-shadow: 0 0 0 4px rgba(255,213,79,.6), var(--shadow-sm); }
+.sort-item.is-done { display: none; }
+.sort-item.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+
+/* ============================================================
+   GAME 06 — Solar System Orbit
+   ============================================================ */
+.ss-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ss-orbit {
+  position: relative; width: min(100%, 430px); aspect-ratio: 1 / 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #FFF6D9 0%, #EEF5FF 42%, #E7F0FB 100%);
+  box-shadow: inset 0 0 0 1px #E1ECF8; overflow: hidden;
+}
+.ss-sun {
+  position: absolute; left: 50%; top: 50%; width: 15%; height: 15%; transform: translate(-50%, -50%);
+  border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFE680, #FFB300);
+  display: flex; align-items: center; justify-content: center; font-size: clamp(16px, 4.5vw, 26px);
+  box-shadow: 0 0 22px rgba(255, 193, 7, 0.45); z-index: 3;
+}
+.ss-ring { position: absolute; border-radius: 50%; border: 1px dashed #C3D5EA; pointer-events: none; }
+.ss-slot {
+  position: absolute; width: 46px; height: 46px; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 2px dashed #9FB8D4; background: rgba(255,255,255,.92);
+  font-size: 14px; font-weight: 700; color: var(--text-soft); display: flex; align-items: center; justify-content: center; padding: 0;
+  z-index: 4;
+}
+.ss-slot.is-filled { border-style: solid; border-color: transparent; color: #fff; font-size: 12px; padding: 2px; line-height: 1.05; }
+.ss-slot.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.ss-tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.ss-planet {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 14px 6px 8px;
+  border-radius: 999px; border: 0; background: var(--card); box-shadow: var(--shadow-sm);
+  font-size: 15px; font-weight: 700;
+}
+.ss-planet .ss-dot { width: 26px; height: 26px; border-radius: 50%; display: inline-block; box-shadow: inset -3px -3px 0 rgba(52,68,92,.14); }
+.ss-planet.is-used { display: none; }
+.ss-planet.is-selected { background: #FFF4CC; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(255,213,79,.55), var(--shadow-sm); }
+.ss-planet.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.ss-fact { margin: 0; min-height: 24px; font-size: 15px; color: var(--text-soft); text-align: center; font-weight: 700; }
+.ss-orbiting .ss-planet-wrap, .ss-orbiting .ss-slot.is-filled { animation: orbitSpin 14s linear infinite; }
+
+/* ============================================================
+   GAME 07 — Plant Grow Lab
+   ============================================================ */
+.pg-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pg-target {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 15px; font-weight: 700;
+  background: var(--bg); border-radius: 999px; padding: 8px 16px;
+}
+.pg-target span { white-space: nowrap; }
+.pg-plant {
+  width: 100%; max-width: 520px; border-radius: var(--radius-sm); background: linear-gradient(#DFF3FF, #F4FBFF 62%, #EFE3CF 62%, #E7D6BC);
+  padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 190px; justify-content: flex-end;
+}
+.pg-plant-emoji { font-size: clamp(44px, 14vw, 74px); line-height: 1.1; transition: transform .2s ease; }
+.pg-plant[data-stage="4"] .pg-plant-emoji { transform: scale(1.12); }
+.pg-status { margin: 4px 0 0; background: var(--card); border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 700; color: var(--text-soft); }
+.pg-controls { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 520px; }
+.pg-row { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: var(--radius-sm); padding: 8px 12px; }
+.pg-ico { font-size: 24px; }
+.pg-name { font-size: 16px; font-weight: 700; flex: 0 0 58px; }
+.pg-step {
+  width: 48px; height: 48px; min-width: 48px; border-radius: 16px; border: 0;
+  background: var(--card); box-shadow: var(--shadow-sm); font-size: 24px; font-weight: 700; line-height: 1;
+}
+.pg-step.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.pg-val { min-width: 30px; text-align: center; font-size: 20px; font-weight: 700; }
+.pg-pips { display: flex; gap: 4px; margin-left: auto; }
+.pg-pips i { width: 12px; height: 12px; border-radius: 50%; background: #DCE7F3; display: inline-block; }
+.pg-pips i.on { background: var(--blue); }
+.pg-row[data-factor="sun"] .pg-pips i.on { background: #FFC107; }
+.pg-row[data-factor="soil"] .pg-pips i.on { background: #C59B6D; }
+.pg-row[data-factor="water"] .pg-pips i.on { background: #64B5F6; }
+
+/* ============================================================
+   GAME 08 — Magnet Lab
+   ============================================================ */
+.mag-wrap { display: flex; flex-direction: column; gap: 14px; }
+.mag-zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mag-zone {
+  border-radius: var(--radius-sm); padding: 12px; min-height: 130px;
+  background: #F1F7FF; display: flex; flex-direction: column; gap: 8px;
+}
+.mag-zone.mag-stick { background: #FFEFF4; }
+.mag-zone.mag-drop { background: #EAF6FF; }
+.mag-zone-title { font-size: 15px; font-weight: 700; color: var(--text-soft); }
+.mag-zone-items { display: flex; gap: 8px; flex-wrap: wrap; }
+.mag-tray { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.mag-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 82px; min-height: 82px;
+  padding: 8px 10px; border-radius: var(--radius-sm); border: 0; background: var(--card); box-shadow: var(--shadow);
+  transition: transform .15s ease;
+}
+.mag-item .mag-emoji { font-size: 30px; line-height: 1.1; }
+.mag-item .mag-label { font-size: 12px; color: var(--text-soft); }
+.mag-item.is-stuck { box-shadow: 0 0 0 3px var(--pink), var(--shadow-sm); transform: rotate(-6deg); }
+.mag-item.is-fall { box-shadow: 0 0 0 3px var(--blue), var(--shadow-sm); opacity: .9; }
+.mag-item.is-done { cursor: default; }
+.mag-note { margin: 0; text-align: center; font-size: 15px; font-weight: 700; color: var(--text-soft); min-height: 24px; }
+
+/* ============================================================
+   GAME 09 — Light & Shadow Lab
+   ============================================================ */
+.ls-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ls-scene {
+  position: relative; width: 100%; max-width: 560px; height: 210px; border-radius: var(--radius-sm);
+  background: linear-gradient(#DCEEFF, #F2F9FF 68%, #E8DFCF 68%, #E2D5C0); overflow: hidden;
+}
+.ls-flash { position: absolute; left: 8%; font-size: 34px; transition: bottom .15s ease; transform: rotate(20deg); }
+.ls-object { position: absolute; left: 46%; bottom: 52px; font-size: 40px; z-index: 2; }
+.ls-shadow {
+  position: absolute; left: 50%; bottom: 46px; height: 16px; border-radius: 50%;
+  background: rgba(52, 68, 92, 0.28); transition: width .15s ease; transform-origin: left center;
+}
+.ls-target {
+  position: absolute; left: 50%; bottom: 36px; height: 34px; border-radius: 50%;
+  border: 2px dashed #F2A93B; transition: width .15s ease; opacity: .85;
+}
+.ls-readout { font-size: 17px; font-weight: 700; }
+.ls-controls { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 520px; }
+.ls-btn { min-height: 48px; padding: 8px 12px; border-radius: 16px; border: 0; background: var(--card); box-shadow: var(--shadow-sm); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ls-btn.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+#lightSlider { flex: 1 1 auto; height: 44px; accent-color: #F2A93B; }
+.ls-scale { font-size: 13px; color: var(--text-soft); }
+
+/* ============================================================
+   GAME 10 — Body Parts Builder
+   ============================================================ */
+.bp-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.bp-figure { position: relative; width: min(100%, 320px); aspect-ratio: 300 / 460; }
+.bp-figure svg { width: 100%; height: 100%; display: block; }
+.body-slot {
+  position: absolute; width: 46px; height: 46px; min-width: 44px; min-height: 44px;
+  transform: translate(-50%, -50%); border-radius: 50%; border: 2px dashed #9FB8D4;
+  background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center;
+  padding: 0; font-size: 20px; font-weight: 700; color: var(--text-soft); z-index: 2;
+}
+.body-slot.is-filled { border-style: solid; border-color: #75DCC1; background: #E8FBF2; color: var(--text); font-size: 22px; }
+.body-slot.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.bp-parts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.body-part {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 78px; min-height: 72px; padding: 8px 10px; border-radius: var(--radius-sm); border: 0;
+  background: var(--card); box-shadow: var(--shadow); font-size: 26px; transition: transform .12s ease;
+}
+.body-part .bp-label { font-size: 12px; color: var(--text-soft); font-weight: 700; text-align: center; max-width: 96px; line-height: 1.2; }
+.body-part.is-selected { background: #FFF4CC; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(255,213,79,.55), var(--shadow-sm); }
+.body-part.is-used { display: none; }
+.body-part.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.bp-func { margin: 0; min-height: 26px; font-size: 16px; font-weight: 700; color: #12705A; text-align: center; }
+
+/* ============================================================
+   GAME 11 — Eggmong Shop Cashier
+   ============================================================ */
+.shop-wrap { display: flex; flex-direction: column; gap: 14px; }
+.shop-order { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 16px; }
+.order-title { font-size: 14px; font-weight: 700; color: var(--text-soft); display: block; }
+.order-lines { font-size: 20px; font-weight: 700; }
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.shop-item {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: 96px; padding: 10px 6px; border-radius: var(--radius-sm); border: 0;
+  background: var(--card); box-shadow: var(--shadow); font-size: 30px;
+}
+.shop-item .shop-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.shop-item .shop-price { font-size: 13px; color: var(--text-soft); font-weight: 700; }
+.shop-item .shop-badge {
+  position: absolute; top: -6px; right: -4px; min-width: 26px; height: 26px; padding: 0 6px;
+  border-radius: 999px; background: #E3EEFF; color: var(--text); font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.shop-item .shop-badge.has { background: var(--yellow); }
+.shop-item.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.shop-cart { text-align: center; font-size: 17px; font-weight: 700; }
+.shop-pay { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.pay-bill { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; font-size: 17px; font-weight: 700; background: var(--bg); border-radius: var(--radius-sm); padding: 10px 16px; width: 100%; }
+.pay-tray { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.coin-btn {
+  min-width: 86px; min-height: 64px; border-radius: 999px; border: 0; font-size: 20px; font-weight: 700;
+  background: radial-gradient(circle at 35% 30%, #FFF3C4, #FFD54F); box-shadow: var(--shadow-sm);
+}
+.coin-btn.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.pay-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* ============================================================
+   GAME 12 — Traffic Safety Crosswalk
+   ============================================================ */
+.ts-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.ts-scene {
+  position: relative; width: 100%; max-width: 560px; height: 230px; border-radius: var(--radius-sm); overflow: hidden;
+  background: linear-gradient(#CFEAFF 0%, #E8F6FF 54%, #8FA3B8 54%, #7C90A6 100%);
+}
+.ts-stripes {
+  position: absolute; left: 0; right: 0; bottom: 16px; height: 74px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.95) 0 26px, rgba(255,255,255,0) 26px 54px);
+  opacity: .9;
+}
+.ts-car { position: absolute; right: 16%; bottom: 96px; font-size: 42px; transition: transform .5s ease; z-index: 2; }
+.ts-car.is-stopped { transform: translateX(-40px); }
+.ts-light {
+  position: absolute; top: 10px; right: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: var(--card); border-radius: 16px; padding: 8px 10px; box-shadow: var(--shadow-sm); z-index: 3;
+}
+.ts-bulb { width: 26px; height: 26px; border-radius: 50%; background: #DCE7F3; display: block; }
+.ts-light[data-light="red"] .ts-bulb.red, .ts-light[data-light="wait"] .ts-bulb.red { background: #FF6B7A; box-shadow: 0 0 12px rgba(255,107,122,.8); }
+.ts-light[data-light="green"] .ts-bulb.green { background: #2ED47A; box-shadow: 0 0 12px rgba(46,212,122,.8); }
+.ts-light-label { font-size: 11px; font-weight: 700; color: var(--text-soft); }
+.ts-hero { position: absolute; left: 6%; bottom: 30px; width: 48px; height: 48px; transition: left .3s ease; z-index: 2; }
+.ts-hero img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-sm); }
+.ts-goal { position: absolute; right: 5%; bottom: 34px; font-size: 38px; }
+.ts-steps { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.ts-step { padding: 4px 12px; border-radius: 999px; background: #EEF4FB; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.ts-step.is-done { background: #E3FBF4; color: #11705B; }
+.ts-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.ts-controls .btn-gold, .ts-controls .btn-blue { font-size: 17px; padding: 10px 18px; }
+
+/* ============================================================
+   GAME 13 — Handwashing Steps Lab
+   ============================================================ */
+.hw-wrap { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.hw-phase { margin: 0; font-size: 17px; font-weight: 700; color: var(--text-soft); text-align: center; }
+.hw-slots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hw-slot {
+  position: relative; width: 64px; height: 64px; border-radius: 20px; border: 2px dashed #B9CDE3;
+  background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 28px; padding: 0;
+}
+.hw-slot .hw-num { position: absolute; top: 2px; left: 6px; font-size: 11px; color: var(--text-soft); font-weight: 700; }
+.hw-slot.is-filled { border-style: solid; border-color: #75DCC1; background: #E8FBF2; }
+.hw-slot.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.hw-tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hw-step {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 96px; max-width: 150px;
+  min-height: 78px; padding: 8px 10px; border-radius: var(--radius-sm); border: 0;
+  background: var(--card); box-shadow: var(--shadow); font-size: 26px;
+}
+.hw-step .hw-step-label { font-size: 12px; color: var(--text-soft); font-weight: 700; text-align: center; line-height: 1.25; }
+.hw-step.is-selected { background: #FFF4CC; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(255,213,79,.55), var(--shadow-sm); }
+.hw-step.is-used { display: none; }
+.hw-step.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.hw-scrub { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.hw-bubblebar { width: min(100%, 320px); height: 18px; border-radius: 999px; background: #E3EEFF; overflow: hidden; }
+.hw-bubblebar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #75DCC1, #64B5F6); transition: width .15s ease; }
+
+/* ============================================================
+   GAME 14 — Healthy Lunchbox Maker
+   ============================================================ */
+.lb-wrap { display: flex; flex-direction: column; gap: 14px; }
+.lb-box { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; gap: 10px; }
+.lb-compartment {
+  border-radius: var(--radius-sm); background: #F1F7FF; padding: 10px 12px; min-height: 92px;
+  display: flex; flex-direction: column; gap: 6px; border: 2px solid transparent; text-align: left;
+}
+.lb-compartment[data-group="veg"] { grid-row: 1 / 3; background: #E8FBF2; }
+.lb-compartment[data-group="grain"] { background: #FFF4CC; }
+.lb-compartment[data-group="protein"] { background: #FFEFF4; }
+.lb-comp-title { font-size: 14px; font-weight: 700; color: var(--text-soft); display: flex; justify-content: space-between; gap: 6px; }
+.lb-compartment .lb-items { display: flex; flex-wrap: wrap; gap: 4px; font-size: 24px; min-height: 30px; }
+.lb-compartment .lb-items span.is-pre { opacity: .95; }
+.lb-compartment.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.lb-tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.lb-food {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 78px; min-height: 78px;
+  padding: 8px 8px; border-radius: var(--radius-sm); border: 0; background: var(--card); box-shadow: var(--shadow); font-size: 28px;
+}
+.lb-food .lb-food-name { font-size: 12px; color: var(--text-soft); font-weight: 700; }
+.lb-food.is-selected { background: #FFF4CC; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(255,213,79,.55), var(--shadow-sm); }
+.lb-food.is-used { display: none; }
+
+/* ============================================================
+   GAME 15 — Piggy Bank Saver
+   ============================================================ */
+.pb-wrap { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.pb-top { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; width: 100%; }
+.pb-wish { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 999px; padding: 8px 16px; font-size: 16px; font-weight: 700; }
+.pb-wish-emoji { font-size: 26px; }
+.pb-week { background: var(--world-bg, #FFF0D6); color: var(--world-ink, var(--text)); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
+.pb-piggy { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.pb-pig-emoji { font-size: clamp(48px, 14vw, 72px); line-height: 1; }
+.pb-progress { width: min(100%, 360px); height: 20px; border-radius: 999px; background: #E3EEFF; overflow: hidden; }
+.pb-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #FF91B5, #FFD54F); transition: width .2s ease; }
+.pb-total { margin: 0; font-size: 16px; font-weight: 700; }
+.pb-wallet { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; min-height: 64px; }
+.coin-wallet {
+  min-width: 82px; min-height: 60px; border-radius: 999px; border: 0; font-size: 19px; font-weight: 700;
+  background: radial-gradient(circle at 35% 30%, #FFF3C4, #FFD54F); box-shadow: var(--shadow-sm);
+}
+.coin-wallet.is-saved { background: #E8FBF2; box-shadow: 0 0 0 3px #75DCC1, var(--shadow-sm); opacity: .85; }
+.coin-wallet.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+
+/* ============================================================
+   responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .topbar { gap: 8px; padding: 10px 12px 2px; }
+  .home-link { min-height: 44px; padding: 6px 14px; font-size: 14px; gap: 6px; }
+  .top-title { order: 3; flex: 1 1 100%; font-size: 18px; }
+  .mute-btn { order: 2; margin-left: auto; min-height: 44px; padding: 6px 12px; font-size: 14px; }
+  .hero h1 { font-size: 28px; }
+  .prompt-text { font-size: 20px; }
+  .btn-gold, .btn-blue { font-size: 18px; }
+  .band-grid { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+  .stage { padding: 14px; }
+  .spot-wrap { grid-template-columns: 1fr; }
+  .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lb-box { grid-template-columns: 1fr 1fr; }
+  .lb-compartment[data-group="veg"] { grid-row: auto; }
+  .sort-bins[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mem-board { gap: 8px; }
+  .maze-pad { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 54px); }
+  .hw-slot { width: 56px; height: 56px; }
+  .ss-slot { width: 44px; height: 44px; }
+  .p-stone, .pat-slot { width: 50px; height: 50px; font-size: 24px; }
+  .btn-mini { min-height: 44px; font-size: 14px; padding: 6px 12px; }
+}
+@media (max-width: 380px) {
+  .top-title { font-size: 17px; }
+  .hero h1 { font-size: 25px; }
+  .sort-bins { gap: 8px; }
+  .sort-bins[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sort-bins[data-count="3"] .sort-bin:last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
