@@ -264,6 +264,13 @@ code {
 .world-theme12 { --wbg: #FFF7DB; --wacc: #F5C542; --wdeep: #6E4E00; --wico: #263248; }
 .world-rocco   { --wbg: #DFF7F0; --wacc: #5BC9A9; --wdeep: #0F5F4C; --wico: #FFFFFF; }
 
+/* Games 06–10 · Batch 2A · 2B (same pastel family as their Batch 3 worlds) */
+.world-brain2   { --wbg: #EFE8FF; --wacc: #A48CF2; --wdeep: #4C35A6; --wico: #FFFFFF; }
+.world-science2 { --wbg: #E0F7EF; --wacc: #63D3B6; --wdeep: #0F6B57; --wico: #FFFFFF; }
+.world-life2    { --wbg: #FFF2E0; --wacc: #FFB477; --wdeep: #8A5A00; --wico: #263248; }
+.world-future2  { --wbg: #EAF6FF; --wacc: #64B5F6; --wdeep: #2E86C8; --wico: #FFFFFF; }
+.world-around2  { --wbg: #FFF3E6; --wacc: #FFA96B; --wdeep: #B3591A; --wico: #263248; }
+
 /* Direct game links inside a Batch 3 world card */
 .wc-games {
   list-style: none; margin: 8px 0 0; padding: 0; width: 100%;
@@ -361,3 +368,6 @@ code {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Games 06–10 card titles: keep the 06–10 range on one line */
+.wc-title .nw { white-space: nowrap; }

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>EGGMONG 5 Worlds Batch 2A · Brain · Science · Life 06–10 · 15 games (Internal Test Prototype)</title>
+<meta name="description" content="EGGMONG 5 Worlds Batch 2A — Brain World 06-10 + Science World 06-10 + Life World 06-10 = 15 interactive games. Rule-based, 4 age bands, no ads, no data uploaded.">
+<link rel="icon" type="image/jpeg" href="assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="assets/css/egg.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="launcher">
+<a class="sr-only" href="#roster">Skip to the 15 games</a>
+<div class="proto-badge" role="note">INTERNAL TEST ONLY · EGGMONG 5 Worlds Batch 2A Prototype (Design System 1.0 · Rule-based · NOT Generative AI) · No ads or data uploaded</div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/chars/char-eggmong.jpg" alt="EGGMONG" width="46" height="46">
+    <div><b>EGGMONG</b><span>5 Worlds Batch 2A · Brain · Science · Life 06–10 · 15 games · Internal Test</span></div>
+  </div>
+  <nav class="top-nav" aria-label="Page sections">
+    <a href="#roster">15 games</a>
+    <a href="#worlds">3 worlds</a>
+    <a href="#matrix">Matrix</a>
+  </nav>
+</header>
+
+<main class="hub-main">
+  <section class="hero hub-hero" aria-labelledby="heroTitle">
+    <p class="kicker">5 WORLDS · BATCH 2A · BRAIN · SCIENCE · LIFE · 06–10 · DESIGN SYSTEM 1.0</p>
+    <h1 id="heroTitle">Next batch of the 5 new subjects — 15 games, 06–10</h1>
+    <p>The second batch of the 5 new subjects: <b>Brain World 06–10 · Science World 06–10 · Life World 06–10 = 15 games</b>. Games 1–5 (Batch 1A·1B) were read-only references and were not remade, and <b>every one of the 15 games has its own hands-on mechanic</b>. 4 exclusive age bands (BABY 2–4 / KIDS 4–6 / JUNIOR 6–8 / EXPLORER 8–12), official characters, voice, hints, praise, no penalty and no timer.</p>
+    <div class="hero-friends" aria-hidden="true">
+      <img src="assets/chars/char-eggmong.jpg" alt="">
+      <img src="assets/chars/char-tamong.jpg" alt="">
+      <img src="assets/chars/char-bemong.jpg" alt="">
+      <img src="assets/chars/char-qumong.jpg" alt="">
+      <img src="assets/chars/char-jjamong.jpg" alt="">
+      <img src="assets/chars/char-shumong.jpg" alt="">
+      <img src="assets/chars/char-raramong.jpg" alt="">
+      <img src="assets/chars/char-rocco.jpg" alt="">
+      <img src="assets/chars/char-byeolsarang.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat stat--public"><b id="statGames">15</b><span>games · Brain 5 + Science 5 + Life 5 (06–10)</span></div>
+    <div class="stat stat--dup"><b>15</b><span>different hands-on mechanics · 0 multiple-choice quizzes</span></div>
+    <div class="stat stat--gate"><b>4</b><span>exclusive age bands · different difficulty per band</span></div>
+    <div class="stat stat--cost"><b>$0</b><span>cost · 0 external requests · 0 child data</span></div>
+  </section>
+
+  <section id="roster" aria-labelledby="rosterTitle">
+    <h2 class="sec-title" id="rosterTitle">15 games — pick by world</h2>
+    <p class="sec-sub">Press <b>▶ Play</b> on a card to open the local game. Every game runs inside this folder with no external requests. (Games 1–5, Batch 1A·1B, are in separate folders.)</p>
+    <div class="filters" role="group" aria-label="World filter">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 15</button>
+      <button class="filter-btn" type="button" data-filter="brain" aria-pressed="false">🧠 Brain 5</button>
+      <button class="filter-btn" type="button" data-filter="science" aria-pressed="false">🔬 Science 5</button>
+      <button class="filter-btn" type="button" data-filter="life" aria-pressed="false">🏠 Life 5</button>
+    </div>
+    <div class="roster-grid" id="rosterGrid"></div>
+  </section>
+
+  <section id="worlds" aria-labelledby="worldsTitle">
+    <h2 class="sec-title" id="worldsTitle">3 worlds</h2>
+    <p class="sec-sub">This batch covers games 06–10 in three of the five subjects: Brain, Science and Life. (Future Lab and Around the World 06–10 are Batch 2B, a separate batch.)</p>
+    <div class="world-grid" id="worldGrid"></div>
+  </section>
+
+  <section id="matrix" aria-labelledby="matrixTitle">
+    <h2 class="sec-title" id="matrixTitle">15-game comparison matrix</h2>
+    <p class="sec-sub">Core mechanic, learning goal and fact source for each game. The duplicate check against existing games is in <code>docs/BATCH2A_MATRIX.md</code> and source details are in <code>docs/SCIENCE_LIFE_SOURCES_2A.md</code>.</p>
+    <div class="matrix-scroll">
+      <table class="matrix" id="matrixTable">
+        <thead>
+          <tr><th>#</th><th>World</th><th>Game</th><th>Core mechanic (not multiple choice)</th><th>Learning goal</th><th>Fact source</th></tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot-note">EGGMONG 5 Worlds Batch 2A · Internal test prototype · <code>work/eggmong-5worlds-batch2a/</code> · <code>noindex, nofollow</code> · $0 · No ads · No child data uploaded · No external API/CDN. Docs: <code>docs/BATCH2A_MATRIX.md</code> · <code>docs/SCIENCE_LIFE_SOURCES_2A.md</code> · <code>docs/SMART_LEARNING_BATCH2A_INTEGRATION.md</code> · <code>docs/HANDOFF_FOR_KIM.md</code> · <code>QA_REPORT.md</code></p>
+</main>
+
+<script src="data/roster.js"></script>
+<script src="data/details.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
