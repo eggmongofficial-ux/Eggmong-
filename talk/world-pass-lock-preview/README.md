@@ -12,3 +12,4 @@
 - Files: `index.html` (static cards + dialogs), `style.css`, `app.js` (state switch, dialog/toast wiring).
 - Pricing shown is **review/test pricing** (`$4.99 / month`, `$39.99 / year`) — the final live price needs owner confirmation. No discount badge is shown.
 - Not linked from the public site. Promotion / real server-side gating needs owner approval — see `work/world-pass/LOCK_UI_TECH_REVIEW_2026-12-23.md`.
+- 2026-12-24 mobile fix: the card meta row (`.wc-meta`) now wraps, so the long `SAFETY REVIEW` + `English World` pair drops to a second line at 390px instead of clipping (CSS only, no dark borders / hard shadows added).
