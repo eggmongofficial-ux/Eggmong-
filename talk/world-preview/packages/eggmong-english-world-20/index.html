@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
-<title>EGGMONG English World · 20-Game Roster (Internal Test Prototype)</title>
-<meta name="description" content="EGGMONG English World 20 — integrated internal-test launcher: 20 public-ready English games (11 existing, 7 ready, 2 new) plus 1 safety-gated game (Emotion Detective, EMO-GATE-01). Rule-based, no ads, no data uploaded.">
+<title>EGGMONG English World · 20 Playable Games + 1 Safety-Lock Card (Internal Test Prototype)</title>
+<meta name="description" content="EGGMONG English World 20 — integrated internal-test launcher: 20 playable English games (11 existing, 7 ready, 2 new) plus 1 separate safety-lock card (Emotion Detective, legacy game #18, EMO-GATE-01). 21 cards in total. Rule-based, no ads, no data uploaded.">
 <link rel="icon" type="image/jpeg" href="../../assets/chars/char-eggmong.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="launcher">
-<a class="sr-only" href="#roster">Skip to the 20 games</a>
+<a class="sr-only" href="#roster">Skip to the 20 playable games</a>
 <div class="proto-badge" role="note">INTERNAL TEST ONLY · English World 20 Prototype (Design System 1.0 · Rule-based · NOT Generative AI) · No ads or data uploaded</div>
 
 <header class="topbar">
@@ -29,8 +29,8 @@
 <main>
   <section class="hero" aria-labelledby="heroTitle">
     <p class="kicker">WORLD 1 · ENGLISH · 12 THEMES + BONUS · DESIGN SYSTEM 1.0</p>
-    <h1 id="heroTitle">English World — 20-game roster</h1>
-    <p>Everything that is already live, already ready, or newly built for the English World expansion — compared against the real source files, with zero rebuilt games. <b>20 public-ready</b> games; <b>1</b> game held apart behind the EMO-GATE-01 safety gate.</p>
+    <h1 id="heroTitle">English World — 20 playable games + 1 safety lock</h1>
+    <p>Everything that is already live, already ready, or newly built for the English World expansion — compared against the real source files, with zero rebuilt games. <b>20 playable games</b> (11 existing + 7 ready + 2 new) and <b>1 separate safety-lock card</b> (Emotion Detective, legacy game #18, EMO-GATE-01) — <b>21 cards in total</b> in this launcher.</p>
     <div class="hero-friends" aria-hidden="true">
       <img src="../../assets/chars/char-tamong.jpg" alt="">
       <img src="../../assets/chars/char-bemong.jpg" alt="">
@@ -45,14 +45,14 @@
   </section>
 
   <section class="stats" aria-label="Roster counts">
-    <div class="stat stat--public"><b id="statPublic">20</b><span>Public-ready games · Existing 11 · Ready 7 · New 2</span></div>
-    <div class="stat stat--gate"><b id="statGate">1</b><span>Safety-gated game · not counted in the 20</span></div>
+    <div class="stat stat--public"><b id="statPublic">20</b><span>Playable games · Existing 11 · Ready 7 · New 2</span></div>
+    <div class="stat stat--gate"><b id="statGate">1</b><span>Safety-lock card · legacy #18 · not counted in the 20</span></div>
     <div class="stat stat--dup"><b>0</b><span>Duplicate slots · 0 existing games rebuilt</span></div>
     <div class="stat stat--cost"><b>$0</b><span>Cost · 0 external requests · 0 child data uploaded</span></div>
   </section>
 
   <section id="roster" aria-labelledby="rosterTitle">
-    <h2 class="sec-title" id="rosterTitle">The 20 public-ready games</h2>
+    <h2 class="sec-title" id="rosterTitle">The 20 playable games (slots 01–20)</h2>
     <p class="sec-sub">Existing = live on eggmong.net (opens the live page) · Ready = completed internal game, copied here to play · New = built in this task and fully playable here.</p>
     <div class="filters" role="group" aria-label="Filter by status">
       <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 20</button>
@@ -64,15 +64,16 @@
   </section>
 
   <section id="gate" aria-labelledby="gateTitle">
-    <h2 class="sec-title" id="gateTitle">Safety Gate — not counted in the 20</h2>
-    <p class="sec-sub">Held apart on purpose. Access stays blocked until expert review is complete.</p>
+    <h2 class="sec-title" id="gateTitle">Safety Gate — the 21st card, not counted in the 20</h2>
+    <p class="sec-sub">Held apart on purpose. Access stays blocked until expert review is complete. This card is numbered <b>GATE</b> — its legacy series number is 18 (games 13–20 series); roster slot 18 is Space Race.</p>
     <div class="gate-wrap">
       <article class="gate-card" id="gateCard" data-status="gate" aria-disabled="true"></article>
       <div class="gate-note">
         <h3>How the counts stay separate</h3>
         <ul>
-          <li><b>Public-ready: 20</b> — 11 Existing (live) + 7 Ready + 2 New.</li>
-          <li><b>Safety-locked: 1</b> — 18 Emotion Detective (EMO-GATE-01). No game content is copied here; its card has no play button.</li>
+          <li><b>Playable: 20</b> — 11 Existing (live) + 7 Ready + 2 New = slots 01–20.</li>
+          <li><b>Safety-locked: 1</b> — Emotion Detective (legacy game #18 · EMO-GATE-01). It is a separate card (labelled GATE) and is <b>not</b> roster slot #18 (Space Race). No game content is copied here; its card has no play button.</li>
+          <li><b>Cards shown: 21</b> — 20 playable cards + 1 safety-lock card.</li>
           <li>This game is <b>not</b> medical, diagnostic, counseling or therapy advice.</li>
           <li>Full comparison: <code>docs/ENGLISH_20_MATRIX.md</code> · integration guide: <code>docs/HANDOFF_FOR_KIM.md</code>.</li>
         </ul>
@@ -81,8 +82,8 @@
   </section>
 
   <section id="matrix" aria-labelledby="matrixTitle">
-    <h2 class="sec-title" id="matrixTitle">20-slot comparison matrix</h2>
-    <p class="sec-sub">One row per public-ready slot, plus the safety-gated row. Source paths are relative to <code>work/</code>.</p>
+    <h2 class="sec-title" id="matrixTitle">20-slot comparison matrix (+1 safety-lock row)</h2>
+    <p class="sec-sub">One row per playable slot (01–20), plus one separate safety-lock row labelled GATE (legacy game #18, not a roster slot). Source paths are relative to <code>work/</code>.</p>
     <div class="matrix-scroll">
       <table class="matrix" id="matrixTable">
         <thead>

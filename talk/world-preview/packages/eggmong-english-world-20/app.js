@@ -69,7 +69,7 @@
         '<p class="gate-id">' + esc(gate.gateId) + '</p>' +
         '<p>' + esc(gate.blurb) + '</p>' +
         '<p class="meta"><b>Source (not copied):</b> ' + esc(gate.source) + '</p>' +
-        '<p class="meta">Execution blocked · no play button · not counted in the 20 public-ready games.</p>' +
+        '<p class="meta">Execution blocked · no play button · separate 21st card, not counted in the 20 playable games (roster slot 18 is Space Race).</p>' +
         '<a class="notice-link" href="' + esc(gate.notice) + '">Read the safety gate notice →</a>' +
       '</div>';
   }
@@ -102,6 +102,6 @@
 
   /* expose for QA */
   window.EW_LAUNCHER = {
-    counts: { publicReady: nPublic, existing: nExisting, ready: nReady, built: nBuilt, safetyGate: 1 }
+    counts: { publicReady: nPublic, playable: nPublic, cards: nPublic + (R.gate ? 1 : 0), existing: nExisting, ready: nReady, built: nBuilt, safetyGate: R.gate ? 1 : 0 }
   };
 })();

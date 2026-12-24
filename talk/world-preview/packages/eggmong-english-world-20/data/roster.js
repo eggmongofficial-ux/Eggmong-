@@ -1,9 +1,12 @@
-/* EGGMONG English World 20 — roster data (20 public-ready slots + 1 safety gate).
+/* EGGMONG English World 20 — roster data.
+   20 playable slots (01–20: existing 11 + ready 7 + built 2) + 1 separate safety-lock card.
+   The gate card is labelled GATE (legacy games 13–20 series number 18) — NOT roster slot 18 (Space Race).
+   Total launcher cards: 21 = 20 playable + 1 safety lock.
    Built from the actual source comparison (docs/ENGLISH_20_MATRIX.md).
    status: existing | ready | built | gate  */
 window.EW_ROSTER = {
   updated: '2026-12-23',
-  counts: { total: 20, publicReady: 20, safetyGate: 1, existing: 11, ready: 7, built: 2 },
+  counts: { total: 20, playable: 20, cards: 21, safetyGate: 1, existing: 11, ready: 7, built: 2 },
   slots: [
     {
       no: '01', id: 'abc-race', game: 'ABC Race', status: 'existing', chip: 'Existing',
@@ -167,8 +170,8 @@ window.EW_ROSTER = {
     }
   ],
   gate: {
-    no: '18', id: 'emotion-detective', game: 'Emotion Detective', status: 'gate', chip: 'Safety Gate',
-    theme: 'Game 18 · Theme 09 Feelings & Emotions',
+    no: 'GATE', legacyNo: '18', id: 'emotion-detective', game: 'Emotion Detective', status: 'gate', chip: 'Safety Gate',
+    theme: 'Legacy game #18 (13–20 series) · Theme 09 Feelings & Emotions · not a roster slot',
     blurb: 'Feeling-word and situation practice. Holds EMO-GATE-01 and stays blocked until expert review.',
     source: 'work/eggmong-games-17-20/emotion-detective/ (NOT copied into this folder)',
     notice: 'safety-gate/emotion-detective/index.html',

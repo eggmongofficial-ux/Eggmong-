@@ -22,10 +22,10 @@
   --surface-2: #FFFCF5;
   --ink: #1E293B;
   --ink-soft: #475569;
-  --line: 3px solid #1E293B;
-  --line-thin: 2px solid #1E293B;
-  --shadow: 0 5px 0 #1E293B;
-  --shadow-sm: 0 3px 0 #1E293B;
+  --line: 3px solid #C9D6E8;
+  --line-thin: 2px solid #C9D6E8;
+  --shadow: 0 5px 12px rgba(52,68,92,.12);
+  --shadow-sm: 0 3px 8px rgba(52,68,92,.10);
   --ok-bg: #C9F7D8;
   --ok-ink: #0E6B4A;
   --try-bg: #FFF1C2;
@@ -288,7 +288,7 @@ button { font-family: inherit; }
   background: var(--surface);
   padding: 10px 14px;
   cursor: pointer;
-  box-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 4px 12px rgba(52,68,92,.12);
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -301,7 +301,7 @@ button { font-family: inherit; }
 .band-btn .band-blurb { font-size: 13px; color: var(--ink-soft); }
 .band-btn[aria-pressed="true"] {
   background: var(--accent-soft);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 0 3px 8px rgba(52,68,92,.10);
   transform: translateY(2px);
   outline: 3px solid var(--accent);
   outline-offset: 1px;
@@ -315,7 +315,7 @@ button { font-family: inherit; }
   border-radius: 18px;
   background: var(--surface);
   cursor: pointer;
-  box-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 4px 12px rgba(52,68,92,.12);
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -330,7 +330,7 @@ button { font-family: inherit; }
 .len-btn:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
 .len-btn[aria-pressed="true"] {
   background: var(--accent-soft);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 0 3px 8px rgba(52,68,92,.10);
   transform: translateY(2px);
   outline: 3px solid var(--accent);
   outline-offset: 1px;
@@ -346,11 +346,11 @@ button { font-family: inherit; }
   font-size: clamp(20px, 3.8vw, 28px);
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 6px 0 var(--ink);
+  box-shadow: 0 6px 20px rgba(52,68,92,.14);
   transition: transform .08s ease;
   max-width: 100%;
 }
-.play-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
+.play-btn:active { transform: translateY(3px); box-shadow: 0 3px 8px rgba(52,68,92,.10); }
 .play-btn:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; }
 
 .badge-shelf {
@@ -500,7 +500,7 @@ button { font-family: inherit; }
 }
 .hint-panel {
   margin-top: 10px;
-  border: 3px dashed var(--ink);
+  border: 3px dashed #C9D6E8;
   border-radius: 18px;
   background: var(--surface-2);
   padding: 10px 14px;
@@ -519,7 +519,7 @@ button { font-family: inherit; }
   border: var(--line);
   border-radius: 24px;
   background: var(--surface);
-  box-shadow: 0 5px 0 var(--ink);
+  box-shadow: 0 5px 12px rgba(52,68,92,.12);
   cursor: pointer;
   color: var(--ink);
   display: flex;
@@ -530,7 +530,7 @@ button { font-family: inherit; }
   padding: 10px 8px;
   transition: transform .08s ease, background .12s ease;
 }
-.choice-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
+.choice-btn:active { transform: translateY(2px); box-shadow: 0 3px 8px rgba(52,68,92,.10); }
 .choice-btn:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; }
 .choice-emoji { font-size: clamp(42px, 8.6vw, 66px); line-height: 1; }
 .choice-letter {
@@ -563,7 +563,7 @@ button { font-family: inherit; }
 .choice-btn.correct {
   background: var(--ok-bg);
   border-color: var(--ok-ink);
-  box-shadow: 0 5px 0 var(--ok-ink);
+  box-shadow: 0 5px 12px rgba(52,68,92,.12);
   animation: pop .34s ease;
 }
 .choice-btn.wrong {
@@ -669,11 +669,11 @@ button { font-family: inherit; }
 .parents-back:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
 .warn-card {
   margin-bottom: 14px;
-  border: 3px solid #9A3412;
+  border: 3px solid #E9C9A8;
   border-radius: 22px;
   background: #FFF7ED;
   padding: 14px 16px;
-  box-shadow: 4px 4px 0 #9A3412;
+  box-shadow: 0 4px 12px rgba(52,68,92,.12);
 }
 .warn-card h2 { margin: 0 0 6px; font-size: 20px; color: #9A3412; }
 .warn-card .warn-gate {
