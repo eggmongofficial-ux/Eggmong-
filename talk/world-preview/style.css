@@ -271,6 +271,18 @@ code {
 .world-future2  { --wbg: #EAF6FF; --wacc: #64B5F6; --wdeep: #2E86C8; --wico: #FFFFFF; }
 .world-around2  { --wbg: #FFF3E6; --wacc: #FFA96B; --wdeep: #B3591A; --wico: #263248; }
 
+/* Games 11–15 · Batch 3A · 3B and Games 16–20 · Batch 4A · 4B (pastel tints, soft shadows only) */
+.world-brain3   { --wbg: #E6E0FF; --wacc: #9F86EC; --wdeep: #4C35A6; --wico: #FFFFFF; }
+.world-science3 { --wbg: #DCF6EC; --wacc: #5FD0B2; --wdeep: #0F6B57; --wico: #FFFFFF; }
+.world-life3    { --wbg: #FFF0DC; --wacc: #FFA96B; --wdeep: #8A5A00; --wico: #263248; }
+.world-future3  { --wbg: #E6F5FF; --wacc: #5AAFF2; --wdeep: #2E86C8; --wico: #FFFFFF; }
+.world-around3  { --wbg: #FFF0E2; --wacc: #FF9E5E; --wdeep: #B3591A; --wico: #263248; }
+.world-brain4   { --wbg: #E9E2FF; --wacc: #A48CF2; --wdeep: #4C35A6; --wico: #FFFFFF; }
+.world-science4 { --wbg: #DDF6EC; --wacc: #63D3B6; --wdeep: #0F6B57; --wico: #FFFFFF; }
+.world-life4    { --wbg: #FFF2E0; --wacc: #FFB477; --wdeep: #8A5A00; --wico: #263248; }
+.world-future4  { --wbg: #E8F6FF; --wacc: #64B5F6; --wdeep: #2E86C8; --wico: #FFFFFF; }
+.world-around4  { --wbg: #FFF3E6; --wacc: #FFA96B; --wdeep: #B3591A; --wico: #263248; }
+
 /* Direct game links inside a Batch 3 world card */
 .wc-games {
   list-style: none; margin: 8px 0 0; padding: 0; width: 100%;

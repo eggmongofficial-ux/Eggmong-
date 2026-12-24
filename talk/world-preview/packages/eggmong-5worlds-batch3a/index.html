@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>EGGMONG 5 Worlds Batch 3A · Brain · Science · Life 11–15 (Internal Test Prototype)</title>
+<meta name="description" content="EGGMONG 5 Worlds Batch 3A — Brain World 11–15 + Science World 11–15 + Life World 11–15 = 15 brand-new interactive games. Rule-based, 4 age bands, no ads, no data uploaded.">
+<link rel="icon" type="image/jpeg" href="assets/chars/char-eggmong.jpg">
+<link rel="stylesheet" href="assets/engine/w3a.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="launcher">
+<a class="sr-only" href="#games">Skip to the 15 games</a>
+<div class="proto-badge" role="note">INTERNAL TEST ONLY · 5 Worlds Batch 3A Prototype (Design System 1.0 · Rule-based · NOT Generative AI) · No ads or data uploaded</div>
+
+<header class="topbar hub-topbar">
+  <div class="brand">
+    <img src="assets/chars/char-eggmong.jpg" alt="EGGMONG" width="46" height="46">
+    <div><b>EGGMONG</b><span>5 Worlds · Batch 3A · Internal Test</span></div>
+  </div>
+  <nav class="top-nav" aria-label="Page sections">
+    <a href="#games">15 Games</a>
+    <a href="#audit">Source Audit</a>
+    <a href="#matrix">Matrix</a>
+  </nav>
+</header>
+
+<main class="hub-main">
+  <section class="hub-hero" aria-labelledby="heroTitle">
+    <p class="kicker">5 WORLDS BATCH 3A · BRAIN 11–15 + SCIENCE 11–15 + LIFE 11–15 · DESIGN SYSTEM 1.0</p>
+    <h1 id="heroTitle">Batch 3A — 15 brand-new hands-on games</h1>
+    <p class="hub-sub">The 11–15 slots for Brain, Science and Life: fifteen brand-new activities with <b>15 different hands-on mechanics</b> (no multiple-choice quiz copies): a colour-and-shape pattern bridge, a 90° shadow rotation puzzle, a gem-collecting treasure maze, a glowing card memory sequence, a tilting balance scale, a magnet sorting lab, a sink-or-float water tank, a three-slider plant garden, a moving sun-and-shadow scene, a simple circuit loop, a tooth-zone brushing routine, a crosswalk safety simulation, a school backpack packer, a weather window helper and a balanced plate builder.</p>
+    <div class="hero-friends" aria-hidden="true">
+      <img src="assets/chars/char-eggmong.jpg" alt="">
+      <img src="assets/chars/char-tamong.jpg" alt="">
+      <img src="assets/chars/char-bemong.jpg" alt="">
+      <img src="assets/chars/char-qumong.jpg" alt="">
+      <img src="assets/chars/char-jjamong.jpg" alt="">
+      <img src="assets/chars/char-shumong.jpg" alt="">
+      <img src="assets/chars/char-raramong.jpg" alt="">
+      <img src="assets/chars/char-rocco.jpg" alt="">
+      <img src="assets/chars/char-byeolsarang.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="hub-stats" aria-label="Roster counts">
+    <div class="stat stat--brain"><b>5</b><span>Brain World 11–15 · pattern bridge · rotation · treasure maze · memory sequence · balance scale</span></div>
+    <div class="stat stat--science"><b>5</b><span>Science World 11–15 · magnet pull · sink or float · plant needs · sun &amp; shadow · circuit glow</span></div>
+    <div class="stat stat--life"><b>5</b><span>Life World 11–15 · brush teeth · crosswalk safety · backpack · weather window · healthy plate</span></div>
+    <div class="stat stat--cost"><b>$0</b><span>4 exclusive age bands · 0 external requests · 0 child data uploaded · no mic · no forced timer</span></div>
+  </section>
+
+  <section id="games" aria-labelledby="gamesTitle">
+    <h2 class="sec-title" id="gamesTitle">The 15 games</h2>
+    <p class="sec-sub">Each game opens its own folder with the same 4 age bands, voice guide, hint, praise and single localStorage key <code>eggmong_5w3a_v1</code>.</p>
+    <div class="filters" role="group" aria-label="Filter games by world">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 15</button>
+      <button class="filter-btn" type="button" data-filter="brain" aria-pressed="false">🧠 Brain 5</button>
+      <button class="filter-btn" type="button" data-filter="science" aria-pressed="false">🔬 Science 5</button>
+      <button class="filter-btn" type="button" data-filter="life" aria-pressed="false">🏠 Life 5</button>
+    </div>
+    <div class="world-block" data-world-block="brain">
+      <h3 class="world-title world-title--brain">🧠 Brain World <span>11–15 · 5 games</span></h3>
+      <div class="roster-grid" data-grid="brain"></div>
+    </div>
+    <div class="world-block" data-world-block="science">
+      <h3 class="world-title world-title--science">🔬 Science World <span>11–15 · 5 games</span></h3>
+      <div class="roster-grid" data-grid="science"></div>
+    </div>
+    <div class="world-block" data-world-block="life">
+      <h3 class="world-title world-title--life">🏠 Life World <span>11–15 · 5 games</span></h3>
+      <div class="roster-grid" data-grid="life"></div>
+    </div>
+  </section>
+
+  <section id="audit" aria-labelledby="auditTitle">
+    <h2 class="sec-title" id="auditTitle">Source audit — compared against existing games</h2>
+    <div class="audit-grid">
+      <div class="audit-card">
+        <h3>Existing games compared (read-only)</h3>
+        <ul>
+          <li><b>Batch 1A</b> — 15 games (Brain · Science · Life 1–5) · <code>work/eggmong-5worlds-batch1a/</code></li>
+          <li><b>Batch 1B</b> — 10 games (Future Lab &amp; Around the World 1–5) · <code>work/eggmong-5worlds-batch1b/</code></li>
+          <li><b>Batch 2A</b> — 15 games (Brain · Science · Life 6–10) · <code>work/eggmong-5worlds-batch2a/</code></li>
+          <li><b>Batch 2B</b> — 10 games (Future Lab &amp; Around the World 6–10) · <code>work/eggmong-5worlds-batch2b/</code></li>
+          <li><b>English World 20</b> · <b>Math World 20</b> — 40 slots · <b>Games 13–16 / 17–20</b> · <b>Music games 1–4 / 5–7</b> · <b>Theme Learning 12</b></li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Duplicate check result</h3>
+        <ul>
+          <li><b>0 copied mechanics</b> — every one of the 15 activities is newly built and implements a hands-on manipulation that none of the existing catalogs uses in the same way.</li>
+          <li><b>Closest neighbours and the difference:</b> Pattern Bridge (1A, blank-fill with single-attribute stones + number rules) → <i>next-tile prediction with colour+shape tiles</i>. Magnet Lab (1A, auto-sort) → <i>child chooses magnet vs basket</i>. Plant Grow Lab (1A, ± steppers) → <i>three live sliders with per-stage needs</i>. Light &amp; Shadow Lab (1A, flashlight length) → <i>sun arc with direction + length</i>. Maze Explorer (1A, arrow stepping to a flag) → <i>gem-locked treasure state goal</i>. Handwashing (1A) → <i>tooth-zone scrubbing</i>. Crosswalk (1A) → <i>walk-lamp state machine + hold-hand walk</i>. Lunchbox (1A) → <i>round plate + water + treats</i>. Spacecraft Packer (2B) → <i>schedule-based needs selection</i>. Dress for Climate (2B) → <i>window + gear safety decision</i>.</li>
+          <li>Full 15-row comparison: <code>docs/BATCH3A_MATRIX.md</code></li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Educational facts &amp; sources</h3>
+        <ul>
+          <li>Magnetism, buoyancy, plant needs, sun and shadow, circuits, brushing, crosswalk safety, backpack weight, weather safety and MyPlate facts are recorded with public reference sources and a check date in <code>docs/SCIENCE_LIFE_SOURCES_3A.md</code>.</li>
+          <li><b>Safety &amp; health framing:</b> no medical, diet, calorie or dental-treatment advice; crosswalk and weather games show a safety note (hold a trusted adult’s hand; ask a grown-up before opening a window).</li>
+          <li>All game graphics are <b>inline SVG / CSS drawn for this batch</b> — no third-party artwork. This is <b>not generative AI</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix" aria-labelledby="matrixTitle">
+    <h2 class="sec-title" id="matrixTitle">15-slot comparison matrix</h2>
+    <p class="sec-sub">One row per game. Paths are relative to <code>work/eggmong-5worlds-batch3a/</code>.</p>
+    <div class="matrix-scroll">
+      <table class="matrix" id="matrixTable">
+        <thead>
+          <tr><th>#</th><th>Game</th><th>World</th><th>Hands-on mechanic</th><th>Band progression</th><th>Duplicate check</th></tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot-note hub-foot">EGGMONG 5 Worlds Batch 3A · internal test prototype · <code>work/eggmong-5worlds-batch3a/</code> · <code>noindex, nofollow</code> · $0 · no microphone · no accounts · no ads · no data uploaded. See <code>docs/BATCH3A_MATRIX.md</code>, <code>docs/SCIENCE_LIFE_SOURCES_3A.md</code>, <code>docs/SMART_LEARNING_BATCH3A_INTEGRATION.md</code>, <code>docs/HANDOFF_FOR_KIM.md</code> and <code>QA_REPORT.md</code>.</p>
+</main>
+
+<script src="data/roster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

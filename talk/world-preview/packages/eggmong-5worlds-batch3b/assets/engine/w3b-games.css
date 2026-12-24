@@ -1,0 +1,346 @@
+/* ============================================================
+   EGGMONG 5 Worlds Batch 3B — per-game styles (Design System 1.0)
+   Pastel palette, 20-24px radius, no thick dark borders, no hard dark shadows.
+   All game graphics are inline SVG / CSS.
+   ============================================================ */
+.world-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--accent-bg); color: var(--accent-deep); white-space: nowrap;
+}
+.card-flat { background: var(--bg); border-radius: 22px; padding: 10px; }
+.req-ok { color: #1E8E5A; }
+.req-miss { color: #B06500; }
+.sr-status { margin: 0; min-height: 22px; font-size: 15px; font-weight: 700; color: var(--text-soft); text-align: center; }
+.mini-fact { margin: 0; background: var(--accent-bg); border-radius: 18px; padding: 10px 14px; font-size: 14px; text-align: center; line-height: 1.45; }
+.next-row { display: flex; justify-content: center; width: 100%; }
+
+/* ============================ Future 11 · Wind Turbine Builder ============================ */
+.wtb-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.wtb-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; width: 100%; max-width: 560px; }
+.wtb-gauge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-bg); border-radius: 18px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
+.wtb-bar { width: 120px; height: 12px; border-radius: 999px; background: #FFFFFF; overflow: hidden; }
+.wtb-bar i { display: block; height: 100%; background: #34C77B; border-radius: 999px; transition: width .25s ease; }
+.wtb-village { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--bg); }
+.wtb-village svg { width: 54px; height: 32px; flex: 0 0 auto; }
+.wtb-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: 12px; color: var(--text-soft); font-weight: 700; }
+.wtb-legend span { background: var(--bg); border-radius: 999px; padding: 4px 10px; }
+.wtb-grid { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols), 1fr); width: min(100%, 420px); }
+.wtb-cell {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  aspect-ratio: 1 / 1; min-height: 50px; padding: 2px; border-radius: 16px;
+  background: #FFFFFF; border: 2px solid #EAF1F8; transition: transform .1s ease, border-color .1s ease;
+}
+.wtb-cell.is-coast { background: linear-gradient(180deg, #EAF7FF 0%, #FFFFFF 70%); }
+.wtb-cell.is-ridge { background: linear-gradient(180deg, #F1FBF2 0%, #FFFFFF 70%); }
+.wtb-cell.is-sea { background: #DFF2FF; border-color: transparent; }
+.wtb-cell.is-rock { background: #EEF2F6; }
+.wtb-cell.is-turbine { background: #FFFBEA; border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.wtb-cell.is-bad { animation: shake .35s ease; border-color: var(--pink); }
+button.wtb-cell:hover { border-color: var(--yellow); }
+.wtb-wind { display: inline-flex; align-items: center; gap: 1px; height: 15px; margin-top: 2px; }
+.wtb-wind svg { width: 14px; height: 14px; display: block; }
+.wtb-art { width: 72%; height: 72%; display: block; }
+.wtb-cell-tag { font-size: 10px; font-weight: 700; color: var(--text-soft); line-height: 1; }
+.wtb-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px; width: 100%; max-width: 520px; }
+.wtb-tool {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 84px; min-width: 50px; padding: 6px 4px; border-radius: 18px; background: var(--bg);
+  border: 2px solid transparent; font-weight: 700;
+}
+.wtb-tool.is-on { background: var(--accent-bg); border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.wtb-tool--erase { background: var(--card); border: 1px solid var(--line); }
+.wtb-tool--erase.is-on { background: var(--accent-bg); border-color: var(--yellow); }
+.wtb-tool-art { width: 34px; height: 34px; display: block; }
+.wtb-tool-name { font-size: 12px; }
+.wtb-tool-note { font-size: 10px; color: var(--text-soft); font-weight: 700; }
+
+/* ============================ Future 12 · Robot Arm Sorter ============================ */
+.ras-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.ras-belt { display: flex; gap: 6px; justify-content: center; width: 100%; max-width: 620px; overflow-x: auto; padding: 4px 2px 6px; }
+.ras-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 auto; }
+.ras-armspace { width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
+.ras-arm-svg { width: 52px; height: 52px; display: block; }
+.ras-box {
+  display: flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px; border-radius: 16px; background: var(--bg); border: 2px solid #EAF1F8;
+}
+.ras-box.has-item { background: #FFFFFF; border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.ras-item-svg { width: 44px; height: 44px; display: block; }
+.ras-bin {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 58px; min-height: 54px; border-radius: 14px; font-size: 10px; font-weight: 700; line-height: 1.1; text-align: center;
+  background: var(--card); border: 2px solid #EAF1F8;
+}
+.ras-bin svg { width: 26px; height: 26px; display: block; }
+.ras-bin.is-paper { background: #EAF4FF; }
+.ras-bin.is-plastic { background: #FFF8DE; }
+.ras-bin.is-metal { background: #EAFBF2; }
+.ras-bin.is-glass { background: #F3EDFF; }
+.ras-bin.is-empty { background: transparent; border: 2px dashed #E3ECF5; }
+.ras-bin.is-hit { border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.ras-prog-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.ras-prog { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; min-height: 60px; width: 100%; max-width: 620px; background: var(--bg); border-radius: 20px; padding: 8px; }
+.ras-cmd {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 46px; padding: 4px 12px;
+  border-radius: 14px; font-weight: 700; font-size: 14px; background: #FFFFFF; box-shadow: var(--shadow-sm); border: 2px solid transparent;
+}
+.ras-cmd.is-active { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 213, 79, .4); }
+.ras-cmd--left { background: #EDE7FF; color: #5B45A8; }
+.ras-cmd--right { background: #DDF1FF; color: #1F6FAE; }
+.ras-cmd--grab { background: #FFE9DC; color: #B05A1E; }
+.ras-cmd--drop { background: #E8FBF2; color: #146B44; }
+.ras-cmd-no { font-size: 10px; opacity: .6; }
+.ras-palette { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 620px; }
+.ras-pbtn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 50px; min-width: 50px; padding: 6px 14px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 15px; box-shadow: var(--shadow-sm);
+}
+.ras-pbtn--run { background: var(--yellow); border-color: transparent; font-size: 17px; padding: 8px 22px; }
+.ras-pbtn--ghost { background: var(--bg); font-size: 14px; }
+.ras-pbtn[disabled] { opacity: .5; }
+.ras-empty-prog { font-size: 13px; color: #9FB0C4; font-weight: 700; }
+
+/* ============================ Future 13 · Smart Farm Irrigator ============================ */
+.sfi-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.sfi-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-soft); }
+.sfi-legend span { background: var(--bg); border-radius: 999px; padding: 4px 10px; }
+.sfi-grid { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols), 1fr); width: min(100%, 480px); }
+.sfi-cell {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  aspect-ratio: 1 / 1; min-height: 52px; min-width: 48px; padding: 2px; border-radius: 16px;
+  background: #FBF7EE; border: 2px solid #EFE7D6; font-weight: 700;
+}
+.sfi-cell.is-tank { background: #DFF2FF; border-color: transparent; }
+.sfi-cell.is-rock { background: #EEF2F6; border-color: transparent; }
+.sfi-cell.is-pipe { background: #D8ECFB; border-color: var(--blue); }
+.sfi-cell.is-pipe.is-flow { background: #9ED7FF; box-shadow: 0 0 0 3px rgba(100, 181, 246, .35); }
+.sfi-cell.is-bed { background: #F3FBF0; border-color: #CDEBD3; }
+.sfi-cell.is-bed.is-done { background: #E4F8EC; border-color: #34C77B; }
+.sfi-cell.is-bed.is-drybad { animation: shake .35s ease; border-color: var(--pink); }
+.sfi-cell.is-bed.is-thirsty { border-color: #E9C46A; }
+.sfi-art { width: 62%; height: 62%; display: block; }
+.sfi-valve { font-size: 10px; line-height: 1.05; padding: 1px 6px; border-radius: 999px; background: #FFFFFF; color: var(--text-soft); }
+.sfi-valve.is-open { background: #34C77B; color: #FFFFFF; }
+.sfi-drops { display: inline-flex; gap: 1px; font-size: 9px; line-height: 1; }
+.sfi-need { font-size: 9px; color: var(--text-soft); line-height: 1.05; }
+button.sfi-cell:hover { border-color: var(--yellow); }
+.sfi-points { font-size: 11px; color: var(--text-soft); line-height: 1.05; }
+
+/* ============================ Future 14 · Drone Delivery Route ============================ */
+.ddr-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.ddr-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; width: 100%; max-width: 520px; }
+.ddr-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-bg); border-radius: 18px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
+.ddr-steps { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--bg); }
+.ddr-grid { display: grid; gap: 5px; grid-template-columns: repeat(var(--cols), 1fr); width: min(100%, 460px); }
+.ddr-cell {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1 / 1; min-height: 48px; min-width: 46px; padding: 0; border-radius: 14px;
+  background: #FFFFFF; border: 2px solid #EAF1F8; transition: transform .1s ease;
+}
+button.ddr-cell:hover { border-color: var(--yellow); }
+.ddr-cell.is-tower { background: #FFE9DC; border-color: transparent; }
+.ddr-cell.is-nofly { background: #FFE3EC; border-color: transparent; }
+.ddr-cell.is-start { background: #EAF7FF; border-color: var(--blue); }
+.ddr-cell.is-goal { background: #FFF6D8; border-color: var(--yellow); }
+.ddr-cell.is-path { background: #E8FBF2; border-color: #34C77B; }
+.ddr-cell.is-end { background: #DDF6E8; border-color: #1E8E5A; }
+.ddr-cell.is-bad { animation: shake .35s ease; border-color: var(--pink); }
+.ddr-art { width: 76%; height: 76%; display: block; }
+.ddr-stepno { position: absolute; bottom: 2px; right: 4px; font-size: 9px; font-weight: 700; color: #1E8E5A; }
+
+/* ============================ Future 15 · Pixel Art Encoder ============================ */
+.pae-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.pae-goal { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-bg); border-radius: 18px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
+.pae-rows { display: flex; flex-direction: column; gap: 6px; width: min(100%, 420px); }
+.pae-row { display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; border-radius: 16px; background: var(--bg); }
+.pae-row.is-current { background: #FFF9DF; box-shadow: var(--shadow-sm); }
+.pae-row.is-done { background: #E4F8EC; }
+.pae-rowhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text-soft); }
+.pae-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; letter-spacing: .03em; color: var(--text); font-weight: 700; }
+.pae-done-mark { color: #1E8E5A; font-size: 14px; }
+.pae-cells { display: flex; gap: 4px; }
+.pae-cell {
+  flex: 1 1 0; aspect-ratio: 1 / 1; min-height: 46px; min-width: 44px; padding: 0; border-radius: 10px;
+  background: #FFFFFF; border: 2px solid #E3ECF5;
+}
+.pae-cell.is-filled { border-color: transparent; box-shadow: var(--shadow-sm); }
+.pae-cell.is-bad { animation: shake .35s ease; border-color: var(--pink); }
+.pae-cell.is-hint { outline: 3px dashed #E9A400; outline-offset: -4px; }
+.pae-palette { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pae-swatch {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 56px; min-width: 56px; padding: 4px 8px; border-radius: 16px;
+  background: var(--card); border: 2px solid var(--line); font-weight: 700; box-shadow: var(--shadow-sm);
+}
+.pae-swatch.is-on { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 213, 79, .4); }
+.pae-chip { width: 26px; height: 26px; border-radius: 8px; display: block; }
+.pae-letter { font-size: 12px; }
+
+/* ============================ World 11 · World Landmark Puzzle ============================ */
+.wlp-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.wlp-title { margin: 0; font-size: 18px; font-weight: 700; text-align: center; }
+.wlp-board { display: grid; gap: 4px; grid-template-columns: repeat(var(--cols), 1fr); width: min(100%, 380px); background: var(--bg); border-radius: 18px; padding: 6px; }
+.wlp-slot {
+  position: relative; aspect-ratio: 1 / 1; min-height: 56px; min-width: 48px; padding: 0; border-radius: 10px;
+  background: #FFFFFF; border: 2px dashed #D7E3EF; overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.wlp-slot.is-filled { border-style: solid; border-color: transparent; }
+.wlp-slot.is-bad { animation: shake .35s ease; border-color: var(--pink); }
+.wlp-slot svg, .wlp-piece svg { width: 100%; height: 100%; display: block; }
+.wlp-ghost { position: absolute; inset: 0; opacity: .22; pointer-events: none; }
+.wlp-slot-no { position: absolute; font-size: 13px; font-weight: 700; color: #B9C8D8; }
+.wlp-tray { display: grid; grid-template-columns: repeat(var(--traycols, 4), minmax(0, 1fr)); gap: 6px; width: min(100%, 380px); }
+.wlp-piece {
+  padding: 0; aspect-ratio: 1 / 1; min-height: 56px; min-width: 48px; border-radius: 12px; background: #FFFFFF;
+  border: 2px solid #EAF1F8; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .1s ease;
+}
+.wlp-piece:hover { transform: translateY(-1px); }
+.wlp-piece.is-sel { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 213, 79, .45); }
+.wlp-piece.is-used { visibility: hidden; }
+.wlp-fact { display: flex; flex-direction: column; gap: 6px; align-items: center; background: #FFF9DF; border-radius: 20px; padding: 12px 14px; width: min(100%, 420px); text-align: center; animation: pop .3s ease both; }
+.wlp-fact h3 { margin: 0; font-size: 20px; }
+.wlp-fact .wlp-where { margin: 0; font-size: 13px; font-weight: 700; color: var(--accent-deep); }
+.wlp-fact p { margin: 0; font-size: 14px; }
+
+/* ============================ World 12 · Hello Around the World ============================ */
+.haw-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.haw-card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 92px; padding: 10px 26px;
+  border-radius: 22px; background: var(--card); border: 2px solid var(--yellow); box-shadow: var(--shadow-sm);
+}
+.haw-phrase { font-size: 30px; font-weight: 700; line-height: 1.15; }
+.haw-pron { font-size: 14px; color: var(--text-soft); font-weight: 700; }
+.haw-say { font-size: 12px; color: var(--accent-deep); font-weight: 700; }
+.haw-map { width: min(100%, 560px); border-radius: 20px; overflow: hidden; background: #EAF7FF; }
+.haw-map svg { display: block; width: 100%; height: auto; }
+.haw-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 560px); }
+.haw-region {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 88px; min-width: 48px; padding: 6px 4px; border-radius: 18px; background: var(--bg);
+  border: 2px solid transparent; font-weight: 700; font-size: 13px; line-height: 1.15; text-align: center;
+}
+.haw-region svg { width: 40px; height: 34px; display: block; }
+.haw-region.is-on { background: var(--accent-bg); border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.haw-region.is-bad { animation: shake .35s ease; border-color: var(--pink); }
+.haw-region.is-right { background: #E4F8EC; border-color: #34C77B; }
+.haw-region[disabled] { opacity: .55; }
+.haw-fact { display: flex; flex-direction: column; gap: 6px; align-items: center; background: #FFF9DF; border-radius: 20px; padding: 12px 14px; width: min(100%, 520px); text-align: center; animation: pop .3s ease both; }
+.haw-fact h3 { margin: 0; font-size: 19px; }
+.haw-fact p { margin: 0; font-size: 14px; }
+
+/* ============================ World 13 · World Bread Bakery ============================ */
+.wbb-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.wbb-order { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--accent-bg); border-radius: 20px; padding: 10px 18px; width: min(100%, 520px); text-align: center; }
+.wbb-order b { font-size: 22px; }
+.wbb-order span { font-size: 13px; color: var(--text-soft); font-weight: 700; }
+.wbb-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 560px); }
+.wbb-slots.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 380px; }
+.wbb-slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 78px; min-width: 48px; padding: 6px; border-radius: 18px; background: var(--bg);
+  border: 2px dashed #D7E3EF; font-weight: 700; font-size: 13px; text-align: center; line-height: 1.2;
+}
+.wbb-slot.is-filled { background: #E4F8EC; border-style: solid; border-color: #34C77B; }
+.wbb-slot .wbb-slot-step { font-size: 10px; color: var(--text-soft); font-weight: 700; }
+.wbb-slot .wbb-slot-empty { font-size: 12px; color: #9FB0C4; font-weight: 700; }
+.wbb-tray { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; width: min(100%, 560px); }
+.wbb-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 74px; min-width: 48px; padding: 6px 8px; border-radius: 18px; background: var(--card);
+  border: 2px solid #EAF1F8; font-weight: 700; font-size: 13px; line-height: 1.15; text-align: center; box-shadow: var(--shadow-sm);
+}
+.wbb-card svg { width: 34px; height: 34px; display: block; }
+.wbb-card.is-used { visibility: hidden; }
+.wbb-card.is-bad { animation: shake .35s ease; border-color: var(--pink); }
+.wbb-oven { font-size: 30px; line-height: 1; }
+.wbb-result { display: flex; flex-direction: column; gap: 6px; align-items: center; background: #FFF9DF; border-radius: 20px; padding: 12px 14px; width: min(100%, 520px); text-align: center; animation: pop .3s ease both; }
+.wbb-result svg { width: 96px; height: 70px; display: block; }
+.wbb-result h3 { margin: 0; font-size: 20px; }
+.wbb-result .wbb-origin { margin: 0; font-size: 13px; font-weight: 700; color: var(--accent-deep); }
+.wbb-result p { margin: 0; font-size: 14px; }
+
+/* ============================ World 14 · Compass Map Explorer ============================ */
+.cme-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.cme-clues { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: min(100%, 520px); }
+.cme-clue {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px;
+  background: var(--bg); font-size: 13px; font-weight: 700; color: var(--text-soft); border: 2px solid transparent;
+}
+.cme-clue.is-current { background: #FFF9DF; color: #8A6500; border-color: var(--yellow); }
+.cme-clue.is-done { background: #E4F8EC; color: #146B44; }
+.cme-grid { display: grid; gap: 4px; grid-template-columns: repeat(var(--cols), 1fr); width: min(100%, 420px); background: #EAF7FF; border-radius: 18px; padding: 6px; }
+.cme-cell { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; min-height: 40px; border-radius: 10px; background: #FFFDF7; }
+.cme-cell.is-sea { background: #BFE4FA; }
+.cme-cell.is-rock { background: #E7ECF1; }
+.cme-cell.is-path { background: #FFE9C2; }
+.cme-cell.is-target { background: #FFF2B8; box-shadow: inset 0 0 0 2px var(--yellow); }
+.cme-cell.is-here { background: #DDF6E8; }
+.cme-art { width: 80%; height: 80%; display: block; }
+.cme-here-dot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.cme-here-dot svg { width: 78%; height: 78%; display: block; }
+.cme-pad-area { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.cme-pad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 6px; }
+.cme-move {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  min-width: 50px; min-height: 50px; border-radius: 18px; background: var(--card); border: 2px solid #EAF1F8;
+  font-weight: 700; font-size: 13px; box-shadow: var(--shadow-sm);
+}
+.cme-move svg { width: 20px; height: 20px; display: block; }
+.cme-move:hover { border-color: var(--yellow); }
+.cme-move--n { grid-column: 2; grid-row: 1; }
+.cme-move--w { grid-column: 1; grid-row: 2; }
+.cme-move--e { grid-column: 3; grid-row: 2; }
+.cme-move--s { grid-column: 2; grid-row: 3; }
+.cme-compass { width: 88px; height: 88px; display: block; }
+.cme-pad-center { grid-column: 2; grid-row: 2; display: flex; align-items: center; justify-content: center; }
+.cme-reset { min-height: 46px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 14px; box-shadow: var(--shadow-sm); }
+
+/* ============================ World 15 · Flag Color Builder ============================ */
+.fcb-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.fcb-flag { display: flex; width: min(100%, 380px); aspect-ratio: 3 / 2; border-radius: 18px; overflow: hidden; background: #FFFFFF; box-shadow: var(--shadow-sm); border: 2px solid #EAF1F8; }
+.fcb-flag.is-vertical { flex-direction: row; }
+.fcb-flag.is-horizontal { flex-direction: column; }
+.fcb-stripe {
+  flex: 1 1 0; min-width: 48px; min-height: 48px; padding: 0; border: 0; border-radius: 0;
+  background: repeating-linear-gradient(45deg, #FFFFFF 0 10px, #F1F6FB 10px 20px);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #9FB0C4;
+  position: relative;
+}
+.fcb-stripe.is-painted { box-shadow: inset 0 0 0 2px rgba(52, 68, 92, .08); color: transparent; }
+.fcb-stripe.is-bad { animation: shake .35s ease; }
+.fcb-stripe .fcb-emblem { width: 34%; height: 34%; display: block; }
+.fcb-palette { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: min(100%, 460px); }
+.fcb-swatch {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 56px; min-width: 56px; padding: 4px 8px; border-radius: 16px; background: var(--card);
+  border: 2px solid var(--line); font-size: 11px; font-weight: 700; box-shadow: var(--shadow-sm);
+}
+.fcb-swatch.is-on { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 213, 79, .4); }
+.fcb-chip { width: 30px; height: 22px; border-radius: 7px; display: block; box-shadow: inset 0 0 0 1px rgba(52, 68, 92, .12); }
+.fcb-ref { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--bg); border-radius: 18px; padding: 8px 14px; font-size: 12px; font-weight: 700; color: var(--text-soft); }
+.fcb-ref-flag { display: flex; width: 96px; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.fcb-ref-flag i { flex: 1 1 0; display: block; }
+.fcb-result { display: flex; flex-direction: column; gap: 6px; align-items: center; background: #FFF9DF; border-radius: 20px; padding: 12px 14px; width: min(100%, 520px); text-align: center; animation: pop .3s ease both; }
+.fcb-result h3 { margin: 0; font-size: 20px; }
+.fcb-result .fcb-where { margin: 0; font-size: 13px; font-weight: 700; color: var(--accent-deep); }
+.fcb-result p { margin: 0; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .pae-cells { gap: 3px; }
+  .pae-cell { min-height: 46px; min-width: 44px; }
+  .cme-pad { grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px); }
+  .haw-strip { gap: 6px; }
+  .haw-region { font-size: 12px; }
+  .ras-box, .ras-armspace { width: 52px; }
+  .ras-box { height: 52px; }
+  .ras-bin { width: 52px; }
+  .wbb-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .pae-cell { min-height: 44px; min-width: 44px; }
+  .cme-pad { grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 50px); }
+  .wtb-grid { gap: 4px; }
+  .ddr-grid { gap: 4px; }
+  .sfi-grid { gap: 4px; }
+}

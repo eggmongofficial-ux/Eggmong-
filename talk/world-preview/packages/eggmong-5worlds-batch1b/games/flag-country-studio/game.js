@@ -9,13 +9,14 @@
 
   var COLOR_HEX = { white: '#FFFFFF', red: '#E63946', blue: '#2E6FD0', yellow: '#FFD23F', green: '#3FA34D', black: '#2B2F3A', orange: '#F28C28' };
   var COLOR_NAME = { white: 'White', red: 'Red', blue: 'Blue', yellow: 'Yellow', green: 'Green', black: 'Black', orange: 'Orange' };
-  var LAYOUT_NAME = { solid: 'Solid', h2: '2 horizontal stripes', h3: '3 horizontal stripes', h3w: '3 stripes (wide middle)', h5: '5 horizontal stripes', v3: '3 vertical stripes', cross: 'Nordic cross' };
+  var LAYOUT_NAME = { solid: 'Solid', h2: '2 horizontal stripes', h3: '3 horizontal stripes', h3w: '3 stripes (wide middle)', h3t: '3 stripes (wide top)', h5: '5 horizontal stripes', v3: '3 vertical stripes', cross: 'Nordic cross' };
 
   function partNames(layout) {
     if (layout === 'solid') return ['Field'];
     if (layout === 'h2') return ['Top stripe', 'Bottom stripe'];
     if (layout === 'h3') return ['Top stripe', 'Middle stripe', 'Bottom stripe'];
     if (layout === 'h3w') return ['Top stripe', 'Wide middle stripe', 'Bottom stripe'];
+    if (layout === 'h3t') return ['Wide top stripe', 'Middle stripe', 'Bottom stripe'];
     if (layout === 'h5') return ['Stripe 1 (top)', 'Stripe 2', 'Stripe 3 (middle)', 'Stripe 4', 'Stripe 5 (bottom)'];
     if (layout === 'v3') return ['Left stripe', 'Middle stripe', 'Right stripe'];
     if (layout === 'cross') return ['Background', 'Cross'];
@@ -70,9 +71,9 @@
     finland: { name: 'Finland', layout: 'cross', colors: ['white', 'blue'], symbol: 'none', symbolColor: null,
       capital: 'Helsinki', greeting: 'Hei', roman: 'hey', lang: 'fi-FI', continent: 'Europe',
       fact: 'Finland’s flag is a blue Nordic cross on a white field.' },
-    colombia: { name: 'Colombia', layout: 'h3w', colors: ['yellow', 'blue', 'red'], symbol: 'none', symbolColor: null,
+    colombia: { name: 'Colombia', layout: 'h3t', colors: ['yellow', 'blue', 'red'], symbol: 'none', symbolColor: null,
       capital: 'Bogotá', greeting: '¡Hola!', roman: 'OH-lah', lang: 'es-CO', continent: 'South America',
-      fact: 'Colombia’s flag is yellow, blue and red — the yellow stripe is the widest.' },
+      fact: 'Colombia’s flag is yellow, blue and red — the yellow stripe is twice as wide as the blue and red stripes (2:1:1).' },
     austria: { name: 'Austria', layout: 'h3', colors: ['red', 'white', 'red'], symbol: 'none', symbolColor: null,
       capital: 'Vienna', greeting: 'Servus', roman: 'ZER-voos', lang: 'de-AT', continent: 'Europe',
       fact: 'Austria’s flag has red, white and red horizontal stripes.' },
@@ -144,6 +145,11 @@
       s += '<rect x="0" y="0" width="300" height="50" fill="' + col(0) + '"' + partAttr(0) + '/>';
       s += '<rect x="0" y="50" width="300" height="100" fill="' + col(1) + '"' + partAttr(1) + '/>';
       s += '<rect x="0" y="150" width="300" height="50" fill="' + col(2) + '"' + partAttr(2) + '/>';
+    } else if (layout === 'h3t') {
+      /* 2:1:1 — wide top stripe (e.g. Colombia: yellow 1/2, blue 1/4, red 1/4) */
+      s += '<rect x="0" y="0" width="300" height="100" fill="' + col(0) + '"' + partAttr(0) + '/>';
+      s += '<rect x="0" y="100" width="300" height="50" fill="' + col(1) + '"' + partAttr(1) + '/>';
+      s += '<rect x="0" y="150" width="300" height="50" fill="' + col(2) + '"' + partAttr(2) + '/>';
     } else if (layout === 'h5') {
       for (var j = 0; j < 5; j++) s += '<rect x="0" y="' + (j * 40) + '" width="300" height="40" fill="' + col(j) + '"' + partAttr(j) + '/>';
     } else if (layout === 'v3') {
@@ -180,6 +186,7 @@
     if (layout === 'h2') s += '<rect x="3" y="3" width="30" height="9" fill="#B9CBE0"/><rect x="3" y="12" width="30" height="9" fill="#8FB0D1"/>';
     if (layout === 'h3') s += '<rect x="3" y="3" width="30" height="6" fill="#B9CBE0"/><rect x="3" y="9" width="30" height="6" fill="#FFFFFF"/><rect x="3" y="15" width="30" height="6" fill="#8FB0D1"/>';
     if (layout === 'h3w') s += '<rect x="3" y="3" width="30" height="4.5" fill="#B9CBE0"/><rect x="3" y="7.5" width="30" height="9" fill="#FFE08A"/><rect x="3" y="16.5" width="30" height="4.5" fill="#8FB0D1"/>';
+    if (layout === 'h3t') s += '<rect x="3" y="3" width="30" height="9" fill="#FFE08A"/><rect x="3" y="12" width="30" height="4.5" fill="#8FB0D1"/><rect x="3" y="16.5" width="30" height="4.5" fill="#B9CBE0"/>';
     if (layout === 'h5') s += '<rect x="3" y="3" width="30" height="3.6" fill="#B9CBE0"/><rect x="3" y="6.6" width="30" height="3.6" fill="#FFFFFF"/><rect x="3" y="10.2" width="30" height="3.6" fill="#8FB0D1"/><rect x="3" y="13.8" width="30" height="3.6" fill="#FFFFFF"/><rect x="3" y="17.4" width="30" height="3.6" fill="#B9CBE0"/>';
     if (layout === 'v3') s += '<rect x="3" y="3" width="10" height="18" fill="#B9CBE0"/><rect x="13" y="3" width="10" height="18" fill="#FFFFFF"/><rect x="23" y="3" width="10" height="18" fill="#8FB0D1"/>';
     if (layout === 'cross') s += '<rect x="3" y="3" width="30" height="18" fill="#B9CBE0"/><rect x="14" y="3" width="6" height="18" fill="#FFD54F"/><rect x="3" y="9" width="30" height="6" fill="#FFD54F"/>';

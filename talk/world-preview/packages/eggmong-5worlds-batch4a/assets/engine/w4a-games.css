@@ -1,0 +1,417 @@
+/* ============================================================
+   EGGMONG 5 Worlds Batch 4A — per-game styles (Design System 1.0)
+   Bright pastel world backgrounds, white cards, 20–24px radius,
+   no thick dark borders, no hard zero-blur shadows. All art is inline SVG / CSS.
+   ============================================================ */
+.world-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent-deep); white-space: nowrap;
+}
+.is-shake { animation: shake .38s ease; }
+/* wrappers that sit inside the centred stage column keep the full stage width */
+#fdWrap, #glMain, #tbMain, #msMain, #pccMain, #bdMain, #bfMain, #vlTrayWrap, #vlStackWrap, #vlWrap,
+#csdKeyWrap, #csdWordWrap, #csdTileWrap, #stdSceneWrap, #pmMixWrap, #pmScene { width: 100%; }
+#fdWrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#pmScene { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pm-prism-svg { width: 100%; max-width: 440px; }
+
+/* ============================ 16 Tangram Shape Fit ============================ */
+.tg-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.tg-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tg-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.tg-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 380px; padding: 8px; border-radius: 20px; background: var(--accent-soft); }
+.tg-cell { aspect-ratio: 1 / 1; border: 0; border-radius: 9px; background: transparent; padding: 0; position: relative; min-height: 44px; }
+.tg-cell.is-sil { background: #FFFFFF; box-shadow: inset 0 0 0 2px #D9CFF5; }
+.tg-cell.is-placed { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65); }
+.tg-tick { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 15px; font-weight: 700; }
+.tg-controls { display: flex; gap: 8px; justify-content: center; }
+.tg-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 520px; }
+.tg-piece { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 76px; min-height: 78px; padding: 6px 10px; border-radius: 18px; background: var(--bg); border: 2px solid transparent; font-weight: 700; }
+.tg-piece.is-sel { background: #FFFFFF; border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.tg-piece-name { font-size: 11px; color: var(--text-soft); }
+.tg-done { margin: 0; font-size: 17px; font-weight: 700; color: var(--accent-deep); }
+.tg-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+
+/* ============================ 17 Code Loop Composer ============================ */
+.clc-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.clc-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 420px; padding: 8px; border-radius: 20px; background: #DDF1FF; }
+.clc-cell { aspect-ratio: 1 / 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; min-height: 34px; }
+.clc-cell.is-water { background: #BFE3F8; box-shadow: inset 0 -2px 0 rgba(52, 68, 92, 0.08); }
+.clc-cell.is-stone { background: #F3E7CF; box-shadow: inset 0 -3px 0 #DCC8A4; border-radius: 50%; }
+.clc-goal { width: 76%; height: 76%; display: flex; align-items: center; justify-content: center; }
+.clc-goal svg { width: 100%; height: 100%; display: block; }
+.clc-egg { width: 82%; height: 82%; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-sm); }
+.clc-prog { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 540px; }
+.clc-sec { flex: 1 1 150px; max-width: 220px; background: var(--bg); border-radius: 18px; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.clc-sec--loop { background: #FFF6D6; box-shadow: inset 0 0 0 2px var(--yellow); }
+.clc-sec-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.clc-times { display: flex; gap: 4px; }
+.clc-time-btn { min-height: 44px; min-width: 48px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 14px; }
+.clc-time-btn[aria-pressed="true"] { background: var(--yellow); border-color: transparent; }
+.clc-slots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.clc-slot { width: 48px; height: 48px; border-radius: 14px; border: 1px dashed #B9C6D8; background: var(--card); font-size: 22px; font-weight: 700; color: #9FB0C4; padding: 0; }
+.clc-slot.is-filled { border-style: solid; border-color: var(--line); color: var(--text); box-shadow: var(--shadow-sm); }
+.clc-preview { margin: 0; font-size: 12.5px; color: var(--text-soft); text-align: center; font-weight: 700; word-break: break-word; }
+.clc-cmds { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.clc-cmd { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 66px; min-height: 62px; padding: 6px 10px; border-radius: 18px; background: var(--bg); border: 2px solid transparent; font-weight: 700; font-size: 22px; line-height: 1.1; }
+.clc-cmd span { font-size: 11px; color: var(--text-soft); }
+.clc-cmd:hover { border-color: var(--yellow); }
+.clc-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.clc-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+
+/* ============================ 18 Cipher Symbol Decode ============================ */
+.csd-wrap { display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center; }
+.csd-key-title, .csd-word-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.csd-count { display: inline-flex; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: 12px; }
+.csd-key { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: 100%; max-width: 560px; }
+.csd-key-item { display: inline-flex; align-items: center; gap: 3px; background: var(--bg); border-radius: 12px; padding: 3px 8px 3px 6px; box-shadow: var(--shadow-sm); }
+.csd-sym { width: 26px; height: 26px; display: block; flex: 0 0 auto; }
+.csd-key-eq { font-size: 12px; color: var(--text-soft); }
+.csd-key-ch { font-size: 16px; font-weight: 700; }
+.csd-word { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.csd-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 58px; min-height: 78px; padding: 4px; border-radius: 16px; background: var(--accent-soft); border: 2px dashed #B9C0E0; }
+.csd-slot.is-filled { background: #FFFFFF; border-style: solid; border-color: var(--green); box-shadow: var(--shadow-sm); }
+.csd-slot-sym { width: 30px; height: 30px; display: block; }
+.csd-slot-ch { font-size: 20px; font-weight: 700; min-height: 26px; line-height: 1.2; }
+.csd-tiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 520px; }
+.csd-tile { width: 54px; height: 54px; border-radius: 14px; background: var(--bg); border: 2px solid var(--line); font-size: 22px; font-weight: 700; padding: 0; }
+.csd-tile.is-sel { background: var(--yellow); border-color: transparent; box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.csd-tile.is-used { opacity: .35; }
+.csd-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+
+/* ============================ 19 Spot the Difference Room ============================ */
+.std-wrap { display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center; }
+.std-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.std-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.std-scenes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+.std-scene { flex: 1 1 300px; max-width: 460px; margin: 0; min-width: 0; }
+.std-svg { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: var(--shadow-sm); }
+.std-scene figcaption { text-align: center; font-size: 12px; color: var(--text-soft); font-weight: 700; margin-top: 2px; }
+.std-hit { cursor: pointer; }
+.std-item.is-found { opacity: .96; }
+.std-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+
+/* ============================ 20 Tower Stack Sorter ============================ */
+.tss-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.tss-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tss-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.tss-board { display: flex; gap: 8px; justify-content: center; align-items: stretch; width: 100%; max-width: 480px; padding: 10px 8px 8px; border-radius: 22px; background: var(--accent-soft); }
+.tss-peg { position: relative; flex: 1 1 0; max-width: 150px; height: 264px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 18px; }
+.tss-peg.is-goal { background: rgba(255, 255, 255, 0.55); }
+.tss-peg-btn { position: absolute; inset: 0; z-index: 2; background: transparent; border: 0; border-radius: 18px; padding: 0; }
+.tss-goalmark { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 18px; z-index: 5; }
+.tss-goalmark svg { width: 22px; height: 22px; display: block; }
+.tss-chip svg { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; margin-right: 2px; }
+.tss-rod { position: absolute; left: 50%; bottom: 16px; width: 12px; height: 196px; transform: translateX(-50%); background: #D8C9A8; border-radius: 8px; z-index: 1; }
+.tss-rings { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; width: 100%; height: 100%; padding: 0 4px 20px; pointer-events: none; }
+.tss-ring { min-width: 46px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #34445C; cursor: pointer; pointer-events: auto; box-shadow: 0 3px 8px rgba(52, 68, 92, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.5); flex: 0 0 auto; }
+.tss-ring.is-picked { transform: translateY(-14px); box-shadow: 0 0 0 4px rgba(255, 213, 79, 0.65); }
+.tss-base { width: 96%; height: 14px; border-radius: 8px; background: #C8A97E; z-index: 4; }
+.tss-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+.tss-rule { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; }
+
+/* ============================ 16 Volcano Layers Lab ============================ */
+.vl-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.vl-scene { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; width: 100%; }
+.vl-volcano { display: block; border-radius: 16px; }
+.vl-scene .vl-volcano { width: min(100%, 320px); max-width: 320px; flex: 0 1 320px; }
+.vl-lava { opacity: 0; transform: translateY(16px); transition: opacity .3s ease; }
+.vl-scene.is-erupting .vl-lava { opacity: 1; animation: vl-rise 1s ease-out both; }
+.vl-scene.is-erupting .vl-blob--a { animation: vl-rise 0.9s ease-out both; }
+.vl-scene.is-erupting .vl-blob--b { animation: vl-rise 0.9s ease-out 0.1s both; }
+.vl-scene.is-erupting .vl-blob--c { animation: vl-rise 0.9s ease-out 0.2s both; }
+@keyframes vl-rise { 0% { transform: translateY(14px); opacity: .2; } 60% { transform: translateY(-10px); opacity: 1; } 100% { transform: translateY(0); opacity: 1; } }
+.vl-gauge { flex: 1 1 220px; max-width: 320px; background: var(--bg); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.vl-gauge.is-in { background: #E8FBF2; box-shadow: inset 0 0 0 2px var(--green); }
+.vl-gauge-title { margin: 0; font-size: 15px; font-weight: 700; }
+.vl-gauge-track { position: relative; width: 100%; height: 18px; border-radius: 999px; background: #E3ECF5; overflow: hidden; }
+.vl-gauge-zone { position: absolute; top: 0; bottom: 0; background: rgba(52, 199, 123, 0.45); }
+.vl-gauge-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #FFB477; border-radius: 999px; }
+.vl-gauge-btns { display: flex; gap: 8px; }
+.vl-pbtn { min-height: 48px; min-width: 64px; font-size: 16px; }
+.vl-gauge-note { margin: 0; font-size: 12px; color: var(--text-soft); }
+.vl-erupt { min-height: 52px; font-size: 18px; }
+.vl-stack { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 440px; }
+.vl-slot { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--bg); font-weight: 700; font-size: 15px; text-align: left; }
+.vl-slot.is-filled { box-shadow: var(--shadow-sm); }
+.vl-slot-no { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 8px; background: rgba(255, 255, 255, 0.75); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.vl-slot-name { flex: 1 1 auto; }
+.vl-slot-depth { font-size: 12px; color: rgba(52, 68, 92, 0.75); font-weight: 400; }
+.vl-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.vl-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 86px; min-height: 76px; padding: 8px 10px; border-radius: 16px; background: var(--bg); border: 2px solid transparent; font-weight: 700; font-size: 13px; }
+.vl-card.is-used { opacity: .4; }
+.vl-card.is-sel { background: #FFFFFF; border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.vl-swatch { width: 36px; height: 18px; border-radius: 9px; border: 2px solid; }
+.vl-foot { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.vl-chip { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 12.5px; font-weight: 700; }
+.vl-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+.vl-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; max-width: 560px; }
+
+/* ============================ 17 Rainbow Prism Mixer ============================ */
+.pm-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.pm-scene { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.pm-prism-svg { width: 100%; max-width: 440px; display: block; border-radius: 18px; box-shadow: var(--shadow-sm); }
+.pm-fan { opacity: 0; transition: opacity .5s ease; }
+.pm-scene.is-on .pm-fan { opacity: 1; }
+.pm-scene.is-on .pm-white { stroke-dasharray: 2 8; animation: dash-pulse 1s ease-in-out infinite; }
+.pm-prism-btn { min-height: 50px; }
+.pm-mix { display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; }
+.pm-compare { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: flex-start; }
+.pm-lamp { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--bg); border-radius: 20px; padding: 10px 14px; min-width: 150px; }
+.pm-lamp-label { margin: 0; font-size: 12px; font-weight: 700; color: var(--text-soft); }
+.pm-circle { width: 94px; height: 94px; border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.65), 0 6px 16px rgba(52, 68, 92, 0.14); transition: background .25s ease; }
+.pm-circle--target { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.8), 0 0 0 3px var(--yellow); }
+.pm-mix-name, .pm-target-name { margin: 0; font-size: 14px; font-weight: 700; text-align: center; }
+.pm-beams { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pm-beam { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 16px; border-radius: 999px; background: var(--bg); border: 2px solid var(--line); font-weight: 700; font-size: 15px; }
+.pm-beam b { font-size: 12px; color: var(--text-soft); }
+.pm-beam-dot { width: 20px; height: 20px; border-radius: 50%; background: #DCE6F0; box-shadow: inset 0 0 0 2px rgba(52, 68, 92, 0.08); }
+.pm-beam.is-on { background: #FFFFFF; box-shadow: var(--shadow-sm); }
+.pm-beam--r.is-on { border-color: #FF8A80; } .pm-beam--r.is-on .pm-beam-dot { background: #FF5A5A; box-shadow: 0 0 0 4px rgba(255, 90, 90, 0.25); }
+.pm-beam--g.is-on { border-color: #52D273; } .pm-beam--g.is-on .pm-beam-dot { background: #3CCB63; box-shadow: 0 0 0 4px rgba(60, 203, 99, 0.25); }
+.pm-beam--b.is-on { border-color: #4FA8FF; } .pm-beam--b.is-on .pm-beam-dot { background: #2F8FFF; box-shadow: 0 0 0 4px rgba(47, 143, 255, 0.25); }
+.pm-note { margin: 0; font-size: 12.5px; color: var(--text-soft); text-align: center; }
+.pm-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+
+/* ============================ 18 Butterfly Life Cycle ============================ */
+.bf-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.bf-order { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.bf-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 560px; }
+.bf-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 100px; padding: 6px 4px; border-radius: 18px; background: var(--bg); border: 2px dashed #C9D6E4; font-weight: 700; }
+.bf-slot.is-filled { background: #FFFFFF; border-style: solid; border-color: transparent; box-shadow: var(--shadow-sm); }
+.bf-slot-no { font-size: 11.5px; color: var(--text-soft); text-transform: uppercase; letter-spacing: .03em; }
+.bf-slot-art { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.bf-slot-art svg, .bf-card svg { width: 100%; height: 100%; display: block; }
+.bf-q { font-size: 24px; color: #9FB0C4; }
+.bf-slot-name { font-size: 12.5px; text-align: center; }
+.bf-tray-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.bf-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.bf-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 88px; min-height: 82px; padding: 6px 10px; border-radius: 18px; background: var(--bg); border: 2px solid transparent; font-weight: 700; font-size: 13px; }
+.bf-card svg { width: 40px; height: 40px; }
+.bf-card.is-sel { background: #FFFFFF; border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.bf-grow { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.bf-stage-art { width: min(100%, 340px); }
+.bf-svg { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: var(--shadow-sm); }
+.bf-stage-title { margin: 0; font-size: 22px; font-weight: 700; }
+.bf-step { font-size: 13px; color: var(--text-soft); }
+.bf-dots { display: flex; gap: 6px; }
+.bf-dot { width: 12px; height: 12px; border-radius: 50%; background: #E3ECF5; }
+.bf-dot.is-done { background: var(--green); }
+.bf-action { min-height: 52px; font-size: 17px; }
+.bf-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; max-width: 560px; }
+
+/* ============================ 19 Cloud Type Sky ============================ */
+.ct-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.ct-top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: stretch; width: 100%; }
+.ct-sky { flex: 1 1 280px; max-width: 430px; min-width: 0; }
+.ct-svg { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: var(--shadow-sm); }
+.ct-card { flex: 1 1 220px; max-width: 340px; background: var(--bg); border-radius: 20px; padding: 14px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.ct-card-label { margin: 0; font-size: 12px; font-weight: 700; color: var(--text-soft); }
+.ct-card-name { margin: 0; font-size: 24px; font-weight: 700; }
+.ct-card-desc { margin: 0; font-size: 14px; }
+.ct-now { margin: 4px 0 0; font-size: 13px; color: var(--text-soft); }
+.ct-slider { width: 100%; max-width: 560px; background: var(--bg); border-radius: 18px; padding: 10px 14px; }
+.ct-slider-title { margin: 0; font-size: 15px; font-weight: 700; }
+.ct-track { position: relative; height: 26px; margin: 8px 0 8px; }
+.ct-segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; height: 100%; }
+.ct-seg { border-radius: 8px; background: #E3ECF5; }
+.ct-seg.is-on { background: var(--yellow); }
+.ct-marks { position: absolute; inset: 0; pointer-events: none; }
+.ct-mark { position: absolute; top: -5px; width: 4px; height: 36px; transform: translateX(-50%); background: var(--green); border-radius: 4px; }
+.ct-btns { display: flex; gap: 8px; justify-content: center; }
+.ct-step { min-height: 48px; min-width: 72px; font-size: 22px; }
+.ct-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; max-width: 560px; }
+.ct-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; }
+
+/* ============================ 20 Fossil Dig Brush ============================ */
+.fd-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.fd-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.fd-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.fd-dig { position: relative; width: 100%; max-width: 420px; border-radius: 20px; background: #F1E2C4; box-shadow: inset 0 0 0 6px #FFFFFF, var(--shadow-sm); overflow: hidden; }
+.fd-fossil { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 5%; }
+.fd-fossil svg { width: 100%; height: 100%; display: block; }
+.fd-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px; padding: 6px; }
+.fd-cell { aspect-ratio: 1 / 1; min-height: 44px; border: 0; border-radius: 9px; padding: 0; background: linear-gradient(#F0DCB4, #E6CDA0); box-shadow: inset 0 -3px 0 rgba(160, 130, 80, 0.25); transition: opacity .25s ease; }
+.fd-cell.is-cleared { background: transparent; box-shadow: none; opacity: 0; pointer-events: none; }
+.fd-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 4px; }
+.fd-pick-title { margin: 0; font-size: 16px; font-weight: 700; }
+.fd-cards { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.fd-card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 94px; min-height: 96px; padding: 8px; border-radius: 18px; background: var(--bg); border: 2px solid transparent; font-weight: 700; font-size: 13px; }
+.fd-card:hover { border-color: var(--yellow); }
+.fd-sil { width: 66px; height: 66px; display: block; padding: 4px; border-radius: 14px; background: #EEF3FA; }
+.fd-sil svg { width: 100%; height: 100%; display: block; }
+.fd-sil svg path, .fd-sil svg circle { fill: #5C6B82 !important; stroke: #5C6B82 !important; }
+.fd-card-name { font-size: 12.5px; text-align: center; }
+.fd-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+.fd-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; max-width: 560px; }
+
+/* ============================ 16 Grocery List Cart ============================ */
+.gl-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.gl-top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; width: 100%; }
+.gl-list { flex: 1 1 220px; max-width: 330px; background: var(--bg); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.gl-basket { flex: 1 1 240px; max-width: 350px; background: var(--bg); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.gl-panel-title { margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gl-list-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.gl-list-item { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border-radius: 14px; padding: 4px 10px 4px 6px; box-shadow: var(--shadow-sm); }
+.gl-emoji { font-size: 24px; line-height: 1; }
+.gl-basket-ic { width: 22px; height: 22px; display: inline-block; vertical-align: -5px; margin-right: 2px; }
+.gl-emoji--big { font-size: 34px; }
+.gl-item-name { font-size: 13px; font-weight: 700; }
+.gl-qty { font-size: 16px; font-weight: 700; color: var(--accent-deep); }
+.gl-slots-note { margin: 0; font-size: 12.5px; color: var(--text-soft); }
+.gl-count { font-size: 13px; font-weight: 700; color: var(--accent-deep); background: var(--card); border-radius: 999px; padding: 2px 10px; }
+.gl-chips { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; min-height: 52px; }
+.gl-chip { width: 46px; height: 46px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 24px; padding: 0; box-shadow: var(--shadow-sm); }
+.gl-slot { width: 44px; height: 44px; border-radius: 12px; border: 2px dashed #C9D6E4; display: inline-block; }
+.gl-shelves { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; width: 100%; max-width: 640px; }
+.gl-shelf-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 84px; padding: 6px 4px; border-radius: 18px; background: var(--accent-soft); border: 2px solid transparent; font-weight: 700; }
+.gl-shelf-item:hover { border-color: var(--yellow); }
+.gl-shelf-name { font-size: 12px; text-align: center; line-height: 1.15; }
+.gl-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.gl-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+.gl-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; }
+
+/* ============================ 17 Tidy Bedroom Sorter ============================ */
+.tb-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.tb-scene { width: 100%; max-width: 620px; }
+.tb-scene svg { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: var(--shadow-sm); }
+.tb-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tb-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.tb-zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 620px; }
+.tb-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 116px; padding: 8px 4px; border-radius: 20px; background: var(--bg); border: 2px solid transparent; font-weight: 700; }
+.tb-zone--shelf { background: #EAF3FF; }
+.tb-zone--toys { background: #FFF3DE; }
+.tb-zone--clothes { background: #EAFBF3; }
+.tb-zone--trash { background: #F1F1F6; }
+.tb-zone.is-glow { border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.tb-zone-emoji { font-size: 30px; line-height: 1; }
+.tb-zone-name { font-size: 12.5px; text-align: center; line-height: 1.15; }
+.tb-zone-count { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: #FFFFFF; font-size: 12px; }
+.tb-zone-mini { font-size: 15px; min-height: 20px; line-height: 1.2; }
+.tb-floor { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; width: 100%; max-width: 620px; min-height: 96px; padding: 12px; border-radius: 22px; background: var(--accent-soft); }
+.tb-floor--clear { background: #E8FBF2; }
+.tb-clear { margin: 0; font-size: 17px; font-weight: 700; color: #146B44; }
+.tb-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 88px; min-height: 84px; padding: 6px 8px; border-radius: 18px; background: var(--card); border: 2px solid transparent; box-shadow: var(--shadow-sm); font-weight: 700; }
+.tb-item.is-sel { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 213, 79, 0.35), var(--shadow-sm); transform: translateY(-2px); }
+.tb-item-emoji { font-size: 30px; line-height: 1; }
+.tb-item-name { font-size: 11.5px; text-align: center; line-height: 1.15; }
+.tb-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+.tb-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; max-width: 560px; }
+
+/* ============================ 18 Mail Stamp & Address ============================ */
+.ms-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.ms-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ms-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.ms-card { display: flex; gap: 0; width: 100%; max-width: 640px; background: #FFFFFF; border-radius: 20px; box-shadow: var(--shadow-sm), inset 0 0 0 3px #F1E8D6; padding: 12px; position: relative; transition: transform .5s ease, opacity .5s ease; }
+.ms-card.is-sent { transform: translateX(36px) scale(.94); opacity: .3; }
+.ms-left { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-right: 8px; }
+.ms-message { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; }
+.ms-lines { margin: 0; color: #C9D6E4; letter-spacing: 2px; font-size: 12px; overflow: hidden; white-space: nowrap; }
+.ms-divider { width: 2px; flex: 0 0 2px; background: #EEF2F7; }
+.ms-right { flex: 1 1 0; min-width: 0; position: relative; padding-left: 10px; display: flex; flex-direction: column; gap: 6px; min-height: 148px; }
+.ms-zone { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 46px; padding: 6px 10px; border-radius: 12px; border: 2px dashed #C9D6E4; background: #F8FBFF; font-weight: 700; text-align: left; }
+.ms-zone.is-filled { border-style: solid; border-color: transparent; background: var(--accent-soft); box-shadow: var(--shadow-sm); }
+.ms-zone-label { font-size: 10.5px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: .03em; }
+.ms-zone-text { font-size: 14.5px; }
+.ms-zone--message { flex: 1 1 auto; justify-content: center; }
+.ms-zone--from { align-self: flex-start; width: 100%; }
+.ms-zone--stamp { position: absolute; right: 0; top: 0; width: 60px; height: 70px; padding: 2px; align-items: center; justify-content: center; z-index: 2; }
+.ms-zone--stamp .ms-zone-label { font-size: 9px; }
+.ms-zone--to { margin-top: 76px; }
+.ms-stamp { width: 46px; height: 50px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+.ms-stamp svg { width: 26px; height: 26px; display: block; }
+.ms-stamp--mini { width: 34px; height: 36px; }
+.ms-stamp--mini svg { width: 20px; height: 20px; }
+.ms-mailbox { align-self: flex-end; margin-top: auto; font-size: 22px; line-height: 1; }
+.ms-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 640px; }
+.ms-cardbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 96px; min-height: 78px; padding: 6px 10px; border-radius: 18px; background: var(--bg); border: 2px solid transparent; font-weight: 700; }
+.ms-cardbtn.is-sel { background: #FFFFFF; border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.ms-cardbtn.is-used { opacity: .4; }
+.ms-type { font-size: 9.5px; color: var(--text-soft); text-transform: uppercase; letter-spacing: .05em; }
+.ms-card-text { font-size: 13px; text-align: center; }
+.ms-actions { display: flex; gap: 8px; justify-content: center; }
+.ms-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; }
+.ms-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; max-width: 560px; }
+
+/* ============================ 19 Plant Care Calendar ============================ */
+.pcc-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.pcc-plant { width: 116px; height: 98px; }
+.pcc-plant svg { width: 100%; height: 100%; display: block; border-radius: 18px; box-shadow: var(--shadow-sm); }
+.pcc-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.pcc-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.pcc-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 640px; }
+.pcc-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-height: 126px; padding: 8px 3px; border-radius: 18px; background: var(--card); border: 2px solid transparent; box-shadow: var(--shadow-sm); font-weight: 700; }
+.pcc-day.is-done { background: #E8FBF2; border-color: var(--green); }
+.pcc-day-name { font-size: 13px; }
+.pcc-weather { font-size: 24px; line-height: 1.15; }
+.pcc-weather-name { font-size: 10px; font-weight: 700; color: var(--text-soft); text-align: center; line-height: 1.15; min-height: 24px; }
+.pcc-have { font-size: 20px; min-height: 26px; line-height: 1.2; }
+.pcc-ghost { position: absolute; bottom: 6px; left: 0; right: 0; font-size: 14px; opacity: .35; text-align: center; }
+.pcc-tick { position: absolute; top: 4px; right: 6px; color: #1E8E5A; font-size: 14px; }
+.pcc-rest { font-size: 10px; font-weight: 700; color: var(--text-soft); background: var(--bg); padding: 1px 7px; border-radius: 999px; }
+.pcc-tokens { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pcc-token { display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 8px 16px; border-radius: 999px; background: var(--bg); border: 2px solid var(--line); font-weight: 700; font-size: 16px; }
+.pcc-token.is-sel { background: #FFFFFF; border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 213, 79, 0.35), var(--shadow-sm); }
+.pcc-token-emoji { font-size: 22px; }
+.pcc-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; max-width: 560px; }
+.pcc-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; max-width: 560px; }
+
+/* ============================ 20 Bedtime Wind-Down Steps ============================ */
+.bd-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.bd-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.bd-chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; }
+.bd-order { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.bd-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 8px; width: 100%; max-width: 640px; }
+.bd-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 92px; padding: 6px 4px; border-radius: 18px; background: var(--bg); border: 2px dashed #C9D6E4; font-weight: 700; }
+.bd-slot.is-filled { background: #FFFFFF; border-style: solid; border-color: transparent; box-shadow: var(--shadow-sm); }
+.bd-slot-no { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: var(--yellow); font-size: 12px; }
+.bd-slot-emoji { font-size: 26px; line-height: 1.15; min-height: 30px; }
+.bd-slot-name { font-size: 11.5px; text-align: center; line-height: 1.15; }
+.bd-tray-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.bd-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.bd-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 92px; min-height: 80px; padding: 6px 10px; border-radius: 18px; background: var(--bg); border: 2px solid transparent; font-weight: 700; font-size: 12.5px; text-align: center; }
+.bd-card.is-sel { background: #FFFFFF; border-color: var(--yellow); box-shadow: var(--shadow-sm); }
+.bd-card.is-distract { background: #FFF3F6; }
+.bd-card-emoji { font-size: 26px; line-height: 1.1; }
+.bd-lights { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.bd-room { width: 100%; max-width: 400px; }
+.bd-svg { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: var(--shadow-sm); transition: filter .6s ease; }
+.bd-room.is-night .bd-svg { filter: brightness(.92) saturate(.9); }
+.bd-lampbtn { min-height: 52px; font-size: 18px; }
+.bd-lights-note { margin: 0; font-size: 14px; font-weight: 700; color: var(--accent-deep); text-align: center; }
+.bd-status { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; min-height: 22px; max-width: 560px; }
+.bd-note { margin: 0; font-size: 12px; color: var(--text-soft); text-align: center; }
+
+/* ============================ responsive ============================ */
+@media (max-width: 560px) {
+  .ms-card { flex-direction: column; padding: 10px; }
+  .ms-divider { width: 100%; height: 2px; flex: 0 0 2px; margin: 4px 0; }
+  .ms-right { padding-left: 0; padding-top: 2px; }
+  .ms-zone--to { margin-top: 74px; }
+  .bf-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pcc-day { min-height: 118px; padding: 6px 2px; }
+  .pcc-weather { font-size: 21px; }
+  .pcc-weather-name { font-size: 9.5px; }
+  .tss-peg { height: 236px; }
+  .tss-rod { height: 170px; }
+  .tss-ring { height: 30px; font-size: 12px; }
+  .tg-board { max-width: 320px; }
+  .csd-slot { width: 50px; min-height: 72px; }
+  .csd-tile { width: 48px; height: 48px; }
+  .std-scene { flex: 1 1 100%; }
+  .bd-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bf-slot { min-height: 90px; }
+}
+@media (max-width: 380px) {
+  .tg-board { gap: 2px; padding: 6px; }
+  .pcc-week { gap: 4px; }
+  .pcc-day-name { font-size: 12px; }
+  .pcc-weather { font-size: 19px; }
+  .tss-ring { height: 27px; }
+  .clc-slot { width: 44px; height: 44px; }
+  .gl-shelf-item { min-height: 78px; }
+  .bd-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb-item { min-width: 80px; min-height: 78px; }
+}
