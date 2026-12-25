@@ -6,14 +6,14 @@
   var esc = EGG.esc;
 
   var PLANETS = [
-    { id: 'mercury', ko: '수성', en: 'Mercury', color: '#B0BEC5', fact: '수성은 태양에서 가장 가까운 작은 행성이에요.' },
-    { id: 'venus', ko: '금성', en: 'Venus', color: '#FFD54F', fact: '금성은 두꺼운 구름 때문에 가장 뜨거운 행성이에요.' },
-    { id: 'earth', ko: '지구', en: 'Earth', color: '#64B5F6', fact: '지구는 우리가 사는 행성이에요.' },
-    { id: 'mars', ko: '화성', en: 'Mars', color: '#FF8A65', fact: '화성은 흙이 붉어서 붉은 행성이라고 해요.' },
-    { id: 'jupiter', ko: '목성', en: 'Jupiter', color: '#FFB477', fact: '목성은 태양계에서 가장 큰 행성이에요.' },
-    { id: 'saturn', ko: '토성', en: 'Saturn', color: '#E6C79C', fact: '토성은 멋진 고리(링)를 가진 행성이에요.' },
-    { id: 'uranus', ko: '천왕성', en: 'Uranus', color: '#75DCC1', fact: '천왕성은 옆으로 누워 도는 얼음 행성이에요.' },
-    { id: 'neptune', ko: '해왕성', en: 'Neptune', color: '#7986CB', fact: '해왕성은 태양에서 가장 멀고 바람이 아주 세요.' }
+    { id: 'mercury', ko: 'Mercury', en: 'Mercury', color: '#B0BEC5', fact: 'Mercury is the smallest planet and the closest to the Sun.' },
+    { id: 'venus', ko: 'Venus', en: 'Venus', color: '#FFD54F', fact: 'Venus is the hottest planet because of its thick clouds.' },
+    { id: 'earth', ko: 'Earth', en: 'Earth', color: '#64B5F6', fact: 'Earth is the planet where we live.' },
+    { id: 'mars', ko: 'Mars', en: 'Mars', color: '#FF8A65', fact: 'Mars is called the Red Planet because its soil is red.' },
+    { id: 'jupiter', ko: 'Jupiter', en: 'Jupiter', color: '#FFB477', fact: 'Jupiter is the largest planet in our solar system.' },
+    { id: 'saturn', ko: 'Saturn', en: 'Saturn', color: '#E6C79C', fact: 'Saturn is the planet with beautiful rings.' },
+    { id: 'uranus', ko: 'Uranus', en: 'Uranus', color: '#75DCC1', fact: 'Uranus is an icy planet that spins lying on its side.' },
+    { id: 'neptune', ko: 'Neptune', en: 'Neptune', color: '#7986CB', fact: 'Neptune is farthest from the Sun and has very strong winds.' }
   ];
   var COUNT = { baby: 4, kids: 6, junior: 7, explorer: 8 };
   var TASKS_PER_BAND = 6;
@@ -28,9 +28,9 @@
         order: order,
         planets: order.slice(),
         startAngle: (i % 2) * 1,
-        instruction: '태양에서 가까운 순서대로 행성을 궤도에 놓아요!',
-        hint: '수성 → 금성 → 지구 → 화성 순서로, 태양에서 가까워지는 거리를 떠올려 봐요.',
-        speak: '태양에서 가까운 순서대로 행성을 궤도에 놓아요.'
+        instruction: 'Place the planets on the orbits in order from the Sun!',
+        hint: 'Think of the order Mercury → Venus → Earth → Mars, from closest to the Sun.',
+        speak: 'Place the planets on the orbits in order from the Sun.'
       });
     }
     return list;
@@ -60,7 +60,7 @@
       var pos = slotPos(i, N, off);
       var d = (pos.r * 2).toFixed(2);
       rings += '<div class="ss-ring" style="width:' + d + '%;height:' + d + '%;left:' + (50 - pos.r).toFixed(2) + '%;top:' + (50 - pos.r).toFixed(2) + '%"></div>';
-      slots += '<button class="ss-slot" type="button" data-slot="' + i + '" data-r="' + pos.r + '" style="left:' + pos.left.toFixed(2) + '%;top:' + pos.top.toFixed(2) + '%" aria-label="궤도 ' + (i + 1) + '번">' + (i + 1) + '</button>';
+      slots += '<button class="ss-slot" type="button" data-slot="' + i + '" data-r="' + pos.r + '" style="left:' + pos.left.toFixed(2) + '%;top:' + pos.top.toFixed(2) + '%" aria-label="Orbit ' + (i + 1) + '">' + (i + 1) + '</button>';
     }
     var tray = EGG.shuffle(task.planets.slice());
     var trayHtml = tray.map(function (id) {
@@ -73,7 +73,7 @@
       '<div class="ss-orbit" id="ssOrbit">' + rings +
         '<div class="ss-sun" aria-hidden="true">☀️</div>' + slots +
       '</div>' +
-      '<p class="ss-fact" id="ssFact">1번 궤도가 태양에서 가장 가까워요.</p>' +
+      '<p class="ss-fact" id="ssFact">Orbit 1 is closest to the Sun.</p>' +
       '<div class="ss-tray" id="ssTray">' + trayHtml + '</div>' +
       '</div>';
 
@@ -106,13 +106,13 @@
       selected = btn.getAttribute('data-planet');
       btn.classList.add('is-selected');
       EGG.SFX.tap();
-      env.setHint('이제 이 행성이 들어갈 궤도를 눌러요.', 'good');
+      env.setHint('Now tap the orbit where this planet goes.', 'good');
     });
 
     orbit.addEventListener('click', function (ev) {
       var slot = ev.target.closest ? ev.target.closest('.ss-slot') : null;
       if (!slot || slot.classList.contains('is-filled')) return;
-      if (!selected) { env.miss('먼저 아래에서 행성을 하나 골라요.'); return; }
+      if (!selected) { env.miss('First pick a planet from below.'); return; }
       var idx = Number(slot.getAttribute('data-slot'));
       if (task.order[idx] === selected) {
         var p = planetById(selected);
@@ -130,45 +130,45 @@
         if (factEl) factEl.textContent = p.ko + ' — ' + p.fact;
         if (placed === N) {
           orbit.classList.add('ss-orbiting');
-          env.solve('태양계 궤도를 완성했어요! 천체 탐험가!');
+          env.solve('You completed the solar system orbits! Space Explorer!');
         } else {
-          env.setHint('좋아요! 다음 행성을 놓아요.', 'good');
+          env.setHint('Great! Place the next planet.', 'good');
         }
       } else {
         slot.classList.add('is-shake');
         window.setTimeout(function () { slot.classList.remove('is-shake'); }, 420);
-        env.miss('이 궤도가 아니에요. 태양에서 더 가까운 순서를 생각해 봐요.');
+        env.miss('That orbit is not right. Think about which planet comes next from the Sun.');
       }
     });
   }
 
   window.EGG_GAME_CONFIG = {
     id: 'solar-system-orbit', no: '06', world: 'science', worldLabel: 'Science World',
-    title: 'Solar System Orbit', subtitle: '행성 순서 배치 & 궤도 탐험 · 태양에서 가까운 순서대로 놓아요',
+    title: 'Solar System Orbit', subtitle: 'Planet order & orbit explorer · Place planets in order from the Sun',
     kicker: 'SCIENCE WORLD · 06 · SPACE',
-    mascot: { img: '../../assets/chars/char-byeolsarang.jpg', name: '별사랑', line: '태양에서 가까운 순서대로 행성을 궤도에 놓아 봐요!' },
+    mascot: { img: '../../assets/chars/char-byeolsarang.jpg', name: 'Byeolsarang', line: 'Let us place the planets on the orbits in order from the Sun!' },
     howTo: [
-      '아래에서 행성 카드를 하나 눌러 고르세요.',
-      '궤도의 번호(1번부터)를 눌러 행성을 놓아요.',
-      '1번이 태양에서 가장 가까운 궤도예요. 틀리면 벌점 없이 다시 놓아요.'
+      'Tap one planet card below to choose it.',
+      'Tap an orbit number (starting at 1) to place the planet.',
+      'Orbit 1 is closest to the Sun. If it is wrong, place it again with no penalty.'
     ],
     bandNotes: {
-      baby: '4개 행성 (수성·금성·지구·화성)',
-      kids: '6개 행성 (+목성·토성)',
-      junior: '7개 행성 (+천왕성)',
-      explorer: '8개 행성 전체 (+해왕성)'
+      baby: '4 planets (Mercury·Venus·Earth·Mars)',
+      kids: '6 planets (+Jupiter·Saturn)',
+      junior: '7 planets (+Uranus)',
+      explorer: 'All 8 planets (+Neptune)'
     },
     learning: [
-      '태양계 행성 8개의 이름과 태양에서 가까운 순서를 익혀요.',
-      '각 행성의 대표 특징(가장 큰 행성, 고리, 붉은 흙 등)을 배워요.',
-      '"순서"와 "거리" 개념을 시각적으로 이해해요.'
+      'Learns the names of the 8 planets and their order from the Sun.',
+      'Learns a key feature of each planet (largest planet, rings, red soil, and more).',
+      'Understands "order" and "distance" visually.'
     ],
     sources: [
-      { label: 'NASA Solar System Exploration', text: '행성 순서(수성·금성·지구·화성·목성·토성·천왕성·해왕성)와 대표 특징은 NASA Solar System Exploration(https://science.nasa.gov/solar-system/)의 공개 설명 기준. 2026-12-23 확인. 사실 문장은 어린이 눈높이로 요약.' },
-      { label: '안내', text: '궤도 간격·크기는 실제 비율이 아닌 놀이용 단순화입니다. 명왕성은 왜소행성으로 이 놀이의 8행성에 포함하지 않았어요.' }
+      { label: 'NASA Solar System Exploration', text: 'Planet order (Mercury·Venus·Earth·Mars·Jupiter·Saturn·Uranus·Neptune) and key features follow the public descriptions of NASA Solar System Exploration (https://science.nasa.gov/solar-system/). Checked 2026-12-23. Fact sentences are summarized for young children.' },
+      { label: 'Note', text: 'Orbit spacing and sizes are simplified for play and are not to real scale. Pluto is a dwarf planet, so it is not included in the 8 planets of this game.' }
     ],
-    about: '행성 카드를 골라 태양에서 가까운 순서대로 궤도에 놓는 놀이입니다. 놓을 때마다 그 행성의 대표 특징을 한 문장으로 알려줘요.',
-    badge: { emoji: '🪐', title: '천체 탐험가', line: '태양계 8행성을 모두 궤도에 놓았어요! 다음엔 별자리 탐험에 도전해요.', speech: '와, 태양계 궤도를 완성했어요! 천체 탐험가 칭호를 받았어요.' },
+    about: 'A game where you pick planet cards and place them on orbits in order from the Sun. Each time you place one, it tells you a key feature of that planet in one sentence.',
+    badge: { emoji: '🪐', title: 'Space Explorer', line: 'You placed all 8 planets on their orbits! Next time, try exploring the constellations.', speech: 'Wow, you completed the solar system orbits! You earned the Space Explorer badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

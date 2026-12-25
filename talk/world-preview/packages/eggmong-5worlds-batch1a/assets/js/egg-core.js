@@ -1,7 +1,7 @@
 /* ============================================================
    EGGMONG 5 Worlds Batch 1A — shared core (Design System 1.0)
    - Web Audio synthesized sounds (no audio files, no network)
-   - speechSynthesis voice (ko-KR / en-US), toggle through mute
+   - speechSynthesis voice (US English, en-US), toggle through mute
    - single localStorage key: eggmong_5w1a_v1 (device only)
    - tiny helpers + confetti + event bus (egg5w:event)
    No network calls, no cookies, no microphone.
@@ -94,8 +94,7 @@
     try {
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
-      var korean = /[\uAC00-\uD7A3]/.test(String(text));
-      u.lang = korean ? 'ko-KR' : 'en-US';
+      u.lang = 'en-US';
       u.rate = (opts && opts.rate) || 0.92;
       u.pitch = (opts && opts.pitch) || 1.05;
       u.volume = Math.max(0, Math.min(1, prefs.volume));

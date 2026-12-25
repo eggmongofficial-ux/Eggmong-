@@ -6,12 +6,12 @@
   var esc = EGG.esc;
 
   var STEPS = {
-    s1: { emoji: '💧', label: '물로 손을 적셔요' },
-    s2: { emoji: '🧼', label: '비누를 발라요' },
-    s3: { emoji: '🤲', label: '손바닥을 문질러요' },
-    s4: { emoji: '🔄', label: '손등과 손가락 사이를 문질러요' },
-    s5: { emoji: '👍', label: '엄지와 손톱 끝을 문질러요' },
-    s6: { emoji: '🚰', label: '물로 헹구고 수건으로 말려요' }
+    s1: { emoji: '💧', label: 'Wet your hands with water' },
+    s2: { emoji: '🧼', label: 'Apply soap' },
+    s3: { emoji: '🤲', label: 'Rub your palms' },
+    s4: { emoji: '🔄', label: 'Rub the backs of your hands and between your fingers' },
+    s5: { emoji: '👍', label: 'Rub your thumbs and fingertips' },
+    s6: { emoji: '🚰', label: 'Rinse with water and dry with a towel' }
   };
   var CANON = ['s1', 's2', 's3', 's4', 's5', 's6'];
 
@@ -41,9 +41,9 @@
         id: 'wash-' + band + '-' + idx,
         steps: ids.map(function (id) { return { id: id, emoji: STEPS[id].emoji, label: STEPS[id].label }; }),
         scrubTaps: taps,
-        instruction: '손씻기 순서대로 카드를 놓고, 비누 거품을 만들어요!',
-        hint: '물로 적시기 → 비누 → 문지르기 → 헹구기 순서를 떠올려 봐요.',
-        speak: '손씻기 순서대로 카드를 놓고, 비누 거품을 만들어요.'
+        instruction: 'Put the cards in handwashing order, then make soap bubbles!',
+        hint: 'Think of the order: wet → soap → rub → rinse.',
+        speak: 'Put the cards in handwashing order, then make soap bubbles.'
       };
     });
   }
@@ -58,7 +58,7 @@
     var phase = 1;
 
     var slotsHtml = task.steps.map(function (s, i) {
-      return '<button class="hw-slot" type="button" data-slot="' + i + '" aria-label="' + (i + 1) + '번째 순서"><span class="hw-num">' + (i + 1) + '</span>?</button>';
+      return '<button class="hw-slot" type="button" data-slot="' + i + '" aria-label="Step ' + (i + 1) + '"><span class="hw-num">' + (i + 1) + '</span>?</button>';
     }).join('');
     var trayOrder = EGG.shuffle(task.steps.map(function (s) { return s.id; }));
     var trayHtml = trayOrder.map(function (id) {
@@ -69,11 +69,11 @@
     }).join('');
 
     env.stage.innerHTML = '<div class="hw-wrap">' +
-      '<p class="hw-phase" id="hwPhase">① 손씻기 순서대로 카드를 1번부터 놓아요.</p>' +
+      '<p class="hw-phase" id="hwPhase">① Put the handwashing step cards in order, starting at 1.</p>' +
       '<div class="hw-slots" id="hwSlots">' + slotsHtml + '</div>' +
       '<div class="hw-tray" id="hwTray">' + trayHtml + '</div>' +
       '<div class="hw-scrub" id="hwScrub" hidden>' +
-        '<button class="btn-gold" type="button" id="scrubBtn">🫧 문질러요</button>' +
+        '<button class="btn-gold" type="button" id="scrubBtn">🫧 Scrub</button>' +
         '<div class="hw-bubblebar"><i id="bubbleFill"></i></div>' +
         '<span id="scrubCount">0 / ' + task.scrubTaps + '</span>' +
       '</div>' +
@@ -119,17 +119,17 @@
       selected = btn.getAttribute('data-step');
       btn.classList.add('is-selected');
       EGG.SFX.tap();
-      env.setHint('이제 ' + (placed + 1) + '번째 자리를 눌러요.', 'good');
+      env.setHint('Now tap spot ' + (placed + 1) + '.', 'good');
     });
 
     slotsEl.addEventListener('click', function (ev) {
       if (phase !== 1) return;
       var slot = ev.target.closest ? ev.target.closest('.hw-slot') : null;
       if (!slot || slot.classList.contains('is-filled')) return;
-      if (!selected) { env.miss('먼저 아래에서 순서 카드를 하나 골라요.'); return; }
+      if (!selected) { env.miss('First pick a step card from below.'); return; }
       var idx = Number(slot.getAttribute('data-slot'));
       if (idx !== placed) {
-        env.miss('빈칸은 1번부터 차례대로 채워요.');
+        env.miss('Fill the spots in order, starting at 1.');
         return;
       }
       var want = task.steps[idx].id;
@@ -145,19 +145,19 @@
         placed += 1;
         EGG.SFX.pop();
         if (placed === N) startScrub();
-        else env.setHint('좋아요! 다음 순서를 놓아요.', 'good');
+        else env.setHint('Great! Place the next step.', 'good');
       } else {
         slot.classList.add('is-shake');
         window.setTimeout(function () { slot.classList.remove('is-shake'); }, 420);
-        env.miss('이 순서가 아니에요. 손씻기 순서를 다시 떠올려 봐요.');
+        env.miss('That is not the right order. Think of the handwashing steps again.');
       }
     });
 
     function startScrub() {
       phase = 2;
-      if (phaseEl) phaseEl.textContent = '② 비누 거품을 만들어요! 🫧 문질러요 버튼을 눌러요.';
+      if (phaseEl) phaseEl.textContent = '② Make soap bubbles! Tap the 🫧 Scrub button.';
       scrubEl.hidden = false;
-      env.setHint('순서 완벽해요! 이제 비누 거품을 채워요.', 'good');
+      env.setHint('Perfect order! Now fill the soap bubbles.', 'good');
       var sb = document.getElementById('scrubBtn');
       var fill = document.getElementById('bubbleFill');
       var cnt = document.getElementById('scrubCount');
@@ -168,7 +168,7 @@
         fill.style.width = Math.round(scrubs / task.scrubTaps * 100) + '%';
         cnt.textContent = scrubs + ' / ' + task.scrubTaps;
         if (scrubs >= task.scrubTaps) {
-          env.solve('손을 깨끗하게 씻었어요! 손씻기 달인!');
+          env.solve('You washed your hands clean! Handwashing Master!');
         }
       });
     }
@@ -176,31 +176,31 @@
 
   window.EGG_GAME_CONFIG = {
     id: 'handwashing-steps-lab', no: '13', world: 'life', worldLabel: 'Life World',
-    title: 'Handwashing Steps Lab', subtitle: '손씻기 6단계 실험실 · 순서대로 놓고 비누 거품 타이머를 채워요',
+    title: 'Handwashing Steps Lab', subtitle: 'Handwashing 6-step lab · Put the steps in order and fill the soap bubble bar',
     kicker: 'LIFE WORLD · 13 · HYGIENE',
-    mascot: { img: '../../assets/chars/char-bemong.jpg', name: '베몽', line: '손을 깨끗하게 씻는 올바른 순서를 같이 맞춰 봐요!' },
+    mascot: { img: '../../assets/chars/char-bemong.jpg', name: 'Bemong', line: 'Let us put the right handwashing order together!' },
     howTo: [
-      '아래 순서 카드를 하나 누르고, 1번 자리부터 차례로 놓아요.',
-      '순서를 모두 맞추면 비누 거품 단계가 열려요.',
-      '🫧 문질러요 버튼을 눌러 거품 막대를 가득 채우면 끝!'
+      'Tap one step card below, then place it in spot 1 and continue in order.',
+      'When the order is right, the soap bubble step opens.',
+      'Tap the 🫧 Scrub button to fill the bubble bar, and you are done!'
     ],
     bandNotes: {
-      baby: '3단계 (적시기·비누·헹구기) · 거품 4번',
-      kids: '4단계 · 거품 6번',
-      junior: '6단계 전체 · 거품 8번',
-      explorer: '6단계 전체 · 거품 10번'
+      baby: '3 steps (wet·soap·rinse) · 4 scrubs',
+      kids: '4 steps · 6 scrubs',
+      junior: 'All 6 steps · 8 scrubs',
+      explorer: 'All 6 steps · 10 scrubs'
     },
     learning: [
-      '손씻기의 올바른 순서를 기억하고 순서대로 배열해요.',
-      '비누로 충분히 문지르는 습관을 놀이로 익혀요.',
-      '단계별 동작 어휘(적시기·문지르기·헹구기·말리기)를 배워요.'
+      'Remembers and arranges the correct handwashing order.',
+      'Builds the habit of rubbing well with soap through play.',
+      'Learns step words (wet·rub·rinse·dry).'
     ],
     sources: [
-      { label: 'CDC — Handwashing: Clean Hands Save Lives', text: '미국 CDC 손씻기 안내(물로 적시기 → 비누 바르기 → 20초 이상 문지르기 → 헹구기 → 말리기)와 WHO "How to Handwash?" 6단계(손바닥, 손등, 손가락 사이, 엄지, 손톱 끝 포함)를 어린이 6단계로 정리 (https://www.cdc.gov/clean-hands/about/index.html, 2026-12-23 확인).' },
-      { label: '안내', text: '이 놀이의 거품 타이머는 강제 시간이 아니라 "문질러요" 버튼을 누르는 횟수로 채우는 놀이식 표현입니다.' }
+      { label: 'CDC — Handwashing: Clean Hands Save Lives', text: 'Child-friendly 6 steps based on US CDC handwashing guidance (wet → soap → rub 20+ seconds → rinse → dry) and the WHO "How to Handwash?" 6 steps (palms, backs of hands, between fingers, thumbs, fingertips) (https://www.cdc.gov/clean-hands/about/index.html, checked 2026-12-23).' },
+      { label: 'Note', text: 'The bubble bar in this game is not a forced timer. It fills by the number of times you tap the "Scrub" button.' }
     ],
-    about: '손씻기 단계 카드를 순서대로 놓고, 비누 거품 막대를 채우는 위생 놀이입니다. CDC·WHO의 손씻기 순서를 어린이 3–6단계로 단순화했어요.',
-    badge: { emoji: '🧼', title: '손씻기 달인', line: '손씻기 순서와 비누 거품을 모두 해냈어요! 손씻기 달인 칭호를 받았어요.', speech: '와, 손을 깨끗하게 씻었어요! 손씻기 달인 칭호를 받았어요.' },
+    about: 'A hygiene game where you place handwashing step cards in order and fill the soap bubble bar. CDC and WHO handwashing steps are simplified into 3–6 child-friendly steps.',
+    badge: { emoji: '🧼', title: 'Handwashing Master', line: 'You did the handwashing order and the soap bubbles! You earned the Handwashing Master badge.', speech: 'Wow, you washed your hands clean! You earned the Handwashing Master badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

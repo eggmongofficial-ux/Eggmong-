@@ -29,7 +29,7 @@
     { id: 'explorer', label: 'EXPLORER', ages: '8–12' }
   ];
 
-  var PRAISE = ['정말 잘했어요!', '멋져요! 딱 맞았어요!', '와, 해냈어요!', '최고예요!', '짝짝짝! 완벽해요!'];
+  var PRAISE = ['Great job!', 'Awesome! Just right!', 'Wow, you did it!', 'You are the best!', 'Clap clap! Perfect!'];
 
   function boot(cfg) {
     var app = document.getElementById('app');
@@ -74,9 +74,9 @@
     function syncMute() {
       if (!muteBtn) return;
       var m = EGG.isMuted();
-      muteBtn.textContent = m ? '🔇 소리 꺼짐' : '🔊 소리 켜짐';
+      muteBtn.textContent = m ? '🔇 Sound off' : '🔊 Sound on';
       muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
-      muteBtn.setAttribute('aria-label', m ? '소리가 꺼져 있어요. 누르면 켭니다.' : '소리가 켜져 있어요. 누르면 끕니다.');
+      muteBtn.setAttribute('aria-label', m ? 'Sound is off. Tap to turn sounds on.' : 'Sound is on. Tap to mute sounds.');
     }
 
     /* ---------------- HOME ---------------- */
@@ -103,32 +103,32 @@
       app.innerHTML =
         '<section class="screen" data-screen="home">' +
           '<div class="hero card">' +
-            '<img class="mascot" src="' + esc(cfg.mascot.img) + '" alt="' + esc(cfg.mascot.name) + ' 공식 캐릭터" width="96" height="96">' +
+            '<img class="mascot" src="' + esc(cfg.mascot.img) + '" alt="' + esc(cfg.mascot.name) + ' official character" width="96" height="96">' +
             '<p class="kicker">' + esc(cfg.kicker) + '</p>' +
             '<h1>' + esc(cfg.title) + '</h1>' +
             '<p class="sub">' + esc(cfg.subtitle) + '</p>' +
             '<p class="mascot-line">' + esc(cfg.mascot.line) + '</p>' +
           '</div>' +
           '<section class="panel card" aria-labelledby="bandH">' +
-            '<h2 id="bandH">1. 나이 단계를 골라요</h2>' +
-            '<p class="panel-note">나이는 기준일 뿐이에요. 생일은 묻지 않고, 아무것도 서버로 보내지 않아요.</p>' +
-            '<div class="band-grid" role="group" aria-label="나이 단계">' + bandsHtml + '</div>' +
-            '<p class="band-current" id="bandCurrent">고른 단계: <b>' + esc(bandLabel(state.band)) + '</b> · 이 단계 놀이 ' + tasksFor(state.band).length + '가지 · 한 판 ' + PER_SESSION + '가지</p>' +
-            '<button class="btn-gold btn-play" id="playBtn" type="button">▶ 시작하기 (' + esc(bandObj(state.band).label) + ' · ' + PER_SESSION + '판)</button>' +
+            '<h2 id="bandH">1. Choose an age band</h2>' +
+            '<p class="panel-note">Age is only a guide. We do not ask for birthdays, and nothing is sent to a server.</p>' +
+            '<div class="band-grid" role="group" aria-label="Age band">' + bandsHtml + '</div>' +
+            '<p class="band-current" id="bandCurrent">Selected band: <b>' + esc(bandLabel(state.band)) + '</b> · ' + tasksFor(state.band).length + ' games in this band · ' + PER_SESSION + ' per round</p>' +
+            '<button class="btn-gold btn-play" id="playBtn" type="button">▶ Start (' + esc(bandObj(state.band).label) + ' · ' + PER_SESSION + ' plays)</button>' +
           '</section>' +
           '<section class="panel card howto" aria-labelledby="howH">' +
-            '<h2 id="howH">2. 이렇게 놀아요</h2>' +
+            '<h2 id="howH">2. How to play</h2>' +
             '<ol class="how-list">' + howHtml + '</ol>' +
-            '<p class="panel-note">⏱️ 강제 타이머 없음 · 틀려도 벌점 없음 · 언제든 다시 해요.</p>' +
+            '<p class="panel-note">⏱️ No forced timer · No penalty for wrong tries · Play again any time.</p>' +
           '</section>' +
           '<details class="panel card parents" id="parentsPanel">' +
-            '<summary>👨‍👩‍👧 부모님 코너 · 배움 목표와 출처</summary>' +
+            '<summary>👨‍👩‍👧 Parents Corner · Learning goals and sources</summary>' +
             '<p class="parents-about">' + esc(cfg.about) + '</p>' +
-            '<h3>배움 목표</h3><ul class="tips">' + learnHtml + '</ul>' +
-            '<h3>교육 사실 출처</h3><ul class="tips source-list">' + srcHtml + '</ul>' +
-            '<p class="fine">로컬 시제품 · 광고 없음 · 아동 데이터 수집/업로드 없음 · 소리는 기기 음성 합성(speechSynthesis)과 Web Audio로만 만들어요 · 마이크 사용 안 함 · 모든 기록은 이 기기의 localStorage 한 키(eggmong_5w1a_v1)에만 저장돼요.</p>' +
+            '<h3>Learning goals</h3><ul class="tips">' + learnHtml + '</ul>' +
+            '<h3>Fact sources</h3><ul class="tips source-list">' + srcHtml + '</ul>' +
+            '<p class="fine">Local prototype · No ads · No child data collected or uploaded · Sounds are made only with device speech synthesis (speechSynthesis) and Web Audio · No microphone used · All records are stored only on this device under one localStorage key (eggmong_5w1a_v1).</p>' +
           '</details>' +
-          '<p class="foot-note"><a class="btn-soft" href="../../index.html">🏠 5 Worlds Batch 1A 홈으로</a></p>' +
+          '<p class="foot-note"><a class="btn-soft" href="../../index.html">🏠 5 Worlds Batch 1A home</a></p>' +
         '</section>';
 
       var bandBtns = app.querySelectorAll('.band-btn');
@@ -186,13 +186,13 @@
           '<div class="prompt-card card">' +
             '<p class="prompt-text" id="promptText">' + esc(instruction) + '</p>' +
             '<div class="prompt-actions">' +
-              '<button class="btn-blue btn-mini" id="hearBtn" type="button">🔊 다시 듣기</button>' +
-              '<button class="btn-soft btn-mini" id="hintBtn" type="button">💡 힌트</button>' +
+              '<button class="btn-blue btn-mini" id="hearBtn" type="button">🔊 Hear again</button>' +
+              '<button class="btn-soft btn-mini" id="hintBtn" type="button">💡 Hint</button>' +
             '</div>' +
           '</div>' +
           '<div class="stage card" id="stage"></div>' +
           '<p class="hint" id="hintMsg" role="status" aria-live="polite"></p>' +
-          '<div class="play-foot"><button class="btn-soft" id="leaveBtn" type="button">↩ 레벨 바꾸기</button></div>' +
+          '<div class="play-foot"><button class="btn-soft" id="leaveBtn" type="button">↩ Change level</button></div>' +
         '</section>';
 
       var stage = document.getElementById('stage');
@@ -225,7 +225,7 @@
           setHint('💡 ' + msg, 'try');
           if (state.misses === 2) {
             env.glow();
-            setHint('✨ 같이 해봐요! ' + msg + ' 반짝이는 곳을 살펴봐요.', 'try');
+            setHint('✨ Let us do it together! ' + msg + ' Look at the glowing spot.', 'try');
           }
           EGG.speak(msg);
         },
@@ -261,9 +261,9 @@
       });
       document.getElementById('hintBtn').addEventListener('click', function () {
         EGG.SFX.tap();
-        setHint('💡 ' + (task.hint || '천천히 다시 살펴봐요.'), 'try');
+        setHint('💡 ' + (task.hint || 'Take another slow look.'), 'try');
         env.glow();
-        EGG.speak(task.hint || '천천히 다시 살펴봐요.');
+        EGG.speak(task.hint || 'Take another slow look.');
       });
       document.getElementById('leaveBtn').addEventListener('click', function () {
         EGG.stopSpeak();
@@ -275,7 +275,7 @@
       try {
         cfg.renderTask(task, env);
       } catch (e) {
-        setHint('이 놀이를 그리는 중 문제가 생겼어요: ' + e.message, 'try');
+        setHint('Something went wrong while drawing this game: ' + e.message, 'try');
       }
 
       window.setTimeout(function () { EGG.speak(speakText); }, 220);
@@ -311,15 +311,15 @@
         '<section class="screen" data-screen="done">' +
           '<div class="done-card card">' +
             '<p class="kicker">' + esc(cfg.worldLabel) + ' · ' + esc(bandLabel(state.band)) + '</p>' +
-            '<div class="star-row" id="starRow" aria-label="별 ' + PER_SESSION + '개">' + starRow + '</div>' +
-            '<h2>🎉 와! 다 해냈어요!</h2>' +
+            '<div class="star-row" id="starRow" aria-label="Stars: ' + PER_SESSION + '">' + starRow + '</div>' +
+            '<h2>🎉 Wow! You did it all!</h2>' +
             '<p class="badge-medal" id="badgeMedal">' + esc(cfg.badge.emoji) + ' ' + esc(cfg.badge.title) + '</p>' +
             '<p class="done-line">' + esc(cfg.badge.line) + '</p>' +
-            '<p class="done-stars">이번 판 별 ' + PER_SESSION + ' / ' + PER_SESSION + '</p>' +
+            '<p class="done-stars">Stars this round: ' + PER_SESSION + ' / ' + PER_SESSION + '</p>' +
             '<div class="done-actions">' +
-              '<button class="btn-gold" id="againBtn" type="button">▶ 한 번 더</button>' +
-              '<button class="btn-soft" id="changeBtn" type="button">↩ 레벨 바꾸기</button>' +
-              '<a class="btn-soft" href="../../index.html">🏠 홈으로</a>' +
+              '<button class="btn-gold" id="againBtn" type="button">▶ Play again</button>' +
+              '<button class="btn-soft" id="changeBtn" type="button">↩ Change level</button>' +
+              '<a class="btn-soft" href="../../index.html">🏠 Home</a>' +
             '</div>' +
           '</div>' +
         '</section>';

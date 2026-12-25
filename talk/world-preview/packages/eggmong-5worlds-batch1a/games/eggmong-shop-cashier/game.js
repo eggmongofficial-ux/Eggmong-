@@ -6,21 +6,21 @@
   var esc = EGG.esc;
 
   var GOODS = {
-    apple: { emoji: '🍎', ko: '사과', price: 1 },
-    banana: { emoji: '🍌', ko: '바나나', price: 1 },
-    bread: { emoji: '🍞', ko: '식빵', price: 2 },
-    milk: { emoji: '🥛', ko: '우유', price: 2 },
-    egg: { emoji: '🥚', ko: '달걀', price: 1 },
-    carrot: { emoji: '🥕', ko: '당근', price: 1 },
-    grape: { emoji: '🍇', ko: '포도', price: 2 },
-    cookie: { emoji: '🍪', ko: '쿠키', price: 2 },
-    juice: { emoji: '🧃', ko: '주스', price: 2 },
-    cheese: { emoji: '🧀', ko: '치즈', price: 3 },
-    book: { emoji: '📕', ko: '공책', price: 2 },
-    soap: { emoji: '🧼', ko: '비누', price: 2 },
-    pencil: { emoji: '✏️', ko: '연필', price: 1 },
-    ball: { emoji: '⚽', ko: '공', price: 4 },
-    cereal: { emoji: '🥣', ko: '시리얼', price: 3 }
+    apple: { emoji: '🍎', ko: 'Apple', price: 1 },
+    banana: { emoji: '🍌', ko: 'Banana', price: 1 },
+    bread: { emoji: '🍞', ko: 'Sliced bread', price: 2 },
+    milk: { emoji: '🥛', ko: 'Milk', price: 2 },
+    egg: { emoji: '🥚', ko: 'Egg', price: 1 },
+    carrot: { emoji: '🥕', ko: 'Carrot', price: 1 },
+    grape: { emoji: '🍇', ko: 'Grapes', price: 2 },
+    cookie: { emoji: '🍪', ko: 'Cookie', price: 2 },
+    juice: { emoji: '🧃', ko: 'Juice', price: 2 },
+    cheese: { emoji: '🧀', ko: 'Cheese', price: 3 },
+    book: { emoji: '📕', ko: 'Notebook', price: 2 },
+    soap: { emoji: '🧼', ko: 'Soap', price: 2 },
+    pencil: { emoji: '✏️', ko: 'Pencil', price: 1 },
+    ball: { emoji: '⚽', ko: 'Ball', price: 4 },
+    cereal: { emoji: '🥣', ko: 'Cereal', price: 3 }
   };
 
   function row(shelf, order, payWith) {
@@ -88,9 +88,9 @@
         total: total,
         change: change,
         coins: coinsFor(band),
-        instruction: '손님 주문대로 장바구니에 담고, 거스름돈을 동전으로 줘요!',
-        hint: '주문 수만큼 물건을 담은 뒤, 낸 돈에서 합계를 뺀 만큼 동전을 세어 줘요.',
-        speak: '손님 주문대로 장바구니에 담고, 거스름돈을 동전으로 줘요.'
+        instruction: 'Fill the basket to match the customer\'s order, then give the change in coins!',
+        hint: 'Put in the number of items ordered, then count coins for the amount paid minus the total.',
+        speak: 'Fill the basket to match the customer\'s order, then give the change in coins.'
       };
     });
   }
@@ -102,7 +102,7 @@
     var paidSum = 0;
 
     function orderText() {
-      return task.order.map(function (o) { return GOODS[o.id].ko + ' ' + o.qty + '개'; }).join(' · ');
+      return task.order.map(function (o) { return GOODS[o.id].ko + ' ×' + o.qty; }).join(' · ');
     }
     function basketCount() {
       var n = 0;
@@ -129,10 +129,10 @@
           '<span class="shop-price">$' + g.price + '</span></button>';
       }).join('');
       env.stage.innerHTML = '<div class="shop-wrap">' +
-        '<div class="shop-order"><span class="order-title">🧾 손님 주문</span><div class="order-lines" id="orderLines">' + esc(orderText()) + '</div></div>' +
+        '<div class="shop-order"><span class="order-title">🧾 Customer order</span><div class="order-lines" id="orderLines">' + esc(orderText()) + '</div></div>' +
         '<div class="shop-grid" id="shopGrid">' + itemsHtml + '</div>' +
-        '<div class="shop-cart">장바구니 <b id="cartCount">0</b>개 · 합계 <b id="cartTotal">$0</b></div>' +
-        '<button class="btn-gold" type="button" id="toPay">💳 계산대로 →</button>' +
+        '<div class="shop-cart">Basket <b id="cartCount">0</b> · Total <b id="cartTotal">$0</b></div>' +
+        '<button class="btn-gold" type="button" id="toPay">💳 Go to the register →</button>' +
         '</div>';
       refreshShop();
 
@@ -140,18 +140,18 @@
         var btn = ev.target.closest ? ev.target.closest('.shop-item') : null;
         if (!btn) return;
         var id = btn.getAttribute('data-id');
-        if (inBasket[id] === undefined) { env.miss('손님 주문에 없는 물건이에요. 주문을 다시 봐요.'); return; }
+        if (inBasket[id] === undefined) { env.miss('That item is not in the customer\'s order. Look at the order again.'); return; }
         var need = 0;
         task.order.forEach(function (o) { if (o.id === id) need = o.qty; });
-        if (inBasket[id] >= need) { env.miss('주문한 수보다 많아요. 장바구니를 살펴봐요.'); return; }
+        if (inBasket[id] >= need) { env.miss('That is more than the amount ordered. Check the basket.'); return; }
         inBasket[id] += 1;
         EGG.SFX.tap();
         refreshShop();
-        if (orderComplete()) env.setHint('주문대로 다 담았어요! 계산대로 가요.', 'good');
+        if (orderComplete()) env.setHint('You put in everything ordered! Go to the register.', 'good');
       });
 
       document.getElementById('toPay').addEventListener('click', function () {
-        if (!orderComplete()) { env.miss('아직 주문을 다 담지 않았어요. 주문 수만큼 담아요.'); return; }
+        if (!orderComplete()) { env.miss('You have not finished the order yet. Put in the number ordered.'); return; }
         EGG.SFX.pop();
         step = 2;
         renderPay();
@@ -177,19 +177,19 @@
 
     function renderPay() {
       var coinsHtml = task.coins.slice().sort(function (a, b) { return b - a; }).map(function (v) {
-        return '<button class="coin-btn" type="button" data-value="' + v + '" aria-label="' + v + '달러 동전">🪙 $' + v + '</button>';
+        return '<button class="coin-btn" type="button" data-value="' + v + '" aria-label="' + v + ' dollar coin">🪙 $' + v + '</button>';
       }).join('');
       env.stage.innerHTML = '<div class="shop-pay" id="shopPay">' +
         '<div class="pay-bill">' +
-          '<span>합계 <b id="payTotal">$' + task.total + '</b></span>' +
-          '<span>손님이 낸 돈 <b id="payWith">$' + task.payWith + '</b></span>' +
-          '<span>거스름돈 <b id="payNeed">$' + task.change + '</b></span>' +
+          '<span>Total <b id="payTotal">$' + task.total + '</b></span>' +
+          '<span>Customer paid <b id="payWith">$' + task.payWith + '</b></span>' +
+          '<span>Change due <b id="payNeed">$' + task.change + '</b></span>' +
         '</div>' +
-        '<p class="shop-cart">동전을 눌러 거스름돈을 세요 · 지금 준 돈 <b id="paidSum">$0</b></p>' +
+        '<p class="shop-cart">Tap coins to count the change · Given so far <b id="paidSum">$0</b></p>' +
         '<div class="pay-tray" id="payTray">' + coinsHtml + '</div>' +
         '<div class="pay-actions">' +
-          '<button class="btn-soft" type="button" id="clearCoins">↩ 지우기</button>' +
-          '<button class="btn-gold" type="button" id="giveChange">🪙 거스름돈 주기</button>' +
+          '<button class="btn-soft" type="button" id="clearCoins">↩ Clear</button>' +
+          '<button class="btn-gold" type="button" id="giveChange">🪙 Give the change</button>' +
         '</div>' +
         '</div>';
 
@@ -209,14 +209,14 @@
       });
       document.getElementById('giveChange').addEventListener('click', function () {
         if (paidSum === task.change) {
-          env.solve('거스름돈을 정확히 줬어요! 계산대 달인!');
+          env.solve('You gave the exact change! Register Master!');
         } else if (paidSum < task.change) {
-          env.miss('거스름돈이 ' + (task.change - paidSum) + '달러 더 필요해요.');
+          env.miss('Change is $' + (task.change - paidSum) + ' more.');
         } else {
-          env.miss('거스름돈이 ' + (paidSum - task.change) + '달러 많아요. 지우고 다시 세어 봐요.');
+          env.miss('Change is $' + (paidSum - task.change) + ' too much. Clear it and count again.');
         }
       });
-      env.setHint('낸 돈에서 합계를 뺀 거스름돈을 동전으로 세어 줘요.', 'good');
+      env.setHint('Count coins for the change: the amount paid minus the total.', 'good');
     }
 
     env.onGlow(function () {
@@ -250,31 +250,31 @@
 
   window.EGG_GAME_CONFIG = {
     id: 'eggmong-shop-cashier', no: '11', world: 'life', worldLabel: 'Life World',
-    title: 'Eggmong Shop Cashier', subtitle: '에그몽 가게 계산대 · 주문 담기 · 합계 · 거스름돈 주기',
+    title: 'Eggmong Shop Cashier', subtitle: 'Eggmong Shop cashier · Fill the order · total · give change',
     kicker: 'LIFE WORLD · 11 · SHOP',
-    mascot: { img: '../../assets/chars/char-tamong.jpg', name: '타몽', line: '손님 주문대로 담고 거스름돈을 정확히 줘 봐요!' },
+    mascot: { img: '../../assets/chars/char-tamong.jpg', name: 'Tamong', line: 'Fill the order and give the exact change!' },
     howTo: [
-      '손님 주문(예: 사과 2개, 우유 1개)을 읽고 물건을 그 수만큼 눌러 담아요.',
-      '합계를 확인하고 계산대로 가면, 손님이 낸 돈과 거스름돈이 나와요.',
-      '동전을 눌러 거스름돈을 맞춘 뒤 "거스름돈 주기"를 눌러요.'
+      'Read the customer\'s order (for example, Apple ×2, Milk ×1) and tap each item that many times.',
+      'Check the total and go to the register. It shows what the customer paid and the change due.',
+      'Tap coins to match the change, then tap "Give the change."'
     ],
     bandNotes: {
-      baby: '1가지 주문 · $1 동전 (거스름돈 0–2달러)',
-      kids: '2가지 주문 · $5 동전 · 거스름돈 1–2달러',
-      junior: '2–3가지 주문 · $10 동전 · $1/$5 동전',
-      explorer: '3가지 주문 · $20 동전 · $1/$5/$10 동전'
+      baby: '1 item order · $1 coins (change $0–2)',
+      kids: '2 item orders · $5 coin · change $1–2',
+      junior: '2–3 item orders · $10 coin · $1/$5 coins',
+      explorer: '3 item orders · $20 coin · $1/$5/$10 coins'
     },
     learning: [
-      '가게에서 주문을 읽고 수만큼 물건을 담는 생활 속 역할을 해요.',
-      '물건 값을 더해 합계를 계산해요.',
-      '낸 돈 − 합계 = 거스름돈을 동전으로 세어 주며 돈 계산을 익혀요.'
+      'Plays the everyday role of reading an order and bagging that many items at a store.',
+      'Adds item prices to find the total.',
+      'Counts coins for paid − total = change, learning money math.'
     ],
     sources: [
-      { label: '화폐 단위', text: '미국 달러($)의 기본 동전 단위($1/$5/$10)를 사용한 놀이용 계산. 가게 이름·상품·가격은 모두 놀이를 위해 만든 가상의 값입니다.' },
-      { label: '안내', text: '실제 결제·결제 정보 수집은 전혀 없습니다.' }
+      { label: 'Currency units', text: 'Play math using basic US dollar ($) coin units ($1/$5/$10). The shop name, goods and prices are all made up for this game.' },
+      { label: 'Note', text: 'No real payment and no payment information is collected at all.' }
     ],
-    about: '손님 주문 카드를 읽고 물건을 장바구니에 담은 뒤, 합계와 거스름돈을 동전으로 계산하는 가게 계산대 역할 놀이입니다. 실제 돈·결제는 사용하지 않아요.',
-    badge: { emoji: '🧾', title: '계산대 달인', line: '주문 담기와 거스름돈을 모두 해냈어요! 계산대 달인 칭호를 받았어요.', speech: '와, 거스름돈을 정확히 줬어요! 계산대 달인 칭호를 받았어요.' },
+    about: 'A shop cashier role-play game: read the customer\'s order card, put the items in the basket, then work out the total and the change with coins. No real money or payment is used.',
+    badge: { emoji: '🧾', title: 'Register Master', line: 'You did the order and the change! You earned the Register Master badge.', speech: 'Wow, you gave the exact change! You earned the Register Master badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

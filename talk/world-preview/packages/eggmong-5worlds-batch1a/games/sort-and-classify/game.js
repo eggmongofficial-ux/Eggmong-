@@ -21,60 +21,60 @@
 
   var SETS = {
     baby: [
-      { bins: [{ id: 'fruit', emoji: '🍎', label: '과일' }, { id: 'veh', emoji: '🚗', label: '탈것' }],
-        items: [it('apple', 'fruit', '사과'), it('banana', 'fruit', '바나나'), it('car', 'veh', '자동차'), it('bus', 'veh', '버스')] },
-      { bins: [{ id: 'ani', emoji: '🐾', label: '동물' }, { id: 'food', emoji: '🍽️', label: '음식' }],
-        items: [it('dog', 'ani', '강아지'), it('cat', 'ani', '고양이'), it('pizza', 'food', '피자'), it('bread', 'food', '빵')] },
-      { bins: [{ id: 'fruit', emoji: '🍎', label: '과일' }, { id: 'ani', emoji: '🐾', label: '동물' }],
-        items: [it('strawberry', 'fruit', '딸기'), it('grape', 'fruit', '포도'), it('rabbit', 'ani', '토끼'), it('panda', 'ani', '판다')] },
-      { bins: [{ id: 'veh', emoji: '🚗', label: '탈것' }, { id: 'food', emoji: '🍽️', label: '음식' }],
-        items: [it('bike', 'veh', '자전거'), it('plane', 'veh', '비행기'), it('donut', 'food', '도넛'), it('noodles', 'food', '국수')] },
-      { bins: [{ id: 'ani', emoji: '🐾', label: '동물' }, { id: 'veh', emoji: '🚗', label: '탈것' }],
-        items: [it('fish', 'ani', '물고기'), it('bird', 'ani', '새'), it('rocket', 'veh', '로켓'), it('train', 'veh', '기차')] },
-      { bins: [{ id: 'fruit', emoji: '🍎', label: '과일' }, { id: 'ani', emoji: '🐾', label: '동물' }],
-        items: [it('orange', 'fruit', '오렌지'), it('watermelon', 'fruit', '수박'), it('lion', 'ani', '사자'), it('frog', 'ani', '개구리')] }
+      { bins: [{ id: 'fruit', emoji: '🍎', label: 'Fruit' }, { id: 'veh', emoji: '🚗', label: 'Vehicles' }],
+        items: [it('apple', 'fruit', 'Apple'), it('banana', 'fruit', 'Banana'), it('car', 'veh', 'Car'), it('bus', 'veh', 'Bus')] },
+      { bins: [{ id: 'ani', emoji: '🐾', label: 'Animals' }, { id: 'food', emoji: '🍽️', label: 'Food' }],
+        items: [it('dog', 'ani', 'Dog'), it('cat', 'ani', 'Cat'), it('pizza', 'food', 'Pizza'), it('bread', 'food', 'Bread')] },
+      { bins: [{ id: 'fruit', emoji: '🍎', label: 'Fruit' }, { id: 'ani', emoji: '🐾', label: 'Animals' }],
+        items: [it('strawberry', 'fruit', 'Strawberry'), it('grape', 'fruit', 'Grapes'), it('rabbit', 'ani', 'Rabbit'), it('panda', 'ani', 'Panda')] },
+      { bins: [{ id: 'veh', emoji: '🚗', label: 'Vehicles' }, { id: 'food', emoji: '🍽️', label: 'Food' }],
+        items: [it('bike', 'veh', 'Bicycle'), it('plane', 'veh', 'Airplane'), it('donut', 'food', 'Donut'), it('noodles', 'food', 'Noodles')] },
+      { bins: [{ id: 'ani', emoji: '🐾', label: 'Animals' }, { id: 'veh', emoji: '🚗', label: 'Vehicles' }],
+        items: [it('fish', 'ani', 'Fish'), it('bird', 'ani', 'Bird'), it('rocket', 'veh', 'Rocket'), it('train', 'veh', 'Train')] },
+      { bins: [{ id: 'fruit', emoji: '🍎', label: 'Fruit' }, { id: 'ani', emoji: '🐾', label: 'Animals' }],
+        items: [it('orange', 'fruit', 'Orange'), it('watermelon', 'fruit', 'Watermelon'), it('lion', 'ani', 'Lion'), it('frog', 'ani', 'Frog')] }
     ],
     kids: [
-      { bins: [{ id: 'fly', emoji: '🕊️', label: '날 수 있어요' }, { id: 'noFly', emoji: '🐾', label: '날 수 없어요' }],
-        items: [it('butterfly', 'fly', '나비'), it('bird', 'fly', '새'), it('bee', 'fly', '꿀벌'), it('dog', 'noFly', '강아지'), it('turtle', 'noFly', '거북'), it('elephant', 'noFly', '코끼리')] },
-      { bins: [{ id: 'fruit', emoji: '🍎', label: '과일' }, { id: 'veg', emoji: '🥕', label: '채소' }],
-        items: [it('apple', 'fruit', '사과'), it('banana', 'fruit', '바나나'), it('grape', 'fruit', '포도'), it('carrot', 'veg', '당근'), it('broccoli', 'veg', '브로콜리'), it('corn', 'veg', '옥수수')] },
-      { bins: [{ id: 'veh', emoji: '🚗', label: '탈것' }, { id: 'ani', emoji: '🐾', label: '동물' }],
-        items: [it('car', 'veh', '자동차'), it('train', 'veh', '기차'), it('ship', 'veh', '배'), it('cat', 'ani', '고양이'), it('rabbit', 'ani', '토끼'), it('panda', 'ani', '판다')] },
-      { bins: [{ id: 'round', emoji: '⚪', label: '동그란 것' }, { id: 'boxy', emoji: '📦', label: '네모난 것' }],
-        items: [it('circle', 'round', '공'), it('sun', 'round', '해'), it('clock', 'round', '시계'), it('book', 'boxy', '책'), it('bread', 'boxy', '식빵'), it('chair', 'boxy', '의자')] },
-      { bins: [{ id: 'water', emoji: '🌊', label: '물에 살아요' }, { id: 'land', emoji: '🌳', label: '땅에 살아요' }],
-        items: [it('fish', 'water', '물고기'), it('whale', 'water', '고래'), it('octopus', 'water', '문어'), it('lion', 'land', '사자'), it('giraffe', 'land', '기린'), it('elephant', 'land', '코끼리')] },
-      { bins: [{ id: 'veh', emoji: '🚗', label: '탈것' }, { id: 'food', emoji: '🍽️', label: '음식' }],
-        items: [it('plane', 'veh', '비행기'), it('bus', 'veh', '버스'), it('bike', 'veh', '자전거'), it('pizza', 'food', '피자'), it('sandwich', 'food', '샌드위치'), it('noodles', 'food', '국수')] }
+      { bins: [{ id: 'fly', emoji: '🕊️', label: 'Can fly' }, { id: 'noFly', emoji: '🐾', label: 'Cannot fly' }],
+        items: [it('butterfly', 'fly', 'Butterfly'), it('bird', 'fly', 'Bird'), it('bee', 'fly', 'Bee'), it('dog', 'noFly', 'Dog'), it('turtle', 'noFly', 'Turtle'), it('elephant', 'noFly', 'Elephant')] },
+      { bins: [{ id: 'fruit', emoji: '🍎', label: 'Fruit' }, { id: 'veg', emoji: '🥕', label: 'Vegetables' }],
+        items: [it('apple', 'fruit', 'Apple'), it('banana', 'fruit', 'Banana'), it('grape', 'fruit', 'Grapes'), it('carrot', 'veg', 'Carrot'), it('broccoli', 'veg', 'Broccoli'), it('corn', 'veg', 'Corn')] },
+      { bins: [{ id: 'veh', emoji: '🚗', label: 'Vehicles' }, { id: 'ani', emoji: '🐾', label: 'Animals' }],
+        items: [it('car', 'veh', 'Car'), it('train', 'veh', 'Train'), it('ship', 'veh', 'Pear'), it('cat', 'ani', 'Cat'), it('rabbit', 'ani', 'Rabbit'), it('panda', 'ani', 'Panda')] },
+      { bins: [{ id: 'round', emoji: '⚪', label: 'Round things' }, { id: 'boxy', emoji: '📦', label: 'Square things' }],
+        items: [it('circle', 'round', 'Ball'), it('sun', 'round', 'Sun'), it('clock', 'round', 'Clock'), it('book', 'boxy', 'Book'), it('bread', 'boxy', 'Sliced bread'), it('chair', 'boxy', 'Chair')] },
+      { bins: [{ id: 'water', emoji: '🌊', label: 'Lives in water' }, { id: 'land', emoji: '🌳', label: 'Lives on land' }],
+        items: [it('fish', 'water', 'Fish'), it('whale', 'water', 'Whale'), it('octopus', 'water', 'Octopus'), it('lion', 'land', 'Lion'), it('giraffe', 'land', 'Giraffe'), it('elephant', 'land', 'Elephant')] },
+      { bins: [{ id: 'veh', emoji: '🚗', label: 'Vehicles' }, { id: 'food', emoji: '🍽️', label: 'Food' }],
+        items: [it('plane', 'veh', 'Airplane'), it('bus', 'veh', 'Bus'), it('bike', 'veh', 'Bicycle'), it('pizza', 'food', 'Pizza'), it('sandwich', 'food', 'Sandwich'), it('noodles', 'food', 'Noodles')] }
     ],
     junior: [
-      { bins: [{ id: 'c', emoji: '⚪', label: '동그라미' }, { id: 't', emoji: '🔺', label: '세모' }, { id: 's', emoji: '🟦', label: '네모' }],
-        items: [it('circle', 'c', '동그라미'), it('triangle', 't', '세모'), it('square', 's', '네모'), it('circle2', 'c', '동그라미'), it('triangle2', 't', '세모'), it('square2', 's', '네모')] },
-      { bins: [{ id: 'fruit', emoji: '🍎', label: '과일' }, { id: 'veg', emoji: '🥕', label: '채소' }, { id: 'veh', emoji: '🚗', label: '탈것' }],
-        items: [it('apple', 'fruit', '사과'), it('grape', 'fruit', '포도'), it('carrot', 'veg', '당근'), it('broccoli', 'veg', '브로콜리'), it('train', 'veh', '기차'), it('plane', 'veh', '비행기')] },
-      { bins: [{ id: 'ani', emoji: '🐾', label: '동물' }, { id: 'plant', emoji: '🌳', label: '식물' }, { id: 'thing', emoji: '📦', label: '물건' }],
-        items: [it('lion', 'ani', '사자'), it('whale', 'ani', '고래'), it('pine', 'plant', '소나무'), it('sunflower', 'plant', '해바라기'), it('chair', 'thing', '의자'), it('pencil', 'thing', '연필')] },
-      { bins: [{ id: 'sea', emoji: '🌊', label: '바다' }, { id: 'forest', emoji: '🌲', label: '숲' }, { id: 'farm', emoji: '🚜', label: '농장' }],
-        items: [it('whale', 'sea', '고래'), it('octopus', 'sea', '문어'), it('fox', 'forest', '여우'), it('bear', 'forest', '곰'), it('cow', 'farm', '소'), it('chicken', 'farm', '닭')] },
-      { bins: [{ id: 'spring', emoji: '🌸', label: '봄' }, { id: 'summer', emoji: '🌞', label: '여름' }, { id: 'winter', emoji: '❄️', label: '겨울' }],
-        items: [it('flower', 'spring', '벚꽃'), it('sprout', 'spring', '새싹'), it('watermelon', 'summer', '수박'), it('icecream', 'summer', '아이스크림'), it('snowman', 'winter', '눈사람'), it('glove', 'winter', '장갑')] },
-      { bins: [{ id: 'fruit', emoji: '🍎', label: '과일' }, { id: 'veg', emoji: '🥕', label: '채소' }, { id: 'ani', emoji: '🐾', label: '동물' }],
-        items: [it('strawberry', 'fruit', '딸기'), it('orange', 'fruit', '오렌지'), it('cucumber', 'veg', '오이'), it('cabbage', 'veg', '양배추'), it('rabbit', 'ani', '토끼'), it('hamster', 'ani', '햄스터')] }
+      { bins: [{ id: 'c', emoji: '⚪', label: 'Circle' }, { id: 't', emoji: '🔺', label: 'Triangle' }, { id: 's', emoji: '🟦', label: 'Square' }],
+        items: [it('circle', 'c', 'Circle'), it('triangle', 't', 'Triangle'), it('square', 's', 'Square'), it('circle2', 'c', 'Circle'), it('triangle2', 't', 'Triangle'), it('square2', 's', 'Square')] },
+      { bins: [{ id: 'fruit', emoji: '🍎', label: 'Fruit' }, { id: 'veg', emoji: '🥕', label: 'Vegetables' }, { id: 'veh', emoji: '🚗', label: 'Vehicles' }],
+        items: [it('apple', 'fruit', 'Apple'), it('grape', 'fruit', 'Grapes'), it('carrot', 'veg', 'Carrot'), it('broccoli', 'veg', 'Broccoli'), it('train', 'veh', 'Train'), it('plane', 'veh', 'Airplane')] },
+      { bins: [{ id: 'ani', emoji: '🐾', label: 'Animals' }, { id: 'plant', emoji: '🌳', label: 'Plants' }, { id: 'thing', emoji: '📦', label: 'Objects' }],
+        items: [it('lion', 'ani', 'Lion'), it('whale', 'ani', 'Whale'), it('pine', 'plant', 'Pine tree'), it('sunflower', 'plant', 'Sunflower'), it('chair', 'thing', 'Chair'), it('pencil', 'thing', 'Pencil')] },
+      { bins: [{ id: 'sea', emoji: '🌊', label: 'Sea' }, { id: 'forest', emoji: '🌲', label: 'Forest' }, { id: 'farm', emoji: '🚜', label: 'Farm' }],
+        items: [it('whale', 'sea', 'Whale'), it('octopus', 'sea', 'Octopus'), it('fox', 'forest', 'Fox'), it('bear', 'forest', 'Bear'), it('cow', 'farm', 'Cow'), it('chicken', 'farm', 'Chicken')] },
+      { bins: [{ id: 'spring', emoji: '🌸', label: 'Spring' }, { id: 'summer', emoji: '🌞', label: 'Summer' }, { id: 'winter', emoji: '❄️', label: 'Winter' }],
+        items: [it('flower', 'spring', 'Cherry blossom'), it('sprout', 'spring', 'Sprout'), it('watermelon', 'summer', 'Watermelon'), it('icecream', 'summer', 'Ice cream'), it('snowman', 'winter', 'Snowman'), it('glove', 'winter', 'Gloves')] },
+      { bins: [{ id: 'fruit', emoji: '🍎', label: 'Fruit' }, { id: 'veg', emoji: '🥕', label: 'Vegetables' }, { id: 'ani', emoji: '🐾', label: 'Animals' }],
+        items: [it('strawberry', 'fruit', 'Strawberry'), it('orange', 'fruit', 'Orange'), it('cucumber', 'veg', 'Cucumber'), it('cabbage', 'veg', 'Cabbage'), it('rabbit', 'ani', 'Rabbit'), it('hamster', 'ani', 'Hamster')] }
     ],
     explorer: [
-      { bins: [{ id: 'fly', emoji: '🕊️', label: '날아요' }, { id: 'swim', emoji: '🌊', label: '헤엄쳐요' }, { id: 'walk', emoji: '🐾', label: '걸어요' }],
-        items: [it('eagle', 'fly', '독수리'), it('butterfly', 'fly', '나비'), it('bee', 'fly', '꿀벌'), it('fish', 'swim', '물고기'), it('dolphin', 'swim', '돌고래'), it('octopus', 'swim', '문어'), it('dog', 'walk', '강아지'), it('elephant', 'walk', '코끼리'), it('turtle', 'walk', '거북')] },
-      { bins: [{ id: 'two', emoji: '🐦', label: '두 발' }, { id: 'four', emoji: '🐘', label: '네 발' }, { id: 'none', emoji: '🐍', label: '다리 없음' }],
-        items: [it('bird', 'two', '새'), it('chicken', 'two', '닭'), it('dog', 'four', '강아지'), it('cat', 'four', '고양이'), it('cow', 'four', '소'), it('snake', 'none', '뱀'), it('worm', 'none', '지렁이'), it('snail', 'none', '달팽이')] },
-      { bins: [{ id: 'alive', emoji: '🌱', label: '살아 있어요' }, { id: 'notalive', emoji: '🪨', label: '살아 있지 않아요' }],
-        items: [it('tree', 'alive', '나무'), it('flower', 'alive', '꽃'), it('cat', 'alive', '고양이'), it('bird', 'alive', '새'), it('rock', 'notalive', '돌'), it('pencil', 'notalive', '연필'), it('cup', 'notalive', '컵'), it('book', 'notalive', '책')] },
-      { bins: [{ id: 'c', emoji: '⚪', label: '둥글어요' }, { id: 't', emoji: '🔺', label: '뾰족해요' }, { id: 's', emoji: '🟦', label: '네모나요' }],
-        items: [it('circle', 'c', '동그라미'), it('circle2', 'c', '동그라미'), it('circle3', 'c', '동그라미'), it('triangle', 't', '세모'), it('triangle2', 't', '세모'), it('square', 's', '네모'), it('square2', 's', '네모'), it('square3', 's', '네모')] },
-      { bins: [{ id: 'ani', emoji: '🐾', label: '동물' }, { id: 'plant', emoji: '🌳', label: '식물' }, { id: 'veh', emoji: '🚗', label: '탈것' }],
-        items: [it('giraffe', 'ani', '기린'), it('whale', 'ani', '고래'), it('cactus', 'plant', '선인장'), it('pine', 'plant', '참나무'), it('heli', 'veh', '헬리콥터'), it('tractor', 'veh', '트랙터'), it('scooter', 'veh', '킥보드')] },
-      { bins: [{ id: 'day', emoji: '☀️', label: '낮에 봐요' }, { id: 'night', emoji: '🌙', label: '밤에 봐요' }],
-        items: [it('sun', 'day', '해'), it('rainbow', 'day', '무지개'), it('cloud', 'day', '구름'), it('bird', 'day', '새'), it('moon', 'night', '달'), it('star', 'night', '별'), it('owl', 'night', '부엉이'), it('firefly', 'night', '반딧불이')] }
+      { bins: [{ id: 'fly', emoji: '🕊️', label: 'Flies' }, { id: 'swim', emoji: '🌊', label: 'Swims' }, { id: 'walk', emoji: '🐾', label: 'Walks' }],
+        items: [it('eagle', 'fly', 'Eagle'), it('butterfly', 'fly', 'Butterfly'), it('bee', 'fly', 'Bee'), it('fish', 'swim', 'Fish'), it('dolphin', 'swim', 'Dolphin'), it('octopus', 'swim', 'Octopus'), it('dog', 'walk', 'Dog'), it('elephant', 'walk', 'Elephant'), it('turtle', 'walk', 'Turtle')] },
+      { bins: [{ id: 'two', emoji: '🐦', label: 'Two legs' }, { id: 'four', emoji: '🐘', label: 'Four legs' }, { id: 'none', emoji: '🐍', label: 'No legs' }],
+        items: [it('bird', 'two', 'Bird'), it('chicken', 'two', 'Chicken'), it('dog', 'four', 'Dog'), it('cat', 'four', 'Cat'), it('cow', 'four', 'Cow'), it('snake', 'none', 'Snake'), it('worm', 'none', 'Worm'), it('snail', 'none', 'Snail')] },
+      { bins: [{ id: 'alive', emoji: '🌱', label: 'Living' }, { id: 'notalive', emoji: '🪨', label: 'Not living' }],
+        items: [it('tree', 'alive', 'Tree'), it('flower', 'alive', 'Flower'), it('cat', 'alive', 'Cat'), it('bird', 'alive', 'Bird'), it('rock', 'notalive', 'Rock'), it('pencil', 'notalive', 'Pencil'), it('cup', 'notalive', 'Cup'), it('book', 'notalive', 'Book')] },
+      { bins: [{ id: 'c', emoji: '⚪', label: 'Round' }, { id: 't', emoji: '🔺', label: 'Pointy' }, { id: 's', emoji: '🟦', label: 'Square' }],
+        items: [it('circle', 'c', 'Circle'), it('circle2', 'c', 'Circle'), it('circle3', 'c', 'Circle'), it('triangle', 't', 'Triangle'), it('triangle2', 't', 'Triangle'), it('square', 's', 'Square'), it('square2', 's', 'Square'), it('square3', 's', 'Square')] },
+      { bins: [{ id: 'ani', emoji: '🐾', label: 'Animals' }, { id: 'plant', emoji: '🌳', label: 'Plants' }, { id: 'veh', emoji: '🚗', label: 'Vehicles' }],
+        items: [it('giraffe', 'ani', 'Giraffe'), it('whale', 'ani', 'Whale'), it('cactus', 'plant', 'Cactus'), it('pine', 'plant', 'Oak tree'), it('heli', 'veh', 'Helicopter'), it('tractor', 'veh', 'Tractor'), it('scooter', 'veh', 'Scooter')] },
+      { bins: [{ id: 'day', emoji: '☀️', label: 'Seen by day' }, { id: 'night', emoji: '🌙', label: 'Seen at night' }],
+        items: [it('sun', 'day', 'Sun'), it('rainbow', 'day', 'Rainbow'), it('cloud', 'day', 'Cloud'), it('bird', 'day', 'Bird'), it('moon', 'night', 'Moon'), it('star', 'night', 'Star'), it('owl', 'night', 'Owl'), it('firefly', 'night', 'Firefly')] }
     ]
   };
 
@@ -85,9 +85,9 @@
         id: 'sort-' + band + '-' + idx,
         bins: s.bins,
         items: s.items,
-        instruction: '물건을 골라 알맞은 규칙의 상자에 넣어요!',
-        hint: '물건이 무엇인지 생각하고 상자의 이름을 살펴봐요.',
-        speak: '물건을 골라 알맞은 규칙의 상자에 넣어요.'
+        instruction: 'Pick an item and put it in the box with the right rule!',
+        hint: 'Think about what the item is, and look at the names of the boxes.',
+        speak: 'Pick an item and put it in the box with the right rule.'
       };
     });
   }
@@ -100,7 +100,7 @@
         '<span class="bin-emoji" aria-hidden="true">' + b.emoji + '</span>' +
         '<span class="bin-label">' + esc(b.label) + '</span>' +
         '<span class="bin-items" data-bin-items="' + b.id + '"></span>' +
-        '<span class="bin-count" data-bin-count="' + b.id + '">0개</span>' +
+        '<span class="bin-count" data-bin-count="' + b.id + '">0 items</span>' +
         '</button>';
     }).join('');
     var itemsHtml = task.items.map(function (item) {
@@ -146,13 +146,13 @@
       selected = btn.getAttribute('data-id');
       btn.classList.add('is-selected');
       EGG.SFX.tap();
-      env.setHint('이제 알맞은 상자를 눌러요.', 'good');
+      env.setHint('Now tap the right box.', 'good');
     });
 
     binsEl.addEventListener('click', function (ev) {
       var bin = ev.target.closest ? ev.target.closest('.sort-bin') : null;
       if (!bin) return;
-      if (!selected) { env.miss('먼저 아래에서 물건을 하나 골라요.'); return; }
+      if (!selected) { env.miss('First pick one item from below.'); return; }
       var it = itemById(selected);
       var btn = tray.querySelector('.sort-item[data-id="' + selected + '"]');
       if (it.bin === bin.getAttribute('data-bin')) {
@@ -164,49 +164,49 @@
         if (btn) { btn.classList.remove('is-selected'); btn.classList.add('is-done'); }
         var cnt = bin.querySelector('.bin-count');
         var n = slot.children.length;
-        if (cnt) cnt.textContent = n + '개';
+        if (cnt) cnt.textContent = n + (n === 1 ? ' item' : ' items');
         selected = null;
         placed += 1;
         EGG.SFX.pop();
         if (placed === task.items.length) {
-          env.solve('모두 알맞은 상자에 넣었어요! 분류 달인!');
+          env.solve('You put everything in the right boxes! Sorting Master!');
         } else {
-          env.setHint('좋아요! 다음 물건을 골라요.', 'good');
+          env.setHint('Great! Pick the next item.', 'good');
         }
       } else {
         bin.classList.add('is-shake');
         window.setTimeout(function () { bin.classList.remove('is-shake'); }, 420);
-        env.miss('이 상자가 아니에요. 어떤 규칙의 상자인지 다시 생각해 봐요.');
+        env.miss('That is not the right box. Think about which rule this box has.');
       }
     });
   }
 
   window.EGG_GAME_CONFIG = {
     id: 'sort-and-classify', no: '05', world: 'brain', worldLabel: 'Brain World',
-    title: 'Sort & Classify', subtitle: '규칙별 분류함 넣기 · 물건을 알맞은 상자에 넣어요',
+    title: 'Sort & Classify', subtitle: 'Sort by rule · Put each item in the right box',
     kicker: 'BRAIN WORLD · 05 · CLASSIFY',
-    mascot: { img: '../../assets/chars/char-jjamong.jpg', name: '짜몽', line: '물건들이 어느 상자에 들어갈지 같이 생각해 봐요!' },
+    mascot: { img: '../../assets/chars/char-jjamong.jpg', name: 'Jjamong', line: 'Let us think together about which box each item goes in!' },
     howTo: [
-      '아래 물건 하나를 눌러 고르세요.',
-      '규칙이 적힌 상자 중 알맞은 곳을 누르면 쏙 들어가요.',
-      '상자가 다르면 부드럽게 알려줘요. 벌점은 없어요.'
+      'Tap one item below to choose it.',
+      'Tap the box with the matching rule and the item drops right in.',
+      'If the box is wrong, you get a gentle message. No penalty.'
     ],
     bandNotes: {
-      baby: '2개 상자 · 물건 4개',
-      kids: '2개 상자 · 물건 6개 (날다/과일·채소 등)',
-      junior: '3개 상자 · 물건 6개 (모양·계절·사는 곳)',
-      explorer: '3개 상자 · 물건 8–9개 (이동 방법·다리 수·살아 있음)'
+      baby: '2 boxes · 4 items',
+      kids: '2 boxes · 6 items (can fly / fruit·vegetables, etc.)',
+      junior: '3 boxes · 6 items (shape·season·habitat)',
+      explorer: '3 boxes · 8–9 items (how it moves·number of legs·living or not)'
     },
     learning: [
-      '공통점과 차이를 찾아 기준에 따라 묶는 분류 능력을 키워요.',
-      '동물·식물·사물·모양·계절 등 주변 세계의 개념을 정리해요.',
-      'EXPLORER는 여러 기준(이동 방법, 다리 수, 살아 있음)으로 추론해요.'
+      'Builds sorting skills: finding what is the same and different, and grouping by a rule.',
+      'Organizes ideas about the world around us: animals, plants, objects, shapes and seasons.',
+      'EXPLORER reasons with several rules (how it moves, number of legs, living or not).'
     ],
     sources: [
-      { label: '분류 기준', text: '유아·초등 기본 개념 범주(과일/채소, 탈것, 동물의 이동 방법과 다리 수, 생물/비생물)를 자체 정리한 것. 외부 문항 복제 없음.' }
+      { label: 'Sorting rules', text: 'Original organization of basic early-childhood concept categories (fruit/vegetables, vehicles, how animals move and how many legs they have, living/non-living). No outside questions copied.' }
     ],
-    about: '물건 카드를 골라 규칙(상자 이름)에 맞는 상자에 넣는 분류 놀이입니다. 단계가 올라갈수록 상자 수와 기준이 세밀해져요.',
-    badge: { emoji: '🗂️', title: '분류 달인', line: '모든 물건을 제자리에 넣었어요! 규칙을 잘 찾았어요.', speech: '와, 물건을 모두 알맞게 분류했어요! 분류 달인 칭호를 받았어요.' },
+    about: 'A sorting game where you pick an item card and put it in the box that matches the rule (the box name). As the band goes up, the number of boxes and rules becomes finer.',
+    badge: { emoji: '🗂️', title: 'Sorting Master', line: 'You put every item in its place! You found the rules well.', speech: 'Wow, you sorted every item correctly! You earned the Sorting Master badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

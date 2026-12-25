@@ -20,9 +20,9 @@
         levels: levels,
         targetLen: tLen,
         targetLevel: tLevel,
-        instruction: '손전등을 조절해서 그림자 길이를 ' + tLen + '칸에 맞춰요!',
-        hint: '손전등이 낮으면 그림자가 길어지고, 높으면 그림자가 짧아져요.',
-        speak: '손전등을 조절해서 그림자 길이를 ' + tLen + '칸에 맞춰요.'
+        instruction: 'Adjust the flashlight to make the shadow ' + tLen + ' steps long!',
+        hint: 'A low flashlight makes a long shadow. A high flashlight makes a short shadow.',
+        speak: 'Adjust the flashlight to make the shadow ' + tLen + ' steps long.'
       });
     }
     return out;
@@ -41,14 +41,14 @@
         '<div class="ls-target" id="lsTarget" style="width:' + widthOf(task.targetLen) + '"></div>' +
         '<div class="ls-shadow" id="lsShadow" style="width:' + widthOf(shadowOf(level)) + '"></div>' +
       '</div>' +
-      '<p class="ls-readout">그림자 길이: <b id="lsLen">' + shadowOf(level) + '</b>칸 · 목표 <b id="lsTargetLen">' + task.targetLen + '</b>칸</p>' +
+      '<p class="ls-readout">Shadow length: <b id="lsLen">' + shadowOf(level) + '</b> steps · Target <b id="lsTargetLen">' + task.targetLen + '</b> steps</p>' +
       '<div class="ls-controls">' +
-        '<button class="ls-btn" type="button" id="lightMinus" aria-label="손전등 낮추기">− 낮게</button>' +
-        '<input type="range" id="lightSlider" min="1" max="' + levels + '" step="1" value="' + level + '" aria-label="손전등 높이">' +
-        '<button class="ls-btn" type="button" id="lightPlus" aria-label="손전등 높이기">+ 높게</button>' +
+        '<button class="ls-btn" type="button" id="lightMinus" aria-label="Lower the flashlight">− Lower</button>' +
+        '<input type="range" id="lightSlider" min="1" max="' + levels + '" step="1" value="' + level + '" aria-label="Flashlight height">' +
+        '<button class="ls-btn" type="button" id="lightPlus" aria-label="Raise the flashlight">+ Raise</button>' +
       '</div>' +
-      '<p class="ls-scale">낮음 = 그림자 길어요 · 높음 = 그림자 짧아요</p>' +
-      '<button class="btn-gold" type="button" id="checkShadow">🔎 그림자 맞는지 확인</button>' +
+      '<p class="ls-scale">Low = long shadow · High = short shadow</p>' +
+      '<button class="btn-gold" type="button" id="checkShadow">🔎 Check the shadow</button>' +
       '</div>';
 
     var scene = document.getElementById('lsScene');
@@ -62,7 +62,7 @@
     function refresh() {
       scene.setAttribute('data-level', String(level));
       slider.value = String(level);
-      slider.setAttribute('aria-valuetext', '손전등 높이 ' + level + ' / ' + levels);
+      slider.setAttribute('aria-valuetext', 'Flashlight height ' + level + ' / ' + levels);
       var bottom = levels > 1 ? 30 + (level - 1) * (110 / (levels - 1)) : 80;
       flash.style.bottom = bottom.toFixed(0) + 'px';
       var len = shadowOf(level);
@@ -95,11 +95,11 @@
 
     document.getElementById('checkShadow').addEventListener('click', function () {
       if (level === task.targetLevel) {
-        env.solve('그림자 길이를 딱 맞췄어요! 빛 박사!');
+        env.solve('You matched the shadow length exactly! Light Doctor!');
       } else if (level < task.targetLevel) {
-        env.miss('손전등을 조금 더 높여 보세요. 그림자가 짧아져요.');
+        env.miss('Raise the flashlight a little more. The shadow gets shorter.');
       } else {
-        env.miss('손전등을 조금 더 낮춰 보세요. 그림자가 길어져요.');
+        env.miss('Lower the flashlight a little more. The shadow gets longer.');
       }
     });
 
@@ -108,31 +108,31 @@
 
   window.EGG_GAME_CONFIG = {
     id: 'light-shadow-lab', no: '09', world: 'science', worldLabel: 'Science World',
-    title: 'Light & Shadow Lab', subtitle: '빛과 그림자 실험실 · 손전등 높이로 그림자 길이를 맞춰요',
+    title: 'Light & Shadow Lab', subtitle: 'Light and shadow lab · Match the shadow length with the flashlight\'s height',
     kicker: 'SCIENCE WORLD · 09 · LIGHT',
-    mascot: { img: '../../assets/chars/char-rocco.jpg', name: '로코', line: '손전등을 높이면 그림자는 어떻게 될까요? 실험해 봐요!' },
+    mascot: { img: '../../assets/chars/char-rocco.jpg', name: 'Rocco', line: 'What happens to the shadow when you raise the flashlight? Let us test!' },
     howTo: [
-      '손전등을 − 낮게 / + 높게 버튼이나 슬라이더로 움직여요.',
-      '손전등이 낮으면 그림자가 길어지고, 높으면 짧아져요.',
-      '그림자 길이가 목표와 같아지면 확인 버튼을 눌러요.'
+      'Move the flashlight with the − Lower / + Raise buttons or the slider.',
+      'A low flashlight makes a long shadow. A high flashlight makes a short one.',
+      'When the shadow length matches the target, tap the Check button.'
     ],
     bandNotes: {
-      baby: '3단계 높이 · 목표 그림자',
-      kids: '4단계 높이',
-      junior: '6단계 높이',
-      explorer: '8단계 높이 (세밀하게 조절)'
+      baby: '3 height levels · target shadow',
+      kids: '4 height levels',
+      junior: '6 height levels',
+      explorer: '8 height levels (fine adjustment)'
     },
     learning: [
-      '빛의 방향(높이)에 따라 그림자 길이가 달라짐을 실험으로 배워요.',
-      '목표 길이와 현재 길이를 비교하며 측정·조절하는 경험을 해요.',
-      '빛과 그림자의 인과 관계를 예측해요.'
+      'Learns by experiment that shadow length changes with the direction (height) of the light.',
+      'Compares the target length with the current length to practice measuring and adjusting.',
+      'Predicts cause and effect between light and shadow.'
     ],
     sources: [
-      { label: '빛과 그림자', text: '물체에 빛이 닿으면 뒤에 그림자가 생기고, 빛의 방향이 낮을수록(기울수록) 그림자가 길어지며 빛이 머리 위에 가까울수록 짧아진다는 초등 과학 기본 개념(BBC Bitesize "Light and shadows" 공개 설명, 2026-12-23 확인)을 놀이로 단순화.' },
-      { label: '단순화 안내', text: '그림자 길이는 1–8칸의 놀이용 눈금이며 실제 거리·각도 비율을 정확히 계산한 것이 아닙니다.' }
+      { label: 'Light and shadows', text: 'Simplified for play from the basic elementary science concept that light hitting an object makes a shadow behind it, the lower (more slanted) the light the longer the shadow, and the closer the light is to overhead the shorter the shadow (BBC Bitesize "Light and shadows" public description, checked 2026-12-23).' },
+      { label: 'Simplification note', text: 'Shadow length uses a 1–8 step play scale and is not an exact calculation of real distance or angle.' }
     ],
-    about: '손전등의 높낮이를 조절해 물체 뒤에 생기는 그림자의 길이를 목표 눈금에 맞추는 빛 실험 놀이입니다.',
-    badge: { emoji: '🔦', title: '빛 실험 박사', line: '그림자 길이를 모두 맞췄어요! 빛 실험 박사 칭호를 받았어요.', speech: '와, 그림자 길이를 모두 맞췄어요! 빛 실험 박사 칭호를 받았어요.' },
+    about: 'A light experiment game where you adjust the flashlight\'s height to match the shadow length behind an object to a target mark.',
+    badge: { emoji: '🔦', title: 'Light Lab Doctor', line: 'You matched every shadow length! You earned the Light Lab Doctor badge.', speech: 'Wow, you matched every shadow length! You earned the Light Lab Doctor badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

@@ -52,9 +52,9 @@
       var isWord = band === 'explorer';
       return {
         id: 'memory-' + band + '-' + idx,
-        instruction: isWord ? '그림과 알맞은 낱말 카드를 짝지어요!' : '같은 그림 두 장을 찾아 짝을 맞춰요!',
-        hint: isWord ? '그림을 보고 그 낱말을 떠올려 봐요.' : '카드를 두 장 뒤집어 같은 짝을 찾아봐요.',
-        speak: isWord ? '그림과 알맞은 낱말 카드를 짝지어요.' : '같은 그림 두 장을 찾아 짝을 맞춰요.',
+        instruction: isWord ? 'Match each picture with its word card!' : 'Find two matching pictures and make a pair!',
+        hint: isWord ? 'Look at the picture and think of the word.' : 'Flip two cards to find a matching pair.',
+        speak: isWord ? 'Match each picture with its word card.' : 'Find two matching pictures and make a pair.',
         word: isWord,
         pairs: pairs
       };
@@ -75,10 +75,10 @@
       var faceHtml = c.face.text
         ? '<span class="mem-face">' + esc(c.face.text) + '</span>'
         : '<span class="mem-face">' + esc(c.face.emoji) + '</span>';
-      html += '<button class="mem-card' + (c.word ? ' is-word' : '') + '" type="button" data-card="' + i + '" data-pair="' + esc(c.pair) + '" aria-label="카드 ' + (i + 1) + '">' +
+      html += '<button class="mem-card' + (c.word ? ' is-word' : '') + '" type="button" data-card="' + i + '" data-pair="' + esc(c.pair) + '" aria-label="Card ' + (i + 1) + '">' +
         '<span class="mem-back"><img src="../../assets/chars/char-eggmong.jpg" alt=""></span>' + faceHtml + '</button>';
     });
-    html += '</div><p class="mem-powered" id="memCount">짝 0 / ' + task.pairs.length + '</p>';
+    html += '</div><p class="mem-powered" id="memCount">Pairs 0 / ' + task.pairs.length + '</p>';
     env.stage.innerHTML = html;
 
     var board = document.getElementById('memBoard');
@@ -117,46 +117,46 @@
         a.classList.remove('is-flipped'); b.classList.remove('is-flipped');
         a.classList.add('is-matched'); b.classList.add('is-matched');
         matched += 1;
-        countEl.textContent = '짝 ' + matched + ' / ' + task.pairs.length;
+        countEl.textContent = 'Pairs ' + matched + ' / ' + task.pairs.length;
         EGG.SFX.pop();
-        if (matched === task.pairs.length) env.solve('모든 짝을 찾았어요! 기억력 최고!');
+        if (matched === task.pairs.length) env.solve('You found every pair! Super memory!');
       } else {
         busy = true;
         window.setTimeout(function () {
           a.classList.remove('is-flipped'); b.classList.remove('is-flipped');
           busy = false;
         }, 650);
-        env.miss('다른 짝이에요. 기억을 살펴보고 다시 찾아봐요.');
+        env.miss('Those are not a pair. Think back and try again.');
       }
     });
   }
 
   window.EGG_GAME_CONFIG = {
     id: 'memory-card-flip', no: '01', world: 'brain', worldLabel: 'Brain World',
-    title: 'Memory Card Flip', subtitle: '기억력 짝 맞추기 · 카드를 뒤집어 같은 짝을 찾아요',
+    title: 'Memory Card Flip', subtitle: 'Memory pair match · Flip the cards to find matching pairs',
     kicker: 'BRAIN WORLD · 01 · MEMORY',
-    mascot: { img: '../../assets/chars/char-eggmong.jpg', name: '에그몽', line: '카드를 뒤집어 기억 속에서 같은 친구를 찾아봐요!' },
+    mascot: { img: '../../assets/chars/char-eggmong.jpg', name: 'Eggmong', line: 'Flip the cards and find the matching friends from memory!' },
     howTo: [
-      '카드를 한 장 누르면 그림이 보여요.',
-      '두 번째 카드를 눌러 같은 짝이면 짝 완성!',
-      '다르면 카드가 다시 뒤집혀요. 벌점은 없어요. 다시 기억해 보세요.'
+      'Tap one card to see its picture.',
+      'Tap a second card. If they match, you made a pair!',
+      'If they do not match, the cards flip back. No penalty. Try to remember!'
     ],
     bandNotes: {
-      baby: '그림 4쌍 (8장)',
-      kids: '그림 6쌍 (12장)',
-      junior: '그림 8쌍 (16장)',
-      explorer: '그림 ↔ 영어 낱말 8쌍'
+      baby: '4 picture pairs (8 cards)',
+      kids: '6 picture pairs (12 cards)',
+      junior: '8 picture pairs (16 cards)',
+      explorer: '8 picture ↔ English word pairs'
     },
     learning: [
-      '시각 기억과 주의 집중력을 키워요.',
-      '그림과 영어 낱말을 연결해 기억해요 (EXPLORER).',
-      '짝이 다를 때 다시 시도하며 기억 전략을 배워요.'
+      'Builds visual memory and attention.',
+      'Links pictures with English words from memory (EXPLORER).',
+      'Learns memory strategies by trying again when a pair does not match.'
     ],
     sources: [
-      { label: '연령별 놀이 설계', text: '4연령 배타 단계(BABY 2–4 / KIDS 4–6 / JUNIOR 6–8 / EXPLORER 8–12) 안에서 카드 수와 자극을 조절한 자체 설계. 외부 문항·이미지 복제 없음.' }
+      { label: 'Age-band design', text: 'Original design that adjusts the number of cards and stimuli within 4 exclusive age bands (BABY 2–4 / KIDS 4–6 / JUNIOR 6–8 / EXPLORER 8–12). No outside questions or images copied.' }
     ],
-    about: '같은 그림(EXPLORER는 그림과 영어 낱말) 카드 두 장을 뒤집어 짝을 맞히는 기억력 놀이입니다. 카드를 외우고 짝을 찾는 동안 시각 기억과 집중력을 연습해요.',
-    badge: { emoji: '🧠', title: '기억 탐험가', line: '카드를 모두 짝지었어요! 다음엔 더 많은 카드에 도전해요.', speech: '와, 모든 짝을 찾았어요! 기억 탐험가 칭호를 받았어요.' },
+    about: 'A memory game where you flip two cards to make a match of the same picture (EXPLORER: picture and English word). Practice visual memory and focus while you remember the cards and find pairs.',
+    badge: { emoji: '🧠', title: 'Memory Explorer', line: 'You paired every card! Next time, try even more cards.', speech: 'Wow, you found every pair! You earned the Memory Explorer badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

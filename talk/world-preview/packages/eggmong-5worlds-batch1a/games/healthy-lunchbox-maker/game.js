@@ -6,38 +6,38 @@
   var esc = EGG.esc;
 
   var FOODS = {
-    rice: { emoji: '🍚', ko: '밥', group: 'grain' },
-    bread: { emoji: '🍞', ko: '식빵', group: 'grain' },
-    noodles: { emoji: '🍜', ko: '국수', group: 'grain' },
-    cereal: { emoji: '🥣', ko: '시리얼', group: 'grain' },
-    potato: { emoji: '🥔', ko: '감자', group: 'grain' },
-    riceball: { emoji: '🍙', ko: '주먹밥', group: 'grain' },
-    pasta: { emoji: '🍝', ko: '파스타', group: 'grain' },
-    corn: { emoji: '🌽', ko: '옥수수', group: 'grain' },
-    broccoli: { emoji: '🥦', ko: '브로콜리', group: 'veg' },
-    carrot: { emoji: '🥕', ko: '당근', group: 'veg' },
-    apple: { emoji: '🍎', ko: '사과', group: 'veg' },
-    banana: { emoji: '🍌', ko: '바나나', group: 'veg' },
-    tomato: { emoji: '🍅', ko: '토마토', group: 'veg' },
-    cucumber: { emoji: '🥒', ko: '오이', group: 'veg' },
-    grape: { emoji: '🍇', ko: '포도', group: 'veg' },
-    strawberry: { emoji: '🍓', ko: '딸기', group: 'veg' },
-    cabbage: { emoji: '🥬', ko: '양배추', group: 'veg' },
-    orange: { emoji: '🍊', ko: '오렌지', group: 'veg' },
-    watermelon: { emoji: '🍉', ko: '수박', group: 'veg' },
-    egg: { emoji: '🥚', ko: '달걀', group: 'protein' },
-    chicken: { emoji: '🍗', ko: '닭고기', group: 'protein' },
-    fish: { emoji: '🐟', ko: '생선', group: 'protein' },
-    beans: { emoji: '🫘', ko: '콩', group: 'protein' },
-    cheese: { emoji: '🧀', ko: '치즈', group: 'protein' },
-    steak: { emoji: '🥩', ko: '고기', group: 'protein' },
-    shrimp: { emoji: '🍤', ko: '새우', group: 'protein' },
-    nuts: { emoji: '🥜', ko: '견과', group: 'protein' }
+    rice: { emoji: '🍚', ko: 'Rice', group: 'grain' },
+    bread: { emoji: '🍞', ko: 'Sliced bread', group: 'grain' },
+    noodles: { emoji: '🍜', ko: 'Noodles', group: 'grain' },
+    cereal: { emoji: '🥣', ko: 'Cereal', group: 'grain' },
+    potato: { emoji: '🥔', ko: 'Potato', group: 'grain' },
+    riceball: { emoji: '🍙', ko: 'Rice ball', group: 'grain' },
+    pasta: { emoji: '🍝', ko: 'Pasta', group: 'grain' },
+    corn: { emoji: '🌽', ko: 'Corn', group: 'grain' },
+    broccoli: { emoji: '🥦', ko: 'Broccoli', group: 'veg' },
+    carrot: { emoji: '🥕', ko: 'Carrot', group: 'veg' },
+    apple: { emoji: '🍎', ko: 'Apple', group: 'veg' },
+    banana: { emoji: '🍌', ko: 'Banana', group: 'veg' },
+    tomato: { emoji: '🍅', ko: 'Tomato', group: 'veg' },
+    cucumber: { emoji: '🥒', ko: 'Cucumber', group: 'veg' },
+    grape: { emoji: '🍇', ko: 'Grapes', group: 'veg' },
+    strawberry: { emoji: '🍓', ko: 'Strawberry', group: 'veg' },
+    cabbage: { emoji: '🥬', ko: 'Cabbage', group: 'veg' },
+    orange: { emoji: '🍊', ko: 'Orange', group: 'veg' },
+    watermelon: { emoji: '🍉', ko: 'Watermelon', group: 'veg' },
+    egg: { emoji: '🥚', ko: 'Egg', group: 'protein' },
+    chicken: { emoji: '🍗', ko: 'Chicken', group: 'protein' },
+    fish: { emoji: '🐟', ko: 'Fish', group: 'protein' },
+    beans: { emoji: '🫘', ko: 'Beans', group: 'protein' },
+    cheese: { emoji: '🧀', ko: 'Cheese', group: 'protein' },
+    steak: { emoji: '🥩', ko: 'Meat', group: 'protein' },
+    shrimp: { emoji: '🍤', ko: 'Shrimp', group: 'protein' },
+    nuts: { emoji: '🥜', ko: 'Nuts', group: 'protein' }
   };
   var GROUPS = [
-    { id: 'veg', ko: '채소·과일', emoji: '🥦' },
-    { id: 'grain', ko: '곡물', emoji: '🍚' },
-    { id: 'protein', ko: '단백질', emoji: '🍗' }
+    { id: 'veg', ko: 'Veggies · Fruit', emoji: '🥦' },
+    { id: 'grain', ko: 'Grains', emoji: '🍚' },
+    { id: 'protein', ko: 'Protein', emoji: '🍗' }
   ];
 
   function f(id) { return { id: id, group: FOODS[id].group, emoji: FOODS[id].emoji, ko: FOODS[id].ko }; }
@@ -88,9 +88,9 @@
         needs: s.needs,
         prefilled: pre,
         foods: foods,
-        instruction: '균형 도시락이 되도록 세 칸을 골고루 채워요!',
-        hint: '초록 칸에는 채소·과일, 노란 칸에는 곡물, 분홍 칸에는 단백질 음식을 넣어요.',
-        speak: '균형 도시락이 되도록 세 칸을 골고루 채워요.'
+        instruction: 'Fill all three sections evenly to make a balanced lunchbox!',
+        hint: 'Put veggies and fruit in the green section, grains in the yellow section, and protein foods in the pink section.',
+        speak: 'Fill all three sections evenly to make a balanced lunchbox.'
       };
     });
   }
@@ -118,9 +118,9 @@
 
     env.stage.innerHTML = '<div class="lb-wrap">' +
       '<div class="lb-box" id="lbBox">' + GROUPS.map(compHtml).join('') + '</div>' +
-      '<p class="pat-note">음식을 골라 알맞은 칸을 눌러요. (채소·과일 2칸 · 곡물 1칸 · 단백질 1칸)</p>' +
+      '<p class="pat-note">Pick a food, then tap the right section. (Veggies · Fruit 2 · Grains 1 · Protein 1)</p>' +
       '<div class="lb-tray" id="lbTray">' + trayHtml + '</div>' +
-      '<button class="btn-gold" type="button" id="checkLunch">🍱 도시락 완성!</button>' +
+      '<button class="btn-gold" type="button" id="checkLunch">🍱 Lunchbox done!</button>' +
       '</div>';
 
     var trayEl = document.getElementById('lbTray');
@@ -161,24 +161,24 @@
       selected = btn.getAttribute('data-id');
       btn.classList.add('is-selected');
       EGG.SFX.tap();
-      env.setHint('이제 어느 칸에 넣을지 칸을 눌러요.', 'good');
+      env.setHint('Now tap the section where it goes.', 'good');
     });
 
     boxEl.addEventListener('click', function (ev) {
       var comp = ev.target.closest ? ev.target.closest('.lb-compartment') : null;
       if (!comp) return;
-      if (!selected) { env.miss('먼저 아래에서 음식을 하나 골라요.'); return; }
+      if (!selected) { env.miss('First pick a food from below.'); return; }
       var grp = comp.getAttribute('data-group');
       var fd = null;
       for (var i = 0; i < task.foods.length; i++) if (task.foods[i].id === selected) fd = task.foods[i];
       if (!fd || fd.group !== grp) {
         comp.classList.add('is-shake');
         window.setTimeout(function () { comp.classList.remove('is-shake'); }, 420);
-        env.miss('이 칸이 아니에요. 음식이 어느 영양소인지 다시 생각해 봐요.');
+        env.miss('That is not the right section. Think again about which food group it belongs to.');
         return;
       }
       if (counts[grp] >= task.needs[grp]) {
-        env.miss('이 칸은 이미 가득 찼어요. 다른 칸에 넣어 봐요.');
+        env.miss('This section is already full. Try another section.');
         return;
       }
       clearGlow();
@@ -193,48 +193,48 @@
       if (card) { card.classList.remove('is-selected'); card.classList.add('is-used'); }
       selected = null;
       EGG.SFX.pop();
-      if (!needsMore()) env.setHint('세 칸을 골고루 채웠어요! 도시락 완성 버튼을 눌러요.', 'good');
-      else env.setHint('좋아요! 다음 음식을 골라요.', 'good');
+      if (!needsMore()) env.setHint('All three sections are filled evenly! Tap the Lunchbox done button.', 'good');
+      else env.setHint('Great! Pick the next food.', 'good');
     });
 
     document.getElementById('checkLunch').addEventListener('click', function () {
       if (!needsMore()) {
-        env.solve('균형 도시락 완성! 골고루 먹는 멋진 식사예요!');
+        env.solve('Balanced lunchbox complete! That is a great meal with a little of everything!');
       } else {
         var gid = nextMissingGroup();
         var g = GROUPS.filter(function (x) { return x.id === gid; })[0];
-        env.miss((g ? g.ko : '') + ' 칸이 아직 비었어요. 거기에 맞는 음식을 넣어요.');
+        env.miss((g ? g.ko : '') + ' is still empty. Put a food that belongs there.');
       }
     });
   }
 
   window.EGG_GAME_CONFIG = {
     id: 'healthy-lunchbox-maker', no: '14', world: 'life', worldLabel: 'Life World',
-    title: 'Healthy Lunchbox Maker', subtitle: '균형 도시락 만들기 · 골고루 세 칸을 채워요',
+    title: 'Healthy Lunchbox Maker', subtitle: 'Make a balanced lunchbox · Fill all three sections evenly',
     kicker: 'LIFE WORLD · 14 · HEALTHY EATING',
-    mascot: { img: '../../assets/chars/char-raramong.jpg', name: '라라몽', line: '골고루 먹으면 기운이 쑥쑥! 균형 도시락을 만들어 봐요.' },
+    mascot: { img: '../../assets/chars/char-raramong.jpg', name: 'Raramong', line: 'Eating a little of everything gives you energy! Let us make a balanced lunchbox.' },
     howTo: [
-      '아래 음식 하나를 눌러 고르세요.',
-      '음식이 속한 칸(채소·과일 / 곡물 / 단백질)을 누르면 쏙 들어가요.',
-      '세 칸이 모두 채워지면 🍱 도시락 완성! 버튼을 눌러요.'
+      'Tap one food below to choose it.',
+      'Tap the section it belongs to (Veggies · Fruit / Grains / Protein) and it drops right in.',
+      'When all three sections are filled, tap the 🍱 Lunchbox done! button.'
     ],
     bandNotes: {
-      baby: '음식 3개 (채소·과일 1 · 곡물 1 · 단백질 1)',
-      kids: '음식 4개 (채소·과일 2 · 곡물 1 · 단백질 1)',
-      junior: '음식 4개 · 헷갈리는 음식 많이',
-      explorer: '이미 일부가 담긴 도시락에서 빠진 칸만 채우기'
+      baby: '3 foods (Veggies · Fruit 1 · Grains 1 · Protein 1)',
+      kids: '4 foods (Veggies · Fruit 2 · Grains 1 · Protein 1)',
+      junior: '4 foods · more tricky foods',
+      explorer: 'Fill only the missing section of a partly packed lunchbox'
     },
     learning: [
-      '음식을 채소·과일 / 곡물 / 단백질 세 가지로 나눠 봐요.',
-      '"골고루 먹으면 좋다"는 균형 식사의 기본 감각을 익혀요.',
-      'EXPLORER는 빠진 영양소를 찾아 채워요.'
+      'Sort foods into three groups: Veggies · Fruit, Grains and Protein.',
+      'Builds the basic idea of a balanced meal: "eating a little of everything is good."',
+      'EXPLORER finds the missing food group and fills it.'
     ],
     sources: [
-      { label: 'USDA MyPlate', text: '미국 농무부 USDA "MyPlate" 시각 가이드(접시의 절반은 과일·채소, 나머지 절반은 곡물과 단백질)를 어린이 3칸 도시락(채소·과일 / 곡물 / 단백질)으로 단순화 (https://www.myplate.gov/, 2026-12-23 확인).' },
-      { label: '안내', text: '의학적 진단·다이어트 강요·체중 관리를 위한 내용이 아닙니다. 알레르기 등 개인 사정을 판단하지 않는 단순 영양소 분류 놀이입니다.' }
+      { label: 'USDA MyPlate', text: 'Simplified for children from the US Department of Agriculture (USDA) "MyPlate" visual guide (half the plate fruits and vegetables, the other half grains and protein) into a 3-section lunchbox (Veggies · Fruit / Grains / Protein) (https://www.myplate.gov/, checked 2026-12-23).' },
+      { label: 'Note', text: 'This is not medical diagnosis, diet pressure or weight management. It is a simple food-group sorting game that does not judge personal situations such as allergies.' }
     ],
-    about: '음식 카드를 골라 도시락의 알맞은 칸(채소·과일 / 곡물 / 단백질)에 채우는 식생활 놀이입니다. USDA MyPlate의 균형 식사 개념을 어린이 눈높이로 단순화했어요.',
-    badge: { emoji: '🍱', title: '도시락 셰프', line: '골고루 담은 멋진 도시락을 완성했어요! 도시락 셰프 칭호를 받았어요.', speech: '와, 균형 도시락을 완성했어요! 도시락 셰프 칭호를 받았어요.' },
+    about: 'A food game where you pick food cards and fill the right lunchbox sections (Veggies · Fruit / Grains / Protein). The USDA MyPlate balanced meal idea is simplified for young children.',
+    badge: { emoji: '🍱', title: 'Lunchbox Chef', line: 'You made a wonderful lunchbox with a little of everything! You earned the Lunchbox Chef badge.', speech: 'Wow, you made a balanced lunchbox! You earned the Lunchbox Chef badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

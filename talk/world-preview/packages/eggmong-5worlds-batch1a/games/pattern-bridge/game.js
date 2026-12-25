@@ -76,9 +76,9 @@
         blanks: blanks,
         answer: answer,
         options: opts,
-        instruction: '패턴이 이어지도록 빈 돌다리를 알맞은 돌로 채워요!',
-        hint: '앞의 돌들이 어떤 순서로 반복되는지 살펴봐요.',
-        speak: '패턴이 이어지도록 빈 돌다리를 알맞은 돌로 채워요.'
+        instruction: 'Fill the empty bridge stones with the right stones to continue the pattern!',
+        hint: 'Look at the order in which the stones repeat.',
+        speak: 'Fill the empty bridge stones with the right stones to continue the pattern.'
       };
     });
   }
@@ -95,7 +95,7 @@
     task.pattern.forEach(function (v, i) {
       if (v === null) {
         var bi = blanks.indexOf(i);
-        html += '<button class="pat-slot" type="button" data-slot="' + bi + '" aria-label="빈 돌 ' + (bi + 1) + '">?</button>';
+        html += '<button class="pat-slot" type="button" data-slot="' + bi + '" aria-label="Empty stone ' + (bi + 1) + '">?</button>';
       } else {
         html += '<span class="p-stone" data-fixed="1" aria-hidden="true">' + esc(v) + '</span>';
       }
@@ -105,7 +105,7 @@
     task.options.forEach(function (v) {
       html += '<button class="stone-option" type="button" data-value="' + esc(v) + '">' + esc(v) + '</button>';
     });
-    html += '</div><p class="pat-note" id="patNote">돌을 고른 다음, 빈칸을 눌러 놓아요.</p></div>';
+    html += '</div><p class="pat-note" id="patNote">Pick a stone, then tap an empty spot to place it.</p></div>';
     env.stage.innerHTML = html;
 
     var optionsEl = document.getElementById('patOptions');
@@ -148,7 +148,7 @@
       var allOk = true;
       for (var j = 0; j < filled.length; j++) if (filled[j] !== task.answer[j]) allOk = false;
       if (allOk) {
-        env.solve('다리가 완성됐어요! 패턴을 정확히 찾았어요!');
+        env.solve('The bridge is complete! You found the pattern exactly!');
       } else {
         Array.prototype.forEach.call(stonesEl.querySelectorAll('.pat-slot'), function (slot) {
           var bi = Number(slot.getAttribute('data-slot'));
@@ -157,7 +157,7 @@
         window.setTimeout(function () {
           Array.prototype.forEach.call(stonesEl.querySelectorAll('.is-shake'), function (el) { el.classList.remove('is-shake'); });
         }, 400);
-        env.miss('순서를 다시 살펴봐요. 어떤 돌이 반복되는지 봐요.');
+        env.miss('Look at the order again. Which stone repeats?');
       }
     }
 
@@ -167,7 +167,7 @@
       selected = opt.getAttribute('data-value');
       EGG.SFX.tap();
       clearGlow();
-      env.setHint('이제 빈칸을 눌러 돌을 놓아요.', 'good');
+      env.setHint('Now tap an empty spot to place the stone.', 'good');
       paint();
     });
 
@@ -184,7 +184,7 @@
         return;
       }
       if (selected === null) {
-        env.miss('먼저 아래에서 돌을 하나 골라요.');
+        env.miss('First pick a stone from below.');
         return;
       }
       filled[bi] = selected;
@@ -197,30 +197,30 @@
 
   window.EGG_GAME_CONFIG = {
     id: 'pattern-bridge', no: '03', world: 'brain', worldLabel: 'Brain World',
-    title: 'Pattern Bridge', subtitle: '패턴 다리 완성 · 반복되는 규칙을 찾아 돌다리를 놓아요',
+    title: 'Pattern Bridge', subtitle: 'Complete the pattern bridge · Find the repeating rule and build the stone bridge',
     kicker: 'BRAIN WORLD · 03 · PATTERN',
-    mascot: { img: '../../assets/chars/char-bemong.jpg', name: '베몽', line: '돌다리의 규칙을 찾아 반대편 성까지 건너가요!' },
+    mascot: { img: '../../assets/chars/char-bemong.jpg', name: 'Bemong', line: 'Find the rule of the stone bridge and cross to the castle!' },
     howTo: [
-      '아래 돌 중에서 알맞은 돌을 하나 눌러 고르세요.',
-      '다리의 빈칸(?)을 누르면 고른 돌이 놓여요.',
-      '빈칸이 모두 차면 저절로 확인해요. 틀리면 벌점 없이 다시 놓아요.'
+      'Tap one of the stones below to choose it.',
+      'Tap an empty spot (?) on the bridge to place the stone you chose.',
+      'When every spot is filled, it checks by itself. If it is wrong, place again with no penalty.'
     ],
     bandNotes: {
-      baby: 'AB 반복 (6칸, 빈칸 2개)',
-      kids: 'AABB·ABC 반복, +2 수 (빈칸 2개)',
-      junior: 'ABC·ABCD 반복, +3·+5 수 (빈칸 2–3개)',
-      explorer: '×2 규칙, -3 수, 4개 반복 (빈칸 2–3개)'
+      baby: 'AB repeat (6 spots, 2 gaps)',
+      kids: 'AABB·ABC repeat, +2 numbers (2 gaps)',
+      junior: 'ABC·ABCD repeat, +3·+5 numbers (2–3 gaps)',
+      explorer: '×2 rule, −3 numbers, 4-item repeat (2–3 gaps)'
     },
     learning: [
-      '반복 규칙과 수 배열 규칙을 찾아 다음 차례를 예측해요.',
-      '순서와 규칙성을 인식하는 논리 생각을 키워요.',
-      'EXPLORER는 곱셈(×2)과 감소 규칙까지 다뤄요.'
+      'Finds repeating and number-sequence rules and predicts what comes next.',
+      'Builds logical thinking to notice order and rules.',
+      'EXPLORER also works with doubling (×2) and decreasing rules.'
     ],
     sources: [
-      { label: '패턴 유형', text: '유아·초등 패턴 학습의 표준 유형인 AB / AABB / ABC / ABCD 반복과 등차·등비 수열을 자체 문제로 구성. 외부 문항 복제 없음.' }
+      { label: 'Pattern types', text: 'Original problems using standard early-childhood pattern types AB / AABB / ABC / ABCD repeats and arithmetic/geometric sequences. No outside questions copied.' }
     ],
-    about: '반복되는 돌 패턴을 살펴보고 빈칸에 알맞은 돌을 골라놓아 다리를 완성하는 패턴 놀이입니다. 규칙을 찾고 다음 차례를 예측하는 힘을 키워요.',
-    badge: { emoji: '🌉', title: '패턴 건축가', line: '다리를 멋지게 완성했어요! 규칙을 찾는 눈이 대단해요.', speech: '와, 패턴 다리를 완성했어요! 패턴 건축가 칭호를 받았어요.' },
+    about: 'A pattern game where you study the repeating stone pattern and place the right stones in the gaps to complete the bridge. Builds the power to find rules and predict what comes next.',
+    badge: { emoji: '🌉', title: 'Pattern Builder', line: 'You completed the bridge beautifully! Your eye for rules is amazing.', speech: 'Wow, you completed the pattern bridge! You earned the Pattern Builder badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

@@ -89,9 +89,9 @@
         start: start,
         goal: goal,
         star: star,
-        instruction: star ? '별을 모은 뒤 깃발까지 미로를 탐험해요!' : '방향 버튼을 눌러 깃발까지 미로를 탐험해요!',
-        hint: star ? '별이 있는 길을 먼저 찾아가요.' : '벽을 피해 갈 수 있는 길을 찾아요.',
-        speak: star ? '별을 모은 뒤 깃발까지 미로를 탐험해요.' : '방향 버튼을 눌러 깃발까지 미로를 탐험해요.'
+        instruction: star ? 'Collect the star, then explore the maze to the flag!' : 'Use the direction buttons to explore the maze to the flag!',
+        hint: star ? 'Find the path to the star first.' : 'Find a path around the walls.',
+        speak: star ? 'Collect the star, then explore the maze to the flag.' : 'Use the direction buttons to explore the maze to the flag.'
       });
     }
     return out;
@@ -148,13 +148,13 @@
     }
     var pct = 100 / n;
     html += '<div class="maze-hero" id="mazeHero" data-r="' + hero.r + '" data-c="' + hero.c + '" style="left:' + (hero.c * pct) + '%;top:' + (hero.r * pct) + '%;width:' + pct + '%;height:' + pct + '%;">' +
-      '<img src="../../assets/chars/char-tamong.jpg" alt="탐험가 타몽"></div></div>' +
-      '<div class="maze-pad" role="group" aria-label="방향 버튼">' +
-        '<button class="pad-btn pad-up" type="button" id="mazeUp" data-dir="up" aria-label="위로">⬆️</button>' +
-        '<button class="pad-btn pad-left" type="button" id="mazeLeft" data-dir="left" aria-label="왼쪽으로">⬅️</button>' +
+      '<img src="../../assets/chars/char-tamong.jpg" alt="Tamong the explorer"></div></div>' +
+      '<div class="maze-pad" role="group" aria-label="Direction buttons">' +
+        '<button class="pad-btn pad-up" type="button" id="mazeUp" data-dir="up" aria-label="Up">⬆️</button>' +
+        '<button class="pad-btn pad-left" type="button" id="mazeLeft" data-dir="left" aria-label="Left">⬅️</button>' +
         '<div class="pad-mid" aria-hidden="true">🧭</div>' +
-        '<button class="pad-btn pad-right" type="button" id="mazeRight" data-dir="right" aria-label="오른쪽으로">➡️</button>' +
-        '<button class="pad-btn pad-down" type="button" id="mazeDown" data-dir="down" aria-label="아래로">⬇️</button>' +
+        '<button class="pad-btn pad-right" type="button" id="mazeRight" data-dir="right" aria-label="Right">➡️</button>' +
+        '<button class="pad-btn pad-down" type="button" id="mazeDown" data-dir="down" aria-label="Down">⬇️</button>' +
       '</div></div>';
     env.stage.innerHTML = html;
 
@@ -182,7 +182,7 @@
       if (!d) return;
       var nr = hero.r + d[0], nc = hero.c + d[1];
       if (nr < 0 || nr >= n || nc < 0 || nc >= n || g[nr][nc] !== 1) {
-        env.miss('그 길은 벽이에요. 다른 방향을 찾아봐요.');
+        env.miss('That way is a wall. Try another direction.');
         return;
       }
       clearHint();
@@ -196,14 +196,14 @@
         var st = board.querySelector('.maze-star');
         if (st) { st.textContent = '✨'; st.classList.add('is-collected'); }
         EGG.SFX.pop();
-        env.setHint('⭐ 별을 찾았어요! 이제 깃발까지 가요.', 'good');
+        env.setHint('⭐ You found the star! Now head to the flag.', 'good');
       }
       if (nr === task.goal[0] && nc === task.goal[1]) {
         if (starLeft) {
-          env.setHint('별을 아직 못 찾았어요! 별부터 찾아가요.', 'try');
+          env.setHint('You have not found the star yet! Find the star first.', 'try');
           return;
         }
-        env.solve('미로를 모두 탐험했어요! 길찾기 달인!');
+        env.solve('You explored the whole maze! Super Path Finder!');
       }
     }
 
@@ -214,30 +214,30 @@
 
   window.EGG_GAME_CONFIG = {
     id: 'maze-explorer', no: '02', world: 'brain', worldLabel: 'Brain World',
-    title: 'Maze Explorer', subtitle: '미로 길찾기 · 방향 버튼으로 깃발까지 탐험해요',
+    title: 'Maze Explorer', subtitle: 'Maze path finding · Use the direction buttons to reach the flag',
     kicker: 'BRAIN WORLD · 02 · SPATIAL',
-    mascot: { img: '../../assets/chars/char-tamong.jpg', name: '타몽', line: '벽을 피해서 깃발까지 함께 걸어가요!' },
+    mascot: { img: '../../assets/chars/char-tamong.jpg', name: 'Tamong', line: 'Let us walk past the walls to the flag together!' },
     howTo: [
-      '방향 버튼(⬆️⬇️⬅️➡️)을 눌러 탐험가를 움직여요.',
-      '벽으로 가면 "벽이에요" 하고 알려줘요. 벌점은 없어요.',
-      '⭐별이 있으면 별을 먼저 모으고 🏁깃발에 도착하면 끝!'
+      'Tap the direction buttons (⬆️⬇️⬅️➡️) to move the explorer.',
+      'If you bump a wall, it says "That is a wall." No penalty.',
+      'If there is a ⭐ star, collect it first, then reach the 🏁 flag!'
     ],
     bandNotes: {
-      baby: '5×5 미로 · 별 없음',
-      kids: '7×7 미로 · 별 없음',
-      junior: '9×9 미로 · ⭐별 먼저',
-      explorer: '11×11 미로 · ⭐별 먼저'
+      baby: '5×5 maze · no star',
+      kids: '7×7 maze · no star',
+      junior: '9×9 maze · ⭐ star first',
+      explorer: '11×11 maze · ⭐ star first'
     },
     learning: [
-      '공간 지각력과 경로 계획 능력을 키워요.',
-      '방향 어휘(위·아래·왼쪽·오른쪽)를 몸으로 익혀요.',
-      '별을 먼저 모으는 두 단계 목표로 순서대로 계획해요 (JUNIOR·EXPLORER).'
+      'Builds spatial awareness and route planning.',
+      'Learns direction words (up, down, left, right) by moving.',
+      'Plans in order with a two-step goal: star first, then flag (JUNIOR·EXPLORER).'
     ],
     sources: [
-      { label: '미로 생성', text: '매 판 고정 씨앗으로 만든 자체 미로 알고리즘(깊이 우선 탐색). 외부 미로·이미지 사용 없음. 모든 미로는 출발→도착 경로가 항상 있음.' }
+      { label: 'Maze generation', text: 'Original maze algorithm (depth-first search) made with a fixed seed each game. No outside mazes or images. Every maze always has a path from start to goal.' }
     ],
-    about: '방향 버튼으로 미로 속 탐험가를 움직여 깃발까지 가는 길찾기 놀이입니다. 막다른 길에 들어가면 부드럽게 알려주고, 두 번 헤매면 다음에 갈 방향을 반짝여 보여줘요.',
-    badge: { emoji: '🧭', title: '미로 탐험가', line: '미로를 모두 통과했어요! 다음엔 더 큰 미로에 도전해요.', speech: '와, 미로를 모두 통과했어요! 미로 탐험가 칭호를 받았어요.' },
+    about: 'A path-finding game where you move the explorer through the maze with direction buttons to reach the flag. Dead ends give a gentle message, and after two misses the next direction glows.',
+    badge: { emoji: '🧭', title: 'Maze Explorer', line: 'You cleared every maze! Next time, try a bigger maze.', speech: 'Wow, you cleared every maze! You earned the Maze Explorer badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

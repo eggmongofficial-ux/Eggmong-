@@ -329,26 +329,39 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .pat-note { margin: 0; font-size: 14px; color: var(--text-soft); text-align: center; }
 
 /* ============================================================
-   GAME 04 — Spot the Difference
+   GAME 04 — Memory Change Detective (memory change detection)
    ============================================================ */
-.spot-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.spot-scene {
+.mcd-wrap { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.mcd-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.mcd-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 14px; border-radius: 999px;
+  background: #F1F6FF; color: var(--text-soft); font-size: 14px; font-weight: 700;
+}
+.mcd-scene {
   position: relative; background: #EAF6FF; border-radius: 20px; overflow: hidden;
   box-shadow: var(--shadow-sm); touch-action: manipulation;
 }
-.spot-scene svg { display: block; width: 100%; height: auto; }
-.spot-scene-label {
-  position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 999px;
+.mcd-scene svg { display: block; width: 100%; height: auto; }
+.mcd-scene-label {
+  position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 999px; z-index: 2; pointer-events: none;
   background: rgba(255,255,255,.9); font-size: 13px; font-weight: 700; color: var(--text-soft);
 }
-.spot-hot {
+.mcd-hot {
   position: absolute; width: 46px; height: 46px; min-width: 44px; min-height: 44px;
   transform: translate(-50%, -50%); border-radius: 50%; border: 0;
   background: rgba(255, 255, 255, 0.14); padding: 0; color: transparent; font-size: 22px; font-weight: 700;
 }
-.spot-hot.is-found { background: rgba(117, 220, 193, 0.92); color: #0B5A44; }
-.spot-hot.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
-.spot-count { text-align: center; font-size: 16px; font-weight: 700; color: var(--text-soft); margin: 0; }
+.mcd-hot.is-found { background: rgba(117, 220, 193, 0.92); color: #0B5A44; }
+.mcd-hot.is-glow { animation: glowPulse .8s ease-in-out infinite alternate; }
+.mcd-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mcd-status { text-align: center; font-size: 16px; font-weight: 700; color: var(--text-soft); margin: 0; min-height: 24px; }
+.mcd-peek {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 8; padding: 10px; border-radius: 20px;
+  background: rgba(255,255,255,.97); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+}
+.mcd-peek[hidden] { display: none; }
+.mcd-peek svg { display: block; width: 100%; height: auto; border-radius: 16px; }
+.mcd-peek-label { font-size: 14px; font-weight: 700; color: var(--text-soft); text-align: center; }
 
 /* ============================================================
    GAME 05 — Sort & Classify
@@ -679,12 +692,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .band-grid { grid-template-columns: 1fr; }
   .card { padding: 16px; }
   .stage { padding: 14px; }
-  .spot-wrap { grid-template-columns: 1fr; }
   .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lb-box { grid-template-columns: 1fr 1fr; }
   .lb-compartment[data-group="veg"] { grid-row: auto; }
   .sort-bins[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mem-board { gap: 8px; }
+  .pg-row { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+  .pg-name { flex: 0 0 auto; min-width: 56px; }
+  .pg-pips { margin-left: auto; }
   .maze-pad { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 54px); }
   .hw-slot { width: 56px; height: 56px; }
   .ss-slot { width: 44px; height: 44px; }

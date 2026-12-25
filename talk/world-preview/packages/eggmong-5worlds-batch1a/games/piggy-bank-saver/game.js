@@ -9,36 +9,36 @@
 
   var SETS = {
     baby: [
-      w('🧸', '곰돌이 인형', 3, [[1, 1, 1, 1]]),
-      w('🍦', '아이스크림', 2, [[1, 1, 1, 1]]),
-      w('📚', '그림책', 4, [[1, 1, 1, 1]]),
-      w('⚽', '공', 3, [[1, 1, 1, 1]]),
-      w('🎨', '물감', 2, [[1, 1, 1, 1]]),
-      w('🧩', '퍼즐', 4, [[1, 1, 1, 1]])
+      w('🧸', 'Teddy bear', 3, [[1, 1, 1, 1]]),
+      w('🍦', 'Ice cream', 2, [[1, 1, 1, 1]]),
+      w('📚', 'Picture book', 4, [[1, 1, 1, 1]]),
+      w('⚽', 'Ball', 3, [[1, 1, 1, 1]]),
+      w('🎨', 'Paint set', 2, [[1, 1, 1, 1]]),
+      w('🧩', 'Puzzle', 4, [[1, 1, 1, 1]])
     ],
     kids: [
-      w('📚', '동화책', 6, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
-      w('🧸', '곰돌이 인형', 7, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
-      w('⚽', '축구공', 5, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
-      w('🎨', '미술 세트', 6, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
-      w('🧩', '퍼즐 세트', 8, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
-      w('🛴', '킥보드', 7, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]])
+      w('📚', 'Storybook', 6, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
+      w('🧸', 'Teddy bear', 7, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
+      w('⚽', 'Soccer ball', 5, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
+      w('🎨', 'Art set', 6, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
+      w('🧩', 'Puzzle set', 8, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]),
+      w('🛴', 'Scooter', 7, [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]])
     ],
     junior: [
-      w('🎮', '게임', 9, [[2, 1, 1], [2, 2, 1], [2, 1, 1]]),
-      w('🎧', '헤드폰', 10, [[2, 2, 1], [2, 1, 1], [2, 2, 2]]),
-      w('📚', '책 세트', 8, [[2, 1], [2, 2, 1], [1, 1, 1]]),
-      w('🎨', '미술 세트', 9, [[2, 2], [1, 1, 1], [2, 2, 1]]),
-      w('🛴', '킥보드', 10, [[2, 2, 1], [2, 2, 1], [2, 1, 1]]),
-      w('🧩', '퍼즐 세트', 7, [[2, 1, 1], [1, 1], [2, 2, 1]])
+      w('🎮', 'Game', 9, [[2, 1, 1], [2, 2, 1], [2, 1, 1]]),
+      w('🎧', 'Headphones', 10, [[2, 2, 1], [2, 1, 1], [2, 2, 2]]),
+      w('📚', 'Book set', 8, [[2, 1], [2, 2, 1], [1, 1, 1]]),
+      w('🎨', 'Art set', 9, [[2, 2], [1, 1, 1], [2, 2, 1]]),
+      w('🛴', 'Scooter', 10, [[2, 2, 1], [2, 2, 1], [2, 1, 1]]),
+      w('🧩', 'Puzzle set', 7, [[2, 1, 1], [1, 1], [2, 2, 1]])
     ],
     explorer: [
-      w('🚲', '자전거', 14, [[5, 2, 1], [5, 1, 1], [5, 2, 2]]),
-      w('🎸', '기타', 16, [[5, 5, 1], [5, 2, 1], [5, 2, 2]]),
-      w('🏕️', '캠핑 텐트', 15, [[5, 2, 2], [5, 1, 1], [5, 5, 1]]),
-      w('🐶', '강아지 용품', 12, [[5, 1], [5, 2, 1], [5, 2, 1]]),
-      w('🎹', '키보드', 18, [[5, 5, 2], [5, 2, 1], [5, 5, 2]]),
-      w('🛹', '스케이트보드', 13, [[5, 2], [5, 1, 1], [5, 2, 2]])
+      w('🚲', 'Bicycle', 14, [[5, 2, 1], [5, 1, 1], [5, 2, 2]]),
+      w('🎸', 'Guitar', 16, [[5, 5, 1], [5, 2, 1], [5, 2, 2]]),
+      w('🏕️', 'Camping tent', 15, [[5, 2, 2], [5, 1, 1], [5, 5, 1]]),
+      w('🐶', 'Puppy supplies', 12, [[5, 1], [5, 2, 1], [5, 2, 1]]),
+      w('🎹', 'Keyboard', 18, [[5, 5, 2], [5, 2, 1], [5, 5, 2]]),
+      w('🛹', 'Skateboard', 13, [[5, 2], [5, 1, 1], [5, 2, 2]])
     ]
   };
 
@@ -50,9 +50,9 @@
         wish: { emoji: s.emoji, ko: s.ko },
         goal: s.goal,
         weeks: s.weeks,
-        instruction: '용돈을 저금통에 넣어 ' + s.ko + ' 살 돈 ' + s.goal + '달러를 모아요!',
-        hint: '저금통에 넣을 동전은 눌러서 넣고, 쓰고 싶은 동전은 그대로 남겨 두면 돼요.',
-        speak: '용돈을 저금통에 넣어서 목표 금액 ' + s.goal + '달러를 모아요.'
+        instruction: 'Put allowance in the piggy bank and save $' + s.goal + ' to buy a ' + s.ko + '!',
+        hint: 'Tap the coins you want to save into the piggy bank. Coins you want to keep stay in your wallet.',
+        speak: 'Put allowance in the piggy bank and save up to your goal of $' + s.goal + '.'
       };
     });
   }
@@ -72,16 +72,16 @@
       env.stage.innerHTML = '<div class="pb-wrap">' +
         '<div class="pb-top">' +
           '<span class="pb-wish"><span class="pb-wish-emoji" aria-hidden="true">' + task.wish.emoji + '</span>' + esc(task.wish.ko) + ' <b>$' + task.goal + '</b></span>' +
-          '<span class="pb-week" id="pbWeek">이번 주 ' + (weekIdx + 1) + ' / ' + W + '</span>' +
+          '<span class="pb-week" id="pbWeek">Week ' + (weekIdx + 1) + ' / ' + W + '</span>' +
         '</div>' +
         '<div class="pb-piggy">' +
           '<div class="pb-pig-emoji" aria-hidden="true">🐷</div>' +
           '<div class="pb-progress"><i id="pbBar"></i></div>' +
-          '<p class="pb-total">모은 돈: <b id="piggyTotal">$' + savedTotal + '</b> / 목표 <b id="piggyGoal">$' + task.goal + '</b></p>' +
+          '<p class="pb-total">Saved: <b id="piggyTotal">$' + savedTotal + '</b> / Goal <b id="piggyGoal">$' + task.goal + '</b></p>' +
         '</div>' +
-        '<p class="pat-note" id="pbNote">동전을 누르면 저금통에 들어가요. 다시 누르면 꺼내요.</p>' +
+        '<p class="pat-note" id="pbNote">Tap a coin to put it in the piggy bank. Tap it again to take it out.</p>' +
         '<div class="pb-wallet" id="pbWallet"></div>' +
-        '<button class="btn-gold" type="button" id="weekDoneBtn">' + (weekIdx === W - 1 ? '🎯 저축 결과 확인' : '✅ 이번 주 정했어요') + '</button>' +
+        '<button class="btn-gold" type="button" id="weekDoneBtn">' + (weekIdx === W - 1 ? '🎯 Check the savings' : '✅ Done for this week') + '</button>' +
         '</div>';
       paintWeek();
       document.getElementById('pbWallet').addEventListener('click', function (ev) {
@@ -102,11 +102,11 @@
           initWeek();
           EGG.SFX.pop();
           render();
-          env.setHint('다음 주 용돈이에요. 이번 주도 계획해 봐요.', 'good');
+          env.setHint('Here is next week\'s allowance. Plan this week too.', 'good');
           return;
         }
         if (savedTotal >= task.goal) {
-          env.solve('목표 금액을 모았어요! ' + task.wish.ko + '을(를) 살 수 있어요!');
+          env.solve('You reached the savings goal! You can buy the ' + task.wish.ko + ' now!');
         } else {
           var short = task.goal - savedTotal;
           weekIdx = 0;
@@ -114,7 +114,7 @@
           initWeek();
           EGG.SFX.wrong();
           render();
-          env.miss('목표까지 $' + short + ' 모자라요. 다시 계획해 봐요.');
+          env.miss('You are $' + short + ' short of the goal. Plan again.');
         }
       });
     }
@@ -155,31 +155,31 @@
 
   window.EGG_GAME_CONFIG = {
     id: 'piggy-bank-saver', no: '15', world: 'life', worldLabel: 'Life World',
-    title: 'Piggy Bank Saver', subtitle: '돼지 저금통 용돈 계획 · 저금하고 목표 금액을 모아요',
+    title: 'Piggy Bank Saver', subtitle: 'Piggy bank allowance plan · Save up and reach the goal',
     kicker: 'LIFE WORLD · 15 · MONEY HABITS',
-    mascot: { img: '../../assets/chars/char-tamong.jpg', name: '타몽', line: '용돈을 저금통에 얼마나 넣을까요? 목표를 향해 모아 봐요!' },
+    mascot: { img: '../../assets/chars/char-tamong.jpg', name: 'Tamong', line: 'How much allowance will you put in the piggy bank? Let us save toward the goal!' },
     howTo: [
-      '이번 주 용돈 동전이 보여요. 저금통에 넣고 싶은 동전을 눌러요.',
-      '다시 누르면 저금통에서 꺼낼 수 있어요.',
-      '"이번 주 정했어요"를 누르면 다음 주로 넘어가요. 마지막 주에 목표를 넘으면 성공!'
+      'Here are this week\'s allowance coins. Tap the coins you want to save in the piggy bank.',
+      'Tap again to take a coin back out of the piggy bank.',
+      'Tap "Done for this week" to go to the next week. If you reach the goal in the last week, you win!'
     ],
     bandNotes: {
-      baby: '1주 · $1 동전 4개 · 목표 $2–4',
-      kids: '2주 · $1 동전 · 목표 $5–8',
-      junior: '3주 · $1/$2 동전 · 목표 $7–10',
-      explorer: '3주 · $1/$2/$5 동전 · 목표 $12–18'
+      baby: '1 week · four $1 coins · goal $2–4',
+      kids: '2 weeks · $1 coins · goal $5–8',
+      junior: '3 weeks · $1/$2 coins · goal $7–10',
+      explorer: '3 weeks · $1/$2/$5 coins · goal $12–18'
     },
     learning: [
-      '용돈을 저금할지 남길지 스스로 선택하고 계획해요.',
-      '여러 주에 걸쳐 목표 금액을 모으는 저축 습관을 연습해요.',
-      '동전을 더하며 금액 계산을 자연스럽게 익혀요.'
+      'Chooses and plans by themselves whether to save allowance or keep it.',
+      'Practices the saving habit of reaching a goal over several weeks.',
+      'Naturally learns to add coins and count money.'
     ],
     sources: [
-      { label: '저축 목표 세우기', text: '미국 CFPB(소비자금융보호국) "Money as You Grow" 부모 가이드의 어린이 저축 목표·용돈 계획 아이디어를 놀이로 단순화 (https://www.consumerfinance.gov/consumer-tools/money-as-you-grow/, 2026-12-23 확인).' },
-      { label: '안내', text: '실제 은행 계좌·결제·이자 계산이 아닌 놀이용 가상 금액입니다. 목표 금액과 상품은 모두 가상입니다.' }
+      { label: 'Setting a savings goal', text: 'Simplified for play from the child savings goal and allowance planning ideas in the US CFPB "Money as You Grow" parent guide (https://www.consumerfinance.gov/consumer-tools/money-as-you-grow/, checked 2026-12-23).' },
+      { label: 'Note', text: 'These are play amounts, not a real bank account, payment or interest calculation. The goal amounts and items are all make-believe.' }
     ],
-    about: '매주 용돈 동전을 저금통에 넣거나 남겨 두며 여러 주에 걸쳐 목표 금액을 모으는 저축 밸런스 시뮬레이션입니다. 목표를 못 채우면 벌점 없이 다시 계획해요.',
-    badge: { emoji: '🐷', title: '저축 달인', line: '목표 금액을 모았어요! 스스로 계획하는 저축 달인 칭호를 받았어요.', speech: '와, 목표 금액을 모았어요! 저축 달인 칭호를 받았어요.' },
+    about: 'A savings balance simulation where you put weekly allowance coins in the piggy bank or keep them, working toward a goal over several weeks. If you do not reach the goal, you plan again with no penalty.',
+    badge: { emoji: '🐷', title: 'Savings Master', line: 'You reached the goal amount! You earned the Savings Master badge for planning on your own.', speech: 'Wow, you reached the goal amount! You earned the Savings Master badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

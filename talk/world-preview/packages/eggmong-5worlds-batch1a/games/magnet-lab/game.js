@@ -6,21 +6,21 @@
   var esc = EGG.esc;
 
   var LIB = {
-    clip: { emoji: '🖇️', label: '종이클립', magnetic: true, note: '철로 만든 종이클립은 자석에 붙어요.' },
-    nail: { emoji: '🔩', label: '철 못', magnetic: true, note: '철 못은 자석에 붙어요.' },
-    key: { emoji: '🔑', label: '철 열쇠', magnetic: true, note: '철로 만든 열쇠는 자석에 붙어요.' },
-    scissors: { emoji: '✂️', label: '가위', magnetic: true, note: '강철 날이 있는 가위는 자석에 붙어요.' },
-    spoon: { emoji: '🥄', label: '스테인리스 숟가락', magnetic: true, note: '스테인리스(철이 든 금속) 숟가락은 자석에 붙어요.' },
-    screwdriver: { emoji: '🪛', label: '드라이버', magnetic: true, note: '철로 만든 드라이버는 자석에 붙어요.' },
-    paper: { emoji: '📄', label: '종이', magnetic: false, note: '종이는 자석에 붙지 않아요.' },
-    crayon: { emoji: '🖍️', label: '크레용', magnetic: false, note: '크레용은 자석에 붙지 않아요.' },
-    wood: { emoji: '🪵', label: '나무 토막', magnetic: false, note: '나무는 자석에 붙지 않아요.' },
-    button: { emoji: '🔘', label: '플라스틱 단추', magnetic: false, note: '플라스틱은 자석에 붙지 않아요.' },
-    duck: { emoji: '🦆', label: '고무 오리', magnetic: false, note: '고무는 자석에 붙지 않아요.' },
-    can: { emoji: '🥫', label: '알루미늄 캔', magnetic: false, note: '알루미늄은 금속이지만 자석에 붙지 않아요.' },
-    coin: { emoji: '🪙', label: '구리 동전', magnetic: false, note: '구리는 자석에 붙지 않아요.' },
-    glass: { emoji: '🔮', label: '유리 구슬', magnetic: false, note: '유리는 자석에 붙지 않아요.' },
-    bottle: { emoji: '🧴', label: '플라스틱 병', magnetic: false, note: '플라스틱은 자석에 붙지 않아요.' }
+    clip: { emoji: '🖇️', label: 'Paper clip', magnetic: true, note: 'A steel paper clip sticks to the magnet.' },
+    nail: { emoji: '🔩', label: 'Iron nail', magnetic: true, note: 'An iron nail sticks to the magnet.' },
+    key: { emoji: '🔑', label: 'Iron key', magnetic: true, note: 'A steel key sticks to the magnet.' },
+    scissors: { emoji: '✂️', label: 'Scissors', magnetic: true, note: 'Scissors with steel blades stick to the magnet.' },
+    spoon: { emoji: '🥄', label: 'Stainless steel spoon', magnetic: true, note: 'A stainless steel spoon (metal with iron) sticks to the magnet.' },
+    screwdriver: { emoji: '🪛', label: 'Screwdriver', magnetic: true, note: 'A steel screwdriver sticks to the magnet.' },
+    paper: { emoji: '📄', label: 'Paper', magnetic: false, note: 'Paper does not stick to the magnet.' },
+    crayon: { emoji: '🖍️', label: 'Crayon', magnetic: false, note: 'A crayon does not stick to the magnet.' },
+    wood: { emoji: '🪵', label: 'Wood block', magnetic: false, note: 'Wood does not stick to the magnet.' },
+    button: { emoji: '🔘', label: 'Plastic button', magnetic: false, note: 'Plastic does not stick to the magnet.' },
+    duck: { emoji: '🦆', label: 'Rubber duck', magnetic: false, note: 'Rubber does not stick to the magnet.' },
+    can: { emoji: '🥫', label: 'Aluminum can', magnetic: false, note: 'Aluminum is a metal, but it does not stick to the magnet.' },
+    coin: { emoji: '🪙', label: 'Copper coin', magnetic: false, note: 'Copper does not stick to the magnet.' },
+    glass: { emoji: '🔮', label: 'Glass marble', magnetic: false, note: 'Glass does not stick to the magnet.' },
+    bottle: { emoji: '🧴', label: 'Plastic bottle', magnetic: false, note: 'Plastic does not stick to the magnet.' }
   };
 
   var SETS = {
@@ -68,9 +68,9 @@
       return {
         id: 'magnet-' + band + '-' + idx,
         items: items,
-        instruction: '물체를 하나씩 자석 가까이에 대서 붙는지 시험해요!',
-        hint: '철로 만든 물체는 자석에 붙고, 나무·플라스틱·유리·알루미늄·구리는 붙지 않아요.',
-        speak: '물체를 하나씩 자석 가까이에 대서 붙는지 시험해요.'
+        instruction: 'Bring each object close to the magnet one by one to test if it sticks!',
+        hint: 'Objects made of iron stick to the magnet. Wood, plastic, glass, aluminum and copper do not stick.',
+        speak: 'Bring each object close to the magnet one by one to test if it sticks.'
       };
     });
   }
@@ -86,11 +86,11 @@
 
     env.stage.innerHTML = '<div class="mag-wrap">' +
       '<div class="mag-zones">' +
-        '<div class="mag-zone mag-stick" id="magStickZone"><span class="mag-zone-title">🧲 자석에 붙어요</span><div class="mag-zone-items" id="magStickItems"></div><span class="mag-zone-count" id="magStickCount">0개</span></div>' +
-        '<div class="mag-zone mag-drop" id="magDropZone"><span class="mag-zone-title">⭕ 안 붙어요</span><div class="mag-zone-items" id="magDropItems"></div><span class="mag-zone-count" id="magDropCount">0개</span></div>' +
+        '<div class="mag-zone mag-stick" id="magStickZone"><span class="mag-zone-title">🧲 Sticks to the magnet</span><div class="mag-zone-items" id="magStickItems"></div><span class="mag-zone-count" id="magStickCount">0 items</span></div>' +
+        '<div class="mag-zone mag-drop" id="magDropZone"><span class="mag-zone-title">⭕ Does not stick</span><div class="mag-zone-items" id="magDropItems"></div><span class="mag-zone-count" id="magDropCount">0 items</span></div>' +
       '</div>' +
       '<div class="mag-tray" id="magTray">' + trayHtml + '</div>' +
-      '<p class="mag-note" id="magNote">물체를 눌러 자석에 붙는지 시험해 봐요.</p>' +
+      '<p class="mag-note" id="magNote">Tap an object to test if it sticks to the magnet.</p>' +
       '</div>';
 
     var tray = document.getElementById('magTray');
@@ -118,44 +118,44 @@
       prevCount[it.magnetic ? 'stick' : 'drop'] += 1;
       var sc = document.getElementById('magStickCount');
       var dc = document.getElementById('magDropCount');
-      if (sc) sc.textContent = prevCount.stick + '개';
-      if (dc) dc.textContent = prevCount.drop + '개';
-      if (noteEl) noteEl.textContent = (it.magnetic ? '🧲 붙었어요! ' : '⭕ 안 붙어요! ') + it.note;
+      if (sc) sc.textContent = prevCount.stick + (prevCount.stick === 1 ? ' item' : ' items');
+      if (dc) dc.textContent = prevCount.drop + (prevCount.drop === 1 ? ' item' : ' items');
+      if (noteEl) noteEl.textContent = (it.magnetic ? '🧲 It stuck! ' : '⭕ It did not stick! ') + it.note;
       if (it.magnetic) EGG.SFX.pop(); else EGG.SFX.tap();
       tested += 1;
       if (tested === task.items.length) {
-        env.solve('모든 물체를 시험했어요! 자석 박사!');
+        env.solve('You tested every object! Magnet Doctor!');
       }
     });
   }
 
   window.EGG_GAME_CONFIG = {
     id: 'magnet-lab', no: '08', world: 'science', worldLabel: 'Science World',
-    title: 'Magnet Lab', subtitle: '자석 실험실 · 자석에 붙는 물체와 안 붙는 물체를 시험해요',
+    title: 'Magnet Lab', subtitle: 'Magnet lab · Test which objects stick to a magnet and which do not',
     kicker: 'SCIENCE WORLD · 08 · MAGNET',
-    mascot: { img: '../../assets/chars/char-shumong.jpg', name: '슈몽', line: '어떤 물체가 자석에 붙을까요? 하나씩 시험해 봐요!' },
+    mascot: { img: '../../assets/chars/char-shumong.jpg', name: 'Shumong', line: 'Which objects will stick to the magnet? Let us test them one by one!' },
     howTo: [
-      '아래 물체를 하나 눌러 자석 가까이에 대요.',
-      '붙으면 왼쪽 상자, 안 붙으면 오른쪽 상자로 갈라져요.',
-      '모든 물체를 시험하면 끝! 틀리는 것은 없어요. 결과를 관찰해요.'
+      'Tap one object below to bring it near the magnet.',
+      'If it sticks it goes to the left box. If not, it goes to the right box.',
+      'Test every object and you are done! Nothing is wrong. Watch the results.'
     ],
     bandNotes: {
-      baby: '물체 4개 (붙는 것 2 · 안 붙는 것 2)',
-      kids: '물체 5개 (금속 도구 포함)',
-      junior: '물체 6개 (고무·플라스틱·유리 포함)',
-      explorer: '물체 8개 (알루미늄 캔·구리 동전 같은 헷갈리는 금속 포함)'
+      baby: '4 objects (2 stick · 2 do not stick)',
+      kids: '5 objects (including metal tools)',
+      junior: '6 objects (including rubber, plastic and glass)',
+      explorer: '8 objects (including tricky metals like an aluminum can and a copper coin)'
     },
     learning: [
-      '물체를 직접 시험해 "붙는다 / 안 붙는다"를 관찰하고 분류해요.',
-      '철(강철)은 자석에 붙지만 알루미늄·구리·나무·플라스틱·유리는 붙지 않음을 배워요.',
-      'EXPLORER는 "금속이면 다 붙는다"는 오해를 실험으로 바로잡아요.'
+      'Tests objects directly to observe and sort "sticks / does not stick."',
+      'Learns that iron (steel) sticks to a magnet, but aluminum, copper, wood, plastic and glass do not.',
+      'EXPLORER corrects the idea that "all metals stick" through experiment.'
     ],
     sources: [
-      { label: '자석의 성질', text: '자석은 철, 니켈, 코발트 같은 금속에 붙고 알루미늄·구리·나무·플라스틱·유리에는 붙지 않는다는 초등 과학 기본 개념(영국 BBC Bitesize "Magnets" 및 과학 교과 공개 자료의 공통 설명을 2026-12-23 확인). 스테인리스 강철은 종류에 따라 자성이 다를 수 있으나 대표적인 주방용 스테인리스는 자석에 붙는 경우가 많아 "철이 든 금속"으로 안내.' },
-      { label: '단순화 안내', text: '실제 자석의 세기·합금 성분에 따라 결과가 달라질 수 있는 물질(스테인리스)은 놀이 이해를 위해 단순화했습니다.' }
+      { label: 'Properties of magnets', text: 'Basic elementary science concept that magnets stick to metals like iron, nickel and cobalt, but not to aluminum, copper, wood, plastic or glass (common descriptions in BBC Bitesize "Magnets" and public science curriculum materials, checked 2026-12-23). Stainless steel can be magnetic in different ways depending on the type, but common kitchen stainless steel often sticks, so it is presented as "metal with iron."' },
+      { label: 'Simplification note', text: 'Materials whose result can vary with magnet strength or alloy (stainless steel) were simplified to help children understand the game.' }
     ],
-    about: '물체 카드를 눌러 자석에 붙는지 시험하고, 붙는 물체와 안 붙는 물체를 두 상자로 가르는 실험 놀이입니다.',
-    badge: { emoji: '🧲', title: '자석 박사', line: '모든 물체를 시험했어요! 자석 박사 칭호를 받았어요.', speech: '와, 모든 물체를 시험했어요! 자석 박사 칭호를 받았어요.' },
+    about: 'An experiment game where you tap an object card to test if it sticks to the magnet, sorting objects into two boxes: sticks and does not stick.',
+    badge: { emoji: '🧲', title: 'Magnet Doctor', line: 'You tested every object! You earned the Magnet Doctor badge.', speech: 'Wow, you tested every object! You earned the Magnet Doctor badge.' },
     buildTasks: buildTasks,
     renderTask: renderTask
   };

@@ -21,9 +21,9 @@
       '<h3>' + esc(g.title) + '</h3>' +
       '<p class="theme">' + esc(g.subtitle) + '</p>' +
       '<p class="blurb">' + esc(g.desc) + '</p>' +
-      '<p class="mechanic"><b>조작</b> ' + esc(d.mechanic || '') + '</p>' +
-      '<p class="meta"><b>배움</b> ' + esc(d.goal || '') + ' · <b>출처</b> ' + esc(d.source || '') + '</p>' +
-      '<a class="go-btn" href="' + esc(g.href) + '" aria-label="' + esc(g.title) + ' 놀기">▶ 놀기 →</a>' +
+      '<p class="mechanic"><b>Play</b> ' + esc(d.mechanic || '') + '</p>' +
+      '<p class="meta"><b>Learn</b> ' + esc(d.goal || '') + ' · <b>Source</b> ' + esc(d.source || '') + '</p>' +
+      '<a class="go-btn" href="' + esc(g.href) + '" aria-label="' + esc(g.title) + ' Play">▶ Play →</a>' +
       '</article>';
   }
   grid.innerHTML = R.games.map(cardHtml).join('');
@@ -52,8 +52,8 @@
     worldGrid.innerHTML = R.worlds.map(function (w) {
       var titles = R.games.filter(function (g) { return g.world === w.id; }).map(function (g) { return g.no + ' ' + g.title; });
       return '<article class="world-card" data-world="' + esc(w.id) + '" style="border-top:8px solid ' + esc(w.tint) + '">' +
-        '<span class="world-tag" style="background:' + esc(w.tint) + ';color:' + esc(w.ink) + '">' + WORLD_EMOJI[w.id] + ' ' + esc(w.label) + ' · ' + esc(w.ko) + '</span>' +
-        '<h3>' + esc(w.label) + ' — 5종</h3>' +
+        '<span class="world-tag" style="background:' + esc(w.tint) + ';color:' + esc(w.ink) + '">' + WORLD_EMOJI[w.id] + ' ' + esc(w.label) + ' · ' + esc(w.short || '') + '</span>' +
+        '<h3>' + esc(w.label) + ' — 5 games</h3>' +
         '<p>' + esc(w.desc) + '</p>' +
         '<ul>' + titles.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '</article>';
