@@ -18,7 +18,7 @@
       manageDisabled: true,
       manageLabel: 'Manage / Cancel Subscription',
       manageNote: 'Free Guest — no subscription yet. After subscribing, parents sign in with an email link to manage billing.',
-      hint: 'Ocean World and City & Vehicles are always free. World Pass worlds show a lock.',
+      hint: 'Ocean World, City & Vehicles and Princess Room are always free. World Pass worlds show a lock.',
       renew: '—',
       issue: false
     },
@@ -103,7 +103,7 @@
       var locked = !st.paidOpen;
       a.classList.toggle('is-locked', locked);
       var world = a.getAttribute('data-world');
-      var label = world === 'princess' ? 'World 3: Princess Room' : 'World 4: Ice Cream & Color Land';
+      var label = 'World 4: Ice Cream & Color Land'; /* princess is Free Preview now */
       a.setAttribute('aria-label', label + ' — World Pass (' + (locked ? 'locked' : 'open') + ')');
     });
 
@@ -261,7 +261,7 @@
       e.preventDefault();
       var world = a.getAttribute('data-world');
       if (lockTitle) {
-        lockTitle.textContent = (world === 'princess' ? 'Princess Room' : 'Ice Cream & Color Land') + ' · World Pass';
+        lockTitle.textContent = 'Ice Cream & Color Land · World Pass';
       }
       openModal(lockModal);
     });

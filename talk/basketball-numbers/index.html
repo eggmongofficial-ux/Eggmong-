@@ -11,8 +11,18 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<style id="eggmong-return-bar-style">
+/* site-fixed: common Home / My World return bar (new block; no existing rule changed) */
+#eggmong-return-bar{box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;padding:8px 10px 4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;line-height:1.25}
+#eggmong-return-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:999px;background:#FFF6DC;border:2px solid #C9D6E8;color:#1f2a44;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(30,41,59,.08)}
+#eggmong-return-bar a:hover,#eggmong-return-bar a:focus-visible{background:#FFE9A8;text-decoration:underline;outline:3px solid #1f5d99;outline-offset:2px}
+#eggmong-return-bar .eggmong-return-sep{color:#8a94a8;font-weight:800}
+@media (max-width:420px){#eggmong-return-bar a{padding:8px 10px;font-size:12.5px}}
+</style>
 </head>
 <body>
+<nav id="eggmong-return-bar" data-testid="return-bar" aria-label="EGGMONG site navigation"><a id="eggmong-return-home" href="/">← EGGMONG World · Home</a><span class="eggmong-return-sep" aria-hidden="true">·</span><a id="eggmong-return-myworld" href="/talk/my-world/">Open My World</a></nav>
+
 <!-- inline icon sprite (no external image assets) -->
 <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="ic-check" viewBox="0 0 24 24">
