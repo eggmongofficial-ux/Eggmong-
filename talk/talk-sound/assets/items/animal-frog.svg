@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute green frog">
+  <title>Frog</title>
+  <circle cx="120" cy="124" r="100" fill="#E6FCEB"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="214" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <circle cx="84" cy="74" r="28" fill="#8CE99A" stroke="#223047" stroke-width="6"/>
+  <circle cx="156" cy="74" r="28" fill="#8CE99A" stroke="#223047" stroke-width="6"/>
+  <circle cx="84" cy="74" r="12" fill="#FFF"/><circle cx="84" cy="74" r="8" fill="#223047"/><circle cx="81" cy="71" r="2.5" fill="#FFF"/>
+  <circle cx="156" cy="74" r="12" fill="#FFF"/><circle cx="156" cy="74" r="8" fill="#223047"/><circle cx="153" cy="71" r="2.5" fill="#FFF"/>
+  <ellipse cx="120" cy="128" rx="72" ry="56" fill="#8CE99A" stroke="#223047" stroke-width="6"/>
+  <ellipse cx="120" cy="152" rx="44" ry="22" fill="#B2F2BB" opacity="0.9"/>
+  <path d="M 84 140 Q 120 174 156 140" fill="none" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="74" cy="130" rx="10" ry="6" fill="#FF9C9C" opacity="0.7"/>
+  <ellipse cx="166" cy="130" rx="10" ry="6" fill="#FF9C9C" opacity="0.7"/>
+  <path d="M 202.0 169.0 L 204.9 176.0 L 212.5 176.6 L 206.7 181.5 L 208.5 188.9 L 202.0 184.9 L 195.5 188.9 L 197.3 181.5 L 191.5 176.6 L 199.1 176.0 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 40.0 42.0 L 42.6 48.4 L 49.5 48.9 L 44.3 53.4 L 45.9 60.1 L 40.0 56.5 L 34.1 60.1 L 35.7 53.4 L 30.5 48.9 L 37.4 48.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

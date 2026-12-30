@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Good morning sun bubble">
+  <title>Good morning</title>
+  <circle cx="120" cy="124" r="100" fill="#FFF3D6"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="24" y="102" width="192" height="102" rx="30" fill="#FFF3C4" stroke="#223047" stroke-width="6"/>
+  <path d="M 92 202 L 120 230 L 148 202 Z" fill="#FFF3C4" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="30" y="108" width="180" height="66" rx="24" fill="#FFF3C4"/>
+  <text x="120" y="158" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="25" fill="#223047">Good morning</text>
+  <circle cx="120" cy="62" r="26" fill="#FFC93C" stroke="#223047" stroke-width="6"/>
+  <line x1="154.0" y1="62.0" x2="166.0" y2="62.0" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <line x1="144.0" y1="86.0" x2="152.5" y2="94.5" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <line x1="120.0" y1="96.0" x2="120.0" y2="108.0" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <line x1="96.0" y1="86.0" x2="87.5" y2="94.5" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <line x1="86.0" y1="62.0" x2="74.0" y2="62.0" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <line x1="96.0" y1="38.0" x2="87.5" y2="29.5" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <line x1="120.0" y1="28.0" x2="120.0" y2="16.0" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <line x1="144.0" y1="38.0" x2="152.5" y2="29.5" stroke="#223047" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="110" cy="60" r="4.5" fill="#223047"/><circle cx="130" cy="60" r="4.5" fill="#223047"/>
+  <path d="M 110 70 Q 120 78 130 70" fill="none" stroke="#223047" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 38.0 30.0 L 40.6 36.4 L 47.5 36.9 L 42.3 41.4 L 43.9 48.1 L 38.0 44.5 L 32.1 48.1 L 33.7 41.4 L 28.5 36.9 L 35.4 36.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 204.0 34.0 L 206.6 40.4 L 213.5 40.9 L 208.3 45.4 L 209.9 52.1 L 204.0 48.5 L 198.1 52.1 L 199.7 45.4 L 194.5 40.9 L 201.4 40.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Good night moon and stars bubble">
+  <title>Good night</title>
+  <circle cx="120" cy="124" r="100" fill="#DCEBFF"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="24" y="102" width="192" height="102" rx="30" fill="#DCEBFF" stroke="#223047" stroke-width="6"/>
+  <path d="M 92 202 L 120 230 L 148 202 Z" fill="#DCEBFF" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="30" y="108" width="180" height="66" rx="24" fill="#DCEBFF"/>
+  <text x="120" y="158" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="28" fill="#223047">Good night</text>
+  <path d="M 134 30 A 34 34 0 1 0 160 92 A 26 26 0 1 1 134 30 Z" fill="#FFE066" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 88.0 32.0 L 91.2 39.6 L 99.4 40.3 L 93.1 45.7 L 95.1 53.7 L 88.0 49.4 L 80.9 53.7 L 82.9 45.7 L 76.6 40.3 L 84.8 39.6 Z" fill="#FFD43B" stroke="#223047" stroke-width="4"/>
+  <path d="M 74.0 67.0 L 76.4 72.7 L 82.6 73.2 L 77.9 77.3 L 79.3 83.3 L 74.0 80.0 L 68.7 83.3 L 70.1 77.3 L 65.4 73.2 L 71.6 72.7 Z" fill="#FFD43B" stroke="#223047" stroke-width="4"/>
+  <path d="M 204.0 36.0 L 206.6 42.4 L 213.5 42.9 L 208.3 47.4 L 209.9 54.1 L 204.0 50.5 L 198.1 54.1 L 199.7 47.4 L 194.5 42.9 L 201.4 42.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

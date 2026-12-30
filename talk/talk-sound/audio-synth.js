@@ -172,6 +172,26 @@
   /* ---------- sound definitions ---------- */
   /* Each: function(out, t0) using absolute times from t0. */
 
+
+  var NUMBER_SCALE = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5, 1174.66, 1318.5];
+  function numberChime(out, t, n) {
+    for (var i = 0; i < n; i++) {
+      var f = NUMBER_SCALE[i % 10];
+      var last = i === n - 1;
+      tone({ out: out, type: 'triangle', f0: f, t: t + i * 0.12, dur: last ? 0.46 : 0.18, peak: 0.2, attack: 0.004, release: last ? 0.34 : 0.1 });
+      tone({ out: out, type: 'sine', f0: f * 2, t: t + i * 0.12, dur: last ? 0.36 : 0.14, peak: 0.05, attack: 0.004, release: last ? 0.26 : 0.08 });
+    }
+  }
+  var LETTER_STEP = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21];
+  function letterChime(out, t, idx) {
+    var semi = LETTER_STEP[idx % LETTER_STEP.length];
+    var octave = idx >= LETTER_STEP.length ? 2 : 1;
+    var f = 261.63 * Math.pow(2, semi / 12) * octave;
+    tone({ out: out, type: 'triangle', f0: f, t: t, dur: 0.24, peak: 0.2, attack: 0.004, release: 0.14 });
+    tone({ out: out, type: 'sine', f0: f * 1.5, t: t + 0.09, dur: 0.34, peak: 0.16, attack: 0.004, release: 0.22 });
+    tone({ out: out, type: 'sine', f0: f * 2, t: t, dur: 0.18, peak: 0.05, attack: 0.004, release: 0.12 });
+  }
+
   var SOUNDS = {
     /* ===== FRUITS ===== */
     apple: function (out, t) {
@@ -376,13 +396,293 @@
 
     whoosh: function (out, t) {
       noise({ out: out, t: t, dur: 0.35, peak: 0.16, filter: 'bandpass', f0: 400, f1: 1900, q: 0.9, attack: 0.05, release: 0.2 });
+    },
+
+    /* ============================================================
+       v2 EXPANSION — Animals (10) · Instruments (8) · Numbers (10)
+       Alphabet (26) · Daily English (10) · Badge (1)
+       All locally synthesized with the same tone/noise/bell helpers.
+       ============================================================ */
+
+    /* ===== ANIMALS ===== */
+    'animal-dog': function (out, t) {
+      [0, 0.24].forEach(function (d) {
+        tone({ out: out, type: 'sawtooth', f0: 250, f1: 110, freqDur: 0.12, t: t + d, dur: 0.17, peak: 0.26, attack: 0.01, release: 0.08, lp: 900 });
+        tone({ out: out, type: 'triangle', f0: 180, f1: 95, freqDur: 0.12, t: t + d, dur: 0.17, peak: 0.2, attack: 0.01, release: 0.08 });
+        noise({ out: out, t: t + d, dur: 0.07, peak: 0.12, filter: 'bandpass', f0: 760, f1: 420, q: 1.1, attack: 0.004, release: 0.05 });
+      });
+    },
+
+    'animal-cat': function (out, t) {
+      tone({ out: out, type: 'triangle', f0: 520, f1: 880, freqDur: 0.2, t: t, dur: 0.32, peak: 0.24, attack: 0.04, release: 0.1, lp: 2200 });
+      tone({ out: out, type: 'sine', f0: 880, f1: 560, freqDur: 0.3, t: t + 0.26, dur: 0.42, peak: 0.22, attack: 0.03, release: 0.2 });
+      tone({ out: out, type: 'triangle', f0: 1040, f1: 1200, freqDur: 0.15, t: t, dur: 0.25, peak: 0.06, attack: 0.04, release: 0.1 });
+    },
+
+    'animal-lion': function (out, t) {
+      tone({ out: out, type: 'sawtooth', f0: 122, f1: 68, freqDur: 0.75, t: t, dur: 0.95, peak: 0.32, attack: 0.06, release: 0.3, lp: 480 });
+      tone({ out: out, type: 'sawtooth', f0: 95, f1: 55, freqDur: 0.8, t: t + 0.04, dur: 0.9, peak: 0.22, attack: 0.06, release: 0.3, lp: 360 });
+      noise({ out: out, t: t, dur: 0.9, peak: 0.2, filter: 'lowpass', f0: 320, f1: 120, q: 0.7, attack: 0.08, release: 0.35 });
+      [0.12, 0.44].forEach(function (d) {
+        tone({ out: out, type: 'triangle', f0: 78, f1: 58, t: t + d, dur: 0.24, peak: 0.16, attack: 0.03, release: 0.12 });
+      });
+    },
+
+    'animal-elephant': function (out, t) {
+      tone({ out: out, type: 'sawtooth', f0: 300, f1: 540, freqDur: 0.28, t: t, dur: 0.34, peak: 0.24, attack: 0.04, release: 0.06, lp: 1800 });
+      tone({ out: out, type: 'sawtooth', f0: 540, f1: 420, freqDur: 0.3, t: t + 0.3, dur: 0.42, peak: 0.22, attack: 0.02, release: 0.16, lp: 1700 });
+      tone({ out: out, type: 'triangle', f0: 600, f1: 900, freqDur: 0.25, t: t, dur: 0.3, peak: 0.07, attack: 0.04, release: 0.08 });
+      noise({ out: out, t: t, dur: 0.62, peak: 0.04, filter: 'bandpass', f0: 1200, f1: 800, q: 0.9, attack: 0.05, release: 0.2 });
+    },
+
+    'animal-duck': function (out, t) {
+      [0, 0.15, 0.3].forEach(function (d, i) {
+        tone({ out: out, type: 'square', f0: 390 + i * 12, f1: 220, freqDur: 0.08, t: t + d, dur: 0.1, peak: 0.18, attack: 0.006, release: 0.05, lp: 1200 });
+        tone({ out: out, type: 'triangle', f0: 300, f1: 210, t: t + d, dur: 0.09, peak: 0.12, attack: 0.006, release: 0.05 });
+      });
+    },
+
+    'animal-cow': function (out, t) {
+      tone({ out: out, type: 'sine', f0: 196, f1: 128, freqDur: 0.5, t: t, dur: 0.55, peak: 0.28, attack: 0.08, release: 0.14 });
+      tone({ out: out, type: 'triangle', f0: 392, f1: 256, freqDur: 0.5, t: t, dur: 0.5, peak: 0.08, attack: 0.08, release: 0.12, lp: 900 });
+      tone({ out: out, type: 'sine', f0: 128, f1: 104, freqDur: 0.4, t: t + 0.46, dur: 0.46, peak: 0.22, attack: 0.03, release: 0.2 });
+    },
+
+    'animal-frog': function (out, t) {
+      [0, 0.34].forEach(function (start) {
+        [0, 0.055, 0.11, 0.165].forEach(function (d, i) {
+          tone({ out: out, type: 'triangle', f0: 140 + i * 14, f1: 210 + i * 12, freqDur: 0.045, t: t + start + d, dur: 0.055, peak: 0.2, attack: 0.004, release: 0.03, lp: 1400 });
+        });
+      });
+    },
+
+    'animal-bird': function (out, t) {
+      [0, 0.14, 0.3].forEach(function (d, i) {
+        tone({ out: out, type: 'sine', f0: 2300 + i * 180, f1: 3200 + i * 200, freqDur: 0.07, t: t + d, dur: 0.09, peak: 0.16, attack: 0.004, release: 0.04 });
+        tone({ out: out, type: 'sine', f0: 1500, f1: 2100, freqDur: 0.07, t: t + d + 0.09, dur: 0.07, peak: 0.08, attack: 0.004, release: 0.035 });
+      });
+    },
+
+    'animal-rabbit': function (out, t) {
+      [0, 0.26].forEach(function (d) {
+        tone({ out: out, type: 'sine', f0: 300, f1: 720, freqDur: 0.1, t: t + d, dur: 0.12, peak: 0.2, attack: 0.006, release: 0.05 });
+        tone({ out: out, type: 'sine', f0: 720, f1: 380, freqDur: 0.14, t: t + d + 0.1, dur: 0.16, peak: 0.16, attack: 0.006, release: 0.08 });
+        tone({ out: out, type: 'sine', f0: 95, f1: 60, t: t + d, dur: 0.1, peak: 0.16, release: 0.06 });
+      });
+    },
+
+    'animal-monkey': function (out, t) {
+      [0, 0.12, 0.3, 0.4].forEach(function (d, i) {
+        var hi = i >= 2;
+        tone({ out: out, type: 'sine', f0: hi ? 700 : 520, f1: hi ? 980 : 760, freqDur: 0.09, t: t + d, dur: hi ? 0.13 : 0.1, peak: 0.2, attack: 0.006, release: 0.05 });
+        tone({ out: out, type: 'triangle', f0: hi ? 1050 : 780, f1: hi ? 1470 : 1140, freqDur: 0.09, t: t + d, dur: 0.09, peak: 0.07, attack: 0.006, release: 0.04 });
+      });
+    },
+
+    /* ===== INSTRUMENTS ===== */
+    'instrument-piano': function (out, t) {
+      var notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach(function (f, i) {
+        var last = i === notes.length - 1;
+        tone({ out: out, type: 'triangle', f0: f, t: t + i * 0.13, dur: last ? 0.6 : 0.26, peak: 0.24, attack: 0.004, release: last ? 0.45 : 0.18 });
+        tone({ out: out, type: 'sine', f0: f * 2, t: t + i * 0.13, dur: last ? 0.45 : 0.2, peak: 0.07, attack: 0.004, release: 0.3 });
+      });
+    },
+
+    'instrument-drum': function (out, t) {
+      [0, 0.24].forEach(function (d) {
+        tone({ out: out, type: 'sine', f0: 130, f1: 48, freqDur: 0.12, t: t + d, dur: 0.2, peak: 0.34, attack: 0.004, release: 0.1 });
+        noise({ out: out, t: t + d + 0.11, dur: 0.11, peak: 0.22, filter: 'bandpass', f0: 1900, f1: 900, q: 0.8, attack: 0.004, release: 0.07 });
+      });
+      [0.06, 0.17, 0.29, 0.4].forEach(function (d) {
+        noise({ out: out, t: t + d, dur: 0.04, peak: 0.1, filter: 'highpass', f0: 5200, f1: 7000, q: 0.6 });
+      });
+    },
+
+    'instrument-guitar': function (out, t) {
+      var notes = [392, 523.25, 659.25, 783.99];
+      notes.forEach(function (f, i) {
+        tone({ out: out, type: 'sawtooth', f0: f, t: t + i * 0.13, dur: i === 3 ? 0.55 : 0.3, peak: 0.16, attack: 0.005, release: 0.22, lp: 2100 });
+        tone({ out: out, type: 'triangle', f0: f * 2, t: t + i * 0.13, dur: 0.22, peak: 0.07, attack: 0.005, release: 0.16 });
+      });
+      noise({ out: out, t: t, dur: 0.04, peak: 0.08, filter: 'highpass', f0: 3000, f1: 5000 });
+    },
+
+    'instrument-flute': function (out, t) {
+      var notes = [659.25, 783.99, 880, 783.99];
+      notes.forEach(function (f, i) {
+        tone({ out: out, type: 'sine', f0: f, t: t + i * 0.2, dur: 0.26, peak: 0.2, attack: 0.03, release: 0.08 });
+        tone({ out: out, type: 'triangle', f0: f * 2, t: t + i * 0.2, dur: 0.22, peak: 0.04, attack: 0.03, release: 0.08 });
+        noise({ out: out, t: t + i * 0.2, dur: 0.22, peak: 0.035, filter: 'bandpass', f0: f * 1.6, q: 1.2, attack: 0.04, release: 0.08 });
+      });
+    },
+
+    'instrument-xylophone': function (out, t) {
+      var notes = [523.25, 587.33, 659.25, 783.99, 1046.5];
+      notes.forEach(function (f, i) {
+        tone({ out: out, type: 'sine', f0: f, t: t + i * 0.11, dur: 0.2, peak: 0.22, attack: 0.003, release: 0.15 });
+        tone({ out: out, type: 'triangle', f0: f * 3, t: t + i * 0.11, dur: 0.12, peak: 0.07, attack: 0.003, release: 0.09 });
+      });
+      noise({ out: out, t: t + 0.05, dur: 0.04, peak: 0.06, filter: 'highpass', f0: 6000, f1: 8000 });
+    },
+
+    'instrument-bell': function (out, t) {
+      bell(out, t, 880, 0.7, 0.22);
+      bell(out, t + 0.34, 1174.66, 0.8, 0.2);
+      tone({ out: out, type: 'sine', f0: 2637, t: t, dur: 0.35, peak: 0.05, attack: 0.003, release: 0.25 });
+      tone({ out: out, type: 'sine', f0: 3520, t: t + 0.34, dur: 0.4, peak: 0.04, attack: 0.003, release: 0.3 });
+      noise({ out: out, t: t, dur: 0.05, peak: 0.05, filter: 'highpass', f0: 5000, f1: 7000 });
+    },
+
+    'instrument-trumpet': function (out, t) {
+      var seq = [[392, 0], [523.25, 0.17], [659.25, 0.34], [783.99, 0.51]];
+      seq.forEach(function (p, i) {
+        var f = p[0], d = p[1], last = i === seq.length - 1;
+        tone({ out: out, type: 'sawtooth', f0: f, t: t + d, dur: last ? 0.5 : 0.18, peak: 0.18, attack: 0.02, release: last ? 0.24 : 0.07, lp: 1650 });
+        tone({ out: out, type: 'square', f0: f, t: t + d, dur: last ? 0.46 : 0.16, peak: 0.05, attack: 0.02, release: last ? 0.2 : 0.06, lp: 1100 });
+      });
+    },
+
+    'instrument-tambourine': function (out, t) {
+      [0, 0.13, 0.26, 0.39].forEach(function (d, i) {
+        noise({ out: out, t: t + d, dur: 0.09, peak: 0.16, filter: 'highpass', f0: 4800 + i * 300, f1: 7200, q: 0.7, attack: 0.004, release: 0.06 });
+        bell(out, t + d, 2093 + i * 220, 0.16, 0.05);
+      });
+    },
+
+    /* ===== NUMBERS 1–10 (counting chimes: n ascending notes) ===== */
+    'number-1': function (out, t) { numberChime(out, t, 1); },
+    'number-2': function (out, t) { numberChime(out, t, 2); },
+    'number-3': function (out, t) { numberChime(out, t, 3); },
+    'number-4': function (out, t) { numberChime(out, t, 4); },
+    'number-5': function (out, t) { numberChime(out, t, 5); },
+    'number-6': function (out, t) { numberChime(out, t, 6); },
+    'number-7': function (out, t) { numberChime(out, t, 7); },
+    'number-8': function (out, t) { numberChime(out, t, 8); },
+    'number-9': function (out, t) { numberChime(out, t, 9); },
+    'number-10': function (out, t) { numberChime(out, t, 10); },
+
+    /* ===== ALPHABET A–Z (each letter gets its own two-note chime) ===== */
+    'letter-a': function (out, t) { letterChime(out, t, 0); },
+    'letter-b': function (out, t) { letterChime(out, t, 1); },
+    'letter-c': function (out, t) { letterChime(out, t, 2); },
+    'letter-d': function (out, t) { letterChime(out, t, 3); },
+    'letter-e': function (out, t) { letterChime(out, t, 4); },
+    'letter-f': function (out, t) { letterChime(out, t, 5); },
+    'letter-g': function (out, t) { letterChime(out, t, 6); },
+    'letter-h': function (out, t) { letterChime(out, t, 7); },
+    'letter-i': function (out, t) { letterChime(out, t, 8); },
+    'letter-j': function (out, t) { letterChime(out, t, 9); },
+    'letter-k': function (out, t) { letterChime(out, t, 10); },
+    'letter-l': function (out, t) { letterChime(out, t, 11); },
+    'letter-m': function (out, t) { letterChime(out, t, 12); },
+    'letter-n': function (out, t) { letterChime(out, t, 13); },
+    'letter-o': function (out, t) { letterChime(out, t, 14); },
+    'letter-p': function (out, t) { letterChime(out, t, 15); },
+    'letter-q': function (out, t) { letterChime(out, t, 16); },
+    'letter-r': function (out, t) { letterChime(out, t, 17); },
+    'letter-s': function (out, t) { letterChime(out, t, 18); },
+    'letter-t': function (out, t) { letterChime(out, t, 19); },
+    'letter-u': function (out, t) { letterChime(out, t, 20); },
+    'letter-v': function (out, t) { letterChime(out, t, 21); },
+    'letter-w': function (out, t) { letterChime(out, t, 22); },
+    'letter-x': function (out, t) { letterChime(out, t, 23); },
+    'letter-y': function (out, t) { letterChime(out, t, 24); },
+    'letter-z': function (out, t) { letterChime(out, t, 25); },
+
+    /* ===== DAILY ENGLISH (10 gentle phrase jingles) ===== */
+    'daily-hello': function (out, t) {
+      tone({ out: out, type: 'triangle', f0: 523.25, t: t, dur: 0.2, peak: 0.22, attack: 0.005, release: 0.12 });
+      tone({ out: out, type: 'triangle', f0: 659.25, t: t + 0.14, dur: 0.34, peak: 0.22, attack: 0.005, release: 0.22 });
+      tone({ out: out, type: 'sine', f0: 1318.5, t: t + 0.14, dur: 0.3, peak: 0.06, attack: 0.005, release: 0.2 });
+    },
+
+    'daily-thank-you': function (out, t) {
+      bell(out, t, 659.25, 0.5, 0.18);
+      bell(out, t + 0.15, 880, 0.6, 0.18);
+      bell(out, t + 0.3, 1318.5, 0.6, 0.12);
+    },
+
+    'daily-please': function (out, t) {
+      tone({ out: out, type: 'sine', f0: 659.25, f1: 783.99, freqDur: 0.12, t: t, dur: 0.18, peak: 0.2, attack: 0.006, release: 0.08 });
+      tone({ out: out, type: 'sine', f0: 783.99, f1: 659.25, freqDur: 0.16, t: t + 0.18, dur: 0.3, peak: 0.18, attack: 0.006, release: 0.16 });
+    },
+
+    'daily-good-morning': function (out, t) {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+        tone({ out: out, type: 'triangle', f0: f, t: t + i * 0.12, dur: i === 3 ? 0.45 : 0.2, peak: 0.2, attack: 0.005, release: i === 3 ? 0.3 : 0.1 });
+      });
+      noise({ out: out, t: t, dur: 0.5, peak: 0.04, filter: 'highpass', f0: 5500, f1: 7500, q: 0.5, attack: 0.1, release: 0.3 });
+    },
+
+    'daily-sorry': function (out, t) {
+      tone({ out: out, type: 'sine', f0: 659.25, f1: 587.33, freqDur: 0.16, t: t, dur: 0.24, peak: 0.16, attack: 0.02, release: 0.12 });
+      tone({ out: out, type: 'sine', f0: 587.33, f1: 493.88, freqDur: 0.2, t: t + 0.2, dur: 0.38, peak: 0.15, attack: 0.02, release: 0.2 });
+    },
+
+    'daily-excuse-me': function (out, t) {
+      [0, 0.11].forEach(function (d) {
+        tone({ out: out, type: 'sine', f0: 783.99, t: t + d, dur: 0.07, peak: 0.16, attack: 0.004, release: 0.04 });
+      });
+      tone({ out: out, type: 'triangle', f0: 880, t: t + 0.24, dur: 0.3, peak: 0.18, attack: 0.006, release: 0.18 });
+    },
+
+    'daily-lets-play': function (out, t) {
+      [783.99, 783.99, 880, 1046.5].forEach(function (f, i) {
+        tone({ out: out, type: 'triangle', f0: f, t: t + i * 0.11, dur: i === 3 ? 0.4 : 0.15, peak: 0.2, attack: 0.005, release: i === 3 ? 0.26 : 0.07 });
+        tone({ out: out, type: 'sine', f0: f * 2, t: t + i * 0.11, dur: 0.12, peak: 0.05, attack: 0.005, release: 0.08 });
+      });
+    },
+
+    'daily-bye-bye': function (out, t) {
+      [783.99, 659.25, 523.25].forEach(function (f, i) {
+        tone({ out: out, type: 'triangle', f0: f, t: t + i * 0.15, dur: i === 2 ? 0.4 : 0.17, peak: 0.2, attack: 0.005, release: i === 2 ? 0.26 : 0.1 });
+      });
+    },
+
+    'daily-good-night': function (out, t) {
+      [523.25, 392, 329.63].forEach(function (f, i) {
+        tone({ out: out, type: 'sine', f0: f, t: t + i * 0.24, dur: i === 2 ? 0.55 : 0.28, peak: 0.15, attack: 0.04, release: i === 2 ? 0.4 : 0.18 });
+        tone({ out: out, type: 'sine', f0: f * 2, t: t + i * 0.24, dur: 0.22, peak: 0.035, attack: 0.04, release: 0.14 });
+      });
+    },
+
+    'daily-how-are-you': function (out, t) {
+      [659.25, 783.99, 659.25, 880].forEach(function (f, i) {
+        tone({ out: out, type: 'triangle', f0: f, t: t + i * 0.13, dur: i === 3 ? 0.38 : 0.16, peak: 0.19, attack: 0.006, release: i === 3 ? 0.24 : 0.08 });
+      });
+    },
+
+    /* ===== BADGE / REWARD (v2) ===== */
+    badge: function (out, t) {
+      [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) {
+        tone({ out: out, type: 'triangle', f0: f, t: t + i * 0.08, dur: i === 3 ? 0.5 : 0.18, peak: 0.18, attack: 0.005, release: i === 3 ? 0.35 : 0.1 });
+        tone({ out: out, type: 'sine', f0: f * 2, t: t + i * 0.08, dur: 0.18, peak: 0.05, attack: 0.005, release: 0.12 });
+      });
+      noise({ out: out, t: t, dur: 0.3, peak: 0.04, filter: 'highpass', f0: 6000, f1: 8000, q: 0.5 });
     }
+
   };
 
   var DURATION_MS = {
     apple: 650, banana: 850, strawberry: 1150, orange: 750, watermelon: 1000, grape: 750, mango: 1000, peach: 900,
     'police-car': 1950, 'fire-truck': 2250, ambulance: 1750, 'school-bus': 950, train: 1900, airplane: 1600, boat: 1400, rocket: 1700,
-    tap: 90, correct: 700, wrong: 420, star: 200, complete: 1600, whoosh: 400
+    tap: 90, correct: 700, wrong: 420, star: 200, complete: 1600, whoosh: 400,
+    'animal-dog': 850, 'animal-cat': 800, 'animal-lion': 1000, 'animal-elephant': 750, 'animal-duck': 650,
+    'animal-cow': 950, 'animal-frog': 600, 'animal-bird': 550, 'animal-rabbit': 650, 'animal-monkey': 600,
+    'instrument-piano': 1100, 'instrument-drum': 800, 'instrument-guitar': 1000, 'instrument-flute': 1050,
+    'instrument-xylophone': 850, 'instrument-bell': 1250, 'instrument-trumpet': 1050, 'instrument-tambourine': 700,
+    'number-1': 550, 'number-2': 670, 'number-3': 790, 'number-4': 910, 'number-5': 1030,
+    'number-6': 1150, 'number-7': 1270, 'number-8': 1390, 'number-9': 1510, 'number-10': 1630,
+    'letter-a': 650, 'letter-b': 650, 'letter-c': 650, 'letter-d': 650, 'letter-e': 650, 'letter-f': 650,
+    'letter-g': 650, 'letter-h': 650, 'letter-i': 650, 'letter-j': 650, 'letter-k': 650, 'letter-l': 650,
+    'letter-m': 650, 'letter-n': 650, 'letter-o': 650, 'letter-p': 650, 'letter-q': 650, 'letter-r': 650,
+    'letter-s': 650, 'letter-t': 650, 'letter-u': 650, 'letter-v': 650, 'letter-w': 650, 'letter-x': 650,
+    'letter-y': 650, 'letter-z': 650,
+    'daily-hello': 550, 'daily-thank-you': 950, 'daily-please': 600, 'daily-good-morning': 950,
+    'daily-sorry': 650, 'daily-excuse-me': 600, 'daily-lets-play': 700, 'daily-bye-bye': 700,
+    'daily-good-night': 1050, 'daily-how-are-you': 700,
+    badge: 650
   };
 
   /* ---------- public API ---------- */

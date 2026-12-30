@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute yellow tambourine">
+  <title>Tambourine</title>
+  <circle cx="120" cy="124" r="100" fill="#FFF3D6"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="214" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <path d="M 120 26 Q 104 48 92 34 Q 108 36 120 44 Q 132 36 148 34 Q 136 48 120 26 Z" fill="#FF8FA3" stroke="#223047" stroke-width="4"/>
+  <circle cx="120" cy="122" r="84" fill="#FFE066" stroke="#223047" stroke-width="10"/>
+  <circle cx="120" cy="122" r="62" fill="#FFF9EC" stroke="#223047" stroke-width="5"/>
+  <circle cx="187.4" cy="149.9" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="187.4" cy="149.9" r="4" fill="#223047"/>
+  <circle cx="147.9" cy="189.4" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="147.9" cy="189.4" r="4" fill="#223047"/>
+  <circle cx="92.1" cy="189.4" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="92.1" cy="189.4" r="4" fill="#223047"/>
+  <circle cx="52.6" cy="149.9" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="52.6" cy="149.9" r="4" fill="#223047"/>
+  <circle cx="52.6" cy="94.1" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="52.6" cy="94.1" r="4" fill="#223047"/>
+  <circle cx="92.1" cy="54.6" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="92.1" cy="54.6" r="4" fill="#223047"/>
+  <circle cx="147.9" cy="54.6" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="147.9" cy="54.6" r="4" fill="#223047"/>
+  <circle cx="187.4" cy="94.1" r="11" fill="#FFC93C" stroke="#223047" stroke-width="4"/>
+  <circle cx="187.4" cy="94.1" r="4" fill="#223047"/>
+  <path d="M 120.0 92.0 L 127.9 111.1 L 148.5 112.7 L 132.8 126.2 L 137.6 146.3 L 120.0 135.5 L 102.4 146.3 L 107.2 126.2 L 91.5 112.7 L 112.1 111.1 Z" fill="#FFD43B" stroke="#223047" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 210 70 Q 224 96 216 122" fill="none" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 30 70 Q 16 96 24 122" fill="none" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 44.0 42.0 L 46.6 48.4 L 53.5 48.9 L 48.3 53.4 L 49.9 60.1 L 44.0 56.5 L 38.1 60.1 L 39.7 53.4 L 34.5 48.9 L 41.4 48.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 200.0 160.0 L 202.6 166.4 L 209.5 166.9 L 204.3 171.4 L 205.9 178.1 L 200.0 174.5 L 194.1 178.1 L 195.7 171.4 L 190.5 166.9 L 197.4 166.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

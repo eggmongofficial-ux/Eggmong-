@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Number 10 with 10 stars">
+  <title>Number 10</title>
+  <circle cx="120" cy="124" r="100" fill="#FFE8C7"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="120" cy="96" r="66" fill="#FFFFFF" stroke="#223047" stroke-width="6"/>
+  <circle cx="120" cy="96" r="54" fill="#FFE8C7"/>
+  <text x="120" y="132" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="92" fill="#223047">10</text>
+  <path d="M 76.0 169.5 L 78.2 174.9 L 84.1 175.4 L 79.6 179.2 L 81.0 184.9 L 76.0 181.8 L 71.0 184.9 L 72.4 179.2 L 67.9 175.4 L 73.8 174.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 98.0 169.5 L 100.2 174.9 L 106.1 175.4 L 101.6 179.2 L 103.0 184.9 L 98.0 181.8 L 93.0 184.9 L 94.4 179.2 L 89.9 175.4 L 95.8 174.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 120.0 169.5 L 122.2 174.9 L 128.1 175.4 L 123.6 179.2 L 125.0 184.9 L 120.0 181.8 L 115.0 184.9 L 116.4 179.2 L 111.9 175.4 L 117.8 174.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 142.0 169.5 L 144.2 174.9 L 150.1 175.4 L 145.6 179.2 L 147.0 184.9 L 142.0 181.8 L 137.0 184.9 L 138.4 179.2 L 133.9 175.4 L 139.8 174.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 164.0 169.5 L 166.2 174.9 L 172.1 175.4 L 167.6 179.2 L 169.0 184.9 L 164.0 181.8 L 159.0 184.9 L 160.4 179.2 L 155.9 175.4 L 161.8 174.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 76.0 195.5 L 78.2 200.9 L 84.1 201.4 L 79.6 205.2 L 81.0 210.9 L 76.0 207.8 L 71.0 210.9 L 72.4 205.2 L 67.9 201.4 L 73.8 200.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 98.0 195.5 L 100.2 200.9 L 106.1 201.4 L 101.6 205.2 L 103.0 210.9 L 98.0 207.8 L 93.0 210.9 L 94.4 205.2 L 89.9 201.4 L 95.8 200.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 120.0 195.5 L 122.2 200.9 L 128.1 201.4 L 123.6 205.2 L 125.0 210.9 L 120.0 207.8 L 115.0 210.9 L 116.4 205.2 L 111.9 201.4 L 117.8 200.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 142.0 195.5 L 144.2 200.9 L 150.1 201.4 L 145.6 205.2 L 147.0 210.9 L 142.0 207.8 L 137.0 210.9 L 138.4 205.2 L 133.9 201.4 L 139.8 200.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 164.0 195.5 L 166.2 200.9 L 172.1 201.4 L 167.6 205.2 L 169.0 210.9 L 164.0 207.8 L 159.0 210.9 L 160.4 205.2 L 155.9 201.4 L 161.8 200.9 Z" fill="#F76707" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 200.0 43.0 L 202.9 50.0 L 210.5 50.6 L 204.7 55.5 L 206.5 62.9 L 200.0 59.0 L 193.5 62.9 L 195.3 55.5 L 189.5 50.6 L 197.1 50.0 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 40.0 38.0 L 42.6 44.4 L 49.5 44.9 L 44.3 49.4 L 45.9 56.1 L 40.0 52.5 L 34.1 56.1 L 35.7 49.4 L 30.5 44.9 L 37.4 44.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

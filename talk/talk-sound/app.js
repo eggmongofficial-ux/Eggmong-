@@ -1,58 +1,91 @@
 /* ============================================================
-   EGGMONG TALK & SOUND — app.js (private MVP prototype)
-   Static only. No accounts, no ads, no voice uploads.
-   - Tap pictures: Web Speech API words + synthesized Web Audio SFX
-   - Speak & Repeat: Listen & Repeat fallback (mic OFF) in this
-     prototype. Real SpeechRecognition code exists behind a hard
-     lock (CONSENT_APPROVED = false) until guardian consent and a
-     privacy review are complete. Success is never faked.
-   - Listen & Find quiz: 1 set for Fruits, 1 set for Vehicles
+   EGGMONG TALK & SOUND — app.js (v2 · public)
+   Static only. No accounts, no ads, no voice uploads, no microphone APIs.
+   - Launcher: 7 live topics + 1 locked Emotions gate card (EMO-GATE-01)
+   - 3 modes per topic: Listen · Hear & Say · Sound Quiz
+   - Hear & Say: touch + TTS + 3-second visual countdown practice path.
+     No microphone. No SpeechRecognition call. Success is never faked.
+   - Sound Quiz: Listen & Find engine reused from v1 (4 rounds per topic)
    ============================================================ */
 (function () {
   'use strict';
 
   var DATA_URL = './data/topics.json';
-  var CONSENT_APPROVED = false; // HARD LOCK — do not enable without guardian consent + privacy review
-  var STORE = { age: 'eggmong_ts_age', volume: 'eggmong_ts_volume', muted: 'eggmong_ts_muted' };
+  var STORE = {
+    age: 'eggmong_ts_age',
+    volume: 'eggmong_ts_volume',
+    muted: 'eggmong_ts_muted',
+    progress: 'eggmong_ts_v2_progress'
+  };
   var AGE_IDS = ['baby', 'kids', 'junior', 'explorer'];
-  var GRID_TITLES = { fruits: 'Tap a fruit!', vehicles: 'Tap a vehicle!' };
 
   function $(id) { return document.getElementById(id); }
   function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 
   var els = {
-    app: $('app'),
-    topicTabs: $('topicTabs'),
+    stickyHead: $('stickyHead'),
+    homeBtn: $('homeBtn'),
+    launcherView: $('launcherView'),
+    hostSayLauncher: $('hostSayLauncher'),
+    progressPill: $('progressPill'),
+    topicGrid: $('topicGrid'),
+    gateNotice: $('gateNotice'),
+    gateCode: $('gateCode'),
+    gateStatus: $('gateStatus'),
+    gateMode: $('gateMode'),
+    gateText: $('gateText'),
+    gateBackBtn: $('gateBackBtn'),
+    parentsCorner: $('parentsCorner'),
+    aiSpeakingNotice: $('aiSpeakingNotice'),
+    onDeviceDetect: $('onDeviceDetect'),
+    pcLinks: $('pcLinks'),
+    pcGuardian: $('pcGuardian'),
+
+    topicView: $('topicView'),
+    topicEmoji: $('topicEmoji'),
+    topicKicker: $('topicKicker'),
+    topicTitle: $('topicTitle'),
+    topicIntro: $('topicIntro'),
     hostSay: $('hostSay'),
     controlsRow: $('controlsRow'),
     ageRow: $('ageRow'),
     ageHint: $('ageHint'),
-    modeExplore: $('modeExplore'),
+    modeListen: $('modeListen'),
+    modeSay: $('modeSay'),
     modeQuiz: $('modeQuiz'),
-    comingSoon: $('comingSoon'),
-    soonEmoji: $('soonEmoji'),
-    soonName: $('soonName'),
-    soonKicker: $('soonKicker'),
-    soonSummary: $('soonSummary'),
-    soonChips: $('soonChips'),
-    soonBackBtn: $('soonBackBtn'),
-    exploreView: $('exploreView'),
+
+    listenView: $('listenView'),
     speakStage: $('speakStage'),
     stageArt: $('stageArt'),
     stageEmoji: $('stageEmoji'),
     selectedImg: $('selectedImg'),
     selectedWord: $('selectedWord'),
     selectedSfx: $('selectedSfx'),
+    selectedSub: $('selectedSub'),
     selectedLine: $('selectedLine'),
     replayBtn: $('replayBtn'),
     voiceNote: $('voiceNote'),
-    micBtn: $('micBtn'),
-    micCount: $('micCount'),
-    micLabel: $('micLabel'),
-    micSticker: $('micSticker'),
+    stageHearSayBtn: $('stageHearSayBtn'),
     micStatus: $('micStatus'),
-    itemGrid: $('itemGrid'),
     gridTitle: $('gridTitle'),
+    itemGrid: $('itemGrid'),
+    gridNote: $('gridNote'),
+    privacyCard: $('privacyCard'),
+
+    sayView: $('sayView'),
+    sayArt: $('sayArt'),
+    sayImg: $('sayImg'),
+    sayWord: $('sayWord'),
+    saySfx: $('saySfx'),
+    saySub: $('saySub'),
+    sayLine: $('sayLine'),
+    hearSayBtn: $('hearSayBtn'),
+    hearSayLabel: $('hearSayLabel'),
+    sayCount: $('sayCount'),
+    saySticker: $('saySticker'),
+    sayStatus: $('sayStatus'),
+    sayChips: $('sayChips'),
+
     quizView: $('quizView'),
     quizTitle: $('quizTitle'),
     quizRoundLabel: $('quizRoundLabel'),
@@ -70,11 +103,20 @@
     completeTitle: $('completeTitle'),
     completeLine: $('completeLine'),
     completeStars: $('completeStars'),
+    badgeEarned: $('badgeEarned'),
     recommendHeading: $('recommendHeading'),
     recWorksheetLink: $('recWorksheetLink'),
+    recWorkbookLink: $('recWorkbookLink'),
     recGuardianNote: $('recGuardianNote'),
     quizAgainBtn: $('quizAgainBtn'),
     quizExploreBtn: $('quizExploreBtn'),
+    quizHomeBtn: $('quizHomeBtn'),
+
+    topicParents: $('topicParents'),
+    topicAiNotice: $('topicAiNotice'),
+    topicWorkbook: $('topicWorkbook'),
+    topicGuardian: $('topicGuardian'),
+
     muteBtn: $('muteBtn'),
     volumeSlider: $('volumeSlider'),
     volPct: $('volPct'),
@@ -85,23 +127,32 @@
 
   var state = {
     data: null,
+    view: 'launcher',
     topicId: null,
     age: 'kids',
-    mode: 'explore',
+    mode: 'listen',
     selectedId: null,
     muted: false,
     volume: 0.7,
+    sayRunning: false,
     quiz: { roundIndex: 0, stars: 0, locked: false, active: false }
   };
 
+  var progress = { stars: {}, badges: [], practices: 0 };
+
   var timers = new Set();
   var micToken = 0;
-  var lastMicMode = 'none';
   var lastSpoken = '';
   var speechCount = 0;
-
   var speechSupported = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
   var synthVoices = [];
+
+  // Capability DETECTION ONLY for the Parents Corner note. This function is
+  // never called to start recognition and no microphone API is referenced.
+  function detectSpeechApi() {
+    try { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); } catch (e) { return false; }
+  }
+  var speechApiPresent = false;
 
   /* ---------- small utilities ---------- */
 
@@ -124,7 +175,7 @@
     if (els.srStatus) els.srStatus.textContent = text;
   }
   function currentTopic() {
-    if (!state.data) return null;
+    if (!state.data || !state.topicId) return null;
     return state.data.topics.filter(function (t) { return t.id === state.topicId; })[0] || null;
   }
   function selectedItem() {
@@ -143,6 +194,63 @@
     var g = Math.max(0, Math.min(255, Math.round(((n >> 8) & 255) * (1 + amt))));
     var b = Math.max(0, Math.min(255, Math.round((n & 255) * (1 + amt))));
     return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  /* ---------- progress (local only, minimal keys) ---------- */
+
+  function loadProgress() {
+    try {
+      var raw = storeGet(STORE.progress);
+      if (!raw) return;
+      var p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        progress.stars = (p.stars && typeof p.stars === 'object') ? p.stars : {};
+        progress.badges = Array.isArray(p.badges) ? p.badges : [];
+        progress.practices = Number(p.practices) || 0;
+      }
+    } catch (e) {}
+  }
+  function saveProgress() {
+    storeSet(STORE.progress, JSON.stringify(progress));
+    updateProgressPill();
+  }
+  function totalStars() {
+    var n = 0;
+    Object.keys(progress.stars).forEach(function (k) { n += Number(progress.stars[k]) || 0; });
+    return n;
+  }
+  function badgeLabel(id) {
+    if (id === 'first-listen') return 'First Listen';
+    if (id === 'say-star') return 'Hear & Say Star';
+    if (id.indexOf('quiz-') === 0 && state.data) {
+      var tid = id.slice(5);
+      var t = state.data.topics.filter(function (x) { return x.id === tid; })[0];
+      if (t) return t.name + ' Quiz Champ';
+    }
+    return 'Badge';
+  }
+  function awardBadge(id) {
+    if (!id) return false;
+    if (progress.badges.indexOf(id) >= 0) return false;
+    progress.badges.push(id);
+    saveProgress();
+    return true;
+  }
+  function recordQuizStars(topicId, n) {
+    progress.stars[topicId] = Math.max(Number(progress.stars[topicId]) || 0, n);
+    awardBadge('quiz-' + topicId);
+    saveProgress();
+  }
+  function recordPractice() {
+    progress.practices = (Number(progress.practices) || 0) + 1;
+    awardBadge('say-star');
+    saveProgress();
+  }
+  function updateProgressPill() {
+    if (els.progressPill) {
+      els.progressPill.textContent = '⭐ ' + totalStars() + ' · 🏅 ' + progress.badges.length;
+      els.progressPill.setAttribute('aria-label', 'My badges: ' + progress.badges.length + ', stars: ' + totalStars());
+    }
   }
 
   /* ---------- speech synthesis (words only, no microphone) ---------- */
@@ -229,35 +337,66 @@
     els.volumeSlider.setAttribute('aria-valuetext', pct + ' percent');
   }
 
-  /* ---------- tabs, age pills, host bubble ---------- */
+  /* ---------- launcher: topic cards + Emotions gate ---------- */
 
-  function renderTabs() {
-    els.topicTabs.innerHTML = '';
+  function renderTopics() {
+    if (!state.data) return;
+    els.topicGrid.innerHTML = '';
     var topics = state.data.topics.slice().sort(function (a, b) { return a.order - b.order; });
     topics.forEach(function (topic) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'tab' + (topic.status === 'coming-soon' ? ' is-soon' : '');
-      btn.id = 'tab-' + topic.id;
+      btn.id = 'topicCard-' + topic.id;
       btn.dataset.topic = topic.id;
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', 'false');
-      btn.setAttribute('aria-controls', topic.status === 'live' ? 'exploreView' : 'comingSoon');
-      btn.innerHTML = '<span class="tab-emoji" aria-hidden="true">' + topic.emoji + '</span><span class="tab-name"></span>' +
-        (topic.status === 'coming-soon' ? '<span class="soon-mini">Soon</span>' : '');
-      btn.querySelector('.tab-name').textContent = topic.name;
-      btn.addEventListener('click', function () { switchTopic(topic.id); });
-      els.topicTabs.appendChild(btn);
+      btn.style.setProperty('--ts', topic.soft || '#FFE3E3');
+      if (topic.status === 'locked') {
+        btn.className = 'topic-card is-locked';
+        btn.setAttribute('aria-label', topic.name + ' — locked. ' + topic.gate.display);
+        btn.innerHTML =
+          '<span class="tc-tag is-locked">🔒 Locked</span>' +
+          '<span class="tc-emoji" aria-hidden="true">' + topic.emoji + '</span>' +
+          '<span class="tc-text">' +
+            '<span class="tc-name"></span>' +
+            '<span class="tc-gate"></span>' +
+          '</span>';
+        btn.querySelector('.tc-name').textContent = topic.name;
+        btn.querySelector('.tc-gate').textContent = topic.gate.display;
+        btn.addEventListener('click', function () { showGate(topic); });
+      } else {
+        btn.className = 'topic-card';
+        btn.setAttribute('aria-label', topic.name + '. ' + topic.items.length + ' items. Open topic.');
+        var first = topic.items[0];
+        btn.innerHTML =
+          '<span class="tc-tag">LIVE</span>' +
+          '<span class="tc-art"><img src="' + first.image + '" width="240" height="240" alt="" draggable="false"></span>' +
+          '<span class="tc-name"></span>' +
+          '<span class="tc-meta"></span>';
+        btn.querySelector('.tc-name').textContent = topic.name;
+        btn.querySelector('.tc-meta').textContent = topic.items.length + ' items · Listen · Say · Quiz';
+        btn.addEventListener('click', function () { openTopic(topic.id); });
+      }
+      els.topicGrid.appendChild(btn);
     });
   }
 
-  function updateTabsUI() {
-    $all('.tab').forEach(function (tab) {
-      var active = tab.dataset.topic === state.topicId;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
+  function showGate(topic) {
+    if (!topic || !topic.gate) return;
+    EggmongAudio.init();
+    EggmongAudio.play('tap');
+    els.gateCode.textContent = topic.gate.code;
+    els.gateStatus.textContent = topic.gate.status;
+    els.gateMode.textContent = topic.gate.mode;
+    els.gateText.textContent = topic.gate.reason + ' ' + topic.gate.designNote;
+    els.gateNotice.hidden = false;
+    try { els.gateNotice.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    announce(topic.name + ' is locked. ' + topic.gate.display);
   }
+
+  function hideGate() {
+    els.gateNotice.hidden = true;
+  }
+
+  /* ---------- age pills & host bubble ---------- */
 
   function renderAgePills() {
     els.ageRow.innerHTML = '';
@@ -292,8 +431,9 @@
     storeSet(STORE.age, age);
     var level = currentAgeObj();
     var item = selectedItem();
-    if (item && state.mode === 'explore') {
+    if (item) {
       els.selectedLine.textContent = item.lines[age];
+      els.sayLine.textContent = item.lines[age];
     }
     if (fromClick) {
       EggmongAudio.init();
@@ -303,80 +443,96 @@
     announce('Age level ' + level.label + ' ' + level.range);
   }
 
-  function setHostSay(text) {
-    els.hostSay.textContent = text;
-    els.hostSay.classList.remove('pop');
-    void els.hostSay.offsetWidth;
-    els.hostSay.classList.add('pop');
+  function setHostSay(text, which) {
+    var el = which === 'launcher' ? els.hostSayLauncher : els.hostSay;
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
   }
 
   /* ---------- topic switching ---------- */
 
-  function switchTopic(id, opts) {
-    opts = opts || {};
+  function openTopic(id) {
     if (!state.data) return;
     var topic = state.data.topics.filter(function (t) { return t.id === id; })[0];
     if (!topic) return;
+    if (topic.status !== 'live') { showGate(topic); return; }
 
     clearTimers();
     micToken++;
     stopSpeech();
+    state.sayRunning = false;
+    state.view = 'topic';
     state.topicId = id;
     state.selectedId = null;
-    state.mode = 'explore';
+    state.mode = 'listen';
     state.quiz = { roundIndex: 0, stars: 0, locked: false, active: false };
 
     document.documentElement.style.setProperty('--topic', topic.color);
     document.documentElement.style.setProperty('--topic-soft', topic.soft);
     document.documentElement.style.setProperty('--topic-deep', darken(topic.color, -0.22));
 
-    updateTabsUI();
+    els.launcherView.hidden = true;
+    els.topicView.hidden = false;
+    els.homeBtn.hidden = false;
+    els.gateNotice.hidden = true;
 
-    if (topic.status === 'live') {
-      els.comingSoon.hidden = true;
-      els.quizView.hidden = true;
-      els.exploreView.hidden = false;
-      els.controlsRow.hidden = false;
-      els.gridTitle.textContent = GRID_TITLES[topic.id] || 'Tap a picture!';
-      renderItems(topic);
-      resetSpeakStage(topic);
-      updateModeButtons();
-      setHostSay(topic.hostLine);
-    } else {
-      els.exploreView.hidden = true;
-      els.quizView.hidden = true;
-      els.controlsRow.hidden = true;
-      els.comingSoon.hidden = false;
-      els.soonEmoji.textContent = topic.emoji;
-      els.soonName.textContent = topic.name;
-      els.soonKicker.textContent = topic.kicker;
-      els.soonSummary.textContent = topic.summary;
-      els.soonChips.innerHTML = '';
-      (topic.plannedItems || []).forEach(function (name) {
-        var chip = document.createElement('span');
-        chip.className = 'soon-chip';
-        chip.textContent = name;
-        els.soonChips.appendChild(chip);
-      });
-      setHostSay(topic.name + ' is coming soon! Fruits and Vehicles are open right now. Pick one!');
-    }
+    els.topicEmoji.textContent = topic.emoji;
+    els.topicKicker.textContent = topic.kicker;
+    els.topicTitle.textContent = topic.name;
+    els.topicIntro.textContent = topic.intro;
+    els.gridTitle.textContent = topic.gridTitle || 'Tap a picture!';
 
-    if (!opts.initial) {
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-    }
-    announce(topic.name + (topic.status === 'live' ? ' selected' : ' — coming soon'));
+    renderItems(topic);
+    resetSpeakStage(topic);
+    resetSayUI();
+    updateModeUI();
+    renderTopicParents(topic);
+    updateSayView(false);
+    setHostSay(topic.hostLine);
+
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    announce(topic.name + ' selected');
   }
 
-  function updateModeButtons() {
-    var explore = state.mode === 'explore';
-    els.controlsRow.classList.toggle('is-quiz', !explore);
-    els.modeExplore.classList.toggle('is-active', explore);
-    els.modeExplore.setAttribute('aria-pressed', String(explore));
-    els.modeQuiz.classList.toggle('is-active', !explore);
-    els.modeQuiz.setAttribute('aria-pressed', String(!explore));
+  function goHome() {
+    clearTimers();
+    micToken++;
+    stopSpeech();
+    state.sayRunning = false;
+    state.quiz.active = false;
+    state.view = 'launcher';
+    state.topicId = null;
+    state.selectedId = null;
+    state.mode = 'listen';
+    els.topicView.hidden = true;
+    els.launcherView.hidden = false;
+    els.homeBtn.hidden = true;
+    els.gateNotice.hidden = true;
+    updateProgressPill();
+    setHostSay('Welcome back! Pick a topic to keep playing!', 'launcher');
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    announce('Topic home');
   }
 
-  /* ---------- explore: items & speak stage ---------- */
+  function updateModeUI() {
+    var m = state.mode;
+    var map = [[els.modeListen, 'listen'], [els.modeSay, 'say'], [els.modeQuiz, 'quiz']];
+    map.forEach(function (pair) {
+      var active = pair[1] === m;
+      pair[0].classList.toggle('is-active', active);
+      pair[0].setAttribute('aria-selected', String(active));
+      pair[0].tabIndex = active ? 0 : -1;
+    });
+    els.listenView.hidden = m !== 'listen';
+    els.sayView.hidden = m !== 'say';
+    els.quizView.hidden = m !== 'quiz';
+    els.controlsRow.classList.toggle('is-quiz', m === 'quiz');
+  }
+
+  /* ---------- Listen: items & speak stage ---------- */
 
   function renderItems(topic) {
     els.itemGrid.innerHTML = '';
@@ -386,17 +542,56 @@
       btn.className = 'item-card';
       btn.dataset.item = item.id;
       btn.style.setProperty('--tile', item.tile);
-      btn.setAttribute('aria-label', item.word + '. Tap to hear it.');
+      btn.setAttribute('aria-label', item.word + (item.sub ? ' (' + item.sub + ')' : '') + '. Tap to hear it.');
       btn.innerHTML =
         '<span class="fx-siren" aria-hidden="true"><i class="r"></i><i class="b"></i></span>' +
         '<span class="item-art"><img src="' + item.image + '" width="240" height="240" alt="" draggable="false"></span>' +
         '<span class="item-name"></span>' +
+        (item.sub ? '<span class="item-sub"></span>' : '') +
         '<span class="item-sfx"></span>';
       btn.querySelector('.item-name').textContent = item.word;
+      if (item.sub) btn.querySelector('.item-sub').textContent = item.sub;
       btn.querySelector('.item-sfx').textContent = '🔊 ' + item.sfxLabel;
       btn.addEventListener('click', function () { onItemTap(item.id); });
       els.itemGrid.appendChild(btn);
     });
+    els.gridNote.textContent = topic.items.length + ' items · Tap any picture — no microphone is used.';
+  }
+
+  function paintStage(item, animate) {
+    els.stageEmoji.hidden = true;
+    els.selectedImg.hidden = false;
+    els.selectedImg.src = item.image;
+    els.selectedImg.alt = item.word;
+    if (animate) {
+      els.selectedImg.classList.remove('is-bounce');
+      void els.selectedImg.offsetWidth;
+      els.selectedImg.classList.add('is-bounce');
+      els.selectedWord.classList.remove('pop');
+      void els.selectedWord.offsetWidth;
+      els.selectedWord.classList.add('pop');
+    }
+    els.speakStage.style.setProperty('--stage-tile', item.tile);
+    els.speakStage.style.setProperty('--stage-accent', item.accent);
+    els.selectedWord.textContent = item.word;
+    if (item.sub) {
+      els.selectedSub.hidden = false;
+      els.selectedSub.textContent = item.sub;
+    } else {
+      els.selectedSub.hidden = true;
+      els.selectedSub.textContent = '';
+    }
+    els.selectedLine.textContent = item.lines[state.age];
+    els.selectedSfx.textContent = '🔊 ' + item.sfxLabel;
+    if (animate) {
+      els.selectedSfx.classList.remove('is-ring');
+      void els.selectedSfx.offsetWidth;
+      els.selectedSfx.classList.add('is-ring');
+      els.speakStage.classList.remove('is-pop');
+      void els.speakStage.offsetWidth;
+      els.speakStage.classList.add('is-pop');
+    }
+    els.replayBtn.disabled = false;
   }
 
   function resetSpeakStage(topic) {
@@ -410,6 +605,8 @@
     els.speakStage.style.removeProperty('--stage-accent');
     els.speakStage.classList.remove('is-siren');
     els.selectedWord.textContent = 'Tap a picture!';
+    els.selectedSub.hidden = true;
+    els.selectedSub.textContent = '';
     els.selectedLine.textContent = topic.intro;
     els.selectedSfx.textContent = '🔊 ' + topic.name;
     els.replayBtn.disabled = true;
@@ -425,6 +622,7 @@
     clearTimers();
     micToken++;
     stopSpeech();
+    state.sayRunning = false;
     resetMicUI();
     state.selectedId = id;
 
@@ -432,31 +630,8 @@
       c.classList.toggle('is-selected', c.dataset.item === id);
     });
 
-    // stage
-    els.stageEmoji.hidden = true;
-    els.selectedImg.hidden = false;
-    els.selectedImg.src = item.image;
-    els.selectedImg.alt = item.word;
-    els.selectedImg.classList.remove('is-bounce');
-    void els.selectedImg.offsetWidth;
-    els.selectedImg.classList.add('is-bounce');
-    els.speakStage.style.setProperty('--stage-tile', item.tile);
-    els.speakStage.style.setProperty('--stage-accent', item.accent);
-    els.selectedWord.textContent = item.word;
-    els.selectedWord.classList.remove('pop');
-    void els.selectedWord.offsetWidth;
-    els.selectedWord.classList.add('pop');
-    els.selectedLine.textContent = item.lines[state.age];
-    els.selectedSfx.textContent = '🔊 ' + item.sfxLabel;
-    els.selectedSfx.classList.remove('is-ring');
-    void els.selectedSfx.offsetWidth;
-    els.selectedSfx.classList.add('is-ring');
-    els.replayBtn.disabled = false;
-    els.speakStage.classList.remove('is-pop');
-    void els.speakStage.offsetWidth;
-    els.speakStage.classList.add('is-pop');
+    paintStage(item, true);
 
-    // card bounce + effects
     var card = document.querySelector('.item-card[data-item="' + id + '"]');
     if (card) {
       card.classList.remove('is-bounce');
@@ -472,17 +647,19 @@
       later(function () { els.speakStage.classList.remove('is-siren'); }, 1950);
     }
 
-    setHostSay(item.sfxLabel + ' ' + item.word + '! Tap the big mic to say it with me! 🎤');
+    setHostSay(item.sfxLabel + ' ' + item.word + '! Tap Hear & Say to say it with me! 🎤');
+    awardBadge('first-listen');
 
     // sound effect first, then the English line
     EggmongAudio.init();
     var dur = EggmongAudio.play(item.sound);
     var delay = dur > 0 ? Math.min(650, Math.max(280, dur * 0.45)) : 0;
     later(function () {
-      if (state.selectedId === id && state.mode === 'explore') {
+      if (state.selectedId === id && state.mode === 'listen') {
         speakText(item.lines[state.age], { rate: currentAgeObj().rate });
       }
     }, delay);
+    updateSayView(false);
     announce(item.word + '. ' + item.lines[state.age]);
   }
 
@@ -634,218 +811,218 @@
         spawnParticles(cx, cy - 8, { count: 6, emoji: ['⭐', '🚀', '✨'], emojiSize: 20, dur: 800, minR: 40, maxR: 100, gravity: -20 });
         later(function () { card.classList.remove('is-liftoff'); }, 650);
         break;
+      case 'paw':
+        spawnParticles(cx, cy, { count: 9, emoji: ['🐾', '✨', '⭐'], emojiSize: 20, dur: 800, minR: 42, maxR: 102, gravity: 10 });
+        spawnParticles(cx, cy, { count: 6, colors: [item.accent, '#FFD43B'], size: 8, minR: 36, maxR: 88, dur: 680 });
+        break;
+      case 'notes':
+        card.classList.remove('is-honk');
+        void card.offsetWidth;
+        card.classList.add('is-honk');
+        spawnParticles(cx, cy, { count: 10, emoji: ['🎵', '🎶', '✨', '🎼'], emojiSize: 20, dur: 860, minR: 44, maxR: 108, gravity: -14 });
+        later(function () { card.classList.remove('is-honk'); }, 1000);
+        break;
+      case 'count':
+        spawnParticles(cx, cy, { count: 10, emoji: ['⭐', '✨', '🌟'], emojiSize: 20, dur: 840, minR: 42, maxR: 104 });
+        spawnParticles(cx, cy, { count: 7, colors: [item.accent, '#FFC93C'], size: 9, minR: 36, maxR: 90, gravity: 22, dur: 720 });
+        break;
+      case 'letters':
+        card.classList.remove('is-honk');
+        void card.offsetWidth;
+        card.classList.add('is-honk');
+        spawnParticles(cx, cy, { count: 10, emoji: ['🔤', '✨', '⭐', '🌈'], emojiSize: 20, dur: 820, minR: 42, maxR: 104, gravity: -8 });
+        break;
+      case 'hearts':
+        spawnParticles(cx, cy, { count: 9, emoji: ['💛', '💬', '✨', '💖'], emojiSize: 20, dur: 860, minR: 42, maxR: 102, gravity: -14 });
+        spawnSparkles(cx, cy, 3);
+        break;
       default:
         spawnSparkles(cx, cy, 7);
     }
   }
 
-  /* ---------- Speak & Repeat (mic) ---------- */
+  /* ---------- Hear & Say (touch + TTS only — NO microphone) ---------- */
 
-  function hideSticker() {
-    els.micSticker.classList.remove('is-show');
-    els.micSticker.hidden = true;
+  function hideMicSticker() {
+    els.saySticker.classList.remove('is-show');
+    els.saySticker.hidden = true;
   }
-  function showSticker(text) {
-    els.micSticker.textContent = text;
-    els.micSticker.hidden = false;
-    window.requestAnimationFrame(function () { els.micSticker.classList.add('is-show'); });
+  function showSaySticker(text) {
+    els.saySticker.textContent = text;
+    els.saySticker.hidden = false;
+    window.requestAnimationFrame(function () { els.saySticker.classList.add('is-show'); });
   }
 
   function resetMicUI() {
-    els.micBtn.classList.remove('is-wave', 'is-count', 'is-live');
-    els.micCount.textContent = '';
-    els.micLabel.textContent = 'Speak & Repeat';
     els.micStatus.classList.remove('is-live');
-    els.micStatus.textContent = 'Listen & Repeat mode · microphone OFF — no voice is recorded, checked, or sent.';
-    hideSticker();
+    els.micStatus.textContent = 'Listen mode · microphone OFF — no voice is recorded, checked, or sent.';
   }
 
-  function handleMic() {
+  function resetSayUI() {
+    els.hearSayBtn.classList.remove('is-wave', 'is-count');
+    els.sayCount.textContent = '';
+    els.hearSayLabel.textContent = 'Hear & Say!';
+    els.sayStatus.classList.remove('is-live');
+    els.sayStatus.textContent = 'Hear & Say · microphone OFF — no voice is recorded, checked, or sent.';
+    hideMicSticker();
+  }
+
+  function updateSayView(rebuildChips) {
     var topic = currentTopic();
     if (!topic || topic.status !== 'live') return;
     var item = selectedItem();
-    if (!item) {
-      EggmongAudio.init();
-      EggmongAudio.play('tap');
-      setHostSay('Tap a picture first, then tap the big mic to say it with me! 👆');
-      announce('Tap a picture first.');
-      return;
+    if (!item && topic.items.length) {
+      item = topic.items[0];
+      if (state.mode === 'say') state.selectedId = item.id;
     }
-    EggmongAudio.init();
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var recognitionAvailable = !!SR;
-    var policyOpen = !!(state.data.meta.voiceRecognitionEnabled && CONSENT_APPROVED);
-    if (policyOpen && recognitionAvailable) {
-      lastMicMode = 'recognition';
-      startRealRecognition(item, SR);
+    if (!item) return;
+    els.sayImg.src = item.image;
+    els.sayImg.alt = item.word;
+    els.sayArt.style.setProperty('--stage-tile', item.tile);
+    els.sayWord.textContent = item.word;
+    els.saySfx.textContent = '🔊 ' + item.sfxLabel;
+    if (item.sub) {
+      els.saySub.hidden = false;
+      els.saySub.textContent = item.sub;
     } else {
-      lastMicMode = 'listen-repeat';
-      runListenRepeat(item, recognitionAvailable ? 'locked' : 'unsupported');
+      els.saySub.hidden = true;
+      els.saySub.textContent = '';
+    }
+    els.sayLine.textContent = item.lines[state.age];
+
+    if (rebuildChips !== false) {
+      els.sayChips.innerHTML = '';
+      topic.items.forEach(function (it) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'say-chip' + (it.id === item.id ? ' is-active' : '');
+        b.dataset.sayItem = it.id;
+        b.textContent = it.word;
+        b.setAttribute('aria-pressed', String(it.id === item.id));
+        b.addEventListener('click', function () { selectSayItem(it.id); });
+        els.sayChips.appendChild(b);
+      });
     }
   }
 
-  // Listen & Repeat: never touches the microphone. Never claims success.
-  function runListenRepeat(item, reason) {
+  function selectSayItem(id) {
+    var topic = currentTopic();
+    if (!topic || topic.status !== 'live' || state.mode !== 'say') return;
+    var item = topic.items.filter(function (it) { return it.id === id; })[0];
+    if (!item) return;
+    clearTimers();
+    micToken++;
+    stopSpeech();
+    state.sayRunning = false;
+    state.selectedId = id;
+    $all('.item-card').forEach(function (c) { c.classList.toggle('is-selected', c.dataset.item === id); });
+    paintStage(item, false);
+    updateSayView();
+    resetSayUI();
+    EggmongAudio.init();
+    EggmongAudio.play('tap');
+    setHostSay('Let\'s say: ' + item.word + '! Tap the big Hear & Say button!');
+    announce(item.word + ' selected for Hear and Say');
+  }
+
+  function enterSay(itemId, autoStart) {
+    var topic = currentTopic();
+    if (!topic || topic.status !== 'live') return;
+    clearTimers();
+    micToken++;
+    stopSpeech();
+    state.sayRunning = false;
+    state.mode = 'say';
+    state.quiz.active = false;
+    if (itemId) state.selectedId = itemId;
+    if (!state.selectedId && topic.items.length) state.selectedId = topic.items[0].id;
+    var item = selectedItem();
+    if (item) {
+      $all('.item-card').forEach(function (c) { c.classList.toggle('is-selected', c.dataset.item === item.id); });
+      paintStage(item, false);
+    }
+    updateModeUI();
+    updateSayView();
+    resetSayUI();
+    setHostSay('Tap the big Hear & Say button, listen, and say it out loud! 🎤');
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+    if (autoStart) {
+      later(function () { if (state.mode === 'say' && state.view === 'topic') runHearSay(); }, 180);
+    }
+  }
+
+  function runHearSay() {
+    var topic = currentTopic();
+    if (!topic || topic.status !== 'live') return;
+    var item = selectedItem();
+    if (!item) return;
     micToken++;
     var token = micToken;
     clearTimers();
     stopSpeech();
-    hideSticker();
-    els.micBtn.classList.remove('is-count');
-    els.micBtn.classList.add('is-wave', 'is-live');
-    els.micLabel.textContent = 'Listen & Repeat';
-    els.micStatus.classList.add('is-live');
-    els.micStatus.textContent = reason === 'unsupported'
-      ? 'Listen & Repeat mode · microphone is not supported in this browser. Listen and say it out loud!'
-      : 'Listen & Repeat mode · microphone OFF — no voice is recorded, checked, or sent.';
+    hideMicSticker();
+    state.sayRunning = true;
+    var say = item.sayText || item.word;
 
-    setHostSay('Listen carefully… ' + item.word + '! 👂');
-    speakText('Listen... ' + item.word + '. ' + item.word + '.', { rate: 0.72 });
-    announce('Listen and repeat: ' + item.word);
+    els.hearSayBtn.classList.remove('is-count');
+    els.hearSayBtn.classList.add('is-wave');
+    els.sayCount.textContent = '';
+    els.hearSayLabel.textContent = 'Listen…';
+    els.sayStatus.classList.add('is-live');
+    els.sayStatus.textContent = 'Hear & Say · listen first — microphone OFF, no voice is recorded, checked, or sent.';
+
+    setHostSay('Listen carefully… ' + say + '! 👂');
+    speakText('Listen... ' + say + '. ' + say + '.', { rate: 0.72 });
+    announce('Listen and repeat: ' + say);
 
     later(function () {
       if (token !== micToken) return;
       var n = 3;
-      els.micBtn.classList.remove('is-wave');
-      els.micBtn.classList.add('is-count');
-      els.micCount.textContent = String(n);
-      els.micLabel.textContent = 'Your turn!';
-      els.micStatus.textContent = 'Your turn! Say "' + item.word + '" out loud. (No microphone is used — practice only.)';
+      els.hearSayBtn.classList.remove('is-wave');
+      els.hearSayBtn.classList.add('is-count');
+      els.sayCount.textContent = String(n);
+      els.hearSayLabel.textContent = 'Your turn!';
+      els.sayStatus.textContent = 'Your turn! Say "' + say + '" out loud. (No microphone is used — practice only.)';
       var tick = function () {
         if (token !== micToken) return;
         n--;
         if (n > 0) {
-          els.micCount.textContent = String(n);
-          later(tick, 700);
+          els.sayCount.textContent = String(n);
+          later(tick, 1000);
         } else {
-          els.micBtn.classList.remove('is-count');
-          els.micBtn.classList.add('is-wave');
-          els.micCount.textContent = '';
-          els.micLabel.textContent = 'Say it!';
-          setHostSay('Say it loud and proud: ' + item.word + '! 🗣️');
-          speakText(item.word + '!', { rate: 0.8 });
+          els.hearSayBtn.classList.remove('is-count');
+          els.hearSayBtn.classList.add('is-wave');
+          els.sayCount.textContent = '';
+          els.hearSayLabel.textContent = 'Say it!';
+          setHostSay('Say it loud and proud: ' + say + '! 🗣️');
+          speakText(say + '!', { rate: 0.8 });
           later(function () {
             if (token !== micToken) return;
-            finishListenRepeat(item);
+            finishHearSay(item);
           }, 1300);
         }
       };
-      later(tick, 700);
+      later(tick, 1000);
     }, 1900);
   }
 
-  function finishListenRepeat(item) {
-    els.micBtn.classList.remove('is-count', 'is-wave');
-    els.micLabel.textContent = 'Say it again';
-    els.micStatus.classList.add('is-live');
-    els.micStatus.textContent = 'Practice done! Listen & Repeat used no microphone — your voice was not recorded, checked, or sent. Tap the mic to practice again.';
-    showSticker('👏 Practice star!');
-    setHostSay('Great practice! Tap another picture, or try the Listen & Find quiz! ⭐');
+  function finishHearSay(item) {
+    state.sayRunning = false;
+    els.hearSayBtn.classList.remove('is-count', 'is-wave');
+    els.hearSayLabel.textContent = 'Say it again';
+    els.sayStatus.classList.add('is-live');
+    els.sayStatus.textContent = 'Practice done! Hear & Say used no microphone — your voice was not recorded, checked, or sent. Tap the button to practice again.';
+    showSaySticker('👏 Practice star!');
+    setHostSay('Great practice! Tap another word, or try the Sound Quiz! ⭐');
     if (!state.muted) {
       EggmongAudio.play('star');
-      spawnSparklesAround(els.micBtn, 6);
+      spawnSparklesAround(els.hearSayBtn, 6);
     }
-    announce('Listen and repeat practice finished. No microphone was used.');
+    recordPractice();
+    announce('Hear and Say practice finished. No microphone was used.');
   }
 
-  // Real recognition — only reachable after guardian consent + privacy review.
-  // Kept behind CONSENT_APPROVED = false in this prototype. Never fakes success.
-  function startRealRecognition(item, SR) {
-    micToken++;
-    var token = micToken;
-    clearTimers();
-    stopSpeech();
-    hideSticker();
-    var rec;
-    try { rec = new SR(); } catch (e) {
-      els.micStatus.textContent = 'Speech recognition could not start. Listen & Repeat is still available.';
-      return;
-    }
-    rec.lang = 'en-US';
-    rec.interimResults = false;
-    rec.maxAlternatives = 3;
-    rec.continuous = false;
-
-    els.micBtn.classList.add('is-wave', 'is-live');
-    els.micLabel.textContent = 'Listening…';
-    els.micStatus.classList.add('is-live');
-    els.micStatus.textContent = 'Listening… say "' + item.word + '"';
-    var done = false;
-
-    rec.onresult = function (ev) {
-      if (token !== micToken) return;
-      done = true;
-      var alts = [];
-      try {
-        var res = ev.results[ev.results.length - 1];
-        for (var i = 0; i < res.length; i++) alts.push(res[i].transcript);
-      } catch (e) {}
-      var matched = alts.some(function (t) { return matchTarget(t, item.word); });
-      els.micBtn.classList.remove('is-wave', 'is-live');
-      if (matched) {
-        els.micLabel.textContent = 'You said it!';
-        els.micStatus.textContent = 'You said "' + item.word + '"! 🎉';
-        showSticker('⭐ You said it!');
-        EggmongAudio.play('correct');
-        spawnSparklesAround(els.micBtn, 8);
-        launchConfetti(24);
-        setHostSay('You said ' + item.word + '! Great job! ⭐');
-        announce('You said ' + item.word + '. Great job!');
-      } else {
-        els.micLabel.textContent = 'Try again';
-        els.micStatus.textContent = 'I heard "' + (alts[0] || 'something') + '". Let\'s try "' + item.word + '" again!';
-        EggmongAudio.play('wrong');
-        setHostSay('Almost! Listen and try again: ' + item.word + ' 🎤');
-        announce('Try again.');
-      }
-    };
-    rec.onerror = function (ev) {
-      if (token !== micToken) return;
-      done = true;
-      els.micBtn.classList.remove('is-wave', 'is-live');
-      els.micLabel.textContent = 'Try again';
-      var code = ev && ev.error ? ev.error : '';
-      if (code === 'not-allowed' || code === 'service-not-allowed') {
-        els.micStatus.textContent = 'Microphone permission was blocked. Listen & Repeat is still available.';
-      } else if (code === 'no-speech') {
-        els.micStatus.textContent = 'I didn\'t hear anything. Tap the mic and try again.';
-      } else if (code === 'network') {
-        els.micStatus.textContent = 'Speech recognition needs internet in this browser. Listen & Repeat is still available.';
-      } else {
-        els.micStatus.textContent = 'Speech recognition stopped (' + (code || 'error') + '). Tap the mic to try again.';
-      }
-    };
-    rec.onend = function () {
-      if (token !== micToken || done) return;
-      els.micBtn.classList.remove('is-wave', 'is-live');
-      els.micLabel.textContent = 'Try again';
-      els.micStatus.textContent = 'I didn\'t hear you. Tap the mic and try again!';
-    };
-    try { rec.start(); } catch (e) {
-      els.micBtn.classList.remove('is-wave', 'is-live');
-      els.micStatus.textContent = 'Speech recognition could not start. Listen & Repeat is still available.';
-    }
-  }
-
-  function normalizeWords(s) {
-    return String(s || '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
-  }
-  function matchTarget(transcript, target) {
-    var t = normalizeWords(target);
-    var h = normalizeWords(transcript);
-    if (!t.length || !h.length) return false;
-    var joinedT = t.join(' ');
-    var joinedH = h.join(' ');
-    if (joinedH.indexOf(joinedT) >= 0) return true;
-    var variants = t.map(function (w) { return w.charAt(w.length - 1) === 's' ? w.slice(0, -1) : w + 's'; });
-    if (joinedH.indexOf(variants.join(' ')) >= 0) return true;
-    if (t.length === 1) {
-      return h.some(function (w) { return w === t[0] || variants.indexOf(w) >= 0; });
-    }
-    return false;
-  }
-
-  /* ---------- Listen & Find quiz ---------- */
+  /* ---------- Sound Quiz (Listen & Find engine, reused from v1) ---------- */
 
   function enterQuiz() {
     var topic = currentTopic();
@@ -853,34 +1030,31 @@
     clearTimers();
     micToken++;
     stopSpeech();
+    state.sayRunning = false;
+    resetSayUI();
     resetMicUI();
     state.mode = 'quiz';
     state.selectedId = null;
     $all('.item-card').forEach(function (c) { c.classList.remove('is-selected'); });
     resetSpeakStage(topic);
-    els.exploreView.hidden = true;
-    els.comingSoon.hidden = true;
-    els.quizView.hidden = false;
-    updateModeButtons();
+    updateModeUI();
     startQuiz();
-    setHostSay('Listen and find! Tap 🔊 to hear the word, then tap the picture! 🎧');
+    setHostSay('Listen and find! Tap 🔊 to hear the sound or word, then tap the picture! 🎧');
     try { els.quizView.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
 
-  function enterExplore() {
+  function enterListen() {
     var topic = currentTopic();
     clearTimers();
     micToken++;
     stopSpeech();
-    resetMicUI();
-    state.mode = 'explore';
+    state.sayRunning = false;
     state.quiz.active = false;
-    els.quizView.hidden = true;
-    els.comingSoon.hidden = true;
-    els.exploreView.hidden = false;
-    updateModeButtons();
+    resetMicUI();
+    state.mode = 'listen';
+    updateModeUI();
     if (topic && topic.status === 'live') setHostSay(topic.hostLine);
-    try { els.exploreView.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
   }
 
   function startQuiz() {
@@ -890,6 +1064,23 @@
     els.quizComplete.hidden = true;
     els.quizPlay.hidden = false;
     renderQuizRound();
+  }
+
+  function playQuizPrompt(round, opts) {
+    if (!round) return;
+    opts = opts || {};
+    if (round.sfx) {
+      EggmongAudio.init();
+      var d = EggmongAudio.play(round.sfx);
+      var delay = d > 0 ? Math.min(900, Math.max(420, d * 0.55)) : 0;
+      later(function () {
+        if (state.mode === 'quiz' && state.quiz.active && !state.quiz.locked) {
+          speakText(round.prompt, { rate: 0.85 });
+        }
+      }, delay);
+    } else {
+      speakText(round.prompt, { rate: 0.85 });
+    }
   }
 
   function renderQuizRound() {
@@ -945,7 +1136,7 @@
     clearTimers();
     later(function () {
       if (state.mode === 'quiz' && state.quiz.active && !state.quiz.locked) {
-        speakText(round.prompt, { rate: 0.85 });
+        playQuizPrompt(round);
       }
     }, 350);
   }
@@ -1029,16 +1220,88 @@
     els.recommendHeading.textContent = topic.recommend.heading;
     els.recWorksheetLink.textContent = '🖨️ ' + topic.recommend.freeWorksheet.label;
     els.recWorksheetLink.href = topic.recommend.freeWorksheet.url;
+    var wb = topic.recommend.workbook;
+    if (wb) {
+      els.recWorkbookLink.hidden = false;
+      els.recWorkbookLink.textContent = '📚 ' + wb.label;
+      els.recWorkbookLink.href = wb.url;
+    } else {
+      els.recWorkbookLink.hidden = true;
+    }
     els.recGuardianNote.textContent = topic.recommend.guardianNote;
+
+    recordQuizStars(topic.id, total);
+    els.badgeEarned.textContent = '🏅 Badge earned: ' + badgeLabel('quiz-' + topic.id) + '!';
+    els.badgeEarned.classList.remove('pop');
+    void els.badgeEarned.offsetWidth;
+    els.badgeEarned.classList.add('pop');
 
     launchConfetti(60);
     later(function () { launchConfetti(40); }, 380);
     EggmongAudio.init();
     EggmongAudio.play('complete');
+    later(function () { EggmongAudio.play('badge'); }, 520);
     speakText('Hooray! ' + topic.quiz.completeLine, { rate: 0.86 });
-    setHostSay('Hooray! You found every ' + topic.name.toLowerCase() + '! ⭐');
+    setHostSay('Hooray! You finished the ' + topic.name + ' Sound Quiz! ⭐');
     announce(topic.quiz.completeTitle);
     try { els.quizComplete.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+
+  /* ---------- Parents Corner ---------- */
+
+  function renderParentsLinks() {
+    if (!state.data) return;
+    var pc = state.data.meta.parentsCorner;
+    if (!pc) return;
+    els.pcLinks.innerHTML = '';
+    (pc.verifiedLinks || []).forEach(function (link) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '↗ ' + link.label;
+      li.appendChild(a);
+      els.pcLinks.appendChild(li);
+    });
+    els.pcGuardian.textContent = pc.guardianNote;
+    els.aiSpeakingNotice.textContent = '';
+    var strong = document.createElement('strong');
+    strong.textContent = 'AI Speaking notice: ';
+    els.aiSpeakingNotice.appendChild(strong);
+    els.aiSpeakingNotice.appendChild(document.createTextNode(pc.aiNotice));
+  }
+
+  function renderDetectUI() {
+    if (!els.onDeviceDetect) return;
+    els.onDeviceDetect.textContent = 'On-device speech API check: ';
+    var strong = document.createElement('strong');
+    strong.textContent = speechApiPresent
+      ? 'browser exposes a speech API (on-device support NOT verified)'
+      : 'no speech API detected in this browser';
+    els.onDeviceDetect.appendChild(strong);
+    els.onDeviceDetect.appendChild(document.createTextNode(' — feature locked, never called.'));
+  }
+
+  function renderTopicParents(topic) {
+    els.topicAiNotice.textContent = '';
+    var strong = document.createElement('strong');
+    strong.textContent = 'AI Speaking notice: ';
+    els.topicAiNotice.appendChild(strong);
+    els.topicAiNotice.appendChild(document.createTextNode(state.data.meta.parentsCorner.aiNotice));
+
+    els.topicWorkbook.textContent = '';
+    var wb = topic.recommend && topic.recommend.workbook;
+    if (wb) {
+      els.topicWorkbook.appendChild(document.createTextNode('📚 Related workbook: '));
+      var a = document.createElement('a');
+      a.href = wb.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = wb.label;
+      els.topicWorkbook.appendChild(a);
+    }
+    els.topicGuardian.textContent = topic.recommend ? topic.recommend.guardianNote : '';
   }
 
   /* ---------- events ---------- */
@@ -1050,7 +1313,8 @@
       EggmongAudio.setMuted(state.muted);
       if (state.muted) {
         stopSpeech();
-        if (state.mode === 'explore') { micToken++; clearTimers(); resetMicUI(); }
+        if (state.mode === 'say') { micToken++; clearTimers(); resetSayUI(); state.sayRunning = false; }
+        if (state.mode === 'listen') { micToken++; clearTimers(); resetMicUI(); }
       } else {
         EggmongAudio.play('tap');
       }
@@ -1069,9 +1333,48 @@
       storeSet(STORE.volume, String(v));
     });
 
-    els.modeExplore.addEventListener('click', function () { if (state.mode !== 'explore') enterExplore(); });
-    els.modeQuiz.addEventListener('click', function () { if (state.mode !== 'quiz') enterQuiz(); });
-    els.soonBackBtn.addEventListener('click', function () { switchTopic('fruits'); });
+    els.homeBtn.addEventListener('click', function () {
+      EggmongAudio.init();
+      EggmongAudio.play('tap');
+      goHome();
+    });
+
+    els.gateBackBtn.addEventListener('click', function () {
+      hideGate();
+      announce('Back to topics');
+    });
+
+    els.modeListen.addEventListener('click', function () {
+      if (state.mode !== 'listen') { EggmongAudio.init(); EggmongAudio.play('tap'); enterListen(); }
+    });
+    els.modeSay.addEventListener('click', function () {
+      if (state.mode !== 'say') { EggmongAudio.init(); EggmongAudio.play('tap'); enterSay(null, false); }
+    });
+    els.modeQuiz.addEventListener('click', function () {
+      if (state.mode !== 'quiz') { EggmongAudio.init(); EggmongAudio.play('tap'); enterQuiz(); }
+    });
+
+    els.stageHearSayBtn.addEventListener('click', function () {
+      var topic = currentTopic();
+      if (!topic || topic.status !== 'live') return;
+      if (!selectedItem()) {
+        EggmongAudio.init();
+        EggmongAudio.play('tap');
+        setHostSay('Tap a picture first, then tap Hear & Say to practice it with me! 👆');
+        announce('Tap a picture first.');
+        return;
+      }
+      EggmongAudio.init();
+      EggmongAudio.play('tap');
+      enterSay(state.selectedId, true);
+    });
+
+    els.hearSayBtn.addEventListener('click', function () {
+      if (state.sayRunning) return;
+      EggmongAudio.init();
+      EggmongAudio.play('tap');
+      runHearSay();
+    });
 
     els.replayBtn.addEventListener('click', function () {
       var item = selectedItem();
@@ -1084,15 +1387,13 @@
       var dur = EggmongAudio.play(item.sound);
       var delay = dur > 0 ? Math.min(520, Math.max(220, dur * 0.4)) : 0;
       later(function () {
-        if (state.selectedId === item.id && state.mode === 'explore') {
+        if (state.selectedId === item.id && state.mode === 'listen') {
           speakText(item.lines[state.age], { rate: currentAgeObj().rate });
         }
       }, delay);
       setHostSay(item.sfxLabel + ' ' + item.word + '!');
       announce(item.lines[state.age]);
     });
-
-    els.micBtn.addEventListener('click', handleMic);
 
     els.quizReplayBtn.addEventListener('click', function () {
       var topic = currentTopic();
@@ -1104,7 +1405,7 @@
       void els.quizReplayBtn.offsetWidth;
       els.quizReplayBtn.classList.add('is-ringing');
       later(function () { els.quizReplayBtn.classList.remove('is-ringing'); }, 900);
-      speakText(round.prompt, { rate: 0.85 });
+      playQuizPrompt(round, { manual: true });
     });
 
     els.quizAgainBtn.addEventListener('click', function () {
@@ -1115,7 +1416,12 @@
     els.quizExploreBtn.addEventListener('click', function () {
       EggmongAudio.init();
       EggmongAudio.play('tap');
-      enterExplore();
+      enterListen();
+    });
+    els.quizHomeBtn.addEventListener('click', function () {
+      EggmongAudio.init();
+      EggmongAudio.play('tap');
+      goHome();
     });
 
     // First user gesture unlocks the Web Audio context
@@ -1128,20 +1434,22 @@
       if (document.hidden) {
         stopSpeech();
         micToken++;
-        if (state.mode === 'explore') clearTimers();
+        clearTimers();
+        state.sayRunning = false;
       }
     });
   }
 
   function showLoadError(err) {
     try { console.warn('Talk & Sound: data load failed', err); } catch (e) {}
-    els.hostSay.textContent = 'Oh no! The pictures didn\'t load. Please refresh the page.';
-    els.exploreView.hidden = true;
+    els.hostSayLauncher.textContent = 'Oh no! The pictures didn\'t load. Please refresh the page.';
+    els.topicGrid.innerHTML = '';
   }
 
   /* ---------- boot ---------- */
 
   function boot() {
+    speechApiPresent = detectSpeechApi();
     bindEvents();
     fetch(DATA_URL, { cache: 'no-store' })
       .then(function (res) {
@@ -1154,11 +1462,15 @@
         EggmongAudio.setVolume(state.volume);
         EggmongAudio.setMuted(state.muted);
         updateAudioUI();
-        renderTabs();
+        loadProgress();
+        updateProgressPill();
+        renderTopics();
         renderAgePills();
         updateAgeUI();
+        renderParentsLinks();
+        renderDetectUI();
         if (!speechSupported && els.voiceNote) els.voiceNote.hidden = false;
-        switchTopic('fruits', { initial: true });
+        announce('Talk and Sound ready. Pick a topic.');
       })
       .catch(showLoadError);
   }
@@ -1166,34 +1478,46 @@
   /* ---------- debug hooks (used by QA scripts, no personal data) ---------- */
 
   window.EggmongTalk = {
-    version: '1.0.0-mvp',
+    version: '2.0.0',
     getState: function () {
+      var topic = currentTopic();
       return {
+        view: state.view,
         topicId: state.topicId,
-        age: state.age,
         mode: state.mode,
+        age: state.age,
         selectedId: state.selectedId,
         muted: state.muted,
         volume: state.volume,
-        quiz: { roundIndex: state.quiz.roundIndex, stars: state.quiz.stars, locked: state.quiz.locked, active: state.quiz.active, total: (currentTopic() && currentTopic().quiz) ? currentTopic().quiz.rounds.length : 0 },
-        dataLoaded: !!state.data
+        sayRunning: state.sayRunning,
+        sayLabel: els.hearSayLabel ? els.hearSayLabel.textContent : '',
+        sayCount: els.sayCount ? els.sayCount.textContent : '',
+        quiz: {
+          roundIndex: state.quiz.roundIndex,
+          stars: state.quiz.stars,
+          locked: state.quiz.locked,
+          active: state.quiz.active,
+          total: (topic && topic.quiz) ? topic.quiz.rounds.length : 0
+        },
+        dataLoaded: !!state.data,
+        topicCount: state.data ? state.data.topics.length : 0
       };
     },
     getSpeech: function () {
       return { supported: speechSupported, lastSpoken: lastSpoken, speechCount: speechCount, muted: state.muted, voices: synthVoices.length };
     },
     getRecognition: function () {
-      return {
-        locked: true,
-        consentApproved: CONSENT_APPROVED,
-        policyEnabled: !!(state.data && state.data.meta.voiceRecognitionEnabled),
-        available: !!(window.SpeechRecognition || window.webkitSpeechRecognition),
-        lastMode: lastMicMode
-      };
+      return { disabled: true, policyEnabled: false, apiDetected: speechApiPresent, calls: 0, mode: 'touch_tts_only' };
     },
-    matchTarget: matchTarget,
-    normalizeWords: normalizeWords,
-    getTopic: function () { return currentTopic(); }
+    getProgress: function () { return JSON.parse(JSON.stringify(progress)); },
+    getTopic: function () { return currentTopic(); },
+    getTopicsSummary: function () {
+      if (!state.data) return [];
+      return state.data.topics.slice().sort(function (a, b) { return a.order - b.order; }).map(function (t) {
+        return { id: t.id, name: t.name, status: t.status, items: t.items ? t.items.length : 0, gate: t.gate ? t.gate.code : null };
+      });
+    },
+    getAudio: function () { return EggmongAudio.debug(); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

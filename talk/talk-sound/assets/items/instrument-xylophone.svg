@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute colorful xylophone">
+  <title>Xylophone</title>
+  <circle cx="120" cy="124" r="100" fill="#EFE3FF"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="210" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <rect x="20" y="90" width="200" height="108" rx="18" fill="#8A5A2B" stroke="#223047" stroke-width="6"/>
+  <rect x="36" y="104" width="28" height="80" rx="10" fill="#FF6B6B" stroke="#223047" stroke-width="5"/>
+  <rect x="72" y="108" width="28" height="72" rx="10" fill="#FF922B" stroke="#223047" stroke-width="5"/>
+  <rect x="108" y="112" width="28" height="64" rx="10" fill="#FFD43B" stroke="#223047" stroke-width="5"/>
+  <rect x="144" y="116" width="28" height="56" rx="10" fill="#51CF66" stroke="#223047" stroke-width="5"/>
+  <rect x="180" y="120" width="28" height="48" rx="10" fill="#4DABF7" stroke="#223047" stroke-width="5"/>
+  <line x1="68" y1="40" x2="104" y2="78" stroke="#223047" stroke-width="7" stroke-linecap="round"/>
+  <line x1="176" y1="34" x2="140" y2="78" stroke="#223047" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="68" cy="40" r="12" fill="#FF8787" stroke="#223047" stroke-width="4"/>
+  <circle cx="176" cy="34" r="12" fill="#74C0FC" stroke="#223047" stroke-width="4"/>
+  <path d="M 202.0 51.0 L 204.9 58.0 L 212.5 58.6 L 206.7 63.5 L 208.5 70.9 L 202.0 67.0 L 195.5 70.9 L 197.3 63.5 L 191.5 58.6 L 199.1 58.0 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 30.0 46.0 L 32.6 52.4 L 39.5 52.9 L 34.3 57.4 L 35.9 64.1 L 30.0 60.5 L 24.1 64.1 L 25.7 57.4 L 20.5 52.9 L 27.4 52.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

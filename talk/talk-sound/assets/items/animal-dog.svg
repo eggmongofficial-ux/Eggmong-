@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute brown dog">
+  <title>Dog</title>
+  <circle cx="120" cy="124" r="100" fill="#FFF3D6"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="120" cy="214" rx="58" ry="9" fill="#223047" opacity="0.12"/>
+  <ellipse cx="58" cy="94" rx="26" ry="46" fill="#8A5A2B" stroke="#223047" stroke-width="6" transform="rotate(-18 58 94)"/>
+  <ellipse cx="182" cy="94" rx="26" ry="46" fill="#8A5A2B" stroke="#223047" stroke-width="6" transform="rotate(18 182 94)"/>
+  <circle cx="120" cy="124" r="66" fill="#D9A05B" stroke="#223047" stroke-width="6"/>
+  <ellipse cx="94" cy="106" rx="25" ry="22" fill="#B77B3C" opacity="0.75"/>
+  <ellipse cx="120" cy="150" rx="36" ry="28" fill="#FFF4E0" stroke="#223047" stroke-width="5"/>
+  <ellipse cx="120" cy="138" rx="12" ry="9" fill="#223047"/>
+  <path d="M 108 152 Q 120 166 132 152" fill="none" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 120 146 L 120 155" stroke="#223047" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 114 160 Q 120 172 126 160 Z" fill="#FF8787" stroke="#223047" stroke-width="4"/>
+  <circle cx="94" cy="110" r="8.5" fill="#223047"/><circle cx="91" cy="107" r="3" fill="#FFF"/>
+  <circle cx="146" cy="110" r="8.5" fill="#223047"/><circle cx="143" cy="107" r="3" fill="#FFF"/>
+  <path d="M 196.0 43.0 L 199.4 51.3 L 208.4 52.0 L 201.6 57.8 L 203.6 66.5 L 196.0 61.9 L 188.4 66.5 L 190.4 57.8 L 183.6 52.0 L 192.6 51.3 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 42.0 162.0 L 44.6 168.4 L 51.5 168.9 L 46.3 173.4 L 47.9 180.1 L 42.0 176.5 L 36.1 180.1 L 37.7 173.4 L 32.5 168.9 L 39.4 168.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>

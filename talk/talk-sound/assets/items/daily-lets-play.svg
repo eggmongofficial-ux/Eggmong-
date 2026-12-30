@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Let's play ball bubble">
+  <title>Let's play!</title>
+  <circle cx="120" cy="124" r="100" fill="#E6FCEB"/>
+  <circle cx="54" cy="64" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="194" cy="84" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="24" y="102" width="192" height="102" rx="30" fill="#E6FCEB" stroke="#223047" stroke-width="6"/>
+  <path d="M 92 202 L 120 230 L 148 202 Z" fill="#E6FCEB" stroke="#223047" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="30" y="108" width="180" height="66" rx="24" fill="#E6FCEB"/>
+  <text x="120" y="158" text-anchor="middle" font-family="'Trebuchet MS','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="28" fill="#223047">Let's play!</text>
+  <circle cx="120" cy="62" r="34" fill="#74C0FC" stroke="#223047" stroke-width="6"/>
+  <path d="M 88 60 Q 120 42 152 60 M 90 76 Q 120 58 150 76" fill="none" stroke="#223047" stroke-width="5"/>
+  <path d="M 120 28 Q 104 60 120 96 M 120 28 Q 136 60 120 96" fill="none" stroke="#223047" stroke-width="5"/>
+  <path d="M 40.0 42.0 L 42.6 48.4 L 49.5 48.9 L 44.3 53.4 L 45.9 60.1 L 40.0 56.5 L 34.1 60.1 L 35.7 53.4 L 30.5 48.9 L 37.4 48.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 204.0 48.0 L 206.6 54.4 L 213.5 54.9 L 208.3 59.4 L 209.9 66.1 L 204.0 62.5 L 198.1 66.1 L 199.7 59.4 L 194.5 54.9 L 201.4 54.4 Z" fill="#FFD43B" stroke="#223047" stroke-width="3" stroke-linejoin="round"/>
+</svg>
