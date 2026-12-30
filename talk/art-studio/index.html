@@ -48,39 +48,39 @@
         <p class="say bubble" id="homeSay" role="status" aria-live="polite">Hi friend! I'm Eggmong! Let's make a masterpiece!</p>
       </div>
 
-      <h2 class="step-title"><span class="step-num" aria-hidden="true">1</span> Pick Your Art Buddy <span class="step-ko">내 그림 친구</span></h2>
+      <h2 class="step-title"><span class="step-num" aria-hidden="true">1</span> Pick Your Art Buddy</h2>
       <div id="buddyGrid" class="buddy-grid" role="group" aria-label="Pick your EGGMONG art buddy"></div>
 
-      <h2 class="step-title"><span class="step-num step-num-2" aria-hidden="true">2</span> What Shall We Make? <span class="step-ko">무엇을 만들까?</span></h2>
+      <h2 class="step-title"><span class="step-num step-num-2" aria-hidden="true">2</span> What Shall We Make?</h2>
       <div class="mode-grid">
         <button class="mode-card mode-coloring" id="modeColoring" type="button">
           <span class="mode-art" aria-hidden="true">🖍️</span>
           <span class="mode-title">Coloring Book</span>
-          <span class="mode-ko">색칠 놀이 · 31 pages</span>
+          <span class="mode-ko">Coloring · 31 pages</span>
           <span class="mode-go">Let's Color →</span>
         </button>
         <button class="mode-card mode-free" id="modeFree" type="button">
           <span class="mode-art" aria-hidden="true">🖌️</span>
           <span class="mode-title">Free Draw</span>
-          <span class="mode-ko">자유 그림 · brush &amp; crayon</span>
+          <span class="mode-ko">Free Draw · brush &amp; crayon</span>
           <span class="mode-go">Draw Now →</span>
         </button>
         <button class="mode-card mode-trace" id="modeTrace" type="button">
           <span class="mode-art" aria-hidden="true">✏️</span>
           <span class="mode-title">Trace It</span>
-          <span class="mode-ko">따라 그리기 · 10 pages</span>
+          <span class="mode-ko">Trace It · 10 pages</span>
           <span class="mode-go">Trace Now →</span>
         </button>
         <button class="mode-card mode-gallery" id="modeGallery" type="button">
           <span class="mode-art" aria-hidden="true">🖼️</span>
           <span class="mode-title">My Gallery</span>
-          <span class="mode-ko">내 작품 · <span id="modeGalleryCount">Empty</span></span>
+          <span class="mode-ko">My Gallery · <span id="modeGalleryCount">Empty</span></span>
           <span class="mode-go">See My Art →</span>
         </button>
       </div>
 
       <div class="home-parent">
-        <button id="homeParentsBtn" class="parent-link" type="button">👪 For Parents · 보호자 안내</button>
+        <button id="homeParentsBtn" class="parent-link" type="button">👪 For Parents</button>
         <span class="home-parent-note">Ad-free · No purchases for kids · Art stays on this device</span>
       </div>
     </section>
@@ -90,7 +90,7 @@
       <header class="pick-head">
         <button class="back-btn" type="button" data-go="home">← Home</button>
         <div class="pick-head-text">
-          <h2 id="coloring-title" class="screen-title">Coloring Book <span class="ko">색칠 놀이</span></h2>
+          <h2 id="coloring-title" class="screen-title">Coloring Book</h2>
           <p class="screen-sub">Pick a picture and tap to fill it with color! <span class="sub-ko">31 fun pages — all 9 EGGMONG friends + 22 kid favorites!</span></p>
         </div>
       </header>
@@ -103,7 +103,7 @@
       <header class="pick-head">
         <button class="back-btn" type="button" data-go="home">← Home</button>
         <div class="pick-head-text">
-          <h2 id="trace-title" class="screen-title">Trace It <span class="ko">따라 그리기</span></h2>
+          <h2 id="trace-title" class="screen-title">Trace It</h2>
           <p class="screen-sub">Follow the dotted lines with your finger or mouse! <span class="sub-ko">10 fun pages to trace!</span></p>
         </div>
       </header>
@@ -145,12 +145,12 @@
 
         <aside class="tool-col" aria-label="Art tools">
           <div class="palette-head">
-            <h3 class="tool-h">🎨 Colors <span class="tool-ko">색 고르기</span></h3>
+            <h3 class="tool-h">🎨 Colors</h3>
             <span id="voiceNote" class="voice-note" hidden></span>
           </div>
           <div id="palette" class="palette" role="group" aria-label="Color palette"></div>
 
-          <h3 class="tool-h">🛠️ Tools <span class="tool-ko">그림 도구</span></h3>
+          <h3 class="tool-h">🛠️ Tools</h3>
           <div id="toolButtons" class="tool-buttons" role="group" aria-label="Drawing tools"></div>
           <div id="stickerTray" class="sticker-tray" role="group" aria-label="Stickers" hidden></div>
 
@@ -161,7 +161,7 @@
               <button type="button" data-size="M" aria-pressed="true" class="is-picked">M</button>
               <button type="button" data-size="L" aria-pressed="false">L</button>
             </div>
-            <span class="size-hint">브러시 굵기</span>
+            <span class="size-hint">Brush size</span>
           </div>
         </aside>
       </div>
@@ -172,7 +172,7 @@
       <header class="pick-head">
         <button class="back-btn" type="button" data-go="home">← Home</button>
         <div class="pick-head-text">
-          <h2 id="gallery-title" class="screen-title">My Gallery <span class="ko">내 작품</span></h2>
+          <h2 id="gallery-title" class="screen-title">My Gallery</h2>
           <p class="screen-sub">Saved only in this browser (no server) · <span id="galleryCountText">0</span> artworks</p>
         </div>
       </header>
@@ -216,7 +216,7 @@
 
     <!-- Listen & Say! (3-turn English talk inside the ART STAR! reward) -->
     <div id="listenSay" class="listen-say" hidden>
-      <div class="ls-head">🗣️ Listen &amp; Say! <span class="ls-ko">영어로 말해 봐요</span></div>
+      <div class="ls-head">🗣️ Listen &amp; Say!</div>
       <div class="ls-step" id="lsStep1">
         <div class="ls-buddy-row">
           <img id="lsAvatar" class="ls-avatar" src="assets/chars/char-eggmong.jpg" alt="">
@@ -251,16 +251,16 @@
     </div>
 
     <details class="parent-box" id="rewardParentBox">
-      <summary>👪 For Parents · 보호자 안내 (교재 추천)</summary>
+      <summary>👪 For Parents · Book picks</summary>
       <div class="parent-box-body">
-        <p><strong>아이 화면에는 광고·구매 버튼이 없습니다.</strong> 아래는 보호자님을 위한 안내입니다.</p>
-        <p><strong>추천 교재</strong> · 색칠한 주제와 이어지는 무료 워크시트와 보호자 전용 교재:</p>
+        <p><strong>No ads or buy buttons on your child's screen.</strong> The notes below are for parents.</p>
+        <p><strong>Recommended books</strong> · free worksheets and parent-only workbooks that match what your child colored:</p>
         <ul>
-          <li><a href="https://eggmong.net/#books" target="_blank" rel="noopener">EGGMONG ABC Sing &amp; Learn (Theme 1) 외 영어 워크북 12종</a></li>
-          <li><a href="https://eggmong.net/#math" target="_blank" rel="noopener">EGGMONG Math Adventure 수학 워크북 8종</a></li>
-          <li><a href="https://eggmong.net/files/EGGMONG-12-Theme-Fun-Free-Sampler.pdf" target="_blank" rel="noopener">무료 샘플러 PDF (12-Theme Fun Free Sampler)</a></li>
+          <li><a href="https://eggmong.net/#books" target="_blank" rel="noopener">EGGMONG ABC Sing &amp; Learn (Theme 1) and 11 more English workbooks</a></li>
+          <li><a href="https://eggmong.net/#math" target="_blank" rel="noopener">EGGMONG Math Adventure — 8 math workbooks</a></li>
+          <li><a href="https://eggmong.net/files/EGGMONG-12-Theme-Fun-Free-Sampler.pdf" target="_blank" rel="noopener">Free Sampler PDF (12-Theme Fun Free Sampler)</a></li>
         </ul>
-        <p class="tiny">작품은 이 브라우저에만 저장됩니다. 서버 전송 없음 · 계정 없음 · 마이크 사용 없음. 교재 판매는 eggmong.net 별도 페이지에서만 안내됩니다.</p>
+        <p class="tiny">Artwork is saved in this browser only. No server upload · no account · no microphone. Books are sold only on separate eggmong.net pages.</p>
       </div>
     </details>
   </div>
@@ -270,7 +270,7 @@
 <div id="parentsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="parentsTitle" hidden>
   <div class="modal-card parents-card">
     <button class="modal-x" type="button" data-close="parentsModal" aria-label="Close">✕</button>
-    <span class="parent-ribbon">👪 FOR PARENTS · 보호자 안내</span>
+    <span class="parent-ribbon">👪 FOR PARENTS</span>
     <h2 id="parentsTitle" class="parents-title">About EGGMONG ART STUDIO</h2>
     <p class="parents-lead">A calm, ad-free art playground for ages 3–7. Kids color, draw, trace, and hear color names in English with the 9 official EGGMONG friends.</p>
 
@@ -309,7 +309,7 @@
       <p class="tiny">Go to <strong>My Gallery</strong> to view, download (PNG), or delete any artwork. Deleting art or clearing browser data removes it permanently. Downloaded PNGs can be printed at home.</p>
     </div>
 
-    <button class="btn btn-white btn-wide" type="button" data-close="parentsModal">Close · 닫기</button>
+    <button class="btn btn-white btn-wide" type="button" data-close="parentsModal">Close</button>
   </div>
 </div>
 

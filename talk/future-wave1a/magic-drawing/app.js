@@ -333,8 +333,8 @@
   ];
 
   const BUDDIES = {
-    eggmong: '에그몽', shumong: '슈몽', raramong: '라라몽', byeolsarang: '별사랑',
-    jjamong: '짜몽', qumong: '큐몽', bemong: '베몽', tamong: '타몽', rocco: '로꼬',
+    eggmong: 'Eggmong', shumong: 'Shumong', raramong: 'Raramong', byeolsarang: 'Byeolsarang',
+    jjamong: 'Jjamong', qumong: 'Qumong', bemong: 'Bemong', tamong: 'Tamong', rocco: 'Rocco',
   };
 
   /* ---------------- state ---------------- */
@@ -346,7 +346,7 @@
     speed: 1,
     muted: false,
     volume: 0.6,
-    lang: 'ko',
+    lang: 'en',
     editingDraw: false,
   };
   let t = 0;
@@ -423,7 +423,7 @@
     const L = lang || state.lang;
     speechLog.push({ text: text, lang: L });
     if (!speechAvailable) {
-      showSpeechNote('이 브라우저는 읽어 주기(음성 합성)를 지원하지 않아요. 화면의 말풍선 글씨를 대신 읽어 주세요!');
+      showSpeechNote('This browser does not support read-aloud (speech synthesis). Please read the speech bubble aloud instead!');
       return false;
     }
     try {
@@ -441,7 +441,7 @@
       return true;
     } catch (e) {
       speechAvailable = false;
-      showSpeechNote('읽어 주기를 시작하지 못했어요. 화면의 말풍선 글씨를 대신 읽어 주세요!');
+      showSpeechNote('Could not start read-aloud. Please read the speech bubble aloud instead!');
       return false;
     }
   }
@@ -449,7 +449,7 @@
   /* ---------------- puppet helpers ---------------- */
   function curPuppet() {
     if (PUPPETS[state.puppet]) return PUPPETS[state.puppet];
-    return { name: state.puppet === 'photo' ? '내 사진' : '내 그림', en: '', emoji: state.puppet === 'photo' ? '🖼️' : '🖍️', buddy: 'eggmong', layers: [], motions: SHARED_MOTIONS, intro: { ko: '', en: '' } };
+    return { name: state.puppet === 'photo' ? 'My Photo' : 'My Drawing', en: '', emoji: state.puppet === 'photo' ? '🖼️' : '🖍️', buddy: 'eggmong', layers: [], motions: SHARED_MOTIONS, intro: { ko: '', en: '' } };
   }
   function curMotions() { return PUPPETS[state.puppet] ? PUPPETS[state.puppet].motions : SHARED_MOTIONS; }
   function curMotion() { return curMotions().find((m) => m.id === state.motionId) || null; }
@@ -672,19 +672,19 @@
   function updateStageHeader() {
     const p = curPuppet();
     $('#stageEmoji').textContent = p.emoji;
-    $('#stageName').textContent = p.name;
+    $('#stageName').textContent = p.en || p.name;
     const m = curMotion();
-    $('#stageMotionName').textContent = m ? (m.ico + ' ' + m.label + ' · ' + m.en) : '가만히 있어요';
+    $('#stageMotionName').textContent = m ? (m.ico + ' ' + m.en) : 'Still';
     const wrap = $('#stageWrap');
     if (state.puppet === 'photo') {
       wrap.classList.add('photo-mode');
-      $('#stageHint').textContent = '🔒 이 사진은 기기 메모리에만 있어요 · 업로드 0';
+      $('#stageHint').textContent = '🔒 This photo stays in device memory only · 0 uploads';
     } else if (state.puppet === 'draw') {
       wrap.classList.remove('photo-mode');
-      $('#stageHint').textContent = '🖍️ 내가 그린 그림 · 부위 버튼을 눌러 움직여요';
+      $('#stageHint').textContent = '🖍️ My drawing · tap a part button to move it';
     } else {
       wrap.classList.remove('photo-mode');
-      $('#stageHint').textContent = '그림 속 부위를 누르면 움직여요!';
+      $('#stageHint').textContent = 'Tap a part of the picture to make it move!';
     }
   }
   function rebuildMotions() {
@@ -697,7 +697,7 @@
       b.dataset.target = Array.isArray(m.part) ? m.part.join('+') : m.part;
       b.dataset.mode = m.mode;
       b.setAttribute('aria-pressed', state.motionId === m.id ? 'true' : 'false');
-      b.innerHTML = '<span class="mb-ico" aria-hidden="true">' + m.ico + '</span><span>' + m.label + '</span><span class="mb-en">' + m.en + '</span>';
+      b.innerHTML = '<span class="mb-ico" aria-hidden="true">' + m.ico + '</span><span>' + m.en + '</span>';
       b.addEventListener('click', () => applyMotion(m.id));
       motionGrid.appendChild(b);
     });
@@ -717,16 +717,13 @@
   }
   function updatePlayBtn() {
     const b = $('#playBtn');
-    b.textContent = state.playing ? '⏸ 일시정지' : '▶ 재생';
+    b.textContent = state.playing ? '⏸ Pause' : '▶ Play';
     b.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
   }
   function updateSoundBtn() {
     const b = $('#soundBtn');
-    b.textContent = state.muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐';
+    b.textContent = state.muted ? '🔇 Sound Off' : '🔊 Sound On';
     b.setAttribute('aria-pressed', state.muted ? 'false' : 'true');
-  }
-  function updateLangBtn() {
-    $('#langLabel').textContent = state.lang === 'en' ? 'English' : '한국어';
   }
   function updateControls() {
     $('#speedRange').value = String(state.speed);
@@ -735,7 +732,7 @@
     $('#volVal').textContent = Math.round(state.volume * 100) + '%';
   }
   function updateAll() {
-    updatePuppetCards(); updateStageHeader(); updatePlayBtn(); updateSoundBtn(); updateLangBtn(); updateControls();
+    updatePuppetCards(); updateStageHeader(); updatePlayBtn(); updateSoundBtn(); updateControls();
     $('#editDrawBtn').hidden = !(state.puppet === 'draw');
     $('#photoRemoveBtn').hidden = !photoLayer;
   }
@@ -978,15 +975,6 @@
     updateSoundBtn();
     if (!state.muted) sfx('click');
     mdLog.push({ type: 'mute', muted: state.muted });
-  });
-  $('#langBtn').addEventListener('click', () => {
-    state.lang = state.lang === 'ko' ? 'en' : 'ko';
-    updateLangBtn();
-    const m = curMotion();
-    const text = m ? (m.say[state.lang] || m.say.ko) : introText();
-    setCheer(text);
-    sfx('click');
-    mdLog.push({ type: 'lang', lang: state.lang });
   });
   $('#speakBtn').addEventListener('click', () => {
     const m = curMotion();

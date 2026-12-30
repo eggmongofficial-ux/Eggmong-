@@ -40,13 +40,14 @@
 
   const STEP_LABEL_EN = { observe: 'Observe', guess: 'Guess', explain: 'Explain', quiz: 'Quiz', imagine: 'Imagine', share: 'Share' };
   const STEP_CHEER = {
-    observe: '먼저 네가 본 것을 가리키거나 골라 봐! 👀',
-    guess: '정답은 나중에! 네 생각을 먼저 말해 봐 🤔',
-    explain: '우와, 이제 같이 알아보자! 💡',
-    quiz: '퀴즈! 한 번 생각해 보고 골라 봐 🧩',
-    imagine: '만약에… 무엇이 될지 상상해 봐! 🌈',
-    share: '오늘 알게 된 것을 가족에게 말해 봐! 💬',
+    observe: 'First, point to or pick what you saw! 👀',
+    guess: 'The answer comes later! First, say what you think 🤔',
+    explain: 'Wow, let\'s find out together! 💡',
+    quiz: 'Quiz time! Think it over and pick one 🧩',
+    imagine: 'What if… imagine what could happen! 🌈',
+    share: 'Tell your family what you learned today! 💬',
   };
+  const CHAR_NAMES = { eggmong: 'Eggmong', jjamong: 'Jjamong', qumong: 'Qumong', raramong: 'Raramong', byeolsarang: 'Byeolsarang' };
 
   function stepDef() { return C.steps[state.stepIndex]; }
   function stepId() { return stepDef().id; }
@@ -115,16 +116,16 @@
     if (!text) return false;
     speechLog.push({ text: text, band: state.band, step: stepId() });
     if (!speechAvailable) {
-      showSpeechNote('이 브라우저는 읽어 주기(음성 합성)를 지원하지 않아요. 화면 글씨를 보호자와 함께 읽어 주세요!');
+      showSpeechNote('This browser does not support read-aloud (speech synthesis). Please read the screen together with a grown-up!');
       return false;
     }
     try {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
+      u.lang = 'en-US';
       u.rate = state.band === 'BABY' ? 0.82 : state.band === 'KIDS' ? 0.9 : 0.96;
       u.pitch = 1.12;
       const vs = (window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []) || [];
-      const match = vs.find((v) => v && v.lang && v.lang.toLowerCase().indexOf('ko') === 0);
+      const match = vs.find((v) => v && v.lang && v.lang.toLowerCase().indexOf('en') === 0);
       if (match) u.voice = match;
       if (window.speechSynthesis.cancel) window.speechSynthesis.cancel();
       window.speechSynthesis.speak(u);
@@ -132,7 +133,7 @@
       return true;
     } catch (e) {
       speechAvailable = false;
-      showSpeechNote('읽어 주기를 시작하지 못했어요. 화면 글씨를 보호자와 함께 읽어 주세요!');
+      showSpeechNote('Could not start read-aloud. Please read the screen together with a grown-up!');
       return false;
     }
   }
@@ -141,7 +142,7 @@
     if (!d) return '';
     const id = stepId();
     if (id === 'explain') return d.text + ' ' + d.reask;
-    if (id === 'share') return d.prompt + ' 예시: ' + d.line;
+    if (id === 'share') return d.prompt + ' Example: ' + d.line;
     return d.q;
   }
   function autoRead() {
@@ -155,7 +156,7 @@
   function setBuddy(charId) {
     const img = $('#buddyImg');
     img.src = '../assets/chars/char-' + charId + '.jpg';
-    img.alt = charId;
+    img.alt = CHAR_NAMES[charId] || charId;
   }
   function updateStarCount() { $('#starCount').textContent = String(state.stars); }
   function myGuessLabel() {
@@ -234,7 +235,7 @@
       btn.setAttribute('data-testid', 'object-' + id);
       btn.innerHTML = '<img src="' + o.img + '" alt="' + o.name + '" width="400" height="400">' +
         '<span class="oc-name">' + o.emoji + ' ' + o.name + '</span>' +
-        '<span class="oc-q">' + o.home + '</span><span class="oc-en">' + o.en + '</span>';
+        '<span class="oc-q">' + o.home + '</span>';
       btn.addEventListener('click', () => startObject(id, false));
       grid.appendChild(btn);
     });
@@ -267,7 +268,7 @@
       const li = document.createElement('li');
       li.className = 'trail-step';
       li.dataset.step = s.id;
-      li.innerHTML = '<span class="ts-ico" aria-hidden="true">' + s.ico + '</span><span class="ts-en">' + s.en + '</span><span>' + s.ko + '</span>';
+      li.innerHTML = '<span class="ts-ico" aria-hidden="true">' + s.ico + '</span><span class="ts-en">' + s.en + '</span>';
       trail.appendChild(li);
     });
   }
@@ -284,7 +285,7 @@
     state.band = id;
     renderBands();
     const b = bandInfo();
-    setCheer(b.mask + ' ' + b.label + ' (' + b.age + ')로 바꿨어요! 질문과 설명이 새로워져요.');
+    setCheer('Switched to ' + b.mask + ' ' + b.label + ' (' + b.age + ')! New questions and explanations!');
     sfx('select');
     logs.push({ type: 'band', band: id });
     if (state.objectId) {
@@ -308,7 +309,7 @@
     const o = objInfo();
     const flow = $('#flowCard');
     flow.hidden = false;
-    $('#flowObjName').textContent = (fromCamera ? '📷 내 사진 · ' : '') + o.name + ' ' + o.emoji;
+    $('#flowObjName').textContent = (fromCamera ? '📷 My photo · ' : '') + o.name + ' ' + o.emoji;
     const img = $('#flowImg');
     if (fromCamera && state.photoDataUrl) img.src = state.photoDataUrl;
     else img.src = o.img || 'assets/cloud.svg';
@@ -335,14 +336,14 @@
     $('#flowStart').textContent = l.start;
     renderBands();
     updateTrail();
-    $('#stepKicker').textContent = 'STEP ' + (state.stepIndex + 1) + ' / 6 · ' + step.en.toUpperCase() + ' ' + step.ko;
+    $('#stepKicker').textContent = 'STEP ' + (state.stepIndex + 1) + ' / 6 · ' + step.en.toUpperCase();
     setCheer(STEP_CHEER[step.id] || '');
     $('#feedback').textContent = '';
     $('#feedback').className = 'feedback';
     const body = $('#stepBody');
     body.innerHTML = '';
     const qEl = $('#questionText');
-    let nextLabel = '다음 →';
+    let nextLabel = 'Next →';
     let nextEnabled = false;
 
     if (step.id === 'observe') {
@@ -351,14 +352,14 @@
         state.answers.observe = i;
         $$('#stepBody .opt-btn').forEach((x) => x.classList.remove('selected'));
         btn.classList.add('selected');
-        $('#feedback').textContent = '좋아, 잘 봤어! 👀 이제 왜 그런지 생각해 보자!';
+        $('#feedback').textContent = 'Great, you looked well! 👀 Now think about why!';
         $('#feedback').className = 'feedback ok';
         sfx('pop');
         logs.push({ type: 'answer', step: 'observe', value: i });
         enableNext(true);
       }));
       nextEnabled = state.answers.observe !== null;
-      nextLabel = '다음: 추측 →';
+      nextLabel = 'Next: Guess →';
     } else if (step.id === 'guess') {
       lastQuestion = d.q; qEl.textContent = d.q;
       body.appendChild(buildOptionGrid(d.options, state.answers.guess, (i, btn) => {
@@ -371,9 +372,9 @@
       }));
       const row = document.createElement('div');
       row.className = 'text-row';
-      row.innerHTML = '<label for="textInput">✏️ 또는 내 생각을 한마디로 적어 보렴</label>' +
-        '<input id="textInput" class="text-input" type="text" maxlength="80" autocomplete="off" placeholder="' + (d.placeholder || '한마디로 말해 볼까?') + '" value="' + escapeAttr(state.texts.guess) + '">' +
-        '<span class="mic-note">🎤 마이크는 쓰지 않아요 — 부모님께 말로 해 보거나 여기에 써 보세요. (녹음·전송 0)</span>';
+      row.innerHTML = '<label for="textInput">✏️ Or write your idea in a few words</label>' +
+        '<input id="textInput" class="text-input" type="text" maxlength="80" autocomplete="off" placeholder="' + (d.placeholder || 'Say it in a few words?') + '" value="' + escapeAttr(state.texts.guess) + '">' +
+        '<span class="mic-note">🎤 No microphone is used — say it to a grown-up or write it here. (0 recording · 0 sending)</span>';
       body.appendChild(row);
       const inp = $('#textInput');
       inp.addEventListener('input', () => {
@@ -381,28 +382,28 @@
         enableNext(state.answers.guess !== null || inp.value.trim().length > 0);
       });
       nextEnabled = state.answers.guess !== null || state.texts.guess.trim().length > 0;
-      nextLabel = '다음: 설명 →';
+      nextLabel = 'Next: Explain →';
     } else if (step.id === 'explain') {
       lastExplain = d.text; lastQuestion = '';
       qEl.textContent = '';
       const card = document.createElement('div');
       card.className = 'explain-card';
-      card.innerHTML = '<div class="ex-label">💡 연령별 설명 · ' + bandInfo().label + ' (' + bandInfo().age + ')</div>' +
+      card.innerHTML = '<div class="ex-label">💡 Explanation · ' + bandInfo().label + ' (' + bandInfo().age + ')</div>' +
         '<div class="ex-text">' + escapeHtml(d.text) + '</div>';
       body.appendChild(card);
       const reask = document.createElement('div');
       reask.className = 'reask-row';
-      reask.innerHTML = '<span aria-hidden="true">💬</span><span><b>되묻기:</b> ' + escapeHtml(d.reask) + '</span>';
+      reask.innerHTML = '<span aria-hidden="true">💬</span><span><b>Ask again:</b> ' + escapeHtml(d.reask) + '</span>';
       body.appendChild(reask);
       const mine = myGuessLabel();
       if (mine) {
         const prev = document.createElement('div');
         prev.className = 'mic-note';
-        prev.textContent = '🗣️ 내가 먼저 말한 생각: ' + mine;
+        prev.textContent = '🗣️ My idea first: ' + mine;
         body.appendChild(prev);
       }
       nextEnabled = true;
-      nextLabel = '설명 들었어요 →';
+      nextLabel = 'Got it →';
     } else if (step.id === 'quiz') {
       lastQuestion = d.q; qEl.textContent = d.q;
       const grid = document.createElement('div');
@@ -427,7 +428,7 @@
         $('#feedback').className = 'feedback ok';
       }
       nextEnabled = state.quizSolved;
-      nextLabel = '다음: 상상 →';
+      nextLabel = 'Next: Imagine →';
     } else if (step.id === 'imagine') {
       lastQuestion = d.q; qEl.textContent = d.q;
       if (d.options) {
@@ -466,9 +467,9 @@
         body.appendChild(chips);
         const row = document.createElement('div');
         row.className = 'text-row';
-        row.innerHTML = '<label for="textInput">✏️ 내가 상상한 것을 자유롭게 써 보렴</label>' +
-          '<textarea id="textInput" class="text-area" maxlength="160" placeholder="' + escapeAttr(d.placeholder || '내 생각을 써 볼까?') + '">' + escapeHtml(state.texts.imagine) + '</textarea>' +
-          '<span class="mic-note">🎤 마이크는 쓰지 않아요 — 말로 해 보거나 여기에 적어 보세요. (녹음·전송 0)</span>';
+        row.innerHTML = '<label for="textInput">✏️ Write whatever you imagine</label>' +
+          '<textarea id="textInput" class="text-area" maxlength="160" placeholder="' + escapeAttr(d.placeholder || 'Write your idea?') + '">' + escapeHtml(state.texts.imagine) + '</textarea>' +
+          '<span class="mic-note">🎤 No microphone is used — say it out loud or write it here. (0 recording · 0 sending)</span>';
         body.appendChild(row);
         const ta = $('#textInput');
         ta.addEventListener('input', () => {
@@ -477,7 +478,7 @@
         });
         nextEnabled = state.texts.imagine.trim().length > 0;
       }
-      nextLabel = '다음: 나누기 →';
+      nextLabel = 'Next: Share →';
     } else if (step.id === 'share') {
       lastQuestion = d.prompt; qEl.textContent = d.prompt;
       const card = document.createElement('div');
@@ -486,14 +487,14 @@
       const img = myImagineLabel();
       card.innerHTML =
         '<div class="sh-prompt">💬 ' + escapeHtml(d.prompt) + '</div>' +
-        '<div class="sh-line">👉 예시: “' + escapeHtml(d.line) + '”</div>' +
-        (mine ? '<div class="sh-mine">🗣️ 내가 먼저 말한 생각: ' + escapeHtml(mine) + '</div>' : '') +
-        (img ? '<div class="sh-mine">🌈 내 상상: ' + escapeHtml(img) + '</div>' : '') +
-        '<div class="sh-mine">🧩 퀴즈: ' + (state.quizTries === 0 ? '첫 번째에 맞혔어요! ⭐' : (state.quizTries + 1) + '번 만에 맞혔어요! ⭐') + '</div>' +
-        '<div class="sh-mine">⭐ 지금까지 모은 별: ' + state.stars + '개</div>';
+        '<div class="sh-line">👉 Example: “' + escapeHtml(d.line) + '”</div>' +
+        (mine ? '<div class="sh-mine">🗣️ My idea first: ' + escapeHtml(mine) + '</div>' : '') +
+        (img ? '<div class="sh-mine">🌈 My imagination: ' + escapeHtml(img) + '</div>' : '') +
+        '<div class="sh-mine">🧩 Quiz: ' + (state.quizTries === 0 ? 'You got it on the first try! ⭐' : 'You got it in ' + (state.quizTries + 1) + ' tries! ⭐') + '</div>' +
+        '<div class="sh-mine">⭐ Stars collected so far: ' + state.stars + '</div>';
       body.appendChild(card);
       nextEnabled = true;
-      nextLabel = '🎉 나누기 완료 · 별 받기';
+      nextLabel = '🎉 Share done · Get a star';
     }
 
     $('#nextBtn').textContent = nextLabel;
@@ -538,16 +539,16 @@
       sfx('star'); sfx('chime');
       enableNext(true);
       logs.push({ type: 'quiz', correct: true, tries: state.quizTries + 1 });
-      setCheer('딩동댕! ' + (state.quizTries === 0 ? '한 번에 맞혔어!' : '다시 생각해서 맞혔어! 정말 멋져!') + ' ⭐');
+      setCheer('Ding ding! ' + (state.quizTries === 0 ? 'You got it on the first try!' : 'You thought again and got it! Awesome!') + ' ⭐');
     } else {
       state.quizTries += 1;
       btn.classList.add('wrong');
       btn.disabled = true;
-      $('#feedback').textContent = '괜찮아! 한 번 더 생각해 볼까? 💡 ' + d.hint;
+      $('#feedback').textContent = 'That\'s okay! Let\'s think again. 💡 ' + d.hint;
       $('#feedback').className = 'feedback warn';
       sfx('oops');
       logs.push({ type: 'quiz', correct: false, tries: state.quizTries });
-      setCheer('괜찮아, 다시 생각해 보자! 너는 할 수 있어. 💪');
+      setCheer('It\'s okay — think again! You can do it. 💪');
     }
   }
 
@@ -562,17 +563,17 @@
     rc.hidden = false;
     const mine = myGuessLabel();
     const img = myImagineLabel();
-    const quizLine = state.quizTries === 0 ? '첫 번째에 맞혔어요! ⭐' : (state.quizTries + 1) + '번 만에 맞혔어요! ⭐';
+    const quizLine = state.quizTries === 0 ? 'You got it on the first try! ⭐' : 'You got it in ' + (state.quizTries + 1) + ' tries! ⭐';
     $('#rewardSummary').innerHTML =
-      '<div class="rs-row"><span class="rs-k">🔍 관찰</span><span>' + escapeHtml(o.name) + ' ' + o.emoji + ' — ' + escapeHtml(l.start) + '</span></div>' +
-      '<div class="rs-row"><span class="rs-k">🤔 내 추측</span><span>' + escapeHtml(mine || '생각을 말해 보았어요') + '</span></div>' +
-      (img ? '<div class="rs-row"><span class="rs-k">🌈 내 상상</span><span>' + escapeHtml(img) + '</span></div>' : '') +
-      '<div class="rs-row"><span class="rs-k">🧩 퀴즈</span><span>' + quizLine + '</span></div>' +
-      '<div class="rs-row"><span class="rs-k">⭐ 별</span><span>이번 탐구 +2개 (모은 별 ' + state.stars + '개)</span></div>';
-    $('#rewardTitle').textContent = (state.band === 'BABY' ? '해냈어요! 참 잘했어!' : '참 잘했어요!') + ' ' + o.name + ' 탐구 완료!';
+      '<div class="rs-row"><span class="rs-k">🔍 Observe</span><span>' + escapeHtml(o.name) + ' ' + o.emoji + ' — ' + escapeHtml(l.start) + '</span></div>' +
+      '<div class="rs-row"><span class="rs-k">🤔 My guess</span><span>' + escapeHtml(mine || 'You shared your idea') + '</span></div>' +
+      (img ? '<div class="rs-row"><span class="rs-k">🌈 My imagination</span><span>' + escapeHtml(img) + '</span></div>' : '') +
+      '<div class="rs-row"><span class="rs-k">🧩 Quiz</span><span>' + quizLine + '</span></div>' +
+      '<div class="rs-row"><span class="rs-k">⭐ Stars</span><span>This round +2 (stars collected: ' + state.stars + ')</span></div>';
+    $('#rewardTitle').textContent = (state.band === 'BABY' ? 'You did it! Great job!' : 'Great job!') + ' ' + o.name + ' — exploration complete!';
     confetti(44);
     sfx('fanfare');
-    speak('참 잘했어요! 오늘의 관찰을 가족에게 나눴어요. 별을 받았어요!');
+    speak('Great job! You shared today\'s observation with your family. You earned a star!');
     logs.push({ type: 'reward', object: o.id, band: state.band, stars: state.stars });
     try { rc.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
@@ -608,15 +609,15 @@
     state.cameraState = 'fallback-' + reason; state.cameraReason = reason;
     const msg = $('#cameraMsg');
     msg.textContent = reason === 'unsupported'
-      ? '이 브라우저에서는 기기 카메라를 열 수 없어요. 걱정 마세요 — 샘플 관찰 카드로 똑같이 놀 수 있어요! 📷'
+      ? 'This browser can\'t open the device camera. Don\'t worry — you can play the same way with the sample observation cards! 📷'
       : reason === 'denied'
-        ? '카메라 권한이 허용되지 않았어요. 괜찮아요 — 샘플 관찰 카드로 똑같이 놀 수 있어요! 📷'
-        : '카메라를 열지 못했어요. 괜찮아요 — 샘플 관찰 카드로 똑같이 놀 수 있어요! 📷';
+        ? 'Camera permission was not allowed. That\'s okay — you can play the same way with the sample observation cards! 📷'
+        : 'Could not open the camera. That\'s okay — you can play the same way with the sample observation cards! 📷';
     msg.dataset.reason = reason;
     msg.hidden = false;
     logs.push({ type: 'camera-fallback', reason: reason });
     sfx('pop');
-    setCheer('카메라 대신 샘플 관찰 카드로 같이 놀아요! 🔍');
+    setCheer('Let\'s play with the sample observation cards instead! 🔍');
   }
   async function openCamera() {
     $('#cameraMsg').hidden = true;
@@ -642,13 +643,13 @@
   }
   function takePhoto() {
     if (state.cameraState !== 'live' || !camStream) {
-      $('#cameraMsg').textContent = '카메라가 열려 있지 않아요. 다시 📷 기기 카메라 열기를 눌러 주세요.';
+      $('#cameraMsg').textContent = 'The camera is not open. Please tap 📷 Open device camera again.';
       $('#cameraMsg').hidden = false;
       return;
     }
     const w = camVideo.videoWidth, h = camVideo.videoHeight;
     if (!w || !h) {
-      $('#cameraMsg').textContent = '카메라 화면이 아직 준비되지 않았어요. 잠시 후 다시 눌러 주세요.';
+      $('#cameraMsg').textContent = 'The camera is not ready yet. Please tap again in a moment.';
       $('#cameraMsg').hidden = false;
       return;
     }
@@ -669,7 +670,7 @@
     state.cameraState = 'captured';
     sfx('shutter');
     logs.push({ type: 'camera-capture' });
-    setCheer('사진을 찍었어! 이 사진은 이 기기 메모리에만 있어. 사진 속에 무엇이 있는지 골라 볼까? 📷');
+    setCheer('Photo taken! It stays in this device\'s memory only. What is in the photo? Let\'s pick! 📷');
   }
   function deletePhoto() {
     state.photoLoaded = false; state.photoDataUrl = null;
@@ -684,7 +685,7 @@
     state.cameraState = 'deleted-photo';
     sfx('reset');
     logs.push({ type: 'photo-delete' });
-    setCheer('사진을 지웠어! 이제 이 기기에 사진이 남아 있지 않아요. 🗑️');
+    setCheer('Photo deleted! Nothing is left on this device now. 🗑️');
   }
 
   /* ---------------- wiring ---------------- */
@@ -701,7 +702,7 @@
     $('#rewardCard').hidden = true;
     updateObjectCards();
     resetAnswers();
-    setCheer('또 다른 것을 관찰해 볼까? 위의 관찰 카드에서 골라 봐! 🔍');
+    setCheer('Shall we observe something else? Pick a card above! 🔍');
     sfx('pop');
     logs.push({ type: 'try-another' });
     try { $('#objectGrid').scrollIntoView({ block: 'center' }); } catch (e) {}
@@ -720,7 +721,7 @@
     muted = !muted;
     applyVolume();
     const b = $('#soundBtn');
-    b.textContent = muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐';
+    b.textContent = muted ? '🔇 Sound Off' : '🔊 Sound On';
     b.setAttribute('aria-pressed', muted ? 'false' : 'true');
     if (!muted) sfx('click');
     logs.push({ type: 'mute', muted: muted });
@@ -729,11 +730,11 @@
   const volWrap = document.createElement('label');
   volWrap.className = 'vol-mini';
   volWrap.setAttribute('for', 'volRange');
-  volWrap.innerHTML = '🔉 <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="효과음 볼륨">';
+  volWrap.innerHTML = '🔉 <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Sound volume">';
   $('.top-actions').appendChild(volWrap);
   $('#volRange').addEventListener('input', (e) => {
     volume = parseFloat(e.target.value); if (isNaN(volume)) volume = 0.6;
-    if (volume > 0 && muted) { muted = false; const b = $('#soundBtn'); b.textContent = '🔊 소리 켜짐'; b.setAttribute('aria-pressed', 'true'); }
+    if (volume > 0 && muted) { muted = false; const b = $('#soundBtn'); b.textContent = '🔊 Sound On'; b.setAttribute('aria-pressed', 'true'); }
     applyVolume();
     logs.push({ type: 'volume', value: volume });
   });

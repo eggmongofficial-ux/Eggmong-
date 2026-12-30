@@ -1776,8 +1776,8 @@
       btn.dataset.color = c.id;
       btn.style.setProperty('--c', c.hex);
       btn.setAttribute('aria-pressed', c.id === state.lastColorId ? 'true' : 'false');
-      btn.setAttribute('aria-label', c.name + ' (' + c.ko + ')');
-      btn.title = c.name + ' · ' + c.ko;
+      btn.setAttribute('aria-label', c.name);
+      btn.title = c.name;
       btn.innerHTML = '<span class="swatch-dot" style="background:' + c.hex + '"></span><span class="swatch-name">' + c.name + '</span>';
       btn.addEventListener('click', function () { selectColor(c.id); });
       pal.appendChild(btn);
@@ -1973,7 +1973,7 @@
     var friends = DATA.coloring.filter(function (p) { return p.group === 'character'; }).length;
     var kids = total - friends;
     var ko = document.querySelector('#modeColoring .mode-ko');
-    if (ko) ko.textContent = '색칠 놀이 · ' + total + ' pages';
+    if (ko) ko.textContent = 'Coloring · ' + total + ' pages';
     var subKo = document.querySelector('#screen-coloring .screen-sub .sub-ko');
     if (subKo) subKo.textContent = total + ' fun pages — all ' + friends + ' EGGMONG friends + ' + kids + ' kid favorites!';
   }
@@ -2131,7 +2131,7 @@
   }
   function openConfirmDelete(rec) {
     state.pendingDeleteId = rec.id;
-    $('confirmText').textContent = '"' + rec.title + '" 지우기? This removes it from this browser only.';
+    $('confirmText').textContent = 'Delete "' + rec.title + '"? This removes it from this browser only.';
     $('confirmModal').hidden = false;
     document.body.classList.add('modal-open');
   }
