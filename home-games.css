@@ -1,0 +1,137 @@
+/* ============================================================
+   EGGMONG · Live home — "Play Free Games" cards + mobile fold (Batch108B candidate)
+   ------------------------------------------------------------
+   Minimal addition loaded AFTER the untouched live ds1.css + home-simple.css.
+   - Reuses the live pastel world tokens (--wbg/--wacc/--wdeep/--wico),
+     the live display font, radius and shadow tokens — no new colors, no new images.
+   - Adds the reviewed free-game cards directly below the hero (#home-games).
+   - Compacts the mobile hero (<=640px only) so the first game card reaches
+     the first screen on 320x568 and 390x844. Desktop/laptop hero is untouched.
+   ============================================================ */
+
+/* ---------- Play Free Games section ---------- */
+.ds1 .home-games{ padding-top: 12px; }
+.ds1 .home-games .sec-head{ margin-bottom: 0; }
+.ds1 .home-games .sec-head h2{ font-size: clamp(26px, 3.6vw, 38px); }
+.ds1 .home-games .sec-sub{ margin-top: 4px; }
+
+.ds1 .game-grid{
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+@media (min-width: 560px){
+  .ds1 .game-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (min-width: 900px){
+  .ds1 .game-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+}
+.ds1 .game-grid > li{ min-width: 0; display: flex; }
+.ds1 .game-card{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: 100%;
+  padding: 14px 16px;
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--wbg, #EAF5FF) 78%);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.ds1 .game-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.ds1 .game-card:active{ transform: translateY(0) scale(.995); }
+.ds1 .gc-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.ds1 .game-card .ico{ background: var(--wacc, var(--blue)); color: var(--wico, #FFFFFF); box-shadow: 0 8px 18px rgba(52, 68, 92, .12); }
+.ds1 .gc-tags{ display: inline-flex; align-items: center; gap: 6px; }
+.ds1 .gc-kicker{
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--wdeep, var(--blue-deep));
+}
+.ds1 .gc-title{
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 27px);
+  line-height: 1.12;
+  color: var(--ink-strong);
+}
+.ds1 .gc-sub{
+  margin-bottom: 10px;
+  min-height: 2.6em;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.ds1 .gc-cta{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink-strong);
+  font-family: var(--display);
+  font-size: 18px;
+  line-height: 1.15;
+  box-shadow: 0 10px 22px rgba(255, 196, 0, .30);
+}
+.ds1 .gc-cta svg{
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Mobile fold: compact hero so the first game card arrives sooner ---------- */
+@media (max-width: 640px){
+  .ds1 .hero{ gap: 8px; padding-top: 8px; padding-bottom: 12px; }
+  .ds1 .hero-art{ max-width: 200px; }
+  .ds1 .hero-kicker{ margin-bottom: 2px; padding: 3px 10px; font-size: 11px; }
+  .ds1 .hero h1{ font-size: 34px; }
+  .ds1 .tagline{ margin: 2px 0 8px; font-size: 16px; }
+  .ds1 .cta-row{ gap: 8px; }
+  .ds1 .cta-row .btn{ flex: 0 1 auto; max-width: none; min-height: 48px; padding: 8px 16px; font-size: 17px; }
+  .ds1 .btn-pass{ margin-top: 8px; min-height: 48px; padding: 5px 12px; }
+  .ds1 .btn-pass-title{ font-size: 17px; }
+  .ds1 .btn-pass-sub{ font-size: 10.5px; }
+  .ds1 .hero-note{ margin-top: 4px; font-size: 10.5px; line-height: 1.3; }
+  .ds1 .home-games{ padding-top: 8px; }
+  .ds1 .home-games .sec-head h2{ font-size: 26px; }
+  .ds1 .home-games .sec-sub{ margin-top: 2px; font-size: 13px; }
+  .ds1 .game-grid{ margin-top: 10px; gap: 10px; }
+  .ds1 .game-card{ padding: 12px 14px; }
+  .ds1 .gc-top{ flex-wrap: wrap; }
+  .ds1 .gc-tags{ margin-left: auto; }
+  .ds1 .game-card .ico-lg{ width: 48px; height: 48px; }
+  .ds1 .gc-title{ font-size: 22px; }
+  .ds1 .gc-cta{ font-size: 17px; padding: 8px 12px; }
+}
+@media (max-width: 360px){
+  .ds1 .hero-art{ max-width: 140px; }
+  .ds1 .hero h1{ font-size: 29px; }
+  .ds1 .tagline{ font-size: 14.5px; }
+}
