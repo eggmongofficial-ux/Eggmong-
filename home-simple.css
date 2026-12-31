@@ -226,3 +226,30 @@ body{
   overflow: hidden;
   scroll-margin-top: 96px;
 }
+
+/* ---------- B97 rainbow logo — homepage header + hero (Batch129 · SVG) ---------- */
+.ds1 .brand-wordmark-wrap{
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.ds1 .brand-wordmark{
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+}
+.ds1 .hero h1 .hero-wordmark{
+  display: block;
+  width: min(420px, 100%);
+  height: auto;
+  margin: 0;
+}
+@media (max-width: 640px){
+  .ds1 .brand-wordmark{ height: 28px; }
+  .ds1 .hero h1 .hero-wordmark{ width: min(240px, 100%); margin: 0 auto; }
+}
+@media (max-width: 360px){
+  .ds1 .brand-wordmark{ height: 26px; }
+  .ds1 .hero h1 .hero-wordmark{ width: min(204px, 100%); }
+}

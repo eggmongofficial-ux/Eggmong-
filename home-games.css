@@ -37,7 +37,7 @@
   gap: 4px;
   width: 100%;
   min-height: 100%;
-  padding: 14px 16px;
+  padding: 10px 10px 12px;
   background: linear-gradient(165deg, #FFFFFF 0%, var(--wbg, #EAF5FF) 78%);
   color: var(--ink);
   border: 1px solid var(--line);
@@ -48,6 +48,28 @@
 }
 .ds1 .game-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .ds1 .game-card:active{ transform: translateY(0) scale(.995); }
+.ds1 .gc-thumb{
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--wbg, #EAF5FF);
+  box-shadow: 0 6px 16px rgba(52, 68, 92, .12);
+}
+.ds1 .gc-thumb img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+.ds1 .game-card:hover .gc-thumb img{ transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce){
+  .ds1 .gc-thumb img{ transition: none; }
+  .ds1 .game-card:hover .gc-thumb img{ transform: none; }
+}
 .ds1 .gc-top{
   display: flex;
   align-items: center;
@@ -66,13 +88,14 @@
   color: var(--wdeep, var(--blue-deep));
 }
 .ds1 .gc-title{
+  margin: 2px 2px 0;
   font-family: var(--display);
   font-size: clamp(22px, 2.2vw, 27px);
   line-height: 1.12;
   color: var(--ink-strong);
 }
 .ds1 .gc-sub{
-  margin-bottom: 10px;
+  margin: 2px 2px 10px;
   min-height: 2.6em;
   font-size: 13px;
   font-weight: 600;
@@ -123,9 +146,8 @@
   .ds1 .home-games .sec-head h2{ font-size: 26px; }
   .ds1 .home-games .sec-sub{ margin-top: 2px; font-size: 13px; }
   .ds1 .game-grid{ margin-top: 10px; gap: 10px; }
-  .ds1 .game-card{ padding: 12px 14px; }
+  .ds1 .game-card{ padding: 10px 10px 12px; }
   .ds1 .gc-top{ flex-wrap: wrap; }
-  .ds1 .gc-tags{ margin-left: auto; }
   .ds1 .game-card .ico-lg{ width: 48px; height: 48px; }
   .ds1 .gc-title{ font-size: 22px; }
   .ds1 .gc-cta{ font-size: 17px; padding: 8px 12px; }
@@ -135,3 +157,59 @@
   .ds1 .hero h1{ font-size: 29px; }
   .ds1 .tagline{ font-size: 14.5px; }
 }
+
+/* ============================================================
+   BATCH129 · English World 9 × 16:9 3D thumbnail cards
+   - Reuses the B125 WebP files for the 5 shared games (same path, no duplicate copy).
+   - B117: abc-race.webp / ice-cream-shop.webp (two different ice-cream games, separate files).
+   - B128: 01_animal_world.webp / 02_ice_cream_color_land.webp.
+   - Links, titles, chips and Play-now labels are untouched.
+   ============================================================ */
+.ds1 .ew-items{
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px){
+  .ds1 .ew-items{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px){
+  .ds1 .ew-items{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+.ds1 .ew-items > li{ display: flex; min-width: 0; }
+.ds1 a.item.ew-card{
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.ds1 .ew-media{
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  overflow: hidden;
+  background: var(--wbg, #EAF5FF);
+  border-bottom: 1px solid rgba(52, 68, 92, .08);
+}
+.ds1 .ew-media img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.ds1 .ew-body{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+}
+.ds1 .ew-body .item-txt{ flex: 1; min-width: 0; }
+.ds1 .ew-body .item-title{ font-size: 15.5px; }
+.ds1 .ew-body .item-sub{ overflow-wrap: anywhere; }
