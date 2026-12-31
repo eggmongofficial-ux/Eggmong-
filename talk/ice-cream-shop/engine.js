@@ -109,14 +109,14 @@
     junior_6_8: {
       title: 'EGGMONG Theme 10 — Food & Daily Life',
       sub: 'Food words, meals & routines · 80 pages + 10 songs',
-      href: 'https://eggmong.net/#books',
-      status: 'Coming soon on Etsy'
+      href: 'https://www.etsy.com/listing/4645601661/eggmong-food-and-daily-life-workbook-for',
+      status: 'Live on Etsy'
     },
     explorer_8_12: {
       title: 'EGGMONG Theme 10 — Food & Daily Life',
       sub: 'Food words, meals & routines · 80 pages + 10 songs',
-      href: 'https://eggmong.net/#books',
-      status: 'Coming soon on Etsy'
+      href: 'https://www.etsy.com/listing/4645601661/eggmong-food-and-daily-life-workbook-for',
+      status: 'Live on Etsy'
     }
   };
 

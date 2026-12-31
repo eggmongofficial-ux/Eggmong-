@@ -46,20 +46,20 @@
     kids_4_6: {
       title: 'My First Math Adventure — Book 01 & 02',
       sub: 'Counting, number tracing & early math',
-      href: 'https://eggmong.net/#math',
-      status: 'Coming soon on Etsy'
+      href: 'https://www.etsy.com/listing/4645569669/preschool-math-workbook-pdf-counting-0',
+      status: 'Live on Etsy'
     },
     junior_6_8: {
       title: 'My First Math Adventure — Addition, Subtraction & Practice',
       sub: 'Ten-frames, number lines & word problems',
-      href: 'https://eggmong.net/#math',
-      status: 'Coming soon on Etsy'
+      href: 'https://www.etsy.com/listing/4645578533/addition-and-subtraction-to-20-workbook',
+      status: 'Live on Etsy'
     },
     explorer_8_12: {
       title: 'EGGMONG Math Bundle & Printable Practice Packs',
       sub: 'All 6 workbooks · 468 print-ready pages',
-      href: 'https://eggmong.net/#math',
-      status: 'Coming soon on Etsy'
+      href: 'https://www.etsy.com/listing/4645577664/printable-math-workbook-bundle-6-books',
+      status: 'Live on Etsy'
     }
   };
 
