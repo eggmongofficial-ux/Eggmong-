@@ -19,6 +19,13 @@
 #eggmong-return-bar .eggmong-return-sep{color:#8a94a8;font-weight:800}
 @media (max-width:420px){#eggmong-return-bar a{padding:8px 10px;font-size:12.5px}}
 </style>
+<style id="eggmong-celeb-return-style">
+/* 2-A: Home / My World links inside the celebration modal (new rules only; existing modal rules untouched) */
+.celeb-return-row{display:flex;gap:8px}
+.celeb-return-row a.celeb-btn{flex:1 1 0;min-width:0;min-height:48px;padding:6px 8px;border-radius:999px;background:#FFF6DC;color:var(--ink);border:2.5px solid #C9D6E8;font-size:17px;line-height:1.05;box-shadow:0 4px 12px rgba(52,68,92,.12)}
+.celeb-return-row a.celeb-btn:hover,.celeb-return-row a.celeb-btn:focus-visible{background:#FFE9A8;text-decoration:underline;outline:3px solid #1f5d99;outline-offset:2px}
+.celeb-return-row a.celeb-btn:active{transform:translateY(3px);box-shadow:0 3px 8px rgba(52,68,92,.10)}
+</style>
 </head>
 <body>
 <nav id="eggmong-return-bar" data-testid="return-bar" aria-label="EGGMONG site navigation"><a id="eggmong-return-home" href="/">← EGGMONG World · Home</a><span class="eggmong-return-sep" aria-hidden="true">·</span><a id="eggmong-return-myworld" href="/talk/my-world/">Open My World</a></nav>
@@ -623,6 +630,10 @@
     <div class="celeb-actions">
       <button class="celeb-btn primary" id="replayBtn" type="button">&#128257; Play Again</button>
       <a class="celeb-btn secondary" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">&#128424;&#65039; Free Worksheets</a>
+      <div class="celeb-return-row" data-testid="celeb-return-links" role="group" aria-label="Return to EGGMONG">
+        <a class="celeb-btn" id="eggmong-celeb-home" href="/">Home</a>
+        <a class="celeb-btn" id="eggmong-celeb-myworld" href="/talk/my-world/">My World</a>
+      </div>
     </div>
     <button class="celeb-close" id="celebClose" type="button">Keep exploring the city</button>
   </div>

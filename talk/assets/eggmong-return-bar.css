@@ -1,0 +1,70 @@
+/* ============================================================
+   EGGMONG common return bar — P0 mobile patch (2026-12-30)
+   One compact line at 360/390/412: Home · More Games · My World
+   - sticky top (Home / More Games stay reachable while scrolling)
+   - 44px+ touch targets, text never smaller than the existing 12.5px
+   - overrides the older 2-link inline bar via higher specificity
+     (html body #eggmong-return-bar ...)
+   ============================================================ */
+#eggmong-return-bar{
+  box-sizing:border-box;
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:6px 10px;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:4px 8px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:13px;
+  line-height:1.25;
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(255,250,242,.94);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(30,41,59,.08);
+}
+html body #eggmong-return-bar a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-height:44px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:#FFF6DC;
+  border:2px solid #C9D6E8;
+  color:#1f2a44;
+  font-weight:800;
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow:0 2px 0 rgba(30,41,59,.08);
+}
+html body #eggmong-return-bar a:hover,
+html body #eggmong-return-bar a:focus-visible{
+  background:#FFE9A8;
+  text-decoration:underline;
+  outline:3px solid #1f5d99;
+  outline-offset:2px;
+}
+html body #eggmong-return-bar .eggmong-return-sep{
+  color:#8a94a8;
+  font-weight:800;
+  flex:0 0 auto;
+}
+@media (max-width:420px){
+  html body #eggmong-return-bar{gap:2px 6px;padding:6px 8px}
+  html body #eggmong-return-bar a{padding:8px 10px;font-size:12.5px}
+}
+@media (max-width:340px){
+  html body #eggmong-return-bar{gap:2px 4px;padding:6px 4px}
+  html body #eggmong-return-bar a{padding:8px 7px;font-size:12px}
+  html body #eggmong-return-bar .eggmong-return-sep{display:none}
+}
+
+/* keep focused / anchored editor controls clear of the sticky bar */
+html{scroll-padding-top:64px}

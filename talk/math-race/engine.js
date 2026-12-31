@@ -77,13 +77,16 @@
     'Give it another try!'
   ];
   var CONFETTI_COLORS = ['#FFC93C', '#F0508C', '#37C9A8', '#8FB8FF', '#FF9C93', '#B58CFF', '#FFE45C', '#FF7A59'];
+  /* P0 patch: remember the last picked buddy on this device only (no account, no personal data) */
+  var BUDDY_STORE_KEY = 'eggmong_buddy';
+  var DEFAULT_BUDDY = 'eggmong';
 
   /* ---------- state ---------- */
   var state = {
     data: null,
     levels: [],
     rotate: {},        /* per-level question rotation offset so every question gets a turn */
-    buddy: null,
+    buddy: DEFAULT_BUDDY,
     levelId: null,
     race: [],
     raceLength: DEFAULT_RACE_LENGTH,
@@ -380,10 +383,50 @@
     var celebName = $('celebBuddyName');
     if (celebName) celebName.textContent = b.name;
     updateStartButton();
-    if (state.phase === 'pick' && !opts.silent) updatePickSay('action');
+    updateBuddyChip(key);
     if (!opts.silent) {
+      saveStoredBuddy(key);
+      closeBuddySheet(false);
+      updatePickSay('action');
       playFx('tick');
       readAloud("Hi! I'm " + b.name + "! Let's race!", null);
+    }
+  }
+  /* ---------- P0 patch: 56px buddy chip + bottom sheet ---------- */
+  function readStoredBuddy() {
+    try {
+      var key = window.localStorage.getItem(BUDDY_STORE_KEY);
+      return key && BUDDIES[key] ? key : null;
+    } catch (e) { return null; }
+  }
+  function saveStoredBuddy(key) {
+    try { window.localStorage.setItem(BUDDY_STORE_KEY, key); } catch (e) {}
+  }
+  function updateBuddyChip(key) {
+    var b = BUDDIES[key];
+    if (!b) return;
+    var img = $('buddyChipImg');
+    if (img) { img.src = b.img; img.alt = ''; }
+    var name = $('buddyChipName');
+    if (name) name.textContent = b.name;
+  }
+  function openBuddySheet() {
+    var sheet = $('buddySheet');
+    var chip = $('buddyChip');
+    if (!sheet) return;
+    sheet.hidden = false;
+    if (chip) chip.setAttribute('aria-expanded', 'true');
+    var cur = document.querySelector('.buddy.is-picked') || document.querySelector('.buddy[data-buddy]');
+    if (cur) setTimeout(function () { try { cur.focus({ preventScroll: true }); } catch (e) { cur.focus(); } }, 30);
+  }
+  function closeBuddySheet(focusChip) {
+    var sheet = $('buddySheet');
+    var chip = $('buddyChip');
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    if (chip) {
+      chip.setAttribute('aria-expanded', 'false');
+      if (focusChip) { try { chip.focus({ preventScroll: true }); } catch (e) { chip.focus(); } }
     }
   }
   function selectLevel(id, opts) {
@@ -450,8 +493,8 @@
       return;
     }
     if (!state.buddy) {
-      setSay($('pickSay'), 'Pick a buddy first! Tap one of the 9 friends.');
-      flash($('buddyGrid'));
+      setSay($('pickSay'), 'Pick a buddy first! Tap Change to choose one of the 9 friends.');
+      flash($('buddyChip') || $('buddyGrid'));
       return;
     }
     if (!state.levelId || !getLevel(state.levelId)) {
@@ -791,7 +834,7 @@
     setSay($('pickSay'), 'Pick a new level, then tap Start Race!');
     var grid = $('levelGrid');
     try {
-      var y = grid.getBoundingClientRect().top + window.pageYOffset - 10;
+      var y = grid.getBoundingClientRect().top + window.pageYOffset - 64;
       window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
     } catch (e) {}
     var cur = document.querySelector('.level-card[data-level="' + state.levelId + '"]');
@@ -856,6 +899,13 @@
       btn.addEventListener('click', function () { selectLength(btn.getAttribute('data-length')); });
     });
     $('startBtn').addEventListener('click', onStart);
+    var chipBtn = $('buddyChip');
+    if (chipBtn) chipBtn.addEventListener('click', openBuddySheet);
+    var sheetCloseBtn = $('buddySheetClose');
+    if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', function () { closeBuddySheet(true); });
+    var sheetBackdrop = $('buddySheetBackdrop');
+    if (sheetBackdrop) sheetBackdrop.addEventListener('click', function () { closeBuddySheet(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBuddySheet(true); });
     $('muteBtn').addEventListener('click', onMuteToggle);
     $('changeLevelBtn').addEventListener('click', onChangeLevel);
     $('raceAgainBtn').addEventListener('click', onRaceAgain);
@@ -878,9 +928,11 @@
     var qLen = params ? Number(params.get('len')) : NaN;
     if (RACE_LENGTHS.indexOf(qLen) !== -1) { state.raceLength = qLen; state.lengthChosen = true; }
     syncLengthButtons();
+    /* P0 patch: ?buddy= deep link wins, then the last buddy saved on this device, then Eggmong */
+    var startBuddy = (qBuddy && BUDDIES[qBuddy]) ? qBuddy : (readStoredBuddy() || DEFAULT_BUDDY);
+    selectBuddy(startBuddy, { silent: true });
     updateStartButton();
-    if (qBuddy && BUDDIES[qBuddy]) selectBuddy(qBuddy, { silent: true });
-    if (state.buddy) updatePickSay('init');
+    updatePickSay('init');
     loadData(qLevel || null);
   }
 

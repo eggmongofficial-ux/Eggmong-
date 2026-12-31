@@ -213,3 +213,44 @@
 .ds1 .ew-body .item-txt{ flex: 1; min-width: 0; }
 .ds1 .ew-body .item-title{ font-size: 15.5px; }
 .ds1 .ew-body .item-sub{ overflow-wrap: anywhere; }
+
+/* ============================================================
+   BATCH131 · P2 public games 7 × 16:9 3D thumbnail cards (World subcategory)
+   - Shared file: /img/games/thumbs/<slug>.webp (one copy; Play Feed card
+     for magic-drawing references the same path — no duplicate copy).
+   - Only the 7 listed cards get a thumbnail; links, chips (EN / Preview /
+     FREE / locked), titles and URLs are untouched.
+   ============================================================ */
+.ds1 a.item.wt-card{
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 0 0 10px;
+  overflow: hidden;
+}
+.ds1 a.item.wt-card .wt-media{
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--wbg, #EAF5FF);
+  border-bottom: 1px solid rgba(52, 68, 92, .08);
+}
+.ds1 a.item.wt-card .wt-media img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .3s ease;
+}
+.ds1 a.item.wt-card:hover .wt-media img{ transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce){
+  .ds1 a.item.wt-card .wt-media img{ transition: none; }
+  .ds1 a.item.wt-card:hover .wt-media img{ transform: none; }
+}
+.ds1 a.item.wt-card > .ico-item{ margin-left: 12px; }
+.ds1 a.item.wt-card > .item-go,
+.ds1 a.item.wt-card > .item-side{ margin-right: 12px; }

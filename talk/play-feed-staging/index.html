@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<meta name="description" content="Staging prototype of the EGGMONG Play Feed: a finite, swipe-one-card-at-a-time discovery screen for eight free games. Internal test only.">
+<title>EGGMONG Play Feed &middot; Staging Prototype</title>
+<link rel="stylesheet" href="feed.css">
+<script src="feed-cards.js" defer></script>
+<script src="feed.js" defer></script>
+</head>
+<body>
+
+<!-- Icon sprite (inline, no external requests) -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2c0-.9 1-1.4 1.7-1L19 10.9c.7.4.7 1.4 0 1.8L9.2 19.8c-.7.4-1.7-.1-1.7-1V5.2z"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L11 6.2c.5-.4 1.2-.1 1.2.6v10.4c0 .7-.7 1-1.2.6l-3.8-3.3H4c-.5 0-.9-.4-.9-.9v-3.2c0-.5.4-.9.9-.9zm11.2.3a.9.9 0 0 1 1.3 0l1.5 1.5 1.5-1.5a.9.9 0 1 1 1.3 1.3L19.3 12.6l1.5 1.5a.9.9 0 0 1-1.3 1.3l-1.5-1.5-1.5 1.5a.9.9 0 0 1-1.3-1.3l1.5-1.5-1.5-1.5a.9.9 0 0 1 0-1.3z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M10.3 5.3a1 1 0 0 1 0 1.4L6.4 10.6H19a1 1 0 1 1 0 2H6.4l3.9 3.9a1 1 0 1 1-1.4 1.4l-5.6-5.6a1 1 0 0 1 0-1.4l5.6-5.6a1 1 0 0 1 1.4 0z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2zm0 6.5h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2zm0 6.5h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10.1 1 1 0 1 0-1.9-.6A6 6 0 1 1 12 6c1.4 0 2.7.5 3.7 1.3H14a1 1 0 1 0 0 2h4.3a1 1 0 0 0 1-1V4a1 1 0 1 0-2 0v1.3A7.9 7.9 0 0 0 12 4z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 11.1h12.2l-3.4-3.4a1 1 0 1 1 1.4-1.4l5.2 5.2a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4-1.4l3.4-3.4H4a1 1 0 1 1 0-2.2z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6.6v6.6H4V4zm9.4 0H20v6.6h-6.6V4zM4 13.4h6.6V20H4v-6.6zm9.4 0H20V20h-6.6v-6.6z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M11.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 1 1-1.4 1.4L13 8.4V19a1 1 0 1 1-2 0V8.4l-4.3 4.3a1 1 0 1 1-1.4-1.4l6-6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-.9 2.6a1 1 0 0 1 2 0V12l2.6 1.6a1 1 0 1 1-1 1.7l-3.1-1.9a1 1 0 0 1-.5-.8V7.6z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17l-5.7 3 1.2-6.3L2.8 9.3l6.4-.8L12 2.6z"/></symbol>
+</svg>
+
+<p class="stage-strip">STAGING PROTOTYPE &middot; INTERNAL TEST ONLY</p>
+
+<header class="topbar">
+  <span class="brand" aria-hidden="true">EGGMONG</span>
+  <div class="topbar-actions">
+    <button id="soundChip" class="chip-btn" type="button" aria-label="Sound is off. Tap for information.">
+      <svg class="ico" aria-hidden="true"><use href="#i-sound-off"/></svg><span>Sound off</span>
+    </button>
+    <button id="grownupBtn" class="chip-btn" type="button" aria-haspopup="dialog" aria-controls="grownupSheet" aria-expanded="false">For Grown-ups</button>
+  </div>
+</header>
+
+<main id="feed" class="feed" aria-label="EGGMONG Play Feed">
+  <h1 class="sr-only">EGGMONG Play Feed &mdash; swipe up to see the next game</h1>
+  <noscript>
+    <div class="noscript">
+      <p>This staging prototype needs JavaScript. The games are still open:</p>
+      <ul>
+        <li><a href="/talk/math-race/">Math Race</a></li>
+        <li><a href="/talk/princess/">Princess Room</a></li>
+        <li><a href="/talk/art-studio/">Art Studio</a></li>
+        <li><a href="/talk/future-wave1a/magic-drawing/">Magic Drawing</a></li>
+        <li><a href="/talk/abc-race/">ABC Race</a></li>
+        <li><a href="/talk/talk-sound/">Talk &amp; Sound</a></li>
+        <li><a href="/talk/words/">Word Builder</a></li>
+        <li><a href="/talk/ocean/">Ocean World</a></li>
+      </ul>
+    </div>
+  </noscript>
+</main>
+
+<!-- Full-screen play layer: the existing game runs in an iframe here -->
+<section id="player" class="player" role="dialog" aria-modal="true" aria-label="Game player" hidden>
+  <header class="player-bar">
+    <button id="backToFeed" class="pbar-btn pbar-back" type="button">
+      <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span>Back to Feed</span>
+    </button>
+    <span id="playerTitle" class="player-title"></span>
+    <button id="playerMenuBtn" class="pbar-btn" type="button" aria-haspopup="dialog" aria-controls="playerSheet" aria-expanded="false">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span>
+    </button>
+  </header>
+  <iframe id="gameFrame" class="game-frame" title="Game" src="about:blank" allow="fullscreen"></iframe>
+</section>
+
+<!-- Game menu sheet: Play Again / Next Game / Browse Games -->
+<div id="playerSheet" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="playerSheetTitle">
+    <p class="sheet-kicker">GAME MENU</p>
+    <h2 id="playerSheetTitle" class="sheet-title">Game</h2>
+    <div class="sheet-actions">
+      <button id="playAgainBtn" class="sheet-btn sheet-btn-gold" type="button">
+        <svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span>Play Again</span>
+      </button>
+      <button id="nextGameBtn" class="sheet-btn" type="button">
+        <span>Next Game</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>
+      </button>
+      <a id="browseGamesBtn" class="sheet-btn" href="/#home-games">
+        <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span>Browse Games</span>
+      </a>
+      <button id="closePlayerSheet" class="sheet-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- For Grown-ups sheet: play time timer -->
+<div id="grownupSheet" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="grownupTitle">
+    <p class="sheet-kicker">PARENT CONTROL</p>
+    <h2 id="grownupTitle" class="sheet-title">For Grown-ups</h2>
+    <p class="sheet-text">Play time shows a gentle break card when time is up. The setting is saved on this device only &mdash; no names, no accounts.</p>
+    <fieldset class="time-fieldset">
+      <legend class="time-legend">Play time</legend>
+      <div class="time-options">
+        <label class="time-option"><input type="radio" name="play-minutes" value="0"><span>Off</span></label>
+        <label class="time-option"><input type="radio" name="play-minutes" value="10"><span>10 min</span></label>
+        <label class="time-option"><input type="radio" name="play-minutes" value="20"><span>20 min</span></label>
+        <label class="time-option"><input type="radio" name="play-minutes" value="30"><span>30 min</span></label>
+      </div>
+    </fieldset>
+    <p id="timerNote" class="sheet-note" role="status">No timer is set. Play never stops on its own.</p>
+    <button id="grownupDone" class="sheet-btn sheet-btn-gold" type="button">Done</button>
+  </div>
+</div>
+
+<!-- Gentle break card, shown when the play time is up -->
+<section id="breakScreen" class="break-screen" role="dialog" aria-modal="true" aria-labelledby="breakTitle" hidden>
+  <div class="breath" aria-hidden="true"></div>
+  <p class="break-kicker">PLAY TIME IS PAUSED</p>
+  <h2 id="breakTitle" class="break-title">Great playing!</h2>
+  <p class="break-sub">Time for a little break.</p>
+  <div id="breakActions" class="break-actions">
+    <button id="imDoneBtn" class="btn-big gold" type="button">I&rsquo;m done</button>
+  </div>
+  <div id="gatePanel" class="gate" hidden>
+    <p id="gateQuestion" class="gate-question"></p>
+    <div id="gateOptions" class="gate-options"></div>
+    <p id="gateHint" class="gate-hint" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>

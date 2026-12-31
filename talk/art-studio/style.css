@@ -769,3 +769,55 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ============================================================
+   P0 mobile UX patch (2026-12-30)
+   - touch targets: 44px+ (topbar chips, back, editor actions, swatches,
+     tools, brush sizes, parents link, filter chips, modal close)
+   - editor on phones: palette becomes one swipeable row so the
+     Colors / Tools / Size area sits inside the first fold, and a child
+     no longer has to scroll the page from the canvas to reach tools.
+     The sticky return bar (shared eggmong-return-bar.css) keeps Home /
+     More Games / My World at the top at all times.
+   (no font-size / button-size reduction; text sizes unchanged)
+   ============================================================ */
+.chip-btn{min-height:44px; min-width:44px; justify-content:center}
+.back-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px}
+.btn{min-height:44px; padding-top:10px; padding-bottom:11px}
+.btn-sm{min-height:44px}
+#saveBtn{min-height:48px}
+.tool-btn{min-height:48px}
+.swatch{min-width:44px; min-height:48px}
+.size-buttons button{min-width:44px; min-height:44px}
+.parent-link{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 14px}
+.filter-chip{display:inline-flex; align-items:center; min-height:44px}
+.modal-x{width:44px; height:44px}
+.ls-btn{min-height:44px}
+.mini-btn{min-height:44px}
+
+@media (max-width: 640px) {
+  /* editor: phone layout that keeps Colors / Tools / Size inside the first fold.
+     The buddy guide row (decorative speech) is folded away on phones only;
+     the canvas, action bar and tool column carry the guidance. */
+  .editor-buddy-row { display: none; }
+  .stage-actions { gap: 5px; margin-top: 4px; }
+  #saveBtn { flex: 1 1 120px; order: 0; }   /* shares the row with Background Off */
+
+  /* palette: one horizontally swipeable row (44px+ swatches, all 16 kept) */
+  .palette {
+    display: flex; grid-template-columns: none;
+    gap: 6px; overflow-x: auto; overflow-y: hidden;
+    padding: 2px 2px 2px; margin-bottom: 6px;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 90%, rgba(0, 0, 0, .35) 100%);
+    mask-image: linear-gradient(90deg, #000 90%, rgba(0, 0, 0, .35) 100%);
+  }
+  .palette::-webkit-scrollbar { display: none; }
+  .palette .swatch { flex: 0 0 52px; min-width: 52px; min-height: 44px; scroll-snap-align: start; }
+  .tool-col { padding-top: 6px; padding-bottom: 10px; }
+  .palette-head { gap: 0; }
+  .palette-head .tool-h { margin-bottom: 2px; }
+  .tool-col > .tool-h { margin-bottom: 2px; line-height: 1.2; }
+  .tool-buttons { margin-bottom: 5px; }
+}

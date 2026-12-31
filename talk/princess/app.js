@@ -156,9 +156,14 @@
     itemBtns[btn.getAttribute('data-item')] = btn;
   });
 
-  /* ---------- state (kept in memory only) ---------- */
+  /* P0 patch: remember the last picked buddy on this device only (no account, no personal data) */
+  var BUDDY_STORE_KEY = 'eggmong_buddy';
+  var DEFAULT_BUDDY = 'eggmong';
+  var buddyChip = $('buddyChip');
+
+  /* ---------- state (kept in memory only; buddy preference may be remembered locally) ---------- */
   var state = {
-    buddy: null,
+    buddy: DEFAULT_BUDDY,
     found: {},
     mode: 'explore', // 'explore' | 'quiz'
     allFoundCelebrated: false,
@@ -331,9 +336,58 @@
     celebBuddyName.textContent = b.name;
 
     setPickSay(b.greet);
+    updateBuddyChip(key);
     /* silent: pre-select from ?buddy= on page load (no autoplay; a tap still reads the hello) */
-    if (!opts.silent) playClip(b.clip, { buddyBtn: btn });
+    if (!opts.silent) {
+      saveStoredBuddy(key);
+      closeBuddySheet(false);
+      playClip(b.clip, { buddyBtn: btn });
+    }
   }
+
+  /* ---------- P0 patch: 56px buddy chip + bottom sheet ---------- */
+  function readStoredBuddy() {
+    try {
+      var key = window.localStorage.getItem(BUDDY_STORE_KEY);
+      return key && BUDDIES[key] ? key : null;
+    } catch (e) { return null; }
+  }
+  function saveStoredBuddy(key) {
+    try { window.localStorage.setItem(BUDDY_STORE_KEY, key); } catch (e) {}
+  }
+  function updateBuddyChip(key) {
+    var b = BUDDIES[key];
+    if (!b) return;
+    var img = $('buddyChipImg');
+    if (img) { img.src = b.img; img.alt = ''; }
+    var name = $('buddyChipName');
+    if (name) name.textContent = b.name;
+  }
+  function openBuddySheet() {
+    var sheet = $('buddySheet');
+    if (!sheet) return;
+    sheet.hidden = false;
+    if (buddyChip) buddyChip.setAttribute('aria-expanded', 'true');
+    var cur = document.querySelector('.buddy.is-picked') || document.querySelector('.buddy[data-buddy]');
+    if (cur) setTimeout(function () { try { cur.focus({ preventScroll: true }); } catch (e) { cur.focus(); } }, 30);
+  }
+  function closeBuddySheet(focusChip) {
+    var sheet = $('buddySheet');
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    if (buddyChip) {
+      buddyChip.setAttribute('aria-expanded', 'false');
+      if (focusChip) { try { buddyChip.focus({ preventScroll: true }); } catch (e) { buddyChip.focus(); } }
+    }
+  }
+  if (buddyChip) buddyChip.addEventListener('click', openBuddySheet);
+  (function () {
+    var sheetCloseBtn = $('buddySheetClose');
+    if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', function () { closeBuddySheet(true); });
+    var sheetBackdrop = $('buddySheetBackdrop');
+    if (sheetBackdrop) sheetBackdrop.addEventListener('click', function () { closeBuddySheet(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBuddySheet(true); });
+  })();
 
   buddyBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -343,7 +397,7 @@
 
   diveBtn.addEventListener('click', function () {
     if (!state.buddy) {
-      setPickSay('Pick a buddy first! Tap one of the 9 friends above.\u00A0\u261D\uFE0F');
+      setPickSay('Pick a buddy first! Tap Change to choose one of the 9 friends.\u00A0\u261D\uFE0F');
       buddyGrid.classList.remove('attention');
       void buddyGrid.offsetWidth;
       buddyGrid.classList.add('attention');
@@ -830,7 +884,8 @@
   preloadGreetings();
   updateMicSub();
 
-  /* ?buddy=<id> from the homepage World hub: start with that buddy already picked */
+  /* ?buddy=<id> from the homepage World hub: start with that buddy already picked
+     P0 patch: otherwise restore the last buddy saved on this device, otherwise Eggmong */
   var urlBuddy = buddyFromUrl();
-  if (urlBuddy) selectBuddy(urlBuddy, null, { silent: true });
+  selectBuddy(urlBuddy || readStoredBuddy() || DEFAULT_BUDDY, null, { silent: true });
 })();

@@ -99,3 +99,22 @@ input[type="range"] { width: 100%; accent-color: var(--gold-deep); height: 32px;
 .effect-btn[aria-pressed="true"] { background: var(--mint); }
 
 .foot-note code { background: #F1F5F9; border-radius: 6px; padding: 1px 5px; font-size: 11.5px; }
+
+/* ============================================================
+   P0 mobile UX patch (2026-12-30)
+   - topbar: one compact line on phones (sub-title + preview pill are
+     redundant with the hero title / honest badge and are hidden only
+     on narrow screens; the page keeps <meta robots noindex>)
+   - sliders: 44px touch height
+   - stage reveal after picking a picture: app.js revealWork()
+   ============================================================ */
+input[type="range"] { height: 44px; min-height: 44px; }
+@media (max-width: 640px) {
+  .topbar { flex-wrap: nowrap; gap: 4px 6px; padding-bottom: 6px; }
+  .brand-group { flex-wrap: nowrap; gap: 6px; }
+  .brand-sub { display: none; }
+  .proto-pill { display: none; }
+  .top-actions { flex-wrap: nowrap; gap: 4px; }
+  .back-link { padding: 8px 10px; }
+  .chip-btn { padding: 8px 10px; }
+}

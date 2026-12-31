@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/eggmong-return-bar.css">
 <style id="eggmong-return-bar-style">
 /* site-fixed: common Home / My World return bar (new block; no existing rule changed) */
 #eggmong-return-bar{box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;padding:8px 10px 4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;line-height:1.25}
@@ -18,6 +19,13 @@
 #eggmong-return-bar a:hover,#eggmong-return-bar a:focus-visible{background:#FFE9A8;text-decoration:underline;outline:3px solid #1f5d99;outline-offset:2px}
 #eggmong-return-bar .eggmong-return-sep{color:#8a94a8;font-weight:800}
 @media (max-width:420px){#eggmong-return-bar a{padding:8px 10px;font-size:12.5px}}
+</style>
+<style id="eggmong-celeb-return-style">
+/* 2-A: Home / My World links inside the celebration modal (new rules only; existing modal rules untouched) */
+.celeb-return-row{display:flex;gap:8px}
+.celeb-return-row a.celeb-btn{flex:1 1 0;min-width:0;min-height:48px;padding:6px 8px;border-radius:999px;background:#FFF6DC;color:var(--ink);border:2.5px solid #C9D6E8;font-size:17px;line-height:1.05;box-shadow:0 4px 12px rgba(52,68,92,.12)}
+.celeb-return-row a.celeb-btn:hover,.celeb-return-row a.celeb-btn:focus-visible{background:#FFE9A8;text-decoration:underline;outline:3px solid #1f5d99;outline-offset:2px}
+.celeb-return-row a.celeb-btn:active{transform:translateY(3px);box-shadow:0 3px 8px rgba(52,68,92,.10)}
 </style>
 </head>
 <body>
@@ -109,7 +117,22 @@
       </div>
 
       <h3 class="pick-label">Choose a buddy</h3>
-      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="pick-title">
+      <button class="buddy-chip" id="buddyChip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="buddySheet">
+        <span class="buddy-chip-pic"><img id="buddyChipImg" src="../../img/char-eggmong.jpg" width="480" height="526" alt=""></span>
+        <span class="buddy-chip-text">
+          <span class="buddy-chip-kicker">Buddy</span>
+          <span class="buddy-chip-name notranslate" id="buddyChipName">Eggmong</span>
+        </span>
+        <span class="buddy-chip-change">Change <span aria-hidden="true">&#9662;</span></span>
+      </button>
+      <div class="buddy-sheet" id="buddySheet" hidden>
+        <div class="buddy-sheet-backdrop" id="buddySheetBackdrop"></div>
+        <div class="buddy-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="buddySheetTitle">
+          <div class="buddy-sheet-head">
+            <h2 class="buddy-sheet-title" id="buddySheetTitle">Choose a buddy</h2>
+            <button class="buddy-sheet-close" id="buddySheetClose" type="button" aria-label="Close buddy list">&#10005;</button>
+          </div>
+      <div class="buddy-grid" id="buddyGrid" role="group" aria-labelledby="buddySheetTitle">
         <button class="buddy" type="button" data-buddy="eggmong" aria-pressed="false" aria-label="Eggmong, friendly leader">
           <span class="buddy-pic"><img src="../../img/char-eggmong.jpg" width="480" height="526" alt="" loading="lazy" decoding="async"></span>
           <span class="buddy-name notranslate">Eggmong</span>
@@ -164,6 +187,8 @@
           <span class="buddy-role">Smiley robot</span>
           <span class="buddy-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
         </button>
+      </div>
+        </div>
       </div>
 
       <h3 class="pick-label pick-label-level">Choose your level</h3>
@@ -415,6 +440,10 @@
       <button class="celeb-btn primary" id="raceAgainBtn" type="button">Race Again</button>
       <button class="celeb-btn secondary" id="nextLevelBtn" type="button">Try Next Level</button>
       <a class="celeb-btn outline" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">Free Worksheets</a>
+      <div class="celeb-return-row" data-testid="celeb-return-links" role="group" aria-label="Return to EGGMONG">
+        <a class="celeb-btn" id="eggmong-celeb-home" href="/">Home</a>
+        <a class="celeb-btn" id="eggmong-celeb-myworld" href="/talk/my-world/">My World</a>
+      </div>
     </div>
     <a class="celeb-workbook" id="workbookCard" href="https://eggmong.net/#math" target="_blank" rel="noopener" data-level="kids_4_6">
       <span class="wb-head">
@@ -434,5 +463,6 @@
 <noscript><p class="noscript">Please turn on JavaScript to play Math Race!</p></noscript>
 
 <script src="engine.js" defer></script>
+<script src="../assets/eggmong-return-bar.js" defer></script>
 </body>
 </html>

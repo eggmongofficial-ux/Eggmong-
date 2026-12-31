@@ -19,6 +19,14 @@
 #eggmong-return-bar .eggmong-return-sep{color:#8a94a8;font-weight:800}
 @media (max-width:420px){#eggmong-return-bar a{padding:8px 10px;font-size:12.5px}}
 </style>
+<style id="eggmong-celeb-return-style">
+/* 2-A: Home / My World links inside the celebration modal (new rules only; existing modal rules untouched) */
+.celeb-return-row{display:flex;gap:8px}
+.celeb-return-row a.celeb-btn{flex:1 1 0;min-width:0;min-height:48px;padding:6px 8px;border-radius:999px;background:#FFF6DC;color:var(--ink);border:2.5px solid #C9D6E8;font-size:17px;line-height:1.05;box-shadow:0 4px 12px rgba(52,68,92,.12)}
+.celeb-return-row a.celeb-btn:hover,.celeb-return-row a.celeb-btn:focus-visible{background:#FFE9A8;text-decoration:underline;outline:3px solid #1f5d99;outline-offset:2px}
+.celeb-return-row a.celeb-btn:active{transform:translateY(3px);box-shadow:0 3px 8px rgba(52,68,92,.10)}
+@media (max-height:620px){.celeb-top .celeb-buddy-pic{width:72px;height:72px}.celeb-kicker{margin-top:4px}.celeb-title{font-size:30px}.celeb-actions{gap:8px}}
+</style>
 </head>
 <body>
 <nav id="eggmong-return-bar" data-testid="return-bar" aria-label="EGGMONG site navigation"><a id="eggmong-return-home" href="/">← EGGMONG World · Home</a><span class="eggmong-return-sep" aria-hidden="true">·</span><a id="eggmong-return-myworld" href="/talk/my-world/">Open My World</a></nav>
@@ -425,6 +433,10 @@
       <button class="celeb-btn primary" id="playAgainBtn" type="button">Play Again</button>
       <button class="celeb-btn outline" id="tryAnotherBtn" type="button">Try Another Deck</button>
       <a class="celeb-btn outline" id="worksheetLink" href="https://eggmong.net/#sample" target="_blank" rel="noopener">Free Worksheets</a>
+      <div class="celeb-return-row" data-testid="celeb-return-links" role="group" aria-label="Return to EGGMONG">
+        <a class="celeb-btn" id="eggmong-celeb-home" href="/">Home</a>
+        <a class="celeb-btn" id="eggmong-celeb-myworld" href="/talk/my-world/">My World</a>
+      </div>
     </div>
     <a class="celeb-workbook" id="workbookCard" href="https://eggmong.net/#books" target="_blank" rel="noopener" aria-label="Recommended workbook: EGGMONG 13-Book English Series. Themes 1 to 8 Live on Etsy. Explore English books.">
       <span class="wb-head">

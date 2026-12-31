@@ -762,13 +762,22 @@
     if (state.puppet === 'photo') return langText('내 사진을 움직여 볼까? 어떤 모습으로 움직일지 골라 봐! 🖼️', 'Let\'s move your photo! Pick how it should move!');
     return langText('내가 그린 그림을 움직여 볼까? 🌟', 'Let\'s move your drawing!');
   }
+  /* P0 patch: after picking a picture (or finishing a drawing) bring the stage into view */
+  function revealWork(sel) {
+    const el = $(sel);
+    if (!el || el.hidden) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
   function showStage() {
     $('#drawBoardWrap').hidden = true;
     $('#stageWrap').hidden = false;
+    revealWork('#stageWrap');
   }
   function showDrawBoard() {
     $('#stageWrap').hidden = true;
     $('#drawBoardWrap').hidden = false;
+    revealWork('#drawBoardWrap');
   }
 
   function applyMotion(motionId, opts) {
